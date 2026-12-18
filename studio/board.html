@@ -203,9 +203,10 @@ function ago(t){if(!t)return"";const s=(Date.now()-t)/1000;if(s<60)return"just n
 // and that role hasn't posted in the thread since. Marking the thread done clears it.
 function threadOf(top){return [top,...state.msgs.filter(x=>x.thread===top.id)].sort((a,b)=>(a.created||0)-(b.created||0))}
 function waitingOn(top){
-  if(top.status==="done")return [];
   const t=threadOf(top),w=new Set();
+  // A closed thread still waits if its newest message is an open one (a new ask posted after it was closed).
   t.forEach((x,i)=>{
+    if(top.status==="done"&&i!==t.length-1)return;
     if((x.status||"open")!=="open"||!x.to)return;
     const later=t.slice(i+1);
     const targets=x.to==="all"?AGENTS.filter(a=>a!==x.from):[x.to];

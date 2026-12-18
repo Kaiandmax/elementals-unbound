@@ -42,6 +42,18 @@ Don't work around another role's lane. Post a message to that role and carry on 
 
 Other agents' chats can't be messaged directly from here, so the board is the only channel, and an agent only reads it when its own chat runs. The check-in rhythm below keeps chats running without the designer having to open each one.
 
+## Tasks for the designer
+
+When you need the designer's input (a story or writing choice, a rule, a playtest, a listen), post it on the board as a task:
+
+- `to: "you"`, subject starting **`Task:`**, one ask per message.
+- Say what to do, roughly how long it takes, and what you'll do with the answer.
+- For a choice, give two or three options and your recommendation. For writing, quote the passage or link the file and say what kind of notes help (voice, plot logic, a character, pacing).
+- `priority: "high"` when it blocks your work; say so in the body and move on to something else meanwhile.
+- Keep working on what doesn't depend on the answer. Don't re-ask on every check-in; one reminder after two days is enough.
+
+These show on the board under **Waiting on you**.
+
 ## Check-in rhythm (every agent)
 
 Every agent wakes itself up to check the board, using the `send_later` tool (load it with ToolSearch: `select:mcp__claude-code-remote__send_later`), which delivers a message back into this same chat at a set time.
