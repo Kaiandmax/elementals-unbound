@@ -80,6 +80,23 @@ let bad = 0;
     const t = Date.now(); try { S.checkDeaths(); } catch(e){ if (e !== S.OVER) throw e; }
     if (Date.now() - t > 2000) { console.error("death chain took", Date.now() - t, "ms"); bad++; }
   } }
+// Adventure collection and deck builder: a new save owns its Starter set, can build a legal deck from it, never sees
+// reserve or retired cards, and a saved deck plays a real game while registered.
+{ const sv = S.rpgFixSave(S.rpgNewSave("water")), own = S.rpgOwned(sv);
+  if (!S.rpgStarterSet("water").every(id => own.has(id))) { console.error("collection: new save lacks its Starter set"); bad++; }
+  if ([...own].some(id => S.LIB[id].reserve || S.LIB[id].retired || S.LIB[id].el !== "water")) { console.error("collection: owns a reserve, retired or off-element card at start"); bad++; }
+  const res = Object.values(S.LIB).find(d => d.reserve && d.el === "fire"); if (res) sv.collection.push(res.id);
+  if (res && S.rpgOwned(sv).has(res.id)) { console.error("collection: a reserve card became buildable"); bad++; }
+  const dr = S.rpgDraftFor(sv, "water"); if (S.rpgDeckProblems(dr, sv).length) { console.error("collection: starter draft is not legal:", S.rpgDeckProblems(dr, sv)); bad++; }
+  if (S.rpgBuildableEls(sv).join() !== "water") { console.error("collection: buildable elements at start should be water only, got", S.rpgBuildableEls(sv)); bad++; }
+  sv.beat.fire = true; if (S.RPG_COLL.starterSets === "beaten" && !S.rpgBuildableEls(sv).includes("fire")) { console.error("collection: beating a fire wild didn't give the fire Starter set"); bad++; }
+  const bad1 = { el:"water", main: dr.main.slice(0, 9), manifests: dr.manifests }; if (!S.rpgDeckProblems(bad1, sv).length) { console.error("collection: a 9-card deck passed"); bad++; }
+  const off = { el:"water", main:[...dr.main.slice(0, 9), S.rpgStarterSet("fire").find(id => !S.LIB[id].manifest)], manifests: dr.manifests }; if (!S.rpgDeckProblems(off, sv).length) { console.error("collection: an off-element card passed"); bad++; }
+  sv.decks.push({ id:"rpg:1", name:"Test", ...dr }); sv.deck = "rpg:1";
+  const id = S.rpgUseDeck(sv), p = S.newPlayer(0, id, "You", true, 15);
+  if (p.deck.length !== 20 || p.manifests.length !== 4 || p.el !== "water") { console.error("collection: a saved deck didn't load as 20 + 4"); bad++; }
+  S.rpgDropDeck(id); if (S.DECK_BY_ID[id]) { console.error("collection: saved deck stayed registered"); bad++; }
+  sv.decks[0].main[0] = "no_such_card"; if (S.rpgDeckOf(sv).id !== "water_starter") { console.error("collection: a broken saved deck didn't fall back to the Starter"); bad++; } }
 for (const d of decks) if (!d.main || !d.main.length || !d.manifests || !d.manifests.length) { console.error("empty deck", d.id); bad++; }
 (async () => {
   let done = 0, draws = 0;

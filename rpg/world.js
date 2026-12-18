@@ -13,7 +13,7 @@ const RPG = { active:false, save:null, held:[], move:null, turnAt:0, dlg:null, r
 
 function rpgNewSave(el){
   return { v:1, starter:el, deck:el+"_starter", map:RPG_START.map, x:RPG_START.x, y:RPG_START.y, dir:RPG_START.dir,
-    flags:{}, opened:{}, collection:[], wins:0, losses:0, steps:0, seen:{}, created:Date.now() };
+    flags:{}, opened:{}, collection:[], decks:[], beat:{}, wins:0, losses:0, steps:0, seen:{}, created:Date.now() };
 }
 function rpgValidSave(s){ return !!s && s.v===1 && RPG_MAPS[s.map] && typeof s.x==="number" && typeof s.y==="number" && typeof s.deck==="string"; }
 function rpgLoad(){ try { const s = JSON.parse(localStorage.getItem(RPG_SAVE_KEY)); return rpgFixSave(s); } catch(e){ return null; } }
@@ -21,7 +21,7 @@ function rpgLoad(){ try { const s = JSON.parse(localStorage.getItem(RPG_SAVE_KEY
 function rpgFixSave(s){
   if (!s || s.v !== 1 || typeof s.deck !== "string") return null;
   if (!RPG_MAPS[s.map] || !RPG_TILE[rpgTile(RPG_MAPS[s.map], s.x, s.y)]) Object.assign(s, { map:RPG_START.map, x:RPG_START.x, y:RPG_START.y, dir:RPG_START.dir });
-  s.seen = s.seen || {}; return s;
+  s.seen = s.seen || {}; s.decks = s.decks || []; s.beat = s.beat || {}; return s;
 }
 function rpgStore(){ if (!RPG.save) return; try { localStorage.setItem(RPG_SAVE_KEY, JSON.stringify(RPG.save)); } catch(e){} }
 function rpgMap(){ return RPG_MAPS[RPG.save.map]; }
@@ -114,10 +114,11 @@ function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.h
 // Boss barks on an NPC: { crown:"key", breaks:["key", ...], held:"key" } -> the lines themselves.
 function rpgBarks(k){ if (!k) return null; const L = key => key && RPG_TEXT[key] ? rpgText(key) : null; return { crown:L(k.crown), breaks:(k.breaks||[]).map(L), held:L(k.held) }; }
 function rpgBattle(b){
-  if (!DECK_BY_ID[b.deck] || !DECK_BY_ID[RPG.save.deck]) { RPG.fade = null; return rpgSay(["(Missing deck: "+b.deck+")"]); }
-  RPG.battle = b; cancelAnimationFrame(RPG.raf); RPG.raf = 0; RPG.fade = null;
+  const mine = rpgUseDeck(RPG.save);
+  if (!DECK_BY_ID[b.deck] || !mine) { RPG.fade = null; return rpgSay(["(Missing deck: "+b.deck+")"]); }
+  b.myDeck = mine; RPG.battle = b; cancelAnimationFrame(RPG.raf); RPG.raf = 0; RPG.fade = null;
   rpgMusic(b.music);
-  newGame(RPG.save.deck, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks });
+  newGame(mine, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks });
 }
 /* ---- Card drops: a won duel may give one basic card from the enemy's deck, weighted by rarity ---- */
 function rpgDropOdds(deckId, owned){
@@ -147,7 +148,8 @@ function rpgSettle(){
   const b = RPG.battle; if (!b || b.settled || !g || !g.over) return; b.settled = true;
   rpgSting(g.over==="you" ? "sting-victory" : "sting-defeat");
   if (g.over!=="you") return;
-  const s = RPG.save; b.loot = rpgRollDrops(b.deck, b.kind, s.collection);
+  const s = RPG.save, edk = DECK_BY_ID[b.deck];
+  if (edk){ s.beat = s.beat || {}; for (const e of (CONFLUENCE[edk.el] || [edk.el])) s.beat[e] = true; } b.loot = rpgRollDrops(b.deck, b.kind, s.collection);
   s.collection.push(...b.loot.cards);
   if (b.loot.essence){ s.essence = s.essence || {}; s.essence[b.loot.essence.el] = (s.essence[b.loot.essence.el]||0) + b.loot.essence.n; }
   rpgStore();
@@ -156,11 +158,11 @@ function rpgDropHTML(){
   const b = RPG.battle; if (!b || g.over!=="you") return "";
   const L = b.loot || { cards:[] }, ess = L.essence ? `<span class="rpg-ess el-${L.essence.el}">+${L.essence.n} ${esc(ELS[L.essence.el])} essence</span>` : "";
   if (!L.cards.length) return `<p class="muted">You already own every card this enemy's deck can drop.</p>${ess}`;
-  return `<div class="rpg-drop"><span class="lbl">${L.cards.length > 1 ? "Cards won" : "Card won"}</span><div class="rpg-drop-cards">${L.cards.map(id=>cardHTML(LIB[id])).join("")}</div>${ess}<span class="muted">Added to your collection.</span></div>`;
+  return `<div class="rpg-drop"><span class="lbl">${L.cards.length > 1 ? "Cards won" : "Card won"}</span><div class="rpg-drop-cards">${L.cards.map(id=>cardHTML(LIB[id])).join("")}</div>${ess}<span class="muted">Added to your collection.</span>${L.cards.some(id=>rpgDeckable(LIB[id])) ? `<div class="row">${L.cards.filter(id=>rpgDeckable(LIB[id])).map(id=>`<button class="btn" data-build="${esc(id)}">Build around ${esc(LIB[id].name)}</button>`).join("")}</div>` : ""}</div>`;
 }
 function rpgEndBattle(fled){
   const b = RPG.battle, res = fled ? "fled" : (g && g.over), s = RPG.save;
-  if (g) g.id = Math.random(); g = null; RPG.battle = null; RPG.grace = b ? b.grace : 2; RPG.cam = null;
+  if (g) g.id = Math.random(); g = null; RPG.battle = null; if (b) rpgDropDeck(b.myDeck); RPG.grace = b ? b.grace : 2; RPG.cam = null;
   rpgMobAfter(b, res);
   let msg = null;
   if (res==="you"){ s.wins++; if (b.kind==="trainer" && RPG_TEXT[b.win]) msg = { text:b.win, sets:b.flag }; else if (b.flag) rpgSetFlag(b.flag); }
@@ -201,6 +203,7 @@ function rpgOnKey(e, down){
   if (down && !e.repeat && RPG.save && !RPG.card && !RPG.dlg){
     const k = e.key.toLowerCase();
     if (k === "j" || k === "m"){ e.preventDefault(); rpgPanel(k === "j" ? "journal" : "map"); return; }
+    if (k === "b"){ e.preventDefault(); rpgDecksOpen(); return; }
     if (k === "escape" && RPG.panel){ e.preventDefault(); rpgPanel(null); return; }
   }
   if (RPG.panel) return;
@@ -373,14 +376,14 @@ function renderWorld(){
     return `<div class="setup rpg-start"><header><h1 style="font-size:30px">Adventure</h1><p>${prompt}</p></header>
       <div class="tiles">${tiles}</div><div class="row"><button class="btn" data-btn="rpg-quit">Back to playtest menu</button><label class="btn rpg-file">Load a save file<input type="file" accept=".json,application/json" data-rpgimport hidden></label></div>${RPG.toast ? `<p class="muted">${esc(RPG.toast)}</p>` : ""}</div>`;
   }
-  const m = rpgMap(), dk = DECK_BY_ID[s.deck];
+  const m = rpgMap(), dk = rpgDeckOf(s);
   return `<div class="rpg">
-    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
+    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
       <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button><button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
       <button class="btn" data-btn="rpg-new">${RPG.eraseArm ? "Click again to erase" : "New adventure"}</button><button class="btn" data-btn="rpg-quit">Playtest menu</button></div></div>
     <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk, Enter or Space to talk."></canvas><div id="rpgui"></div></div>
-    <div class="rpg-pad" aria-hidden="true"><div class="dpad"><button data-pad="up">▲</button><button data-pad="left">◀</button><button data-pad="right">▶</button><button data-pad="down">▼</button></div><div class="padx"><button data-pad="j">Journal</button><button data-pad="m">Map</button></div><button class="abtn" data-pad="a">A</button></div>
-    <p class="muted rpg-help">Arrow keys or WASD to walk, Enter, Space or Z to talk and read, J for the journal, M for the map. Monsters roam the wilds and chase you when you get close. A gamepad works too. Progress saves in this browser as you play; "Save to file" makes a copy you can move to another device.${RPG.toast ? " · "+esc(RPG.toast) : ""}</p>
+    <div class="rpg-pad" aria-hidden="true"><div class="dpad"><button data-pad="up">▲</button><button data-pad="left">◀</button><button data-pad="right">▶</button><button data-pad="down">▼</button></div><div class="padx"><button data-pad="j">Journal</button><button data-pad="m">Map</button><button data-pad="b">Decks</button></div><button class="abtn" data-pad="a">A</button></div>
+    <p class="muted rpg-help">Arrow keys or WASD to walk, Enter, Space or Z to talk and read, J for the journal, M for the map, B for your decks and collection. Monsters roam the wilds and chase you when you get close. A gamepad works too. Progress saves in this browser as you play; "Save to file" makes a copy you can move to another device.${RPG.toast ? " · "+esc(RPG.toast) : ""}</p>
   </div>`;
 }
 function rpgUI(){
@@ -389,10 +392,11 @@ function rpgUI(){
   if (RPG.dlg){ const line = RPG.dlg.lines[RPG.dlg.i] || "", [who, txt] = rpgSpeaker(line);
     h += `<div class="rpg-dlg" data-rpgnext role="status" aria-live="polite">${who ? `<b>${esc(who)}</b>` : ""}<span>${esc(txt)}</span><i aria-hidden="true">▼</i></div>`; }
   if (RPG.reveal){ const d = RPG.reveal.card;
-    h += `<div class="rpg-reveal" data-rpgnext role="dialog" aria-label="New card"><div class="rays el-${d.el}"></div><div class="rv-in"><span class="lbl">You found a card</span>${cardHTML(d,{cls:"bigcard"})}<span class="muted">Added to your collection. (The deck builder comes next.) Press Enter or tap to continue.</span></div></div>`; }
+    h += `<div class="rpg-reveal" data-rpgnext role="dialog" aria-label="New card"><div class="rays el-${d.el}"></div><div class="rv-in"><span class="lbl">You found a card</span>${cardHTML(d,{cls:"bigcard"})}<span class="muted">Added to your collection. Press Enter or tap to continue.</span>${rpgDeckable(d) ? `<button class="btn primary" data-build="${esc(d.id)}">Build around it</button>` : ""}</div></div>`; }
   if (RPG.save && !RPG.card && !RPG.panel) h = rpgObjectiveHTML() + h;
   if (RPG.panel === "journal") h += rpgJournalHTML();
   if (RPG.panel === "map") h += rpgMapPanelHTML();
+  if (RPG.panel === "decks") h += rpgDecksHTML();
   h += rpgCardHTML();
   box.innerHTML = h;
   if (RPG.panel === "map") rpgDrawRegionMap();
@@ -409,6 +413,8 @@ function rpgMount(){
 function rpgClick(el){
   const ds = el.dataset;
   if (ds.rpgstart){ rpgBegin(ds.rpgstart); return true; }
+  if (ds.build && RPG.battle){ const id = ds.build; rpgEndBattle(false); rpgBuildAround(id); return true; }
+  if (rpgDecksClick(el)) return true;
   if (ds.rpgnext!=null){ rpgAction(); return true; }
   if (ds.track){ RPG.save.track = ds.track; rpgStore(); rpgUI(); return true; }
   switch (ds.btn){
@@ -427,14 +433,19 @@ function rpgClick(el){
   }
   return false;
 }
-function rpgPanel(p){ RPG.panel = RPG.panel === p ? null : p; RPG.held = []; rpgUI(); }
+function rpgPanel(p){
+  RPG.panel = RPG.panel === p ? null : p; RPG.held = []; RPG.delArm = null; if (!RPG.panel) RPG.toast = null; rpgUI();
+  // A chest's story text waits while you build around its card.
+  if (!RPG.panel && !RPG.reveal && RPG.after){ const f = RPG.after; RPG.after = null; f(); }
+}
 function rpgInit(){
   document.addEventListener("keydown", e=>rpgOnKey(e, true));
   document.addEventListener("keyup", e=>rpgOnKey(e, false));
   window.addEventListener("blur", ()=>{ RPG.held = []; });
+  document.addEventListener("input", e=>{ if (e.target.id === "rpgdeckname" && RPG.edit) RPG.edit.name = e.target.value; });
   document.addEventListener("change", e=>{ if (e.target.matches && e.target.matches("[data-rpgimport]") && e.target.files[0]) rpgImport(e.target.files[0]); });
   const padDown = e=>{ const b = e.target.closest && e.target.closest("[data-pad]"); if (!b || !RPG.active) return; e.preventDefault(); const k = b.dataset.pad;
-    if (k==="a") rpgAction(); else if (k==="j") rpgPanel("journal"); else if (k==="m") rpgPanel("map"); else RPG.pad = { dir:k, src:"touch" }; };
+    if (k==="a") rpgAction(); else if (k==="j") rpgPanel("journal"); else if (k==="m") rpgPanel("map"); else if (k==="b") rpgDecksOpen(); else RPG.pad = { dir:k, src:"touch" }; };
   const padUp = ()=>{ if (RPG.pad.src==="touch") RPG.pad = {}; };
   document.addEventListener("pointerdown", padDown); document.addEventListener("pointerup", padUp); document.addEventListener("pointercancel", padUp);
   // Browsers only start audio after a user gesture.

@@ -8,6 +8,7 @@ The adventure that wraps the card battler: a walkable tile overworld (Pokemon-st
 | `worldgen.js` | Generates large regions (biomes, rivers, ridges, winding roads, stamped towns) and multi-floor dungeons from a spec | Game Dev |
 | `regions.js` | The regions and dungeons themselves (the Hearthvale, the Weir Vault, the Old Barrow) | Game Dev (Story: geography and names) |
 | `explore.js` | Roaming monsters, named areas, fog of war, the region map (M), the quest journal (J) and the objective pointer | Game Dev |
+| `collection.js` | Collection and deck builder (B): what you own, saved decks, the deck editor, "Build around it" from a reveal or a drop. `RPG_COLL` holds the rule-set knobs | Game Dev |
 | `quests.js` | Quests and their steps | Game Dev (Story: titles and objective lines) |
 | `story.js` | Story engine: flags and when/unless conditions, talk variants, one-time scenes, intro and end cards, rank, music cues | Game Dev |
 | `maps.js` | Map layouts, warps, NPC/sign/chest placement, placeholder words (`RPG_TEXT`) | Game Dev (Story names places and writes all words) |
