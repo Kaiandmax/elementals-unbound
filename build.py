@@ -15,12 +15,15 @@ def _git(*a):
     try: return subprocess.run(['git','-C',d]+list(a), capture_output=True, text=True, check=True).stdout.strip()
     except Exception: return None
 TCG_PATHS=['cards','src.html','art.js']; RPG_PATHS=['rpg','story','music']
-ver={'v':'dev','tcg':0,'rpg':0,'dirty':False}
+ver={'v':'dev','tcg':0,'rpg':0,'dirty':False,'date':''}
 if _git('rev-parse','--is-shallow-repository')=='false':
     n=lambda ps: int(_git('rev-list','--count','HEAD','--',*ps) or 0)
     ver={'v':'0.%d' % n(TCG_PATHS+RPG_PATHS), 'tcg':n(TCG_PATHS), 'rpg':n(RPG_PATHS), 'dirty':bool(_git('status','--porcelain','--',*(TCG_PATHS+RPG_PATHS)))}
-assert s.count('/*__VERSION__*/{ v:"dev", tcg:0, rpg:0, dirty:false }')==1
-s=s.replace('/*__VERSION__*/{ v:"dev", tcg:0, rpg:0, dirty:false }', json.dumps(ver))
+    # Last updated: the date of the newest commit that changed the game (today, for a build with uncommitted changes).
+    import datetime
+    ver['date'] = datetime.date.today().isoformat() if ver['dirty'] else (_git('log','-1','--format=%cs','--',*(TCG_PATHS+RPG_PATHS)) or '')
+assert s.count('/*__VERSION__*/{ v:"dev", tcg:0, rpg:0, dirty:false, date:"" }')==1
+s=s.replace('/*__VERSION__*/{ v:"dev", tcg:0, rpg:0, dirty:false, date:"" }', json.dumps(ver))
 assert s.count('/*__CARDS__*/')==1
 s=s.replace('/*__ART__*/', open(os.path.join(d,'art.js')).read())
 # RPG layer: engine and maps, then Balance's encounter tables, then Story's words (story/data/*.js override placeholders).
