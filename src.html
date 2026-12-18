@@ -286,6 +286,18 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 .rp-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
 .rp-head h2{font-size:20px}
 .rp-body{padding:10px 14px;overflow:auto;flex:1}
+.rp-tabs{display:flex;gap:6px;margin-left:auto;margin-right:10px}.rp-tabs .btn.on{border-color:var(--brass);color:var(--brass)}
+.dk-list{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+.dk-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--el);border-radius:6px}
+.dk-row.on{border-color:var(--brass);border-left-color:var(--el)}.dk-manis{font-size:12px}
+.dk-ed .row label{display:flex;gap:6px;align-items:center}.dk-ed input{background:var(--raise);color:inherit;border:1px solid var(--line);border-radius:4px;padding:4px 6px;font:inherit}
+.dk-grid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.dk-pick{position:relative;padding:0;background:none;border:2px solid transparent;border-radius:8px;cursor:pointer;opacity:.55;color:inherit;font:inherit;text-align:left}
+.dk-pick.on{opacity:1;border-color:var(--brass)}.dk-pick.view{opacity:1;cursor:default}.dk-pick:focus-visible{outline:2px solid var(--brass)}
+.dk-pick.fresh{box-shadow:0 0 14px color-mix(in srgb,var(--brass) 70%,transparent)}
+.dk-new{position:absolute;top:-8px;right:-6px;background:var(--brass);color:#16130c;font-size:11px;font-weight:700;padding:1px 6px;border-radius:9px}
+@media (max-width:700px){.rpg-panel.rpg-decks,.rpg-reveal{position:fixed;inset:0;z-index:50;border-radius:0}.rpg-reveal .rv-in{max-height:100%;overflow:auto}.dk-ed input{min-width:0;width:100%}.dk-ed .row label{flex:1}.rp-head{flex-wrap:wrap;gap:6px}.rp-tabs{margin-left:0}}
+.dk-ed .ok{color:#7fc47f}.dk-ed .warn,.dk-ed p.warn{color:#e0a05a}.dk-actions{margin-top:4px}
 .rp-map{display:grid;justify-items:center;gap:6px}.rpg-stage .rp-map canvas{image-rendering:pixelated;width:auto;height:auto;max-width:100%;border:1px solid var(--line)}
 .jlist{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:8px}
 .jlist>li{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
@@ -2294,7 +2306,7 @@ function render(){
 }
 
 function onClick(e){
-  const el = e.target.closest("[data-logcard],[data-forge],[data-forgef],[data-recipe],[data-btn],[data-hand],[data-man],[data-cr],[data-pl],[data-tab],[data-pickel],[data-pickdeck],[data-lib],[data-life],[data-level],[data-aura],[data-emani],[data-wr],[data-rpgstart],[data-rpgnext],[data-hist]");
+  const el = e.target.closest("[data-logcard],[data-forge],[data-forgef],[data-recipe],[data-btn],[data-hand],[data-man],[data-cr],[data-pl],[data-tab],[data-pickel],[data-pickdeck],[data-lib],[data-life],[data-level],[data-aura],[data-emani],[data-wr],[data-rpgstart],[data-rpgnext],[data-hist],[data-track],[data-deckpick],[data-deckuse],[data-deckedit],[data-deckcopy],[data-deckdel],[data-decknew],[data-build]");
   if (!el) return;
   if (rpgClick(el)) return;
   inspectFrom(el);
