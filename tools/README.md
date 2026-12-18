@@ -7,6 +7,7 @@ bash mk.sh                 # build index.html + engine.js (always run after chan
 node valrep.js             # internal balance: cards more than 20% from their element+rarity median (writes flags.json)
 bash ladder_l5.sh          # level-5 ladder (each deck vs the tier below) + 10-vs-1/2/3 check, resumable
 bash grids.sh              # win-rate grids for the Win rates tab (level 3 and 5), resumable, slow
+node pace.js all 20        # collection pace under rule set A: wins to own every base and designed card (see header for env options)
 node monochk.js            # LV=3|4|5 N=20: each mono element vs the other mono elements
 ```
 
