@@ -106,6 +106,9 @@ header p{margin:4px 0 0;color:var(--mut);max-width:62ch}
 .linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left;display:inline}
 .hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .msg.flash,.reply.flash{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px;transition:outline-color 1.5s}
+.pokerow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:12px;color:var(--mut)}
+.pokemsg{font-size:12px;color:var(--mut)}
+.pokemsg.err{color:var(--red)}
 .usageform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
 .usageform input{width:auto}
 /* layout */
@@ -139,6 +142,7 @@ header p{margin:4px 0 0;color:var(--mut);max-width:62ch}
 .st.you{background:color-mix(in srgb,var(--you) 20%,transparent);color:var(--you)}
 button.mini,select.mini{font:600 12px Manrope,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:7px;padding:3px 9px;cursor:pointer}
 button.mini:hover{border-color:var(--fg)}
+button.mini:disabled{opacity:.5;cursor:default}
 /* compose */
 form{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -194,8 +198,10 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
     <div class="bar">
       <div class="bar" id="tfilters" role="toolbar" aria-label="Filter tasks"></div>
       <span class="sp"></span>
+      <button class="chip" id="pokeAll" hidden>Check in every agent with open tasks</button>
       <button class="chip" id="tShowDone" aria-pressed="false">Show done (7 days)</button>
     </div>
+    <div class="pokemsg" id="pokeAllMsg" aria-live="polite"></div>
     <div id="tasklist" class="col"><div class="empty">Loading tasks…</div></div>
     <p class="note" style="margin:0">Bars fill as an agent ticks off a task's steps. <b style="color:var(--red)">Red</b>: blocked on something from you (the link opens it). <b style="color:var(--stall)">Gold</b>: the agent is overdue for a check-in. <b style="color:var(--usage)">Purple</b>: paused by your Claude usage limit. Striped: waiting on another agent.</p>
   </section>
@@ -256,7 +262,8 @@ tasks/{id}     role, title, detail?, status (todo|doing|blocked|done), size (1-3
                steps? [{label, done}] or progress (0-100), order,
                blockedBy? {on: "you"|role|"usage", msg?, note}, pr?, msg?,
                created, updated, done_at?
-meta/usage     limited, set (ms), until? (ms), note</pre>
+meta/usage     limited, set (ms), until? (ms), note
+pokes/{role}   at (ms), via: last 'Check in now' request</pre>
       </details>
     </div>
   </div>
@@ -302,7 +309,8 @@ function visibleTops(f){
   return top;
 }
 let db=null, canWrite=true;
-const state={msgs:[],decs:[],status:{},claims:[],tasks:[],usage:null,filter:"all",st:"active",thread:null,view:"tasks",tfilter:"all",tdone:false,open:new Set(),tasksLoaded:false};
+const state={msgs:[],decs:[],status:{},claims:[],tasks:[],usage:null,filter:"all",st:"active",thread:null,view:"tasks",tfilter:"all",tdone:false,open:new Set(),tasksLoaded:false,pokes:{},pokeUI:{}};
+let mcp=null; const CCR="Claude Code Remote";
 let lsFilter=null;try{lsFilter=localStorage.getItem("sb.filter")}catch(e){}
 if(lsFilter)state.filter=lsFilter;
 
@@ -373,6 +381,7 @@ function renderCrew(){
       <div class="wlstat">${stat}</div>
       ${flag}
       <div class="meta"><span>${s.updated?"Checked in "+ago(s.updated):""}</span><span class="pill ${waitMsgs?"hot":""}">${waitMsgs} message${waitMsgs===1?"":"s"} waiting</span></div>
+      ${pokeRow(r)}
     </article>`}).join("");
 }
 function renderBanner(){
@@ -482,6 +491,8 @@ document.addEventListener("click",async e=>{
   if(t.dataset.tf){state.tfilter=t.dataset.tf;renderTasks();return;}
   if(t.id==="tShowDone"){state.tdone=!state.tdone;renderTasks();return;}
   if(t.dataset.task){const id=t.dataset.task;state.open.has(id)?state.open.delete(id):state.open.add(id);renderTasks();return;}
+  if(t.dataset.poke&&mcp){pokeAgent(t.dataset.poke);return;}
+  if(t.id==="pokeAll"&&mcp){t.disabled=true;await pokeAll();t.disabled=false;return;}
   if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
   if(t.dataset.usage==="clear"&&db){t.disabled=true;try{await db.doc("meta/usage").set({limited:false,set:Date.now()})}catch(err){t.disabled=false}return;}
   if(t.dataset.f){state.filter=t.dataset.f;try{localStorage.setItem("sb.filter",state.filter)}catch(_){}renderAll();}
@@ -526,6 +537,68 @@ $("#compose").addEventListener("submit",async e=>{
 try{const v=localStorage.getItem("sb.view");if(v==='messages'||v==='tasks')state.view=v}catch(_){}
 if(location.hash==='#messages')state.view='messages';if(location.hash==='#tasks')state.view='tasks';
 setView(state.view);renderAll();
+// ---------- "Check in now": wake an agent's chat through its scheduled check-in ----------
+const ROLE_RX={tcg:/^tcg/i,balance:/^balance/i,story:/^story/i,music:/^music/i,gamedev:/^game\s*dev/i};
+function pokeRecent(r){const p=state.pokes[r];if(!p||!p.at)return false;const st=state.status[r]||{};
+  return Date.now()-p.at<10*60000&&!((st.updated||0)>p.at);}
+function pokeRow(r){
+  if(!mcp||!canWrite)return "";
+  const ui=state.pokeUI[r]||{}, p=state.pokes[r], st=state.status[r]||{};
+  let note="";
+  if(ui.busy)note="Asking…";
+  else if(ui.err)note=`<span class="pokemsg err">${esc(ui.err)}</span>`;
+  else if(p&&p.at&&!((st.updated||0)>p.at))note=`Check-in requested ${ago(p.at)}`;
+  else if(p&&p.at&&(st.updated||0)>p.at)note=`Checked in after your request`;
+  return `<div class="pokerow"><button class="mini" data-poke="${r}" ${ui.busy||pokeRecent(r)?"disabled":""}>Check in now</button><span>${note}</span></div>`;
+}
+function triggersFrom(res){
+  const tryParse=t=>{try{return JSON.parse(t)}catch(_){const i=t.lastIndexOf("}");try{return i>0?JSON.parse(t.slice(0,i+1)):null}catch(__){return null}}};
+  let p=res&&res.payload; if(typeof p==="string")p=tryParse(p);
+  if(p&&Array.isArray(p.data))return p.data;
+  for(const b of (res&&res.content)||[]){if(b.type==="text"){const j=tryParse(b.text);if(j&&Array.isArray(j.data))return j.data;}}
+  return [];
+}
+const isCheckin=(t,r)=>t&&typeof t.name==="string"&&ROLE_RX[r].test(t.name.trim())&&/check-?in/i.test(t.name)&&!!t.persistent_session_id;
+function mcpErrText(e){const c=e&&e.code;
+  if(c==="approval_required"||c==="not_in_manifest"||c==="consent_required")return "The board needs your permission to use Claude Code Remote. Click again and choose Allow.";
+  if(c==="needs_reauth")return "Reconnect Claude Code Remote in claude.ai Settings → Connectors.";
+  if(c==="server_not_connected"||c==="selection_required")return "Claude Code Remote isn't available in this view. Open the board on claude.ai.";
+  if(c==="server_unavailable"||c==="upstream_error")return "Couldn't reach the scheduler just now. Try again in a minute.";
+  if(c==="tool_error")return "The scheduler refused: "+String(e.message||"").slice(0,160);
+  return "Couldn't request a check-in ("+(c||"error")+").";}
+async function pokeAgent(r){
+  state.pokeUI[r]={busy:true};renderCrew();
+  const msg="Check-in requested by the designer from the Studio Board's 'Check in now' button. Pull main, check the board and act on what's waiting (your task list first), then keep your usual check-in rhythm.";
+  try{
+    const pending=triggersFrom(await mcp.callTool(CCR,"list_triggers",{enabled:true,recurring:false,limit:100},{cache:false}))
+      .filter(t=>isCheckin(t,r)).sort((a,b)=>String(a.next_run_at).localeCompare(String(b.next_run_at)));
+    let via="";
+    if(pending.length){await mcp.callTool(CCR,"fire_trigger",{trigger_id:pending[0].id,text:msg},{cache:false});via="fired";}
+    else{
+      // newest first; page back until this agent's last check-in turns up
+      let past=[],cursor=null;
+      for(let page=0;page<20&&!past.length;page++){
+        const res=await mcp.callTool(CCR,"list_triggers",{enabled:false,include_completed:true,recurring:false,limit:100,...(cursor?{cursor}:{})},{cache:false});
+        past=triggersFrom(res).filter(t=>isCheckin(t,r)).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+        const pl=res&&res.payload&&typeof res.payload==="object"?res.payload:null; cursor=pl&&pl.has_more?pl.next_cursor:null;
+        if(!cursor)break;
+      }
+      if(!past.length){state.pokeUI[r]={err:`${rn(r)} has no check-in set up yet. Open its chat and ask it to check the board.`};renderCrew();return false;}
+      await mcp.callTool(CCR,"update_trigger",{trigger_id:past[0].id,enabled:true,run_once_at:new Date(Date.now()+60000).toISOString()},{cache:false});via="rescheduled";
+    }
+    const at=Date.now(); state.pokes[r]={at,via}; state.pokeUI[r]={};
+    if(db){try{await db.doc("pokes/"+r).set({at,via})}catch(_){}}
+    renderCrew();return true;
+  }catch(e){state.pokeUI[r]={err:mcpErrText(e)};renderCrew();return false;}
+}
+async function pokeAll(){
+  const roles=AGENTS.filter(r=>state.tasks.some(t=>t.role===r&&isOpen(t))&&!pokeRecent(r));
+  const el=$("#pokeAllMsg");
+  if(!roles.length){el.textContent="Every agent with open tasks has already been asked in the last 10 minutes.";return;}
+  el.textContent="Asking "+roles.map(rn).join(", ")+"…"; let ok=[];
+  for(const r of roles){if(await pokeAgent(r))ok.push(rn(r));}
+  el.textContent=ok.length?"Check-in requested for "+ok.join(", ")+". Each agent's chat runs its check-in within a minute or two.":"No check-ins could be requested; see the agent cards.";
+}
 let hashDone=false;
 (async()=>{
   try{db=await claude.use("db")}catch(e){db=null}
@@ -539,6 +612,8 @@ let hashDone=false;
 
   db.collection("status").onSnapshot(s=>{state.status={};s.docs.forEach(d=>state.status[d.id]=d.data());renderBanner();renderCrew();renderTasks()},dead);
   db.collection("tasks").limit(1000).onSnapshot(s=>{state.tasks=s.docs.map(d=>({id:d.id,...d.data()}));state.tasksLoaded=true;renderBanner();renderCrew();renderTasks()},dead);
+  db.collection("pokes").onSnapshot(s=>{state.pokes={};s.docs.forEach(d=>state.pokes[d.id]=d.data());renderCrew()},()=>{});
+  claude.use("mcp").then(m=>{mcp=m;if(m){$("#pokeAll").hidden=!canWrite;renderCrew();}}).catch(()=>{});
   db.doc("meta/usage").onSnapshot(d=>{state.usage=d.exists?d.data():null;renderBanner();renderCrew();renderTasks()},()=>{});
   db.collection("claims").onSnapshot(s=>{state.claims=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.since||0)-(a.since||0));renderClaims()},dead);
   setInterval(()=>{renderBanner();renderCrew();renderTasks();renderMsgs();renderDecs();renderClaims()},60000);
