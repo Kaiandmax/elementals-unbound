@@ -1,4 +1,4 @@
-# Sound palette and soundtrack (v0.7)
+# Sound palette and soundtrack (v0.8)
 
 Status: **direction set, details still open.** On 2026-10-23 the designer chose *retro, in the style of the classic handheld monster-collecting RPGs (Pokemon)*, then asked for it *"a little less retro… similar vibe but less sounds like it's coming out of a gameboy."* Every tune here is original; only the style is borrowed.
 
@@ -144,6 +144,10 @@ From Story's outline (`story/outline.md`). Each is a variation on a theme the pl
 - `council-hall` (V-1): the motif, stately; then Seraphine's leitmotif in Dorian.
 - `founding-vault` (V-3): home's tune sunk into Phrygian.
 - `battle-tournament` (II-3): Highcourt's tune as a fanfare. `battle-davor` (III-2, IV-4): the rival's swagger over Cindergate's march. `battle-kes` (IV-2): the rival in Wind's Lydian. `battle-vol` (IV-1, also Tamsin's fight): the Primordial's upside-down motif in Thunderhold's mode.
+
+### Wilderness (v0.8, 6 more)
+
+For the open world (Game Dev's biomes): `wild-hills` (A Dorian, climbing), `wild-forest` (E minor, rippling arpeggios and birdsong figures), `wild-moor` (B Dorian, long echoing notes), `wild-volcano` (F♯ Phrygian dominant, surging), `wild-sky` (A♭ Lydian, weightless triplets) and `wild-reef` (E♭ Mixolydian, bubbling). Biome mapping: `tracks/README.md`.
 
 ## Sound effects (v0.7, 25)
 

@@ -76,5 +76,11 @@ window.EU_LEVELS = {
   "battle-tournament":{"chip":-0.1,"enhanced":-2.7},
   "battle-davor":{"chip":1.2,"enhanced":3.3},
   "battle-kes":{"chip":-0.3,"enhanced":-2.3},
-  "battle-vol":{"chip":-0.6,"enhanced":0.6}
+  "battle-vol":{"chip":-0.6,"enhanced":0.6},
+  "wild-hills":{"chip":-0.3,"enhanced":-1.7},
+  "wild-forest":{"chip":-2.3,"enhanced":-4.3},
+  "wild-moor":{"chip":-1,"enhanced":-2},
+  "wild-volcano":{"chip":1.4,"enhanced":2.9},
+  "wild-sky":{"chip":0.4,"enhanced":-1.2},
+  "wild-reef":{"chip":-2.4,"enhanced":-4.4}
 };
