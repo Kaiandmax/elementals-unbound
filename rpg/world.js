@@ -326,6 +326,7 @@ function rpgDrawBeast(c, px, py, look, kind, now){
 }
 function rpgDraw(now){
   const c = RPG.ctx, s = RPG.save; if (!c || !s) return;
+  if (rpg3dActive() && rpg3dDraw(now)){ c.clearRect(0, 0, RPG_VW*RPG_T, RPG_VH*RPG_T); rpgDrawOverlays(c, now); return; }
   const m = rpgMap(), T = RPG_T, W = m.rows[0].length, H = m.rows.length;
   let fx = s.x, fy = s.y;
   if (RPG.move){ const k = Math.min(1, RPG.move.t / RPG_STEP_MS); fx = RPG.move.fx + (RPG.move.x - RPG.move.fx)*k; fy = RPG.move.fy + (RPG.move.y - RPG.move.fy)*k; }
@@ -355,6 +356,11 @@ function rpgDraw(now){
   { // tall grass covers the lower half of anyone standing in it
     for (const who of [{x:fx,y:fy}, ...npcs]){ const tx = Math.round(who.x), ty = Math.round(who.y); if (rpgTile(m,tx,ty)!==",") continue; const [px,py] = P(tx,ty); c.fillStyle="#3f7a34"; c.fillRect(px+1,py+11,14,5); c.fillStyle="#5fa34c"; for (let i=1;i<15;i+=3) c.fillRect(px+i,py+10,1,4); }
   }
+  rpgDrawOverlays(c, now);
+}
+// The area banner and the screen fade, drawn over the map in either view.
+function rpgDrawOverlays(c, now){
+  const T = RPG_T;
   if (RPG.banner){ const t = now - RPG.banner.t; if (t > 2600) RPG.banner = null; else { const al = Math.min(1, t/300, (2600-t)/400); c.globalAlpha = al; c.font = "bold 13px Georgia, serif"; c.textAlign = "center";
     const w = c.measureText(RPG.banner.text).width + 24; c.fillStyle = "rgba(10,12,16,.75)"; c.fillRect(RPG_VW*T/2 - w/2, 12, w, 22); c.fillStyle = "#f0d58a"; c.fillText(RPG.banner.text, RPG_VW*T/2, 28); c.globalAlpha = 1; c.textAlign = "left"; } }
   if (RPG.fade){ const k = RPG.fade.t / RPG.fade.ms, a = k < .5 ? k*2 : (1-k)*2; c.fillStyle = `rgba(8,10,14,${Math.max(0,Math.min(1,a)).toFixed(3)})`; c.fillRect(0,0,RPG_VW*T,RPG_VH*T); }
@@ -378,7 +384,7 @@ function renderWorld(){
   }
   const m = rpgMap(), dk = rpgDeckOf(s);
   return `<div class="rpg">
-    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
+    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button>${rpg3dSupported() ? `<button class="btn" data-btn="rpg-3d" aria-pressed="${RPG3D.on}">${RPG3D.on ? (RPG3D.ready ? "3D view" : RPG3D.failed ? "3D failed" : "Loading 3D…") : "2D view"}</button>` : ""}<span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
       <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button><button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
       <button class="btn" data-btn="rpg-new">${RPG.eraseArm ? "Click again to erase" : "New adventure"}</button><button class="btn" data-btn="rpg-quit">Playtest menu</button></div></div>
     <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk, Enter or Space to talk."></canvas><div id="rpgui"></div></div>
@@ -405,6 +411,8 @@ function rpgMount(){
   rpgUI();
   const cv = document.getElementById("rpgc"); if (!cv) return;
   RPG.canvas = cv; RPG.ctx = cv.getContext("2d"); RPG.ctx.imageSmoothingEnabled = false;
+  RPG3D.on = rpg3dWanted() && rpg3dSupported(); if (RPG3D.on) rpg3dMount(cv.parentElement);
+  else if (RPG3D.canvas && RPG3D.canvas.parentNode) RPG3D.canvas.remove();
   const s = RPG.save;
   if (RPG.mobsMap !== s.map){ RPG.mobsMap = s.map; rpgSpawnMobs(); rpgReveal(); RPG.areaName = undefined; rpgAreaCheck(); }
   RPG.last = 0; rpgMusic(RPG.cue || rpgMapMusic());
@@ -422,6 +430,7 @@ function rpgClick(el){
     case "rpg-quit": RPG.eraseArm = false; rpgQuit(); return true;
     case "rpg-export": rpgExport(); return true;
     case "rpg-sound": rpgToggleSound(); return true;
+    case "rpg-3d": rpg3dSetWanted(!RPG3D.on); render(); return true;
     case "rpg-journal": rpgPanel("journal"); return true;
     case "rpg-map": rpgPanel("map"); return true;
     case "rpg-close": rpgPanel(null); return true;
