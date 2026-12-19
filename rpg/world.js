@@ -92,7 +92,12 @@ function rpgAction(){
   if (th.kind==="sign") return rpgPlay(rpgPickLine(th.o.text));
   if (th.kind==="chest"){
     if (th.open) return rpgSay("chest_empty");
-    const c = th.o, d = LIB[c.minor ? rpgMinorCard(c) : rpgList(c.card).find(id=>LIB[id])]; if (!d) return rpgSay(["(This chest's card is missing: "+(c.card||c.id)+")"]);
+    const c = th.o;
+    if (c.minor){   // minor chests hold essence; cards (Manifests, loot cards) come from named chests
+      const e = rpgMinorEssence(c); s.opened[c.id] = true; rpgAddEssence(s, e); rpgStore(); rpgSting(c.stinger || "sting-card");
+      return rpgSay([`You found ${e.n} ${ELS[e.el]} essence.`], () => rpgPlay(c.text || c.sets ? { text:c.text, sets:c.sets } : null));
+    }
+    const d = LIB[rpgList(c.card).find(id=>LIB[id])]; if (!d) return rpgSay(["(This chest's card is missing: "+(c.card||c.id)+")"]);
     s.opened[c.id] = true; s.collection.push(d.id); rpgStore();
     rpgSting(c.stinger || "sting-card");
     RPG.reveal = { card:d, t:Date.now() };
@@ -120,45 +125,35 @@ function rpgBattle(b){
   rpgMusic(b.music);
   newGame(mine, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks });
 }
-/* ---- Card drops: a won duel may give one basic card from the enemy's deck, weighted by rarity ---- */
-function rpgDropOdds(deckId, owned){
-  const dk = DECK_BY_ID[deckId]; if (!dk) return [];
-  const have = new Set(RPG_DROPS.skipOwned ? (owned||[]) : []);
-  const pool = [...new Set(dk.main)].map(id=>LIB[id]).filter(d=>d && !d.manifest && d.r!=="t" && !have.has(d.id));
-  const w = d => RPG_DROPS.weights[d.r] ?? 1, tot = pool.reduce((a,d)=>a+w(d),0);
-  return tot > 0 ? pool.map(d=>({ id:d.id, r:d.r, p:w(d)/tot })) : [];
+/* ---- Rewards: a won duel gives essence of the enemy deck's element (see RPG_DROPS) ---- */
+function rpgEssenceRoll(deckId, kind, o){
+  const dk = DECK_BY_ID[deckId]; if (!dk) return null;
+  const [lo, hi] = RPG_DROPS.essence[kind] || RPG_DROPS.essence.wild, rnd = (o && o.rnd) || Math.random;
+  let n = lo + Math.floor(rnd() * (hi - lo + 1));
+  n *= RPG_DROPS.tier[dk.tier] || 1;
+  if (o && o.elite) n *= RPG_DROPS.elite;
+  if (o && o.boss) n *= RPG_DROPS.boss;
+  if (CONFLUENCE[dk.el]) n *= RPG_DROPS.confluence;
+  return { el:dk.el, n: Math.max(1, Math.round(n)) };
 }
-// Rolls a won duel's rewards: 1-2 different basic cards from the deck (by rarity weight) and essence for confluence decks.
-function rpgRollDrops(deckId, kind, owned){
-  const [lo, hi] = RPG_DROPS.cards[kind] || [1,1], n = lo + Math.floor(Math.random() * (hi - lo + 1));
-  const got = [];
-  for (let i = 0; i < n; i++){
-    const odds = rpgDropOdds(deckId, [...(owned||[]), ...got]).filter(o=>!got.includes(o.id)); if (!odds.length) break;
-    let r = Math.random(), pick = odds[odds.length-1].id;
-    const tot = odds.reduce((a,o)=>a+o.p,0); r *= tot;
-    for (const o of odds){ r -= o.p; if (r < 0){ pick = o.id; break; } }
-    got.push(pick);
-  }
-  const dk = DECK_BY_ID[deckId], parts = dk && CONFLUENCE[dk.el];
-  const essence = parts ? { el:dk.el, n: RPG_DROPS.essence[parts.length===3 ? "triple" : "dual"] || 0 } : null;
-  return { cards:got, essence: essence && essence.n > 0 ? essence : null };
-}
+// Kept for callers that expect the old shape: { cards:[], essence:{ el, n } }.
+function rpgRollDrops(deckId, kind, o){ return { cards:[], essence: rpgEssenceRoll(deckId, kind, o) }; }
+function rpgAddEssence(s, e){ if (!e) return; s.essence = s.essence || {}; s.essence[e.el] = (s.essence[e.el] || 0) + e.n; }
 // Called once when a duel launched from the overworld ends in a win: rolls the drop and banks it right away.
 function rpgSettle(){
   const b = RPG.battle; if (!b || b.settled || !g || !g.over) return; b.settled = true;
   rpgSting(g.over==="you" ? "sting-victory" : "sting-defeat");
   if (g.over!=="you") return;
   const s = RPG.save, edk = DECK_BY_ID[b.deck];
-  if (edk){ s.beat = s.beat || {}; for (const e of (CONFLUENCE[edk.el] || [edk.el])) s.beat[e] = true; } b.loot = rpgRollDrops(b.deck, b.kind, s.collection);
-  s.collection.push(...b.loot.cards);
-  if (b.loot.essence){ s.essence = s.essence || {}; s.essence[b.loot.essence.el] = (s.essence[b.loot.essence.el]||0) + b.loot.essence.n; }
+  if (edk){ s.beat = s.beat || {}; for (const e of (CONFLUENCE[edk.el] || [edk.el])) s.beat[e] = true; } b.loot = rpgRollDrops(b.deck, b.kind, { elite:b.elite, boss:!!b.boss });
+  rpgAddEssence(s, b.loot.essence);
   rpgStore();
 }
 function rpgDropHTML(){
   const b = RPG.battle; if (!b || g.over!=="you") return "";
-  const L = b.loot || { cards:[] }, ess = L.essence ? `<span class="rpg-ess el-${L.essence.el}">+${L.essence.n} ${esc(ELS[L.essence.el])} essence</span>` : "";
-  if (!L.cards.length) return `<p class="muted">You already own every card this enemy's deck can drop.</p>${ess}`;
-  return `<div class="rpg-drop"><span class="lbl">${L.cards.length > 1 ? "Cards won" : "Card won"}</span><div class="rpg-drop-cards">${L.cards.map(id=>cardHTML(LIB[id])).join("")}</div>${ess}<span class="muted">Added to your collection.</span>${L.cards.some(id=>rpgDeckable(LIB[id])) ? `<div class="row">${L.cards.filter(id=>rpgDeckable(LIB[id])).map(id=>`<button class="btn" data-build="${esc(id)}">Build around ${esc(LIB[id].name)}</button>`).join("")}</div>` : ""}</div>`;
+  const e = (b.loot || {}).essence; if (!e) return "";
+  const have = (RPG.save.essence || {})[e.el] || 0, shop = !CONFLUENCE[e.el];
+  return `<div class="rpg-drop"><span class="lbl">Reward</span><span class="rpg-ess el-${e.el}">+${e.n} ${esc(ELS[e.el])} essence</span><span class="muted">You have ${have}.${shop ? " Spend it on cards in the Card Shop (Decks, B)." : " Confluence essence will buy confluence cards later in the story."}</span></div>`;
 }
 function rpgEndBattle(fled){
   const b = RPG.battle, res = fled ? "fled" : (g && g.over), s = RPG.save;

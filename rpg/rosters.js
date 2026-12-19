@@ -31,7 +31,14 @@ function rpgRosterPick(roster, rank, rnd){
   return { deck:dk.id, el, level: rd.level[0] + Math.floor(r()*(rd.level[1]-rd.level[0]+1)), lifeMod: rd.lifeMod, rank };
 }
 function rpgRankUp(rank){ const i = RPG_RANKS.indexOf(rank); return RPG_RANK_DECKS[RPG_RANKS[i+1]] ? RPG_RANKS[i+1] : rank; }
-// A minor chest's card: a basic card from a deck of the roster's elements at the given rank, never a Manifest.
+// A minor chest's essence: an element from the roster (or the chest's seedEl), scaled by the rank's deck tier.
+function rpgMinorEssence(chest){
+  const seed = [...chest.id].reduce((a,c)=>(a*31 + c.charCodeAt(0))|0, 7), rnd = rpgRng(seed);
+  const m = chest.minor, pick = rpgRosterPick(m.roster || "fields", m.rank || "tin", rnd);
+  const el = m.seedEl || pick.el, tier = (RPG_RANK_DECKS[m.rank] || RPG_RANK_DECKS.tin).tier, [lo, hi] = RPG_DROPS.minor;
+  return { el, n: Math.round((lo + Math.floor(rnd() * (hi - lo + 1))) * (RPG_DROPS.tier[tier] || 1)) };
+}
+// (Before 2026-12-19 minor chests held a basic card; kept for reference and old tools.)
 function rpgMinorCard(chest){
   const seed = [...chest.id].reduce((a,c)=>(a*31 + c.charCodeAt(0))|0, 7), rnd = rpgRng(seed);
   const m = chest.minor, rk = m.seedEl ? null : m.rank, pick = rpgRosterPick(m.roster || "fields", m.rank || "tin", rnd);

@@ -34,20 +34,23 @@ const RPG_ENCOUNTERS = {
     { deck:"water_frost",   level:3, lifeMod:-5, w:3 },
     { deck:"earth_crystal", level:3, lifeMod:-5, w:2 } ] }
 };
-/* Card drops after a won duel (designer rule, 2026-10-24): the card comes from the enemy's own deck, picked with
-   weights by rarity, so a rare in a mostly-common deck is a long shot and an all-rare deck can only give rares.
-   Manifests never drop; they come from specific chests, contracts and story duels.
-   Designer (2026-10-24): each win gives 1-2 basic cards, plus (from dual/triple enemies) enough essence to forge one more card.
-     cards      [min, max] different cards per won duel, by kind of fight (uniform between them)
-     weights    relative weight of each card in the deck by rarity (s starter, c common, u uncommon, r rare)
-     skipOwned  leave cards the player already owns out of the pool (pending the collection rules from TCG Design)
-     essence    essence of the enemy deck's confluence per win, by dual/triple; mono enemies give none.
-                Placeholder: 1 = one forge's worth until TCG Design specs Forge costs. */
+/* Rewards (designer, 2026-12-19, board 24vd7qm4cbqmop6cx4py): duels drop essence, a currency of the enemy deck's
+   element, instead of cards. Essence buys basic cards of that element in the Card Shop (Decks panel, B), so no card is
+   a grind to farm and players can save for a few rares or buy many commons. Dual and triple enemies drop their
+   confluence's essence (it will buy confluence cards later, unlocked by the story). Manifests stay treasure: they come
+   only from chests, quests and story duels. Placeholder numbers until Balance tunes them against the pace target.
+     essence     [min, max] essence per won duel, by kind of fight (uniform between them)
+     tier        multiplier by the enemy deck's tier (stronger decks pay more)
+     elite, boss multipliers for an elite roaming monster and a boss fight
+     confluence  multiplier for dual/triple essence (it is scarcer)
+     prices      essence per basic card in the shop, by rarity (s starter, c common, u uncommon, r rare)
+     minor       [min, max] essence in a minor chest at Tin, scaled by the chest's rank like duel rewards */
 const RPG_DROPS = {
-  cards:   { wild:[1,2], trainer:[1,2] },
-  weights: { s:8, c:8, u:3, r:1 },
-  skipOwned: true,
-  essence: { dual:1, triple:1 }
+  essence: { wild:[3,5], trainer:[6,9] },
+  tier: { starter:1, common:1.3, uncommon:1.7, rare:2.2, special:2.2 },
+  elite: 1.5, boss: 2, confluence: 0.5,
+  prices: { s:4, c:6, u:15, r:40 },
+  minor: [8, 12]
 };
 const RPG_TRAINERS = {
   // The Prologue (story/demo/prologue.md): Tin wild duels, Story's proposals pending Balance.
