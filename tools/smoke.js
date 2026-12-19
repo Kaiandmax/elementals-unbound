@@ -17,7 +17,7 @@ let bad = 0;
     for (const o of m.warps||[]) { if (!M[o.to]) err(id, `warp to missing map ${o.to}`); else if (!walk(M[o.to], o.tx, o.ty)) err(id, `warp lands on a solid tile ${o.to} ${o.tx},${o.ty}`); if (!S.RPG_TILE[m.rows[o.y][o.x]]) err(id, `warp at ${o.x},${o.y} is on a solid tile`); }
     for (const n of m.npcs||[]) { keys(`${id} npc ${n.id}`, n.talk); keys(`${id} npc ${n.id}`, n.after); if (n.barks) keys(`${id} npc ${n.id} barks`, [n.barks.crown, ...(n.barks.breaks||[]), n.barks.held].filter(Boolean)); if (n.trainer && !S.RPG_TRAINERS[n.trainer]) err(id, `npc ${n.id} trainer ${n.trainer} missing`); if (!S.rpgSpecKeys(n.talk).length) err(id, `npc ${n.id} has no talk`); }
     for (const sg of m.signs||[]) { keys(`${id} sign`, sg.text); if (!S.rpgSpecKeys(sg.text).length) err(id, `sign at ${sg.x},${sg.y} has no text`); }
-    for (const c of m.chests||[]) { if (c.minor ? !S.RPG_ROSTERS[c.minor.roster] || !S.LIB[S.rpgMinorCard(c)] : ![].concat(c.card).some(k => S.LIB[k])) err(id, `chest ${c.id} card ${c.card} missing`); keys(`${id} chest ${c.id}`, c.text && { text:c.text }); }
+    for (const c of m.chests||[]) { if (c.minor ? !S.RPG_ROSTERS[c.minor.roster] || !(S.rpgMinorEssence(c).n > 0) : ![].concat(c.card).some(k => S.LIB[k])) err(id, `chest ${c.id} card ${c.card} missing`); keys(`${id} chest ${c.id}`, c.text && { text:c.text }); }
     for (const sc of m.scenes||[]) { keys(`${id} scene ${sc.id}`, sc.text); if (sc.end) keys(`${id} scene ${sc.id}`, sc.end); if (sc.at && !walk(m, sc.at[0], sc.at[1])) err(id, `scene ${sc.id} is on a solid tile`); }
     if (m.lost) keys(id, m.lost);
     if (Array.isArray(m.heal) && !walk(m, m.heal[0], m.heal[1])) err(id, "heal point is not walkable");
@@ -53,21 +53,17 @@ let bad = 0;
   for (const [rid, r] of Object.entries(S.RPG_ROSTERS)) for (const rank of Object.keys(S.RPG_RANK_DECKS)) for (let t = 0; t < 20; t++) {
     const e = S.rpgRosterPick(rid, rank, Math.random); if (!e || !S.DECK_BY_ID[e.deck]) { err("rosters", `${rid} ${rank}: no deck`); break; } }
   for (const [id, t] of Object.entries(S.RPG_TRAINERS)) if (!S.DECK_BY_ID[t.deck]) err("trainers", `${id}: deck ${t.deck} missing`);
-  // Drops: odds sum to 1, never include a Manifest, and rarer cards are never likelier than commoner ones in the same deck.
-  const RANK = { s:0, c:0, u:1, r:2 };
-  for (const dk of decks) { const o = S.rpgDropOdds(dk.id, []); if (!o.length) continue; const sum = o.reduce((a, x) => a + x.p, 0);
-    if (Math.abs(sum - 1) > 1e-9) err("drops", `${dk.id} odds sum to ${sum}`);
-    if (o.some(x => S.LIB[x.id].manifest)) err("drops", `${dk.id} can drop a Manifest`);
-    for (const a of o) for (const b of o) if (RANK[a.r] > RANK[b.r] && a.p > b.p) err("drops", `${dk.id}: ${a.id} (${a.r}) likelier than ${b.id} (${b.r})`); }
-  { const mix = S.rpgDropOdds("fire_starter", []); if (!mix.length) err("drops", "fire_starter has no drops"); }
-  // Rolled rewards: card count within the configured range, all different, no Manifests, essence only from confluence decks.
-  for (const dk of decks.filter((d, i) => i % 7 === 0)) for (const kind of Object.keys(S.RPG_DROPS.cards)) for (let t = 0; t < 30; t++) {
-    const [lo, hi] = S.RPG_DROPS.cards[kind], r = S.rpgRollDrops(dk.id, kind, []);
-    if (r.cards.length < Math.min(lo, S.rpgDropOdds(dk.id, []).length) || r.cards.length > hi) err("drops", `${dk.id} ${kind}: rolled ${r.cards.length} cards`);
-    if (new Set(r.cards).size !== r.cards.length) err("drops", `${dk.id}: duplicate card in one win`);
-    if (r.cards.some(id => S.LIB[id].manifest)) err("drops", `${dk.id}: rolled a Manifest`);
-    if (!!r.essence !== !!S.CONFLUENCE[dk.el]) err("drops", `${dk.id}: essence ${r.essence ? "from a mono deck" : "missing"}`);
+  // Rewards (designer, 2026-12-19): every won duel gives essence of the enemy deck's own element, never a card, within the
+  // configured range; elites and bosses pay more. Every basic card the shop sells has a price.
+  for (const dk of decks.filter((d, i) => i % 5 === 0)) for (const kind of Object.keys(S.RPG_DROPS.essence)) for (let t = 0; t < 10; t++) {
+    const r = S.rpgRollDrops(dk.id, kind, {}), e = r.essence;
+    if (r.cards.length) err("drops", `${dk.id}: a duel dropped a card`);
+    if (!e || e.el !== dk.el || !(e.n >= 1)) err("drops", `${dk.id} ${kind}: bad essence ${JSON.stringify(e)}`);
   }
+  { const lo = () => 0, hi = () => 0.999, w = S.rpgEssenceRoll("fire_starter", "wild", { rnd:lo }), el = S.rpgEssenceRoll("fire_starter", "wild", { rnd:lo, elite:true }), bo = S.rpgEssenceRoll("fire_starter", "trainer", { rnd:hi, boss:true });
+    if (!(el.n > w.n) || !(bo.n > el.n)) err("drops", `elite/boss rewards not larger: ${w.n} ${el.n} ${bo.n}`); }
+  for (const d of Object.values(S.LIB)) if (S.rpgDeckable(d) && !d.manifest && S.RPG_DROPS.prices[d.r] == null) err("shop", `${d.id} (${d.r}) has no price`);
+
 }
 // Death chains end: Crown of Wildfire against Bottomless Bog once looped forever (Balance, 2026-11-06).
 { const crown = Object.values(S.LIB).find(c => c.name==="Crown of Wildfire"), bog = Object.values(S.LIB).find(c => c.name==="Bottomless Bog");

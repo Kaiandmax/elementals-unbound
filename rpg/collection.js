@@ -128,8 +128,8 @@ function rpgDeckEdit(id){ const d = (RPG.save.decks||[]).find(x => x.id === id);
 
 function rpgDecksHTML(){
   const s = RPG.save, tab = RPG.edit ? "decks" : (RPG.deckTab || "decks");
-  const tabs = `<div class="rp-tabs" role="tablist"><button class="btn${tab==="decks"?" on":""}" role="tab" aria-selected="${tab==="decks"}" data-btn="rpg-tab-decks">Decks</button><button class="btn${tab==="coll"?" on":""}" role="tab" aria-selected="${tab==="coll"}" data-btn="rpg-tab-coll">Collection</button></div>`;
-  const body = RPG.edit ? rpgEditorHTML() : tab === "coll" ? rpgCollectionHTML() : rpgDeckListHTML();
+  const tabs = `<div class="rp-tabs" role="tablist"><button class="btn${tab==="decks"?" on":""}" role="tab" aria-selected="${tab==="decks"}" data-btn="rpg-tab-decks">Decks</button><button class="btn${tab==="coll"?" on":""}" role="tab" aria-selected="${tab==="coll"}" data-btn="rpg-tab-coll">Collection</button><button class="btn${tab==="shop"?" on":""}" role="tab" aria-selected="${tab==="shop"}" data-btn="rpg-tab-shop">Card Shop</button></div>`;
+  const body = RPG.edit ? rpgEditorHTML() : tab === "coll" ? rpgCollectionHTML() : tab === "shop" ? rpgShopHTML() : rpgDeckListHTML();
   return `<div class="rpg-panel rpg-decks" role="dialog" aria-label="Decks"><div class="rp-head"><h2>${RPG.edit ? (RPG.edit.id ? "Edit deck" : "New deck") : "Decks"}</h2>${RPG.edit ? "" : tabs}<button class="btn" data-btn="rpg-close">Close (B)</button></div>
     <div class="rp-body">${body}${RPG.toast && RPG.panel === "decks" ? `<p class="muted" role="status">${esc(RPG.toast)}</p>` : ""}</div></div>`;
 }
@@ -145,7 +145,7 @@ function rpgDeckListHTML(){
   const newBtns = els.map(e => `<button class="btn el-${e}" data-decknew="${e}">New ${esc(ELS[e])} deck</button>`).join("");
   return `<ul class="dk-list">${rpgDeckRowHTML(starter, false)}${mine.map(d => rpgDeckRowHTML(d, true)).join("")}</ul>
     <div class="row">${(s.decks||[]).length < RPG_COLL.maxDecks ? newBtns : `<span class="muted">You can keep ${RPG_COLL.maxDecks} decks.</span>`}</div>
-    <p class="muted">A deck is 10 different basic cards (two copies of each) and 4 Manifests, all one element. Your Starter deck stays as it is; copy it to change it. Change decks any time outside a battle.${RPG_COLL.starterSets === "beaten" ? " Beat a wild monster of another element to get that element's Starter set." : ""}</p>`;
+    <p class="muted">A deck is 10 different basic cards (two copies of each) and 4 Manifests, all one element. Your Starter deck stays as it is; copy it to change it. Change decks any time outside a battle. More cards: win duels for essence and spend it in the Card Shop.${RPG_COLL.starterSets === "beaten" ? " Beat a wild monster of another element to get that element's Starter set." : ""}</p>`;
 }
 function rpgCardBtn(d, on, fresh){
   return `<button class="dk-pick${on ? " on" : ""}${fresh ? " fresh" : ""}" data-deckpick="${esc(d.id)}" aria-pressed="${on}" title="${on ? "In the deck: click to take it out" : "Click to put it in"}">${cardHTML(d)}${fresh ? `<span class="dk-new">New</span>` : ""}</button>`;
@@ -165,7 +165,35 @@ function rpgCollectionHTML(){
   const s = RPG.save, own = rpgOwned(s), sets = rpgSetEls(s);
   const groups = BASE_ELS.map(e => { const o = rpgOwnedOf(s, e), n = o.basics.length + o.manis.length; if (!n) return "";
     return `<h3 class="lbl el-${e}">${esc(ELS[e])} <span class="muted">· ${n} cards${sets.includes(e) ? " · Starter set owned" : ""}</span></h3><div class="dk-grid">${[...o.manis, ...o.basics].map(d => `<div class="dk-pick view">${cardHTML(d)}</div>`).join("")}</div>`; }).join("");
-  return `<p class="muted">${own.size} cards you can build with. Cards you find are yours to keep; there are no copies to collect.</p>${groups}`;
+  return `<p class="muted">${own.size} cards you can build with. Cards you buy or find are yours to keep; there are no copies to collect.</p>${groups}`;
+}
+/* ---- Card Shop: basic cards of an element, bought with that element's essence (designer, 2026-12-19) ---- */
+function rpgPrice(d){ return RPG_DROPS.prices[d.r]; }
+function rpgShopPool(s, el){
+  const own = rpgOwned(s), ord = { s:0, c:1, u:2, r:3 };
+  return Object.values(LIB).filter(d => d.el === el && rpgDeckable(d) && !d.manifest && rpgPrice(d) != null && !own.has(d.id))
+    .sort((a,b) => (ord[a.r]-ord[b.r]) || a.cost-b.cost || a.name.localeCompare(b.name));
+}
+function rpgBuy(id){
+  const s = RPG.save, d = LIB[id]; if (!s || !d || !rpgDeckable(d) || d.manifest) return;
+  const p = rpgPrice(d), have = (s.essence || {})[d.el] || 0;
+  if (rpgOwned(s).has(id) || p == null) return;
+  if (have < p){ RPG.toast = `${d.name} costs ${p} ${ELS[d.el]} essence; you have ${have}.`; return rpgUI(); }
+  s.essence[d.el] = have - p; s.collection.push(id); RPG.toast = `Bought ${d.name}. ${have - p} ${ELS[d.el]} essence left.`;
+  rpgStore(); rpgUI();
+}
+function rpgShopHTML(){
+  const s = RPG.save, ess = s.essence || {};
+  const el = RPG.shopEl || BASE_ELS.slice().sort((a,b) => (ess[b]||0) - (ess[a]||0))[0];
+  const chips = BASE_ELS.map(e => `<button class="btn el-${e}${e===el?" on":""}" data-shopel="${e}" aria-pressed="${e===el}">${esc(ELS[e])} · ${ess[e]||0}</button>`).join("");
+  const pool = rpgShopPool(s, el), have = ess[el] || 0, R = { s:"Starter", c:"Common", u:"Uncommon", r:"Rare" };
+  const groups = ["s","c","u","r"].map(r => { const L = pool.filter(d => d.r === r); if (!L.length) return "";
+    return `<h3 class="lbl">${R[r]} <span class="muted">· ${RPG_DROPS.prices[r]} essence each · ${L.length} to buy</span></h3><div class="dk-grid">${L.map(d =>
+      `<div class="dk-pick view shop">${cardHTML(d)}<button class="btn${have >= RPG_DROPS.prices[r] ? " primary" : ""}" data-buy="${esc(d.id)}"${have >= RPG_DROPS.prices[r] ? "" : " disabled"}>Buy · ${RPG_DROPS.prices[r]}</button></div>`).join("")}</div>`; }).join("");
+  const conf = Object.entries(ess).filter(([e,n]) => n > 0 && CONFLUENCE[e]).map(([e,n]) => `${n} ${esc(ELS[e])}`).join(", ");
+  return `<div class="row">${chips}</div>
+    <p class="muted">Win duels to earn essence of your opponent's element, then spend it here. You have <b>${have} ${esc(ELS[el])} essence</b>.${conf ? ` Confluence essence (${conf}) will buy confluence cards later in the story.` : ""} Manifests aren't sold: find them in chests and earn them in quests.</p>
+    ${groups || `<p class="muted">You own every ${esc(ELS[el])} card the shop sells.</p>`}`;
 }
 // Click handling for the panel; returns true when it handled the click.
 function rpgDecksClick(el){
@@ -176,11 +204,14 @@ function rpgDecksClick(el){
   if (ds.deckcopy){ rpgDeckCopy(ds.deckcopy); return true; }
   if (ds.deckdel){ rpgDeckDelete(ds.deckdel); return true; }
   if (ds.decknew){ rpgEditStart({ ...rpgDraftFor(RPG.save, ds.decknew), name: rpgDeckName(RPG.save, ds.decknew) }); rpgUI(); return true; }
+  if (ds.shopel){ RPG.shopEl = ds.shopel; RPG.toast = null; rpgUI(); return true; }
+  if (ds.buy){ rpgBuy(ds.buy); return true; }
   if (ds.build){ const id = ds.build; RPG.reveal = null; rpgBuildAround(id); return true; }
   switch (ds.btn){
     case "rpg-decks": rpgDecksOpen(); return true;
     case "rpg-tab-decks": RPG.deckTab = "decks"; RPG.toast = null; rpgUI(); return true;
     case "rpg-tab-coll": RPG.deckTab = "coll"; RPG.toast = null; rpgUI(); return true;
+    case "rpg-tab-shop": RPG.deckTab = "shop"; RPG.toast = null; rpgUI(); return true;
     case "rpg-deck-save": rpgEditSave(false); return true;
     case "rpg-deck-saveuse": rpgEditSave(true); return true;
     case "rpg-deck-fill": rpgEditFill(); return true;
