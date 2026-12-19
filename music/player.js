@@ -9,6 +9,9 @@
      Music.setIntensity(x)           0..1; layered tracks (battles) add parts as it rises; applies from the next bar
      Music.setVolume(v)              0..1 master volume
      Music.setFinish(f)              "enhanced" (default) or "chip"
+     Music.sfx(id, {el, pan, vel})   a card-game sound effect (ids in music/sfx/README.md); el = element key for
+                                     effects that take their element's colour (card-play, spell-cast, charge)
+     Music.setSfxVolume(v)           0..1, separate from the music volume
      Music.tracks(group?)            [{id, name, group, desc, parents?}]  groups: element dual triple zone battle stinger
      Music.current()                 {id, beat, bar} or null (beat counts from the start of the loop)
    Track ids: see music/tracks/README.md. */
@@ -17,12 +20,14 @@
   const compiled = {};
   const get = (id) => { if (!compiled[id]) { const t = LIST().find((x) => x.id === id); if (!t) throw new Error("Music: no track " + id);
     compiled[id] = S().compile(t); } return compiled[id]; };
-  let ctx = null, vol = null, cur = null, timer = null, volume = .8, intensity = 1;
+  let ctx = null, vol = null, sfxBus = null, cur = null, timer = null, volume = .8, sfxVolume = .8, intensity = 1;
+  const lastSfx = {};
 
   function ensure() {
     if (ctx) return ctx;
     const AC = g.AudioContext || g.webkitAudioContext; if (!AC) return null;
     ctx = new AC(); vol = ctx.createGain(); vol.gain.value = volume; vol.connect(ctx.destination);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = sfxVolume; sfxBus.connect(ctx.destination);
     return ctx;
   }
   function look() { return (g.document && g.document.hidden) ? 1.6 : .35; }
@@ -68,6 +73,16 @@
         gn.linearRampToValueAtTime(.25, t0 + .1); gn.setValueAtTime(.25, t0 + len); gn.linearRampToValueAtTime(1, t0 + len + .8); }
       ctx.resume(); return len;
     },
+    sfx(id, opts = {}) {
+      if (!g.EU_SFX || !ensure()) return 0;
+      const now = ctx.currentTime, k = id + (opts.el || ""), q = lastSfx[k] || (lastSfx[k] = []);
+      while (q.length && q[0] < now - .08) q.shift();
+      if (q.length >= 3) return 0; // a sweeper hitting eight creatures plays three hits, not a wall of them
+      q.push(now); if (ctx.state !== "running") ctx.resume();
+      try { return g.EU_SFX.play(ctx, sfxBus, id, now + .01 + q.length * .025, Object.assign({ finish: S().finish }, opts)); } catch (e) { return 0; }
+    },
+    setSfxVolume(v) { sfxVolume = Math.max(0, Math.min(1, +v)); if (sfxBus) sfxBus.gain.setTargetAtTime(sfxVolume, ctx.currentTime, .05); },
+    sfxList() { return g.EU_SFX ? Object.entries(g.EU_SFX.SFX).map(([id, x]) => ({ id, group: x.group, desc: x.desc })) : []; },
     setIntensity(x) { intensity = Math.max(0, Math.min(1, +x || 0)); },
     getIntensity() { return intensity; },
     setVolume(v) { volume = Math.max(0, Math.min(1, +v)); if (vol) vol.gain.setTargetAtTime(volume, ctx.currentTime, .05); },

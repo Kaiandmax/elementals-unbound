@@ -77,12 +77,22 @@ section > p { color: var(--muted); margin: 0 0 12px; max-width: 75ch; }
 footer { color: var(--muted); font-size: 13px; }
 footer a { color: var(--accent); }
 .mono { font-family: var(--mono); font-size: 12.5px; }
+.sfx-bar { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.sfx-bar label { display: flex; align-items: center; gap: 8px; }
+select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+.sfx-grp { margin-bottom: 14px; }
+.sfx-grp h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-family: var(--mono); font-size: 12.5px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip.hit { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 </style>
 
 <div class="wrap">
   <header>
     <div>
-      <span class="tag" id="tag">Soundtrack v0.6</span>
+      <span class="tag" id="tag">Soundtrack v0.7</span>
       <h1>Sound Room</h1>
       <p class="sub">Every piece of Elementals Unbound's music so far: themes for all 25 elements, a backing track for each zone, the important battles, story scenes and the short stingers, including everything the Act I demo needs. Retro handheld-RPG writing, played fuller. Pick anything to hear it; tracks loop until you stop them.</p>
     </div>
@@ -115,6 +125,15 @@ footer a { color: var(--accent); }
 
   <div id="groups"></div>
 
+  <section id="sfx">
+    <h2>Sound effects <span class="meta" id="sfx-n"></span></h2>
+    <p>Short card-game sounds, synthesized like the music. Tap to hear one. Card plays, spells and charge take their element's colour: pick the element here.</p>
+    <div class="sfx-bar"><label for="sfx-el">Element</label>
+      <select id="sfx-el"><option value="fire">Fire</option><option value="water">Water</option><option value="earth">Earth</option><option value="wind">Wind</option><option value="lightning">Lightning</option><option value="steam">Steam (dual)</option><option value="aurora">Aurora (triple)</option></select>
+      <label for="sfx-vol">Effects volume <input type="range" id="sfx-vol" min="0" max="1" step="0.01" value="0.8"></label></div>
+    <div id="sfx-groups"></div>
+  </section>
+
   <div class="notes">
     <section>
       <h2>How the confluence themes are made</h2>
@@ -135,6 +154,8 @@ footer a { color: var(--accent); }
 
 <script src="palette.js"></script>
 <script src="synth.js"></script>
+<script src="sfx/sfx.js"></script>
+<script src="sfx/levels.js"></script>
 <script src="tracks/elements.js"></script>
 <script src="tracks/confluences.js"></script>
 <script src="tracks/zones.js"></script>
@@ -248,7 +269,25 @@ footer a { color: var(--accent); }
   document.querySelectorAll("input[name=finish]").forEach((r) => r.addEventListener("change", () => {
     const f = document.querySelector("input[name=finish]:checked").value; Music.setFinish(f);
     try { localStorage.setItem("sr-finish", f); } catch (e) {} }));
-  document.getElementById("tag").textContent = `Soundtrack v0.6 · ${EU_TRACKS.length} pieces`;
+  document.getElementById("tag").textContent = `Soundtrack v0.7 · ${EU_TRACKS.length} pieces · ${Music.sfxList().length} sound effects`;
+  // ---- sound effects ----
+  const SFXG = { ui: "Interface and deck builder", card: "Cards", combat: "Combat", turn: "Turns" };
+  const sfxRoot = document.getElementById("sfx-groups"), list = Music.sfxList();
+  document.getElementById("sfx-n").textContent = list.length;
+  Object.entries(SFXG).forEach(([gk, title]) => {
+    const items = list.filter((x) => x.group === gk); if (!items.length) return;
+    const d = document.createElement("div"); d.className = "sfx-grp";
+    d.innerHTML = `<h3>${title}</h3><div class="chips"></div>`;
+    items.forEach((x) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = x.id; b.title = x.desc;
+      b.setAttribute("aria-label", "Play sound effect " + x.id + ": " + x.desc);
+      b.addEventListener("click", () => { Music.unlock(); const len = Music.sfx(x.id, { el: document.getElementById("sfx-el").value });
+        b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), Math.max(150, len * 1000)); });
+      d.querySelector(".chips").appendChild(b); });
+    sfxRoot.appendChild(d); });
+  const sv = document.getElementById("sfx-vol");
+  try { const v = localStorage.getItem("sr-sfx-vol"); if (v) sv.value = v; } catch (e) {}
+  Music.setSfxVolume(+sv.value);
+  sv.addEventListener("input", () => { Music.setSfxVolume(+sv.value); try { localStorage.setItem("sr-sfx-vol", sv.value); } catch (e) {} });
 
   select("main"); mark("main", false);
   window.addEventListener("resize", () => draw());

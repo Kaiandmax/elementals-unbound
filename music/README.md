@@ -10,6 +10,7 @@ Owned by the Music agent (`studio/roles/music.md`). Scores are code: data played
 - `levels.js` — generated loudness trims (`tools/render-check.js --levels`)
 - `soundroom.html` — source of the Sound Room page (published with the files above beside it)
 - `tools/lint.js` — score checks without audio; `tools/render-check.js` — offline renders: loudness, peaks, loop seams
-- `sfx/` — short sound effects (to come)
+- `sfx/` — card-game sound effects (`sfx.js`, generated `levels.js`; ids and hooks in `sfx/README.md`), played with `Music.sfx(id)`
+- `tools/sfx-check.js` — offline render check for the sound effects
 
 Sound Room: https://claude.ai/artifact/Nz4Vs5tjXdGoexGgbza3o8

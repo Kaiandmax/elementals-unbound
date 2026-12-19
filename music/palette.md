@@ -1,4 +1,4 @@
-# Sound palette and soundtrack (v0.6)
+# Sound palette and soundtrack (v0.7)
 
 Status: **direction set, details still open.** On 2026-10-23 the designer chose *retro, in the style of the classic handheld monster-collecting RPGs (Pokemon)*, then asked for it *"a little less retro… similar vibe but less sounds like it's coming out of a gameboy."* Every tune here is original; only the style is borrowed.
 
@@ -144,6 +144,10 @@ From Story's outline (`story/outline.md`). Each is a variation on a theme the pl
 - `council-hall` (V-1): the motif, stately; then Seraphine's leitmotif in Dorian.
 - `founding-vault` (V-3): home's tune sunk into Phrygian.
 - `battle-tournament` (II-3): Highcourt's tune as a fanfare. `battle-davor` (III-2, IV-4): the rival's swagger over Cindergate's march. `battle-kes` (IV-2): the rival in Wind's Lydian. `battle-vol` (IV-1, also Tamsin's fight): the Primordial's upside-down motif in Thunderhold's mode.
+
+## Sound effects (v0.7, 25)
+
+Card-game sounds in `sfx/sfx.js`, synthesized from three primitives (a swept tone, filtered noise, a quick run of notes in an element's mode), so they sit with the music rather than on top of it. Interface, deck builder, cards (play, spell, reveal, charge, Manifest), combat (attack, hit, block, Barrier, destroy, heal, buff, freeze, bounce) and turn bells. Card plays, spells and charge take their element's mode. Loudness is trimmed per effect to group targets (interface -15 dBFS peak, cards -11, combat -8, Manifest -5). Ids and suggested hooks: `sfx/README.md`.
 
 ## Limits
 
