@@ -35,3 +35,9 @@ mon_bee              netforge    library/lowpoly/bee.glb
 mon_ghost            netforge    library/lowpoly/ghost.glb
 mon_jelly            netforge    library/lowpoly/jelly_flyer.glb
 mon_dragon           netforge    library/lowpoly/dragon.glb
+mon_demon            netforge    library/lowpoly/demon.glb
+mon_frog             netforge    library/lowpoly/frog.glb
+mon_wolf             netforge    library/lowpoly/wolf_cartoon.glb
+mon_fluffy           netforge    library/lowpoly/fluffy_flyer.glb
+mon_pebble           netforge    library/lowpoly/pebble_flyer.glb
+mon_skull            netforge    library/lowpoly/ghost_skull.glb

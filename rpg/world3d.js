@@ -8,8 +8,11 @@
 const RPG3D = { on:false, ready:false, failed:false, loading:false, models:{}, renderer:null, scene:null, cam:null, canvas:null,
   chunk:null, mapId:null, statics:null, dyn:{}, mixers:[], clock:null, sun:null };
 const RPG3D_CHUNK = 18, RPG3D_HALF = 26;   // the static scene covers the player's area +-26 tiles, rebuilt every 18 tiles moved
-const RPG3D_MOBS = { fire:["mon_whelp","mon_imp"], water:["mon_slime","mon_crab"], earth:["mon_mushroom","mon_horned"],
-  wind:["mon_bat","mon_bee"], lightning:["mon_ghost","mon_jelly"] };
+// Monster species per element; a roaming monster's species follows its deck, so the same deck always looks the same.
+const RPG3D_MOBS = { fire:["mon_whelp","mon_imp","mon_demon"], water:["mon_slime","mon_crab","mon_frog"], earth:["mon_mushroom","mon_horned","mon_wolf"],
+  wind:["mon_bat","mon_bee","mon_fluffy"], lightning:["mon_ghost","mon_jelly","mon_pebble","mon_skull"] };
+const RPG3D_EL = { fire:"#ff6a2a", water:"#3f9ce8", earth:"#b98a45", wind:"#5fd0a8", lightning:"#f2d23a" };
+const RPG3D_RANK = { tin:0.8, copper:0.92, iron:1.05, silver:1.18, gold:1.3, mithril:1.4, adamant:1.5, exalted:1.6 };   // size by hunter rank
 const RPG3D_FOLK = ["villager_f1","villager_m1","villager_f2","villager_m2"], RPG3D_GUILD = ["knight","mage","rogue","barbarian"];
 const RPG3D_HOUSES = ["house","tavern","market","smithy","mill","mine"];
 const RPG3D_TREES = { "#":["tree_a","tree_b","tree_c"], "P":["tree_d"], "Q":["tree_b"], "T":["tree_bare"] };
@@ -85,7 +88,8 @@ function rpg3dBox(o){
   return new THREE.Box3().setFromObject(o);
 }
 function rpg3dFit(o, h){
-  const b = rpg3dBox(o), size = b.getSize(new THREE.Vector3()), k = h / Math.max(0.001, size.y);
+  // Height sets the size, but wide, low creatures (frogs, crabs) are capped so their footprint stays near one tile.
+  const b = rpg3dBox(o), size = b.getSize(new THREE.Vector3()), k = Math.min(h / Math.max(0.001, size.y), h * 1.4 / Math.max(0.001, size.x, size.z));
   o.scale.multiplyScalar(k); const b2 = rpg3dBox(o), c = b2.getCenter(new THREE.Vector3());
   const pivot = new THREE.Group(); o.position.x -= c.x; o.position.z -= c.z; o.position.y -= b2.min.y; pivot.add(o); return pivot;
 }
@@ -221,7 +225,11 @@ function rpg3dSync(now){
   }
   for (const mb of RPG.mobs){
     const key = "mob:" + s.map + ":" + mb.id, base = CONFLUENCE[mb.el] ? CONFLUENCE[mb.el][0] : mb.el, L = RPG3D_MOBS[base] || RPG3D_MOBS.earth;
-    const o = get(key, () => { const a = rpg3dActor(L[mb.id % L.length], mb.elite ? 1.35 : 0.9); if (a && mb.elite) rpg3dAura(a, base); return a; });
+    const o = get(key, () => {
+      const deck = (mb.e && mb.e.deck) || "", sp = L[[...deck].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % L.length];
+      const h = 0.9 * (RPG3D_RANK[mb.e && mb.e.rank] || 1) * (mb.elite ? 1.3 : 1), a = rpg3dActor(sp, h);
+      if (a){ rpg3dTint(a, base, 0.28); if (mb.elite) rpg3dAura(a, base, h); }
+      return a; });
     if (!o) continue;
     let x = mb.x, y = mb.y; if (mb.move){ const k = Math.min(1, mb.move.t / mb.move.ms); x = mb.move.fx + (mb.move.x - mb.move.fx) * k; y = mb.move.fy + (mb.move.y - mb.move.fy) * k; }
     const dx = x + 0.5 - o.position.x, dz = y + 0.5 - o.position.z;
@@ -238,10 +246,20 @@ function rpg3dSync(now){
   for (const k in RPG3D.dyn) if (!seen.has(k)){ sc.remove(RPG3D.dyn[k]); delete RPG3D.dyn[k]; }
   return [fx, fy];
 }
-function rpg3dAura(a, el){
-  const col = { fire:"#ff6a2a", water:"#4ab0ff", earth:"#c9a04a", wind:"#7fe0c0", lightning:"#ffe04a" }[el] || "#fff";
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.04, 6, 24), new THREE.MeshBasicMaterial({ color:col }));
+// Elites: an element ring on the ground and a small gold crown over the head.
+function rpg3dAura(a, el, h){
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.04, 6, 24), new THREE.MeshBasicMaterial({ color:RPG3D_EL[el] || "#fff" }));
   ring.rotation.x = Math.PI / 2; ring.position.y = 0.03; a.add(ring);
+  const gold = new THREE.MeshLambertMaterial({ color:"#f0c64a", emissive:"#5a3d00" }), crown = new THREE.Group();
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.07, 10, 1, true), gold); crown.add(band);
+  for (let i = 0; i < 5; i++){ const t = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 4), gold), ang = i / 5 * Math.PI * 2; t.position.set(Math.cos(ang) * 0.15, 0.09, Math.sin(ang) * 0.15); crown.add(t); }
+  crown.position.y = crown.userData.y = h + 0.18; a.add(crown); a.userData.crown = crown;
+}
+// Shifts a monster's colours toward its element so the element reads at a glance (materials are copied, not shared).
+function rpg3dTint(o, el, k){
+  const c = new THREE.Color(RPG3D_EL[el] || "#fff");
+  o.traverse(n => { if (!n.isMesh) return; n.material = Array.isArray(n.material) ? n.material.map(m => m.clone()) : n.material.clone();
+    for (const m of [].concat(n.material)) if (m.color) m.color.lerp(c, k); });
 }
 function rpg3dChest(){
   const g = new THREE.Group(), wood = new THREE.MeshLambertMaterial({ color:"#8a5a2a" }), gold = new THREE.MeshLambertMaterial({ color:"#e2c46a" });
@@ -269,6 +287,7 @@ function rpg3dDraw(now){
   const [fx, fy] = rpg3dSync(now), dt = Math.min(0.1, RPG3D.last ? (now - RPG3D.last) / 1000 : 0); RPG3D.last = now;
   for (const mx of RPG3D.mixers) mx.update(dt);
   if (RPG3D.water) RPG3D.water.position.y = Math.sin(now / 900) * 0.02;
+  for (const k in RPG3D.dyn){ const cr = RPG3D.dyn[k].userData.crown; if (cr){ cr.rotation.y = now / 700; cr.position.y = cr.userData.y + Math.sin(now / 300) * 0.04; } }
   // camera: a JRPG angle above and behind the player; small maps (interiors) are framed whole
   const W = m.rows[0].length, H = m.rows.length, small = W <= 24 && H <= 16;
   const tx = small ? W / 2 : fx + 0.5, tz = small ? H / 2 + 0.5 : fy + 0.5, dist = small ? Math.max(W, H) * 1.25 : 21;
