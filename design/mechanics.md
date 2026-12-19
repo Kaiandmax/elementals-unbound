@@ -2,6 +2,17 @@
 
 Owner: TCG Design. Every rule and keyword lives here with what it does, who uses it, and why. Newest rules first; the full keyword list follows as it's written up.
 
+## Reactions can answer a Manifest; only a Manifest can counter one (designer, 2026-12-19)
+
+When a Manifest is cast, the other player gets the same response window as for a basic card, before it resolves.
+
+- **Reactions** (buffs, shields, freezes, bounces) can be played in response, for example +0/+5 on the creature a Manifest is about to hit, so it survives.
+- **Basic counters** (Dispel and anything with "Counter:") can't stop a Manifest. They aren't offered in that window.
+- **Only another Manifest** could counter a Manifest. None exist yet; a Manifest counter (a Reaction-type Manifest) is a design option for later.
+- If a Reaction removes or bounces the Manifest's target, the Manifest resolves without it, the same as a basic card whose target is gone.
+
+Engine: `castManifest` opens the `counterCheck` window with counters filtered out (`src.html`, PR with this doc). The AI doesn't respond to Manifests or to basic cards with non-counter Reactions yet, so both sides are treated alike for now.
+
 ## Tokens returned to hand are destroyed (designer, 2026-11-01)
 
 **Rule:** a token that would return to a hand is destroyed instead. It doesn't go to the grave and gives no charge. This already works this way in the engine (`bounce` logs "fades away"), and the glossary says so: "If it leaves play it's gone for good; it never goes to a hand."

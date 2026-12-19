@@ -918,17 +918,24 @@ async function castManifest(p, mi, t){
   for (const [el,n] of Object.entries(m.mcost)) spendCharge(p, el, n);
   log(`${p.name} ${p.isAI?"casts":"cast"} the Manifest ${m.name}!`, "big");
   if (!HEADLESS){ g.inspect = { def:m, where:(p.isAI?"Enemy":"Your")+" Manifest" }; g.flash = { m, who:p.isAI?"The enemy casts a Manifest":"You cast a Manifest" }; onManifestCast(p, m); render(); await sleep(p.isAI?1900:1100); g.flash = null; }
+  // Designer rule (2026-12-19): the enemy can answer a Manifest with Reactions before it resolves, but basic counters
+  // can't stop it. Only a Manifest could counter a Manifest (none exist yet), so the result of this window is ignored.
+  await counterCheck(opp(p), m, t, false);
+  if (!targetStillValid(t)) t = null;
   if (t) await fxArrows([[whoSel(p), t.kind==="player" ? lifeSel(t.p) : crSel(t.c)]], m.name, p.isAI ? 900 : 350);
   resolveCard(p, m, t, false);
   render();
 }
 async function counterCheck(o, d, t, oc){
-  if (o.isAI){ const hi = aiShouldCounter(o, d, t, oc); return hi>=0 ? doCounter(o, hi, d) : false; }
+  if (o.isAI){ if (d.manifest) return false; const hi = aiShouldCounter(o, d, t, oc); return hi>=0 ? doCounter(o, hi, d) : false; }
   while (true){
-    const opts = o.hand.map((c,i)=>i).filter(i=>canPlayNow(o,o.hand[i],"respond") && (!o.hand[i].counter || counterOK(o.hand[i], d)));
+    // A basic counter can't stop a Manifest; other Reactions can still answer it.
+    const opts = o.hand.map((c,i)=>i).filter(i=>canPlayNow(o,o.hand[i],"respond") && (!o.hand[i].counter || (!d.manifest && counterOK(o.hand[i], d))));
     if (!opts.length) return false;
-    g.inspect = { def:d, where:"Enemy card being cast" };
-    const v = await waitUI("respond", { text:`The enemy is casting ${d.name}. You can respond with a Reaction before it resolves.`, card:d, options:opts });
+    g.inspect = { def:d, where:d.manifest ? "Enemy Manifest being cast" : "Enemy card being cast" };
+    const v = await waitUI("respond", { text: d.manifest
+      ? `The enemy is casting the Manifest ${d.name}. Counters can't stop a Manifest, but you can play a Reaction before it resolves.`
+      : `The enemy is casting ${d.name}. You can respond with a Reaction before it resolves.`, card:d, options:opts });
     if (typeof v !== "number") return false;
     if (o.hand[v].counter) return doCounter(o, v, d);
     await humanCast(o, v, "respond");
