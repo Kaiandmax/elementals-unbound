@@ -21,18 +21,20 @@ const RPG_ENCOUNTERS = {
     { deck:"wind_flock",        level:2, lifeMod:-5, w:2 },
     { deck:"water_tide",        level:2, lifeMod:-5, w:2 } ] },
   // Act I demo (Story's proposals in story/demo/act1.md; Balance tunes):
+  // Balance (2026-12-19): Act I wilds L3 -> L2 (a Starter won 42-67% in 4.1-4.8 rounds; now 73-80%, ~4.1). earth_crystal
+  // also life -7 and weight 1 (54% -> ~68%; it still walls one element, so it stays rare).
   route1_iron: { rate:0.12, grace:3, list:[
-    { deck:"water_riptide", level:3, lifeMod:-5, w:2 },
-    { deck:"water_frost",   level:3, lifeMod:-5, w:2 },
-    { deck:"earth_crystal", level:3, lifeMod:-5, w:2 } ] },
+    { deck:"water_riptide", level:2, lifeMod:-5, w:2 },
+    { deck:"water_frost",   level:2, lifeMod:-5, w:2 },
+    { deck:"earth_crystal", level:2, lifeMod:-7, w:1 } ] },
   orchard_grass: { rate:0.12, grace:3, list:[
     { deck:"fire_swarm", level:2, lifeMod:-5, w:3 },
     { deck:"fire_pyro",  level:2, lifeMod:-5, w:3 },
     { deck:"wind_flock", level:2, lifeMod:-5, w:2 } ] },
   vault_shallows: { rate:0.12, grace:3, list:[
-    { deck:"water_riptide", level:3, lifeMod:-5, w:3 },
-    { deck:"water_frost",   level:3, lifeMod:-5, w:3 },
-    { deck:"earth_crystal", level:3, lifeMod:-5, w:2 } ] }
+    { deck:"water_riptide", level:2, lifeMod:-5, w:3 },
+    { deck:"water_frost",   level:2, lifeMod:-5, w:3 },
+    { deck:"earth_crystal", level:2, lifeMod:-7, w:1 } ] }
 };
 /* Rewards (designer, 2026-12-19, board 24vd7qm4cbqmop6cx4py): duels drop essence, a currency of the enemy deck's
    element, instead of cards. Essence buys basic cards of that element in the Card Shop (Decks panel, B), so no card is
@@ -56,22 +58,26 @@ const RPG_TRAINERS = {
   // The Prologue (story/demo/prologue.md): Tin wild duels, Story's proposals pending Balance.
   pro_mice:      { name:"Ember mice", deck:"fire_starter", level:1, lifeMod:-5 },
   pro_sprite:    { name:"Well-sprite", deck:"water_starter", level:1, lifeMod:-5 },
-  pro_hound:     { name:"Young gale-hound", deck:"wind_starter", level:2, lifeMod:-5 },
-  pro_straggler: { name:"Gale-hound straggler", deck:"wind_starter", level:2, lifeMod:-5 },
+  pro_hound:     { name:"Young gale-hound", deck:"wind_starter", level:1, lifeMod:-5 },
+  pro_straggler: { name:"Gale-hound straggler", deck:"wind_starter", level:1, lifeMod:-5 },
   pro_thatch:    { name:"Ember wild", deck:"fire_starter", level:1, lifeMod:-5 },
   pro_ewe:       { deck:"earth_starter", level:1, lifeMod:-5 },
+  // Balance (2026-12-19, tools/actchk.js, player AI L3 on a Starter / on common decks): Prologue gale-hounds L2 -> L1 (54-60% -> 100%;
+  // the other Prologue duels were already ~100%). Gullet bars 8 -> 6 (76% / 8.7 rounds -> ~80% / 7.6). Brann life -3 (44% -> 59%).
+  // Pell life -3 (30% -> 44%, 64% on commons). Cinder Mother life -5, bars 8,8 -> 6,6,6, breakHeal 3 -> 4 (45% / 5.6 rounds -> 55% / 6.3).
+  // Sluicewarden life -3 -> -5 (still the Act I wall: ~40% on a Starter, ~60% on commons).
   // Act I demo. AI levels by designer rule (d-1792866671427): boss monsters 3-4, NPC duels 3-4, rivals 5.
   // Boss shapes from design/bosses.md; bars, life and level are Balance's to tune.
   // Balance (2026-11-02): Frostbind, not Tidecaller. Vs the five Starters at L3 (400 games): Tidecaller 87% player wins and
   // 43-100% by element; Frostbind 65%, 30-82%, about 8 rounds.
   a1_gullet: { name:"Gullet", deck:"water_frost", level:3, lifeMod:0, music:"battle-gullet",
-    boss:{ bars:[8], slowStart:true, clearOnBreak:true, crown:"lurker" } },
-  a1_brann:  { name:"Brann", deck:"earth_wall", level:3, lifeMod:0, music:"battle-contract" },
-  a1_pell:   { name:"Pell", deck:"fire_swarm", level:5, lifeMod:0, music:"battle-rival" },
-  a1_mother: { name:"The Cinder Mother", deck:"fire_fury", level:3, lifeMod:0, music:"battle-cinder-mother",
-    boss:{ bars:[8,8], slowStart:true, clearOnBreak:true, breakHeal:3, crown:"brood", side:{ name:"The Brood", hp:3, crew:"Brann and Dove", token:"ember" } } },
+    boss:{ bars:[6], slowStart:true, clearOnBreak:true, crown:"lurker" } },
+  a1_brann:  { name:"Brann", deck:"earth_wall", level:3, lifeMod:-3, music:"battle-contract" },
+  a1_pell:   { name:"Pell", deck:"fire_swarm", level:5, lifeMod:-3, music:"battle-rival" },
+  a1_mother: { name:"The Cinder Mother", deck:"fire_fury", level:3, lifeMod:-5, music:"battle-cinder-mother",
+    boss:{ bars:[6,6,6], slowStart:true, clearOnBreak:true, breakHeal:4, crown:"brood", side:{ name:"The Brood", hp:3, crew:"Brann and Dove", token:"ember" } } },
   // Balance (2026-11-02): bars 8,8 -> 5,5 and 3 less life. An Iron player with commons won 22%; now 34% with commons and
   // 69% with uncommons.
-  a1_warden: { name:"The Sluicewarden", deck:"earth_titans", level:3, lifeMod:-3, music:"battle-sluicewarden",
+  a1_warden: { name:"The Sluicewarden", deck:"earth_titans", level:3, lifeMod:-5, music:"battle-sluicewarden",
     boss:{ bars:[5,5], slowStart:true, clearOnBreak:true, breakHeal:3, crown:"sealwork", side:{ name:"The serpent's brood", hp:3, crew:"Brann, Dove and Pell" } } }
 };
