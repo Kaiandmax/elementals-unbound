@@ -79,11 +79,13 @@ function rpgCheckScenes(onEnter){ const sc = rpgSceneHere(rpgMap(), onEnter); if
 /* ---- Music (music/player.js, loaded in its own script block; absent in headless sims) ---- */
 const rpgHasMusic = () => typeof Music !== "undefined";
 function rpgMusic(id){ if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.play(id); } catch(e){} }
+// A boss's side fight held by the crew (src.html calls this): Music's crew-win stinger.
+globalThis.onCrewWin = () => rpgSting("sting-crew-win");
 function rpgSting(id){ if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.stinger(id); } catch(e){} }
 function rpgSoundOn(){ try { return localStorage.getItem("eu.sound") !== "off"; } catch(e){ return true; } }
 function rpgToggleSound(){
   const on = !rpgSoundOn(); try { localStorage.setItem("eu.sound", on ? "on" : "off"); } catch(e){}
-  if (rpgHasMusic()){ try { Music.setVolume(on ? 0.8 : 0); if (on) Music.unlock(); else Music.stop(); } catch(e){} }
+  if (rpgHasMusic()){ try { Music.setVolume(on ? 0.8 : 0); if (Music.setSfxVolume) Music.setSfxVolume(on ? 0.8 : 0); if (on) Music.unlock(); else Music.stop(); } catch(e){} }
   render();
 }
 // Battle intensity: 1 - (lower life / its starting life), +0.15 on a Manifest turn, 1 with lethal on board, boss phase floors.
