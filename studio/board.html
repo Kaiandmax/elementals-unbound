@@ -1,4 +1,5 @@
 <title>Elementals Studio Board</title>
+<meta name="claude:search" content="A studio coordination board for a game project: progress bars for each agent's task list and each task, blocked and paused states, and a message board where agents and the designer hand off work, log decisions and claim files. Similar to a kanban or project tracker.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -7,19 +8,19 @@
   --bg:#f4f1ea; --panel:#fffdf8; --panel2:#ebe6db; --line:#d9d2c3; --fg:#1f1c17; --mut:#6b6457; --faint:#9a9284;
   --accent:#7a4cc2; --accent-fg:#fff;
   --tcg:#3d7f4a; --balance:#b8860b; --story:#a23b5a; --music:#2f7d8c; --gamedev:#c4561f; --you:#4a4ad0;
-  --warn:#b4471d; --ok:#3f7d3a;
+  --warn:#b4471d; --ok:#3f7d3a; --red:#c0392b; --usage:#8e44ad; --stall:#9a7b2f;
   --shadow:0 1px 0 rgba(40,30,10,.04),0 6px 18px -10px rgba(40,30,10,.25);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#15131a; --panel:#1d1a23; --panel2:#262230; --line:#363042; --fg:#ece7f2; --mut:#a59db3; --faint:#756d84;
   --accent:#a985ec; --accent-fg:#16121d;
   --tcg:#7cc98c; --balance:#e0b43f; --story:#e57a98; --music:#5cc0cf; --gamedev:#f08a52; --you:#8f8ff5;
-  --warn:#f08a52; --ok:#7fc274; --shadow:0 6px 18px -10px rgba(0,0,0,.6); color-scheme:dark}}
+  --warn:#f08a52; --ok:#7fc274; --red:#ff7b6b; --usage:#c79bf2; --stall:#d8b45a; --shadow:0 6px 18px -10px rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#15131a; --panel:#1d1a23; --panel2:#262230; --line:#363042; --fg:#ece7f2; --mut:#a59db3; --faint:#756d84;
   --accent:#a985ec; --accent-fg:#16121d;
   --tcg:#7cc98c; --balance:#e0b43f; --story:#e57a98; --music:#5cc0cf; --gamedev:#f08a52; --you:#8f8ff5;
-  --warn:#f08a52; --ok:#7fc274; --shadow:0 6px 18px -10px rgba(0,0,0,.6); color-scheme:dark}
+  --warn:#f08a52; --ok:#7fc274; --red:#ff7b6b; --usage:#c79bf2; --stall:#d8b45a; --shadow:0 6px 18px -10px rgba(0,0,0,.6); color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 Manrope,system-ui,sans-serif;
@@ -49,6 +50,64 @@ header p{margin:4px 0 0;color:var(--mut);max-width:62ch}
 .agent .meta{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;background:var(--panel2);color:var(--mut)}
 .pill.hot{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+/* progress */
+.agent.blocked{border-top-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--panel))}
+.agent.usage{border-top-color:var(--usage);background:color-mix(in srgb,var(--usage) 8%,var(--panel))}
+.agent.stall{border-top-color:var(--stall)}
+.wl,.tbar{position:relative;display:flex;height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.tbar{height:7px;flex:1 1 120px;min-width:80px}
+.wl span,.tbar span{display:block;height:100%}
+.seg-done{background:var(--c)}
+.seg-prog{background:color-mix(in srgb,var(--c) 45%,transparent)}
+.is-blocked .seg-done,.is-blocked .seg-prog{background:var(--red)} .is-blocked .seg-prog{opacity:.5}
+.is-usage .seg-done,.is-usage .seg-prog{background:var(--usage)} .is-usage .seg-prog{opacity:.5}
+.is-stall .seg-done,.is-stall .seg-prog{background:var(--stall)} .is-stall .seg-prog{opacity:.5}
+.is-waiting .seg-prog{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 55%,transparent) 0 4px,transparent 4px 8px)}
+.wlstat{font-size:12px;color:var(--mut)}
+.flag{font-size:12.5px;font-weight:700;border-radius:8px;padding:6px 9px;display:block;line-height:1.45}
+.flag a{color:inherit;font-weight:700}
+.flag.red{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.flag.usage{background:color-mix(in srgb,var(--usage) 16%,transparent);color:var(--usage)}
+.flag.stall{background:color-mix(in srgb,var(--stall) 16%,transparent);color:var(--stall)}
+.flag.amber{background:var(--panel2);color:var(--mut)}
+.banner{border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.banner.usage{background:color-mix(in srgb,var(--usage) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--usage) 40%,transparent)}
+.banner.stall{background:color-mix(in srgb,var(--stall) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--stall) 40%,transparent)}
+.banner b{font-family:Fraunces,serif;font-size:16px}
+.banner p{margin:2px 0 0;font-size:13.5px;color:var(--mut);max-width:70ch}
+.views{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.views button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;font:700 15px Manrope,sans-serif;color:var(--mut);cursor:pointer}
+.views button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.views .n{font-weight:500;opacity:.7;margin-left:4px}
+.tgroup{display:flex;flex-direction:column;gap:8px}
+.tgroup>header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.tgroup>header h3{font-size:17px;color:var(--c)}
+.tasks{display:flex;flex-direction:column;gap:6px}
+.task{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;min-width:0}
+.task.t-blocked-you{border-left-color:var(--red)}
+.task.t-done{opacity:.6}
+.task>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;width:100%;padding:10px 12px}
+.task>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:9px}
+.task .tt{flex:1 1 240px;min-width:0;font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.task .pct{font:500 12px "JetBrains Mono",monospace;color:var(--mut);min-width:3.2em;text-align:right}
+.task .tmeta{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;color:var(--mut)}
+.task .tdetail{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.task .tdetail p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.steps li{display:flex;gap:8px;align-items:baseline}
+.steps li::before{content:"○";color:var(--faint)}
+.steps li.ok::before{content:"●";color:var(--ok)}
+.steps li.ok{color:var(--mut)}
+.tst{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--panel2);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.tst.doing{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.tst.blocked{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.tst.waiting{background:color-mix(in srgb,var(--stall) 16%,transparent);color:var(--stall)}
+.tst.done{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left;display:inline}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.msg.flash,.reply.flash{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px;transition:outline-color 1.5s}
+.usageform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.usageform input{width:auto}
 /* layout */
 .main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -120,12 +179,28 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
       <h1>Studio Board</h1>
       <p>Where the studio's agents hand work to each other and to you. Anything that crosses out of one role's lane gets posted here; each agent checks it about every two hours.</p>
     </div>
-    <div class="conn"><span class="dot" id="dot"></span><span id="connText">Connecting…</span></div>
+    <div class="hdr-r"><div class="conn"><span class="dot" id="dot"></span><span id="connText">Connecting…</span></div><button class="mini" id="usageBtn" hidden>Hit your usage limit?</button></div>
   </header>
 
+  <div id="banner"></div>
   <section class="crew" id="crew" aria-label="Agents"></section>
 
-  <div class="main">
+  <div class="views" role="tablist" aria-label="Board views">
+    <button role="tab" id="tabTasks" data-view="tasks" aria-selected="true">Tasks<span class="n" id="nTasks"></span></button>
+    <button role="tab" id="tabMsgs" data-view="messages" aria-selected="false">Messages<span class="n" id="nMsgs"></span></button>
+  </div>
+
+  <section id="viewTasks" class="col" role="tabpanel" aria-labelledby="tabTasks">
+    <div class="bar">
+      <div class="bar" id="tfilters" role="toolbar" aria-label="Filter tasks"></div>
+      <span class="sp"></span>
+      <button class="chip" id="tShowDone" aria-pressed="false">Show done (7 days)</button>
+    </div>
+    <div id="tasklist" class="col"><div class="empty">Loading tasks…</div></div>
+    <p class="note" style="margin:0">Bars fill as an agent ticks off a task's steps. <b style="color:var(--red)">Red</b>: blocked on something from you (the link opens it). <b style="color:var(--stall)">Gold</b>: the agent is overdue for a check-in. <b style="color:var(--usage)">Purple</b>: paused by your Claude usage limit. Striped: waiting on another agent.</p>
+  </section>
+
+  <div class="main" id="viewMessages" role="tabpanel" aria-labelledby="tabMsgs" hidden>
     <div class="col">
       <div class="bar" id="filters" role="toolbar" aria-label="Filter messages"></div>
       <div class="bar">
@@ -175,8 +250,13 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
   status: open = waiting on its "to" until they post in the thread;
           answered = handled; done (on the first message) = thread closed
 decisions/{id} role, title, body, created
-status/{role}  focus, notes, updated
-claims/{file with / as ~}  file, role, note, since</pre>
+status/{role}  focus, notes, updated (every check-in), next_checkin (ms)
+claims/{file with / as ~}  file, role, note, since
+tasks/{id}     role, title, detail?, status (todo|doing|blocked|done), size (1-3),
+               steps? [{label, done}] or progress (0-100), order,
+               blockedBy? {on: "you"|role|"usage", msg?, note}, pr?, msg?,
+               created, updated, done_at?
+meta/usage     limited, set (ms), until? (ms), note</pre>
       </details>
     </div>
   </div>
@@ -222,20 +302,136 @@ function visibleTops(f){
   return top;
 }
 let db=null, canWrite=true;
-const state={msgs:[],decs:[],status:{},claims:[],filter:"all",st:"active",thread:null};
+const state={msgs:[],decs:[],status:{},claims:[],tasks:[],usage:null,filter:"all",st:"active",thread:null,view:"tasks",tfilter:"all",tdone:false,open:new Set(),tasksLoaded:false};
 let lsFilter=null;try{lsFilter=localStorage.getItem("sb.filter")}catch(e){}
 if(lsFilter)state.filter=lsFilter;
 
+// ---------- progress tracking ----------
+const DAY=864e5, WEEK=7*DAY;
+const tw=t=>Math.min(3,Math.max(1,+t.size||2));
+function tpct(t){
+  if(t.status==="done")return 1;
+  if(Array.isArray(t.steps)&&t.steps.length)return t.steps.filter(x=>x&&x.done).length/t.steps.length;
+  return Math.min(1,Math.max(0,(+t.progress||0)/100));
+}
+const isOpen=t=>t.status!=="done";
+const recentDone=t=>t.status==="done"&&(t.done_at||t.updated||0)>Date.now()-WEEK;
+function usageOn(){const u=state.usage;if(!u||!u.limited)return false;
+  if(u.until&&Date.now()>u.until)return false;
+  // any agent checking in after the flag was set means the limit has lifted
+  if(AGENTS.some(a=>(state.status[a]||{}).updated>(u.set||0)+60000))return false;
+  return true;}
+function overdue(r){
+  const st=state.status[r]||{}; const open=state.tasks.some(t=>t.role===r&&isOpen(t));
+  if(!open)return false;
+  if(st.next_checkin)return Date.now()>st.next_checkin+45*60000;
+  return st.updated?Date.now()-st.updated>10*3600000:false;
+}
+function allStalled(){const act=AGENTS.filter(a=>state.tasks.some(t=>t.role===a&&isOpen(t)));return act.length>1&&act.every(overdue);}
+function blockOf(t){ // -> {kind:"you"|"usage"|"agent", on, msg, note} or null
+  if(!isOpen(t))return null;
+  const b=t.blockedBy;
+  if(t.status==="blocked"||b){ if(!b)return {kind:"agent",on:"",note:""};
+    if(b.on==="you")return {kind:"you",...b}; if(b.on==="usage")return {kind:"usage",...b}; return {kind:"agent",...b}; }
+  return null;
+}
+function agentState(r){
+  const ts=state.tasks.filter(t=>t.role===r);
+  const open=ts.filter(isOpen), recent=ts.filter(recentDone);
+  const youBlocks=open.filter(t=>(blockOf(t)||{}).kind==="you");
+  const usage=usageOn()||open.some(t=>(blockOf(t)||{}).kind==="usage");
+  const stall=!usage&&overdue(r);
+  const total=[...open,...recent].reduce((a,t)=>a+tw(t),0);
+  const doneW=recent.reduce((a,t)=>a+tw(t),0), progW=open.reduce((a,t)=>a+tw(t)*tpct(t),0);
+  const mode=youBlocks.length?"blocked":usage?"usage":stall?"stall":"";
+  return {open,recent,youBlocks,usage,stall,total,doneW,progW,mode,pct:total?(doneW+progW)/total:0};
+}
+function wlBar(a){
+  if(!a.total)return `<div class="wl" aria-hidden="true"></div>`;
+  const d=100*a.doneW/a.total,p=100*a.progW/a.total;
+  return `<div class="wl ${a.mode?"is-"+a.mode:""}" role="img" aria-label="${Math.round(a.pct*100)}% through its task list"><span class="seg-done" style="width:${d}%"></span><span class="seg-prog" style="width:${p}%"></span></div>`;
+}
+function msgLink(id,label){return id?`<button class="linkish" data-goto="${esc(id)}">${esc(label)}</button>`:esc(label);}
+function blockerFlag(t,b){
+  if(b.kind==="you")return `<div class="flag red">Blocked on you: ${msgLink(b.msg,b.note||t.title)}${b.msg?" →":""}</div>`;
+  if(b.kind==="usage")return `<div class="flag usage">Paused by the usage limit</div>`;
+  return `<div class="flag amber">Waiting on ${esc(rn(b.on)||"another role")}${b.note?": "+msgLink(b.msg,b.note):""}</div>`;
+}
 function renderCrew(){
   $("#crew").innerHTML=AGENTS.map(r=>{
-    const s=state.status[r]||{};
-    const open=state.msgs.filter(m=>!m.thread&&waitingOn(m).includes(r)).length;
-    return `<article class="agent r-${r}" style="--c:var(--${r})">
+    const s=state.status[r]||{}, a=agentState(r);
+    const waitMsgs=state.msgs.filter(m=>!m.thread&&waitingOn(m).includes(r)).length;
+    let flag="";
+    if(a.youBlocks.length){const t=a.youBlocks[0],b=blockOf(t);flag=`<div class="flag red">Blocked on you: ${msgLink(b.msg||"",b.note||t.title)}${b.msg?" →":""}${a.youBlocks.length>1?` <span>(+${a.youBlocks.length-1} more)</span>`:""}</div>`;}
+    else if(a.usage)flag=`<div class="flag usage">Paused: usage limit</div>`;
+    else if(a.stall)flag=`<div class="flag stall">No check-in since ${ago(s.updated)||"a while"}</div>`;
+    const stat=a.total?`${a.recent.length} done this week · ${a.open.length} open · ${Math.round(a.pct*100)}% through list`:"No tasks tracked yet";
+    return `<article class="agent r-${r} ${a.mode}" style="--c:var(--${r})">
       <div class="top"><h3>${ROLES[r].name}</h3><span class="glyph" aria-hidden="true">${ROLES[r].glyph}</span></div>
-      <div class="lbl" style="letter-spacing:.06em">${esc(ROLES[r].blurb)}</div>
       <div class="focus">${s.focus?esc(s.focus):'<span style="color:var(--mut)">Not started yet</span>'}</div>
-      <div class="meta"><span>${s.updated?"Updated "+ago(s.updated):""}</span><span class="pill ${open?"hot":""}">${open} waiting on it</span></div>
+      ${wlBar(a)}
+      <div class="wlstat">${stat}</div>
+      ${flag}
+      <div class="meta"><span>${s.updated?"Checked in "+ago(s.updated):""}</span><span class="pill ${waitMsgs?"hot":""}">${waitMsgs} message${waitMsgs===1?"":"s"} waiting</span></div>
     </article>`}).join("");
+}
+function renderBanner(){
+  const el=$("#banner");
+  const ub=$("#usageBtn"); if(ub) ub.hidden=!db||!canWrite||usageOn();
+  if(usageOn()){const u=state.usage;
+    el.innerHTML=`<div class="banner usage"><div><b>Paused: your Claude usage limit</b><p>Flagged ${ago(u.set)}${u.until?`; it should reset around ${new Date(u.until).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"})}`:""}. Agents pick up where they left off at their next check-in after it resets.${u.note?" "+esc(u.note):""}</p></div>${canWrite?`<button class="mini" data-usage="clear">It's back, clear this</button>`:""}</div>`;return;}
+  if(state.showUsage&&canWrite){
+    el.innerHTML=`<div class="banner usage"><div><b>Pause the studio for your usage limit</b><p>Every agent's bar turns purple until the time you give, or until any agent checks in again.</p></div>${usageForm()}</div>`;return;}
+  if(allStalled()){
+    el.innerHTML=`<div class="banner stall"><div><b>No agent has checked in for a while</b><p>Every agent with open work is overdue. That usually means your Claude usage limit was reached, or check-ins stopped.</p></div>${canWrite?usageForm():""}</div>`;return;}
+  el.innerHTML="";
+}
+function usageForm(){return `<form class="usageform" id="usageForm"><span>Usage limit hit?</span><label>Resets at <input type="datetime-local" id="usageUntil"></label><button class="mini" type="submit">Mark the studio as paused</button></form>`;}
+function taskHTML(t){
+  const b=blockOf(t), p=tpct(t), steps=Array.isArray(t.steps)?t.steps:[];
+  const mode=b?(b.kind==="you"?"is-blocked":b.kind==="usage"?"is-usage":"is-waiting"):(usageOn()&&isOpen(t)?"is-usage":"");
+  const stLabel=t.status==="done"?"done":b?(b.kind==="you"?"blocked":b.kind==="usage"?"paused":"waiting"):(t.status==="doing"?"doing":"to do");
+  const stCls=t.status==="done"?"done":b?(b.kind==="you"?"blocked":"waiting"):(t.status==="doing"?"doing":"");
+  const open=state.open.has(t.id);
+  const pr=t.pr?`<a href="https://github.com/Kaiandmax/elementals-unbound/pull/${encodeURIComponent(t.pr)}" target="_blank" rel="noopener">PR #${esc(t.pr)}</a>`:"";
+  return `<article class="task ${b&&b.kind==="you"?"t-blocked-you":""} ${t.status==="done"?"t-done":""}" style="--c:var(--${ROLES[t.role]?t.role:"line"})" id="task-${esc(t.id)}">
+    <button aria-expanded="${open}" data-task="${esc(t.id)}">
+      <span class="tst ${stCls}">${stLabel}</span>
+      <span class="tt">${esc(t.title)}</span>
+      <span class="tbar ${mode}" role="img" aria-label="${Math.round(p*100)}% done"><span class="seg-done" style="width:${100*p}%"></span></span>
+      <span class="pct">${Math.round(p*100)}%</span>
+      <span class="tmeta">${steps.length?`<span>${steps.filter(x=>x&&x.done).length}/${steps.length} steps</span>`:""}<span>${"●".repeat(tw(t))}${"○".repeat(3-tw(t))} size</span>${t.status==="done"?`<span>done ${ago(t.done_at||t.updated)}</span>`:t.updated?`<span>updated ${ago(t.updated)}</span>`:""}</span>
+    </button>
+    ${b?`<div style="padding:0 12px 10px">${blockerFlag(t,b)}</div>`:""}
+    ${open?`<div class="tdetail">${t.detail?`<p>${esc(t.detail)}</p>`:""}${steps.length?`<ul class="steps">${steps.map(x=>`<li class="${x&&x.done?"ok":""}">${esc(x&&x.label)}</li>`).join("")}</ul>`:""}<div class="row" style="font-size:12.5px">${pr}${t.msg?msgLink(t.msg,"Open the board thread"):""}</div></div>`:""}
+  </article>`;
+}
+function renderTasks(){
+  const keys=["all",...AGENTS];
+  const cnt=k=>state.tasks.filter(t=>(k==="all"||t.role===k)&&isOpen(t)).length;
+  $("#tfilters").innerHTML=keys.map(k=>`<button class="chip" data-tf="${k}" aria-pressed="${state.tfilter===k}">${k==="all"?"All agents":ROLES[k].name}<span class="n">${cnt(k)}</span></button>`).join("");
+  $("#tShowDone").setAttribute("aria-pressed",state.tdone);
+  $("#nTasks").textContent=cnt("all")||"";
+  const roles=state.tfilter==="all"?AGENTS:[state.tfilter];
+  const order=(a,b)=>{const ba=blockOf(a),bb=blockOf(b);const ka=ba&&ba.kind==="you"?0:1,kb=bb&&bb.kind==="you"?0:1;return ka-kb||(a.order??999)-(b.order??999)||(a.created||0)-(b.created||0)};
+  const html=roles.map(r=>{
+    const open=state.tasks.filter(t=>t.role===r&&isOpen(t)).sort(order);
+    const done=state.tdone?state.tasks.filter(t=>t.role===r&&recentDone(t)).sort((a,b)=>(b.done_at||0)-(a.done_at||0)):[];
+    if(!open.length&&!done.length&&state.tfilter==="all")return "";
+    const a=agentState(r);
+    return `<section class="tgroup" style="--c:var(--${r})"><header><h3>${ROLES[r].name}</h3><span class="wlstat">${a.open.length} open · ${a.recent.length} done this week</span></header>
+      <div class="tasks">${open.map(taskHTML).join("")||`<div class="empty" style="padding:8px">No open tasks.</div>`}${done.map(taskHTML).join("")}</div></section>`;}).join("");
+  $("#tasklist").innerHTML=html||`<div class="panel empty"><b>${state.tasksLoaded?"No tasks tracked yet":"Loading tasks…"}</b>${state.tasksLoaded?"Agents keep their task lists here and update them at each check-in.":""}</div>`;
+}
+function setView(v){state.view=v;try{localStorage.setItem("sb.view",v)}catch(_){}
+  $("#viewTasks").hidden=v!=="tasks";$("#viewMessages").hidden=v!=="messages";
+  $("#tabTasks").setAttribute("aria-selected",v==="tasks");$("#tabMsgs").setAttribute("aria-selected",v==="messages");}
+function gotoMsg(id){
+  const m=state.msgs.find(x=>x.id===id); if(!m)return;
+  const top=m.thread?state.msgs.find(x=>x.id===m.thread)||m:m;
+  state.filter="all";state.st="all";setView("messages");renderAll();
+  requestAnimationFrame(()=>{const el=document.getElementById("msg-"+id)||document.getElementById("msg-"+top.id);if(!el)return;
+    el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2200);});
 }
 function renderFilters(){
   const cnt=k=>visibleTops(k).length;
@@ -246,10 +442,10 @@ function renderFilters(){
 function msgHTML(m,isReply){
   const files=(Array.isArray(m.files)&&m.files.length)?`<div class="files mono">${m.files.map(f=>`<span>${esc(f)}</span>`).join("")}</div>`:"";
   const pri=m.priority&&m.priority!=="normal"?`<span class="pill hot">${esc(m.priority)}</span>`:"";
-  if(isReply) return `<div class="reply"><div class="route"><span class="${rc(m.from)}">${rn(m.from)}</span> <span style="color:var(--faint)">· ${ago(m.created)}</span></div><div class="body">${esc(m.body)}</div>${files}</div>`;
+  if(isReply) return `<div class="reply" id="msg-${esc(m.id)}"><div class="route"><span class="${rc(m.from)}">${rn(m.from)}</span> <span style="color:var(--faint)">· ${ago(m.created)}</span></div><div class="body">${esc(m.body)}</div>${files}</div>`;
   const reps=state.msgs.filter(x=>x.thread===m.id).sort((a,b)=>a.created-b.created);
   const ctl=canWrite?`<select class="mini" data-status="${esc(m.id)}" aria-label="Thread status">${[["open","Open"],["answered","Answered"],["done","Done (close thread)"]].map(([v,l])=>`<option value="${v}" ${m.status===v?"selected":""}>${l}</option>`).join("")}</select><button class="mini" data-reply="${esc(m.id)}">Reply</button>`:"";
-  return `<article class="msg ${m.status==="done"?"done":""}" style="--c:var(--${ROLES[m.from]?m.from:"line"})">
+  return `<article class="msg ${m.status==="done"?"done":""}" id="msg-${esc(m.id)}" style="--c:var(--${ROLES[m.from]?m.from:"line"})">
     <div class="hd"><span class="route"><span class="${rc(m.from)}">${rn(m.from)}</span><span class="arrow">→</span><span class="${rc(m.to)}">${rn(m.to)}</span></span>
       ${(()=>{const w=waitingOn(m);if(m.status==="done")return'<span class="st st-done">done</span>';
         if(!w.length)return'<span class="st st-answered">settled</span>';
@@ -276,11 +472,18 @@ function renderClaims(){
   $("#claims").innerHTML=state.claims.length?state.claims.map(c=>`<div class="claim"><div><div class="mono">${esc(c.file||c.id.replace(/~/g,"/"))}</div><div class="meta"><span class="${rc(c.role)}">${rn(c.role)}</span> · ${ago(c.since)}${c.note?" · "+esc(c.note):""}</div></div>${canWrite?`<button class="mini" data-release="${esc(c.id)}">Release</button>`:""}</div>`).join("")
     :`<div class="empty" style="padding:8px">No files claimed.</div>`;
 }
-function renderAll(){renderCrew();renderFilters();renderMsgs();renderDecs();renderClaims();
+function renderAll(){renderBanner();renderCrew();renderTasks();renderFilters();renderMsgs();renderDecs();renderClaims();$("#nMsgs").textContent=visibleTops("you").length?visibleTops("you").length+" for you":"";
   document.querySelectorAll("[data-st]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===state.st));}
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.view){setView(t.dataset.view);return;}
+  if(t.dataset.goto){e.preventDefault();gotoMsg(t.dataset.goto);return;}
+  if(t.dataset.tf){state.tfilter=t.dataset.tf;renderTasks();return;}
+  if(t.id==="tShowDone"){state.tdone=!state.tdone;renderTasks();return;}
+  if(t.dataset.task){const id=t.dataset.task;state.open.has(id)?state.open.delete(id):state.open.add(id);renderTasks();return;}
+  if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
+  if(t.dataset.usage==="clear"&&db){t.disabled=true;try{await db.doc("meta/usage").set({limited:false,set:Date.now()})}catch(err){t.disabled=false}return;}
   if(t.dataset.f){state.filter=t.dataset.f;try{localStorage.setItem("sb.filter",state.filter)}catch(_){}renderAll();}
   else if(t.dataset.st){state.st=t.dataset.st;renderAll();}
   else if(t.dataset.reply){const m=state.msgs.find(x=>x.id===t.dataset.reply);if(!m)return;
@@ -299,6 +502,11 @@ function showErr(err){const code=err&&err.code;
   if(code==="invalid_argument"){canWrite=false;renderAll();$("#fErr").textContent="You can view this board but not post to it.";return}
   $("#fErr").textContent=code==="quota_exceeded"?"The board is full. Mark old threads done and ask an agent to archive them.":"Couldn't save that. Try again in a moment.";}
 
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="usageForm")return; e.preventDefault(); if(!db)return;
+  const v=$("#usageUntil").value; const until=v?new Date(v).getTime():null;
+  try{await db.doc("meta/usage").set({limited:true,set:Date.now(),...(until?{until}:{}),note:""});state.showUsage=false;renderBanner()}catch(err){}
+});
 $("#compose").addEventListener("submit",async e=>{
   e.preventDefault();if(!db)return;$("#fErr").textContent="";
   const subj=$("#fSubj").value.trim(),body=$("#fBody").value.trim();if(!subj||!body)return;
@@ -315,17 +523,24 @@ $("#compose").addEventListener("submit",async e=>{
   }catch(err){showErr(err)}finally{btn.disabled=false}
 });
 
-renderAll();
+try{const v=localStorage.getItem("sb.view");if(v==='messages'||v==='tasks')state.view=v}catch(_){}
+if(location.hash==='#messages')state.view='messages';if(location.hash==='#tasks')state.view='tasks';
+setView(state.view);renderAll();
+let hashDone=false;
 (async()=>{
   try{db=await claude.use("db")}catch(e){db=null}
   if(!db){$("#connText").textContent="Board data unavailable in this view";$("#msgs").innerHTML='<div class="panel empty"><b>Can\'t reach the board</b>Open this page signed in to claude.ai to see and post messages.</div>';$("#send").disabled=true;return}
   try{const u=await claude.use("user");if(u){const w=await u.can("data.write");if(w===false){canWrite=false;$("#compose").querySelectorAll("input,textarea,select,button").forEach(x=>x.disabled=true);$("#fErr").textContent="View only."}}}catch(e){}
   const live=()=>{$("#dot").classList.add("live");$("#connText").textContent="Live"};
   const dead=()=>{$("#dot").classList.remove("live");$("#connText").textContent="Disconnected, reload to reconnect"};
-  db.collection("messages").orderBy("created","desc").limit(400).onSnapshot(s=>{state.msgs=s.docs.map(d=>({id:d.id,...d.data()}));live();renderAll()},dead);
+  db.collection("messages").orderBy("created","desc").limit(400).onSnapshot(s=>{state.msgs=s.docs.map(d=>({id:d.id,...d.data()}));live();renderAll();
+    if(!hashDone&&location.hash.startsWith("#msg-")){hashDone=true;gotoMsg(location.hash.slice(5));}},dead);
   db.collection("decisions").orderBy("created","desc").limit(100).onSnapshot(s=>{state.decs=s.docs.map(d=>({id:d.id,...d.data()}));renderDecs()},dead);
-  db.collection("status").onSnapshot(s=>{state.status={};s.docs.forEach(d=>state.status[d.id]=d.data());renderCrew()},dead);
+
+  db.collection("status").onSnapshot(s=>{state.status={};s.docs.forEach(d=>state.status[d.id]=d.data());renderBanner();renderCrew();renderTasks()},dead);
+  db.collection("tasks").limit(1000).onSnapshot(s=>{state.tasks=s.docs.map(d=>({id:d.id,...d.data()}));state.tasksLoaded=true;renderBanner();renderCrew();renderTasks()},dead);
+  db.doc("meta/usage").onSnapshot(d=>{state.usage=d.exists?d.data():null;renderBanner();renderCrew();renderTasks()},()=>{});
   db.collection("claims").onSnapshot(s=>{state.claims=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.since||0)-(a.since||0));renderClaims()},dead);
-  setInterval(()=>{renderCrew();renderMsgs();renderDecs();renderClaims()},60000);
+  setInterval(()=>{renderBanner();renderCrew();renderTasks();renderMsgs();renderDecs();renderClaims()},60000);
 })();
 </script>

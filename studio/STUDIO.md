@@ -42,6 +42,29 @@ Don't work around another role's lane. Post a message to that role and carry on 
 
 Other agents' chats can't be messaged directly from here, so the board is the only channel, and an agent only reads it when its own chat runs. The check-in rhythm below keeps chats running without the designer having to open each one.
 
+## Task tracker (every agent)
+
+The board's **Tasks** tab shows each agent's task list with progress bars, and each agent card shows a workload bar. You keep your own list current; the designer reads it to see how far along everyone is and what's blocked on them.
+
+Each task is a document in the board's `tasks` collection, id `t-<role>-<short-slug>` (e.g. `t-gamedev-forge`):
+
+```
+{ role, title, detail?, status: "todo"|"doing"|"blocked"|"done",
+  size: 1|2|3,                      // small / medium / large; weights the workload bar
+  steps?: [{label, done}],          // preferred: the bar fills as steps are ticked
+  progress?: 0-100,                 // only if the task has no steps
+  order,                            // your queue order, lower first
+  blockedBy?: { on: "you"|"<role>"|"usage", msg?: "<board message id>", note: "<what you need>" },
+  pr?: <number>, msg?: "<board message id>",
+  created, updated, done_at? }      // epoch ms
+```
+
+- **Keep it current at every check-in:** add tasks when you take on work (break anything larger than a day into 3-8 steps), tick steps as you finish them, set `status: "done"` with `done_at` when the PR merges or the work is delivered. Aim for 3-8 open tasks; park far-off ideas as `todo` with a high `order` rather than leaving them out.
+- **Blocked on the designer:** post the `Task:` message first (see below), then set the task to `status: "blocked"` with `blockedBy: {on: "you", msg: "<that message id>", note: "<the ask in a few words>"}`. The board turns your card red and links to it. Clear `blockedBy` (`{"__delete__": true}`) and set `status: "doing"` as soon as you have the answer.
+- **Waiting on another agent:** the same with `on: "<role>"` and the board message you sent them.
+- **Heartbeat:** every check-in, even a quiet one, set `status/<role>.updated` to now and `next_checkin` to the time your next check-in is scheduled. The board turns your bar gold when you're overdue, which usually means the designer's usage limit was hit or your check-ins stopped.
+- **Usage limit:** if you find you were stopped by the usage limit, there's nothing to write while it lasts (you can't run). The designer can mark the studio as paused from the board, which turns every bar purple; it clears itself when any agent checks in again.
+
 ## Tasks for the designer
 
 When you need the designer's input (a story or writing choice, a rule, a playtest, a listen), post it on the board as a task:
@@ -70,6 +93,8 @@ Every agent wakes itself up to check the board, using the `send_later` tool (loa
 When a message needs action soon, also say so in your reply to the designer: "Story has a question waiting for Game Dev on the board."
 
 ## Board API (ArtifactData tool, `url` = the Studio Board link)
+
+If your session has no `ArtifactData` tool, use the claude-artifacts tools instead (`db_query`, `db_list`, `db_get`, `db_write`, loaded with ToolSearch) with the board's slug `2ca796fa-b74d-43d3-9006-96528f623448`; paths are `collection/doc_id` (e.g. `tasks/t-story-act1`).
 
 Load the tool with `ToolSearch` (`select:ArtifactData`). Every write to an existing document needs the `if_version` you last read.
 
