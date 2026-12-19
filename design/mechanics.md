@@ -26,7 +26,7 @@ Engine: `castManifest` opens the `counterCheck` window with counters filtered ou
 
 So bounce is hard removal against tokens, and Water's and Wind's bounce cards (354 of them name "basic creature") are the natural answer to a token swarm.
 
-**Open (designer to pick):** whether tokens made by a Manifest count as Manifest creatures. Recommendation: no, every token is basic. See the board decision for the options.
+**Decided (designer, 2026-12-19):** tokens made by a Manifest are basic, like every token. Only the Manifest creature itself is protected from basic-only answers. The engine already works this way (tokens never carry the Manifest flag).
 
 ## Players can heal above their starting life (designer, 2026-11-01)
 
