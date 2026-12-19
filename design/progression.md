@@ -1,6 +1,15 @@
 # Collection, deckbuilding and loot cards
 
-Owner: TCG Design. Status: **Options for the designer — nothing here is decided.** No cards or rules change until the designer picks.
+Owner: TCG Design. Status: **Decided (designer, 2026-12-19): essence and the Card Shop.** The rule sets A/B/C and the Forge below are kept for the record; they are superseded.
+
+## Decided: essence, the Card Shop, and where Manifests come from (designer, 2026-12-19)
+
+- **Essence is the currency.** Won duels (and minor chests) give essence of the enemy deck's element: 5 element essences, 10 dual and 10 triple confluence essences. Numbers are Balance's (`tools/shop.js`, `RPG_DROPS` in `rpg/encounters.js`): about 1,130 wins (~94 h) for every basic card.
+- **The Card Shop sells basic cards** of an essence's element or confluence (common 10, uncommon 30, rare 100). Confluence cards appear once you hold that confluence's essence, which its enemies drop when the story brings them in.
+- **Manifests are treasure**, never sold: chests, quests and story duels.
+- **Confluence Manifests:** the first boss or contract of each confluence rewards a **set of 4 of its Manifests**, like a Starter set, so you can build that confluence's deck ("you unlocked Steam"). Its other Manifests are hidden in chests and quests in the regions where it appears (Story places them; TCG Design picks which).
+- **The Forge is retired.** The shop is the only way to get basic cards, so Game Dev doesn't build the Forge in Adventure. Designed cards keep their `sig`/recipe data, unused.
+- Deck shape stays 10 basics x2 + 4 Manifests of the deck's element or confluence.
 
 What already exists and these options build on:
 
@@ -10,7 +19,7 @@ What already exists and these options build on:
 - Story's draft: guild ranks map to the power ladder (Tin 1 ... Exalted 10); dual braiding (Forge) unlocks at Silver, triples at Adamant; dungeons ("Vaults") each hide a named great wild, and the first one on the map is the Weir Vault.
 - Design doc rules: switching decks or elements should cost almost nothing; progression belongs to the player, not to an element.
 
-## The choice: three rule sets
+## Superseded: the three rule sets (2026-10-24 options)
 
 ### A. Bound cards, Forge to mix (recommended)
 
@@ -161,7 +170,7 @@ The first pass of the change (PR: tcg/four-manifests) cut one Manifest from each
 | Static Charge | Thunder Golem | Overload | Lightning Lance |
 | Thunder Gods | Judgment Bolt | | |
 
-## The Forge (spec, 2026-10-24)
+## The Forge (spec, 2026-10-24; retired 2026-12-19)
 
 Designer decisions this builds on: the Forge is fueled by the **essence of the confluence being forged**, which only enemies of that confluence drop; forged cards **can't be rarer than the hunter rank allows** (d-1792823280932); each win against a dual or triple enemy gives about **one forge's worth** of essence (d-1792823762489). Goal: mono rares can't be turned into a rare triple deck the day triples unlock, and later monsters stay worth fighting.
 
