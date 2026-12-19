@@ -152,8 +152,8 @@ function rpgSettle(){
 function rpgDropHTML(){
   const b = RPG.battle; if (!b || g.over!=="you") return "";
   const e = (b.loot || {}).essence; if (!e) return "";
-  const have = (RPG.save.essence || {})[e.el] || 0, shop = !CONFLUENCE[e.el];
-  return `<div class="rpg-drop"><span class="lbl">Reward</span><span class="rpg-ess el-${e.el}">+${e.n} ${esc(ELS[e.el])} essence</span><span class="muted">You have ${have}.${shop ? " Spend it on cards in the Card Shop (Decks, B)." : " Confluence essence will buy confluence cards later in the story."}</span></div>`;
+  const have = (RPG.save.essence || {})[e.el] || 0, shop = rpgDeckEl(e.el);
+  return `<div class="rpg-drop"><span class="lbl">Reward</span><span class="rpg-ess el-${e.el}">+${e.n} ${esc(ELS[e.el])} essence</span><span class="muted">You have ${have}.${shop ? " Spend it on cards in the Card Shop (Decks, B)." : ""}</span></div>`;
 }
 function rpgEndBattle(fled){
   const b = RPG.battle, res = fled ? "fled" : (g && g.over), s = RPG.save;

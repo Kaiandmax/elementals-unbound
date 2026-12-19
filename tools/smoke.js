@@ -88,6 +88,16 @@ let bad = 0;
   sv.beat.fire = true; if (S.RPG_COLL.starterSets === "beaten" && !S.rpgBuildableEls(sv).includes("fire")) { console.error("collection: beating a fire wild didn't give the fire Starter set"); bad++; }
   const bad1 = { el:"water", main: dr.main.slice(0, 9), manifests: dr.manifests }; if (!S.rpgDeckProblems(bad1, sv).length) { console.error("collection: a 9-card deck passed"); bad++; }
   const off = { el:"water", main:[...dr.main.slice(0, 9), S.rpgStarterSet("fire").find(id => !S.LIB[id].manifest)], manifests: dr.manifests }; if (!S.rpgDeckProblems(off, sv).length) { console.error("collection: an off-element card passed"); bad++; }
+  // Confluence: its essence buys its designed cards, and with 10 of them and 4 of its Manifests a confluence deck is legal.
+  { const cv = S.rpgFixSave(S.rpgNewSave("fire")), el = "steam", L = Object.values(S.LIB).filter(d => d.el === el && S.rpgDeckable(d));
+    const b = L.filter(d => !d.manifest).slice(0, 10).map(d => d.id), m = L.filter(d => d.manifest).slice(0, 4).map(d => d.id);
+    if (L.filter(d => !d.manifest).length !== 100) { console.error("collection: steam should sell 100 basic cards, got", L.filter(d => !d.manifest).length); bad++; }
+    cv.collection.push(...b, ...m);
+    if (!S.rpgBuildableEls(cv).includes(el)) { console.error("collection: a steam deck isn't buildable with 10 cards and 4 Manifests"); bad++; }
+    const cd = { el, main:b, manifests:m }; if (S.rpgDeckProblems(cd, cv).length) { console.error("collection: steam deck rejected:", S.rpgDeckProblems(cd, cv)); bad++; }
+    cv.decks.push({ id:"rpg:9", name:"Steam", ...cd }); cv.deck = "rpg:9"; const id = S.rpgUseDeck(cv), p = S.newPlayer(0, id, "You", true, 15);
+    if (p.deck.length !== 20 || p.el !== el || p.chargeAs !== el) { console.error("collection: steam deck didn't load as a confluence deck"); bad++; }
+    S.rpgDropDeck(id); }
   sv.decks.push({ id:"rpg:1", name:"Test", ...dr }); sv.deck = "rpg:1";
   const id = S.rpgUseDeck(sv), p = S.newPlayer(0, id, "You", true, 15);
   if (p.deck.length !== 20 || p.manifests.length !== 4 || p.el !== "water") { console.error("collection: a saved deck didn't load as 20 + 4"); bad++; }

@@ -11,7 +11,12 @@
 const RPG_COLL = { starterSets:"beaten", maxDecks:8 };
 
 // Can this card go in an Adventure deck at all?
-function rpgDeckable(d){ return !!d && BASE_ELS.includes(d.el) && d.r !== "t" && !d.token && !d.reserve && !d.retired && !d.fused; }
+// Base cards, plus the designed cards of each confluence (old fused cards of catalog confluences are left out, as in the library).
+function rpgDeckable(d){ return !!d && rpgDeckEl(d.el) && d.r !== "t" && !d.token && !d.reserve && !d.retired && !(d.fused && (!CONFLUENCE[d.el] || CATALOG_ELS.has(d.el))); }
+function rpgDeckEl(el){ return BASE_ELS.includes(el) || (!!CONFLUENCE[el] && CATALOG_ELS.has(el)); }
+const RPG_DECK_ELS = () => [...BASE_ELS, ...Object.keys(CONFLUENCE).filter(rpgDeckEl)];
+// The prebuilt deck a new deck of an element starts from: its Starter, or for a confluence its common deck.
+function rpgBaseDeck(el){ return DECK_BY_ID[el+"_starter"] || Object.values(DECK_BY_ID).find(d => d.el === el && d.tier === "common") || Object.values(DECK_BY_ID).find(d => d.el === el); }
 // A Starter set: the element's Starter-rarity cards (basics and Manifests).
 function rpgStarterSet(el){ return Object.values(LIB).filter(d => d.el === el && d.r === "s" && rpgDeckable(d)).map(d => d.id); }
 // Elements whose Starter set you own.
@@ -35,12 +40,12 @@ function rpgOwnedOf(s, el){
   return { basics: L.filter(d => !d.manifest), manis: L.filter(d => d.manifest) };
 }
 // Elements you have enough cards in to build a full deck.
-function rpgBuildableEls(s){ return BASE_ELS.filter(e => { const o = rpgOwnedOf(s, e); return o.basics.length >= 10 && o.manis.length >= 4; }); }
+function rpgBuildableEls(s){ return RPG_DECK_ELS().filter(e => { const o = rpgOwnedOf(s, e); return o.basics.length >= 10 && o.manis.length >= 4; }); }
 
 /* ---- Saved decks: s.decks = [{ id:"rpg:N", name, el, main:[10 ids], manifests:[4 ids] }]; s.deck holds the one in use ---- */
 function rpgDeckProblems(d, s){
   const out = [], own = s ? rpgOwned(s) : null, uniq = a => new Set(a).size === a.length;
-  if (!BASE_ELS.includes(d.el)) out.push("Pick an element.");
+  if (!rpgDeckEl(d.el)) out.push("Pick an element.");
   const bad = id => !rpgDeckable(LIB[id]) || LIB[id].el !== d.el || (own && !own.has(id));
   if (d.main.length !== 10) out.push(`Pick 10 basic cards (${d.main.length} now).`);
   if (d.manifests.length !== 4) out.push(`Pick 4 Manifests (${d.manifests.length} now).`);
@@ -48,7 +53,7 @@ function rpgDeckProblems(d, s){
   if (d.main.some(id => bad(id) || LIB[id].manifest) || d.manifests.some(id => bad(id) || !LIB[id].manifest)) out.push("A card here isn't one you can use.");
   return out;
 }
-function rpgDeckObj(d){ return { id:d.id, el:d.el, name:d.name, tier:"custom", desc:"Your deck", main:d.main.slice(), manifests:d.manifests.slice(), conf:false, rpg:true }; }
+function rpgDeckObj(d){ return { id:d.id, el:d.el, name:d.name, tier:"custom", desc:"Your deck", main:d.main.slice(), manifests:d.manifests.slice(), conf:!!CONFLUENCE[d.el], rpg:true }; }
 // The deck the save uses: a saved deck, or a prebuilt one (the Starter you picked). Falls back to your Starter if a
 // saved deck stopped being legal (say, a card was retired).
 function rpgDeckOf(s, id){
@@ -66,7 +71,7 @@ function rpgNextDeckId(s){ let n = 1; const ids = new Set((s.decks||[]).map(d =>
 // cards you own, topped up from your other cards of that element.
 function rpgDraftFor(s, el){
   const cur = rpgDeckOf(s), o = rpgOwnedOf(s, el), own = rpgOwned(s);
-  const base = cur && cur.el === el ? cur : DECK_BY_ID[el+"_starter"];
+  const base = cur && cur.el === el ? cur : rpgBaseDeck(el);
   const main = base.main.filter(id => own.has(id)), manifests = base.manifests.filter(id => own.has(id));
   for (const d of o.basics) if (main.length < 10 && !main.includes(d.id)) main.push(d.id);
   for (const d of o.manis) if (manifests.length < 4 && !manifests.includes(d.id)) manifests.push(d.id);
@@ -163,7 +168,7 @@ function rpgEditorHTML(){
 }
 function rpgCollectionHTML(){
   const s = RPG.save, own = rpgOwned(s), sets = rpgSetEls(s);
-  const groups = BASE_ELS.map(e => { const o = rpgOwnedOf(s, e), n = o.basics.length + o.manis.length; if (!n) return "";
+  const groups = RPG_DECK_ELS().map(e => { const o = rpgOwnedOf(s, e), n = o.basics.length + o.manis.length; if (!n) return "";
     return `<h3 class="lbl el-${e}">${esc(ELS[e])} <span class="muted">· ${n} cards${sets.includes(e) ? " · Starter set owned" : ""}</span></h3><div class="dk-grid">${[...o.manis, ...o.basics].map(d => `<div class="dk-pick view">${cardHTML(d)}</div>`).join("")}</div>`; }).join("");
   return `<p class="muted">${own.size} cards you can build with. Cards you buy or find are yours to keep; there are no copies to collect.</p>${groups}`;
 }
@@ -184,15 +189,16 @@ function rpgBuy(id){
 }
 function rpgShopHTML(){
   const s = RPG.save, ess = s.essence || {};
-  const el = RPG.shopEl || BASE_ELS.slice().sort((a,b) => (ess[b]||0) - (ess[a]||0))[0];
-  const chips = BASE_ELS.map(e => `<button class="btn el-${e}${e===el?" on":""}" data-shopel="${e}" aria-pressed="${e===el}">${esc(ELS[e])} · ${ess[e]||0}</button>`).join("");
+  // Base elements always; a confluence once you hold its essence (its enemies appear from Silver and Adamant ranks).
+  const els = [...BASE_ELS, ...Object.keys(CONFLUENCE).filter(e => rpgDeckEl(e) && (ess[e] || 0) > 0)];
+  const el = RPG.shopEl && els.includes(RPG.shopEl) ? RPG.shopEl : els.slice().sort((a,b) => (ess[b]||0) - (ess[a]||0))[0];
+  const chips = els.map(e => `<button class="btn el-${e}${e===el?" on":""}" data-shopel="${e}" aria-pressed="${e===el}">${esc(ELS[e])} · ${ess[e]||0}</button>`).join("");
   const pool = rpgShopPool(s, el), have = ess[el] || 0, R = { s:"Starter", c:"Common", u:"Uncommon", r:"Rare" };
   const groups = ["s","c","u","r"].map(r => { const L = pool.filter(d => d.r === r); if (!L.length) return "";
     return `<h3 class="lbl">${R[r]} <span class="muted">· ${RPG_DROPS.prices[r]} essence each · ${L.length} to buy</span></h3><div class="dk-grid">${L.map(d =>
       `<div class="dk-pick view shop">${cardHTML(d)}<button class="btn${have >= RPG_DROPS.prices[r] ? " primary" : ""}" data-buy="${esc(d.id)}"${have >= RPG_DROPS.prices[r] ? "" : " disabled"}>Buy · ${RPG_DROPS.prices[r]}</button></div>`).join("")}</div>`; }).join("");
-  const conf = Object.entries(ess).filter(([e,n]) => n > 0 && CONFLUENCE[e]).map(([e,n]) => `${n} ${esc(ELS[e])}`).join(", ");
   return `<div class="row">${chips}</div>
-    <p class="muted">Win duels to earn essence of your opponent's element, then spend it here. You have <b>${have} ${esc(ELS[el])} essence</b>.${conf ? ` Confluence essence (${conf}) will buy confluence cards later in the story.` : ""} Manifests aren't sold: find them in chests and earn them in quests.</p>
+    <p class="muted">Win duels to earn essence of your opponent's element, then spend it here. You have <b>${have} ${esc(ELS[el])} essence</b>.${CONFLUENCE[el] ? ` A ${esc(ELS[el])} deck also needs 4 ${esc(ELS[el])} Manifests.` : ""} Manifests aren't sold: find them in chests and earn them in quests.</p>
     ${groups || `<p class="muted">You own every ${esc(ELS[el])} card the shop sells.</p>`}`;
 }
 // Click handling for the panel; returns true when it handled the click.
