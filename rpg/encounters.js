@@ -40,19 +40,22 @@ const RPG_ENCOUNTERS = {
    element, instead of cards. Essence buys basic cards of that element in the Card Shop (Decks panel, B), so no card is
    a grind to farm and players can save for a few rares or buy many commons. Dual and triple enemies drop their
    confluence's essence (it will buy confluence cards later, unlocked by the story). Manifests stay treasure: they come
-   only from chests, quests and story duels. Placeholder numbers until Balance tunes them against the pace target.
+   only from chests, quests and story duels.
      essence     [min, max] essence per won duel, by kind of fight (uniform between them)
      tier        multiplier by the enemy deck's tier (stronger decks pay more)
      elite, boss multipliers for an elite roaming monster and a boss fight
      confluence  multiplier for dual/triple essence (it is scarcer)
      prices      essence per basic card in the shop, by rarity (s starter, c common, u uncommon, r rare)
      minor       [min, max] essence in a minor chest at Tin, scaled by the chest's rank like duel rewards */
+// Balance (2026-12-19, tools/shop.js): about 1,130 wins (~94 h) to buy every basic card of all 25 essences. A wild win pays
+// ~10 / 20 / 35 / 45 by enemy tier (starter / common / uncommon / rare), confluence enemies ~40 / 70 / 90; a rare costs
+// ~5 wins of saving at Copper and ~2 at Steel. Trainers pay ~1.5x a wild, bosses x3.
 const RPG_DROPS = {
-  essence: { wild:[3,5], trainer:[6,9] },
-  tier: { starter:1, common:1.3, uncommon:1.7, rare:2.2, special:2.2 },
-  elite: 1.5, boss: 2, confluence: 0.5,
-  prices: { s:4, c:6, u:15, r:40 },
-  minor: [8, 12]
+  essence: { wild:[9,11], trainer:[14,16] },
+  tier: { starter:1, common:2, uncommon:3.5, rare:4.5, special:4.5 },
+  elite: 1.5, boss: 3, confluence: 2,
+  prices: { s:5, c:10, u:30, r:100 },
+  minor: [10, 15]
 };
 const RPG_TRAINERS = {
   // The Prologue (story/demo/prologue.md): Tin wild duels, Story's proposals pending Balance.
