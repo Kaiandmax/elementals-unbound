@@ -9,6 +9,7 @@ bash ladder_l5.sh          # level-5 ladder (each deck vs the tier below) + 10-v
 bash grids.sh              # win-rate grids for the Win rates tab (level 3 and 5), resumable, slow
 node shop.js 20             # currency pace: wins to buy every basic card with per-element currencies (prices and pay in the header)
 node actchk.js 20           # Prologue and Act I fights vs a player on a Starter or common decks (SET= tries values)
+node loottest.js 120         # loot-card test: Starter, card swapped in, rebuilt without / with it, vs the ten mono common decks
 node pace.js all 20        # collection pace under rule set A: wins to own every base and designed card (see header for env options)
 node monochk.js            # LV=3|4|5 N=20: each mono element vs the other mono elements
 ```
