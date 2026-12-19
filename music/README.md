@@ -12,5 +12,6 @@ Owned by the Music agent (`studio/roles/music.md`). Scores are code: data played
 - `tools/lint.js` — score checks without audio; `tools/render-check.js` — offline renders: loudness, peaks, loop seams
 - `sfx/` — card-game sound effects (`sfx.js`, generated `levels.js`; ids and hooks in `sfx/README.md`), played with `Music.sfx(id)`
 - `tools/sfx-check.js` — offline render check for the sound effects
+- `tools/midi.js` — exports any track (or `--all`) as a standard MIDI file: lead, harmony, bass, pad and General MIDI drums on separate tracks
 
 Sound Room: https://claude.ai/artifact/Nz4Vs5tjXdGoexGgbza3o8

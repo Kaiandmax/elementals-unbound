@@ -155,7 +155,7 @@ Card-game sounds in `sfx/sfx.js`, synthesized from three primitives (a swept ton
 
 ## Limits
 
-Everything is synthesized in the browser (Web Audio); nothing is sampled. The whole soundtrack is about 60 KB of code and data. Enhanced can move further from the handheld (real-instrument-like voices, more parts) or back toward it, a knob at a time. MIDI export is planned so a track can move into a DAW or to a human composer later.
+Everything is synthesized in the browser (Web Audio); nothing is sampled. The whole soundtrack is about 60 KB of code and data. Enhanced can move further from the handheld (real-instrument-like voices, more parts) or back toward it, a knob at a time. Any track exports as a standard MIDI file (`node music/tools/midi.js <id>` or `--all`), with lead, harmony, bass, pad and General MIDI drums on separate tracks, so it can move into a DAW or to a human composer.
 
 ## Checks
 
