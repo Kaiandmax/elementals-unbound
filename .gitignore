@@ -7,3 +7,5 @@ _site/
 node_modules/
 __pycache__/
 .DS_Store
+art3d/blender/out/
+art3d/blender/packs/

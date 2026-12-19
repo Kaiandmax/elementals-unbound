@@ -31,6 +31,7 @@ Never edit `index.html`, `tools/engine.js` or `cards/winrates.js` by hand (gener
 | `story/` | Story Bible, outline, dialogue data | Story |
 | `music/` | Scores, player, sound effects | Music |
 | `rpg/` | Overworld, maps, encounters | Game Dev |
+| `art3d/` | 3D models (CC0), bundled three.js, Blender scripts | Game Dev |
 | `studio/` | Studio protocol, role charters, the board page source | Designer |
 
 ## Links

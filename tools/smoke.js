@@ -97,6 +97,10 @@ let bad = 0;
   if (p.deck.length !== 20 || p.manifests.length !== 4 || p.el !== "water") { console.error("collection: a saved deck didn't load as 20 + 4"); bad++; }
   S.rpgDropDeck(id); if (S.DECK_BY_ID[id]) { console.error("collection: saved deck stayed registered"); bad++; }
   sv.decks[0].main[0] = "no_such_card"; if (S.rpgDeckOf(sv).id !== "water_starter") { console.error("collection: a broken saved deck didn't fall back to the Starter"); bad++; } }
+// 3D overworld: every model id the renderer asks for exists in art3d/models.
+{ const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "art3d", "models");
+  const want = ["hero", "anims_general", "anims_move", ...Object.values(S.RPG3D_MOBS).flat(), ...S.RPG3D_FOLK, ...S.RPG3D_GUILD, ...S.RPG3D_HOUSES, ...Object.values(S.RPG3D_TREES).flat(), "rock_a", "rock_b"];
+  for (const id of new Set(want)) if (!fs.existsSync(path.join(dir, id + ".glb"))) { console.error("3D: missing model", id); bad++; } }
 for (const d of decks) if (!d.main || !d.main.length || !d.manifests || !d.manifests.length) { console.error("empty deck", d.id); bad++; }
 (async () => {
   let done = 0, draws = 0;
