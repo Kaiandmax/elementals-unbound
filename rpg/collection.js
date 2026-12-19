@@ -97,9 +97,9 @@ function rpgBuildAround(id){
 function rpgEditToggle(id){
   const e = RPG.edit, d = LIB[id]; if (!e || !d) return;
   const k = d.manifest ? "manifests" : "main", cap = d.manifest ? 4 : 10;
-  if (e[k].includes(id)) e[k] = e[k].filter(x => x !== id);
-  else if (e[k].length < cap) e[k] = [...e[k], id];
-  else { RPG.toast = d.manifest ? "4 Manifests already: take one out first." : "10 basic cards already: take one out first."; }
+  if (e[k].includes(id)){ e[k] = e[k].filter(x => x !== id); rpgSfx("deck-remove"); }
+  else if (e[k].length < cap){ e[k] = [...e[k], id]; rpgSfx("deck-add", { el:d.el }); }
+  else { rpgSfx("ui-error"); RPG.toast = d.manifest ? "4 Manifests already: take one out first." : "10 basic cards already: take one out first."; }
   rpgUI();
 }
 function rpgEditFill(){
@@ -112,16 +112,16 @@ function rpgEditFill(){
 function rpgEditSave(use){
   const s = RPG.save, e = RPG.edit; if (!s || !e) return;
   const nameBox = document.getElementById("rpgdeckname"); if (nameBox) e.name = nameBox.value;
-  if (rpgDeckProblems(e, s).length) return rpgUI();
+  if (rpgDeckProblems(e, s).length){ rpgSfx("ui-error"); return rpgUI(); }
   s.decks = s.decks || [];
   const rec = { id: e.id || rpgNextDeckId(s), name: (e.name || "").trim().slice(0, 32) || rpgDeckName(s, e.el), el:e.el, main:e.main.slice(), manifests:e.manifests.slice() };
   const i = s.decks.findIndex(d => d.id === rec.id);
   if (i >= 0) s.decks[i] = rec; else if (s.decks.length < RPG_COLL.maxDecks) s.decks.push(rec); else { RPG.toast = `You can keep ${RPG_COLL.maxDecks} decks: delete one first.`; return rpgUI(); }
   if (use || s.deck === rec.id) s.deck = rec.id;
-  RPG.edit = null; RPG.toast = use ? `Now using ${rec.name}.` : `Saved ${rec.name}.`;
+  rpgSfx("deck-save"); RPG.edit = null; RPG.toast = use ? `Now using ${rec.name}.` : `Saved ${rec.name}.`;
   rpgStore(); render();
 }
-function rpgDeckUse(id){ const s = RPG.save; if (!rpgDeckOf(s, id)) return; s.deck = id; RPG.toast = `Now using ${rpgDeckOf(s).name}.`; rpgStore(); render(); }
+function rpgDeckUse(id){ const s = RPG.save; if (!rpgDeckOf(s, id)) return; s.deck = id; rpgSfx("deck-save"); RPG.toast = `Now using ${rpgDeckOf(s).name}.`; rpgStore(); render(); }
 function rpgDeckDelete(id){
   const s = RPG.save; if (RPG.delArm !== id){ RPG.delArm = id; return rpgUI(); }
   RPG.delArm = null; s.decks = (s.decks||[]).filter(d => d.id !== id);
@@ -172,6 +172,7 @@ function rpgCollectionHTML(){
     return `<h3 class="lbl el-${e}">${esc(ELS[e])} <span class="muted">· ${n} cards${sets.includes(e) ? " · Starter set owned" : ""}</span></h3><div class="dk-grid">${[...o.manis, ...o.basics].map(d => `<div class="dk-pick view">${cardHTML(d)}</div>`).join("")}</div>`; }).join("");
   return `<p class="muted">${own.size} cards you can build with. Cards you buy or find are yours to keep; there are no copies to collect.</p>${groups}`;
 }
+function rpgSfx(id, o){ if (typeof Music === "undefined" || !Music.sfx || !rpgSoundOn()) return; try { Music.sfx(id, o || {}); } catch(e){} }
 /* ---- Card Shop: basic cards of an element, bought with that element's essence (designer, 2026-12-19) ---- */
 function rpgPrice(d){ return RPG_DROPS.prices[d.r]; }
 function rpgShopPool(s, el){
@@ -183,8 +184,8 @@ function rpgBuy(id){
   const s = RPG.save, d = LIB[id]; if (!s || !d || !rpgDeckable(d) || d.manifest) return;
   const p = rpgPrice(d), have = (s.essence || {})[d.el] || 0;
   if (rpgOwned(s).has(id) || p == null) return;
-  if (have < p){ RPG.toast = `${d.name} costs ${p} ${ELS[d.el]} essence; you have ${have}.`; return rpgUI(); }
-  s.essence[d.el] = have - p; s.collection.push(id); RPG.toast = `Bought ${d.name}. ${have - p} ${ELS[d.el]} essence left.`;
+  if (have < p){ rpgSfx("ui-error"); RPG.toast = `${d.name} costs ${p} ${ELS[d.el]} essence; you have ${have}.`; return rpgUI(); }
+  s.essence[d.el] = have - p; s.collection.push(id); rpgSfx("card-reveal", { el:d.el }); RPG.toast = `Bought ${d.name}. ${have - p} ${ELS[d.el]} essence left.`;
   rpgStore(); rpgUI();
 }
 function rpgShopHTML(){

@@ -576,7 +576,13 @@ const fxOn = () => !HEADLESS && g && !g.sim && typeof document!=="undefined";
 const crSel = c => `[data-cr="${c.uid}"]`, lifeSel = p => `.side[data-pl="${p.i}"] .life`, whoSel = p => `.side[data-pl="${p.i}"] .who`;
 function fxRect(sel){ const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); return r.width ? { x:r.left+r.width/2, y:r.top+r.height/2 } : null; }
 // Remember where something was hit (before the board re-renders) so a number can pop there.
-function fxNote(kind, sel, text){ if (!fxOn()) return; const r = fxRect(sel); if (r) FX.q.push({ kind, sel, r, text }); }
+// Sound effects (owner: Music; ids in music/sfx/README.md). Silent in the headless sims and in AI look-ahead.
+function sfx(id, o){ if (!fxOn() || typeof Music === "undefined" || !Music.sfx || (typeof rpgSoundOn === "function" && !rpgSoundOn())) return; try { Music.sfx(id, o || {}); } catch(e){} }
+function sting(id){ if (!fxOn() || typeof rpgSting !== "function") return; rpgSting(id); }
+const FX_SFX = { dmg: sel => sel.includes("life") ? "hit-face" : "hit", heal: () => "heal", frz: () => "freeze" };
+function fxNote(kind, sel, text){ if (!fxOn()) return;
+  const id = text === "Barrier" ? "barrier" : text === "Returned" ? "bounce" : FX_SFX[kind] && FX_SFX[kind](String(sel)); if (id) sfx(id);
+  const r = fxRect(sel); if (r) FX.q.push({ kind, sel, r, text }); }
 function fxPlay(){
   if (!FX.q.length || typeof document==="undefined") return;
   const q = FX.q; FX.q = [];
@@ -699,6 +705,7 @@ function spendCharge(p, el, n){
   hook(p, "spend", {n});
 }
 function drawN(p, n){
+  if (n > 0 && p.i === 0) sfx("card-draw");
   for (let i=0;i<n;i++){
     if (!p.deck.length){ p.fatigue++; dmgPlayer(p, p.fatigue, "Empty deck"); continue; }
     p.hand.push(p.deck.pop());
@@ -755,6 +762,7 @@ function checkDeaths(){
           p.board.splice(p.board.indexOf(c),1);
           if (live) keepAlive(live);
           if (!c.d.token) p.grave.push(c.d);
+          sfx("destroy");
           log(`${c.d.name} is destroyed.`);
           const x = Math.max(0, c.atk + c.tAtk);
           if (c.d.death){ c.d.death({p,o:opp(p),self:c, data:{x}}); again = true; }
@@ -874,6 +882,7 @@ function canBlock(b, a){ return !b.exhausted && !b.noBlock && (!hasKw(a,"airborn
 
 function resolveCard(p, d, t, oc){
   const o = opp(p);
+  if (!d.manifest) sfx(d.type === "creature" || d.type === "aura" ? "card-play" : "spell-cast", { el:d.el, pan: p.i === 0 ? -0.3 : 0.3 });
   if (!targetStillValid(t)) t = null;
   const x = { p, o, t, oc, chain:p.played, card:d };
   if (d.type==="creature"){
@@ -918,6 +927,7 @@ async function castManifest(p, mi, t){
   p.manifests.splice(mi,1);
   for (const [el,n] of Object.entries(m.mcost)) spendCharge(p, el, n);
   log(`${p.name} ${p.isAI?"casts":"cast"} the Manifest ${m.name}!`, "big");
+  sfx("manifest", { el:m.el }); sting("sting-manifest");
   if (!HEADLESS){ g.inspect = { def:m, where:(p.isAI?"Enemy":"Your")+" Manifest" }; g.flash = { m, who:p.isAI?"The enemy casts a Manifest":"You cast a Manifest" }; onManifestCast(p, m); render(); await sleep(p.isAI?1900:1100); g.flash = null; }
   // Designer rule (2026-12-19): the enemy can answer a Manifest with Reactions before it resolves, but basic counters
   // can't stop it. Only a Manifest could counter a Manifest (none exist yet), so the result of this window is ignored.
@@ -989,6 +999,7 @@ async function runCombat(ap, attackers){
   resolveCombat(ap);
 }
 function declareAttack(ap, attackers){
+  if (attackers.length) sfx("attack", { pan: ap.i === 0 ? -0.3 : 0.3 });
   attackers.forEach(c=>{ c.attacking=true; c.exhausted = !hasKw(c,"vigilant"); });
   g.combat = { att: attackers, blocks: new Map() };
   const o = opp(ap);
@@ -1003,6 +1014,7 @@ function blockTriggers(dp){
 }
 function resolveCombat(ap){
   const dp = opp(ap);
+  if ([...g.combat.blocks.values()].some(L => L && L.length)) sfx("block");
   const pending = new Map(), drains = [], venom = new Set();
   const add = (c,n,src)=>{ pending.set(c,(pending.get(c)||0)+n); if (n>0 && hasKw(src,"venom")) venom.add(c); };
   for (const a of g.combat.att){
@@ -1031,6 +1043,7 @@ function resolveCombat(ap){
 
 /* Turn flow */
 function startTurn(p){
+  sfx(p.i === 0 ? "turn-start" : "turn-enemy");
   g.P.forEach(q=>{ q.played=0; q.spent=false; q.spells=0; });
   p.energy += 3 + bossEnergyMod(p);
   if (p.boss) bossStartTurn(p);
@@ -1707,7 +1720,7 @@ function newGame(myDeck, enemyDeck, enemyLife, kinds, opts){
   if (opts && opts.boss){ g.P[1].boss = opts.boss; g.P[1].phase = 1; if (opts.boss.side) g.P[1].sideHp = opts.boss.side.hp || 3; }
   if (opts && opts.name) g.P[1].name = opts.name;
   // Story barks for boss fights: { crown:[lines], breaks:[[lines], ...], held:[lines] } shown at the start, on each break, when the crew wins.
-  if (!HEADLESS && opts && opts.barks){ g.barks = opts.barks; if (opts.barks.crown) g.bark = { lines: opts.barks.crown, t: Date.now() }; }
+  if (!HEADLESS && opts && opts.barks){ g.barks = opts.barks; if (opts.barks.crown){ g.bark = { lines: opts.barks.crown, t: Date.now() }; if (typeof rpgSting === "function") rpgSting("sting-crown"); } }
   g.P.forEach(p=>drawN(p,5));
   // A coin flip decides who goes first (simulations keep seat 0 first so seats can be alternated).
   const first = HEADLESS ? 0 : (Math.random() < 0.5 ? 0 : 1);

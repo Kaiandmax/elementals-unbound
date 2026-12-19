@@ -99,7 +99,7 @@ function rpgAction(){
     }
     const d = LIB[rpgList(c.card).find(id=>LIB[id])]; if (!d) return rpgSay(["(This chest's card is missing: "+(c.card||c.id)+")"]);
     s.opened[c.id] = true; s.collection.push(d.id); rpgStore();
-    rpgSting(c.stinger || "sting-card");
+    rpgSting(c.stinger || "sting-card"); rpgSfx("card-reveal", { el:d.el });
     RPG.reveal = { card:d, t:Date.now() };
     if (c.text || c.sets) RPG.after = () => rpgPlay({ text:c.text, sets:c.sets });
     render(); return;
