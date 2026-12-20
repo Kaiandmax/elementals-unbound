@@ -118,6 +118,11 @@ let bad = 0;
   const q = { x:2.5, y:4.62 }; for (let i = 0; i < 50; i++) S.rpgSlide(m, q, -0.1, -0.1, S.RPG_HIT, S.rpgWalkable);
   if (q.x < 1.2 || q.y < 1.2) { console.error("movement: a diagonal went through a corner", q); bad++; }
   S.RPG.save = null; }
+// Region deck leans (design/enemies.md): every named deck exists, and a Copper fields roll leans on its listed decks.
+{ for (const [k, R] of Object.entries(S.RPG_ROSTERS)) for (const [el, L] of Object.entries(R.decks || {})) for (const id of Object.keys(L)) if (!S.DECK_BY_ID[id] || S.DECK_BY_ID[id].el !== el) { console.error("rosters:", k, "leans on a missing or wrong-element deck", id); bad++; }
+  const n = {}; let x = 1; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 3000; i++){ const p = S.rpgRosterPick("fields", "copper", rnd); n[p.deck] = (n[p.deck] || 0) + 1; }
+  if (!(n.fire_swarm > n.fire_pyro * 1.4)) { console.error("rosters: fields doesn't lean on fire_swarm", n); bad++; } }
 for (const d of decks) if (!d.main || !d.main.length || !d.manifests || !d.manifests.length) { console.error("empty deck", d.id); bad++; }
 (async () => {
   let done = 0, draws = 0;
