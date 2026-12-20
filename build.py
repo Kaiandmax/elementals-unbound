@@ -14,7 +14,7 @@ import subprocess, json
 def _git(*a):
     try: return subprocess.run(['git','-C',d]+list(a), capture_output=True, text=True, check=True).stdout.strip()
     except Exception: return None
-TCG_PATHS=['cards','src.html','art.js']; RPG_PATHS=['rpg','story','music','art3d']
+TCG_PATHS=['cards','src.html','art.js']; RPG_PATHS=['rpg','story','music','art3d','artpx']
 ver={'v':'dev','tcg':0,'rpg':0,'dirty':False,'date':''}
 if _git('rev-parse','--is-shallow-repository')=='false':
     n=lambda ps: int(_git('rev-list','--count','HEAD','--',*ps) or 0)
@@ -28,7 +28,7 @@ assert s.count('/*__CARDS__*/')==1
 s=s.replace('/*__ART__*/', open(os.path.join(d,'art.js')).read())
 # RPG layer: engine and maps, then Balance's encounter tables, then Story's words (story/data/*.js override placeholders).
 assert s.count('/*__RPG__*/')==1
-rpg=[open(os.path.join(d,'rpg',f)).read() for f in ['encounters.js','rosters.js','maps.js','worldgen.js','regions.js','quests.js','world.js','story.js','explore.js','collection.js','world3d.js']]
+rpg=[open(os.path.join(d,'rpg',f)).read() for f in ['encounters.js','rosters.js','maps.js','worldgen.js','regions.js','quests.js','world.js','story.js','explore.js','collection.js','world3d.js','worldpx.js']]
 sd=os.path.join(d,'story','data')
 if os.path.isdir(sd): rpg+= [open(os.path.join(sd,f)).read() for f in sorted(os.listdir(sd)) if f.endswith('.js')]
 s=s.replace('/*__RPG__*/','\n'.join(rpg))
@@ -45,6 +45,7 @@ ad=os.path.join(d,'art3d')
 lib=open(os.path.join(ad,'vendor','three.js')).read()
 mods={f[:-4]: base64.b64encode(open(os.path.join(ad,'models',f),'rb').read()).decode() for f in sorted(os.listdir(os.path.join(ad,'models'))) if f.endswith('.glb')}
 assert s.count('/*__LIB3D__*/')==1 and '</script' not in lib
-s=s.replace('/*__LIB3D__*/', lib+'\nvar RPG_MODELS='+json.dumps(mods)+';')
+pxd=os.path.join(d,'artpx'); pximg={f[:-4]: base64.b64encode(open(os.path.join(pxd,f),'rb').read()).decode() for f in sorted(os.listdir(pxd)) if f.endswith('.png')}
+s=s.replace('/*__LIB3D__*/', lib+'\nvar RPG_MODELS='+json.dumps(mods)+';\nvar RPG_PX_IMG='+json.dumps(pximg)+';')
 open(os.path.join(d,'index.html'),'w').write(s.replace('/*__CARDS__*/','\n'.join(parts)))
 print("built", len(s))

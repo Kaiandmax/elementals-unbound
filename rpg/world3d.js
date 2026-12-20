@@ -23,8 +23,10 @@ const RPG3D_GROUND = { ".":"#5c9a48", ",":"#4b8a3c", "f":"#5c9a48", "h":"#6f8a4a
 const RPG3D_WATER = new Set(["~", "w", "c", "C"]);
 const RPG3D_FLAT = { L:"#e05a18", Z:"#7fb6e8", K:"#eef5fd" };   // blocking tiles drawn as flat ground (lava, sky, cloud)
 
-function rpg3dWanted(){ try { return localStorage.getItem("eu.view3d") !== "0"; } catch(e){ return true; } }
-function rpg3dSetWanted(v){ try { localStorage.setItem("eu.view3d", v ? "1" : "0"); } catch(e){} }
+// The overworld view: "px" (pixel art, default), "2d" (the original procedural tiles) or "3d" (this file).
+function rpgView(){ try { const v = localStorage.getItem("eu.view"); return v === "2d" || v === "3d" ? v : "px"; } catch(e){ return "px"; } }
+function rpgSetView(v){ try { localStorage.setItem("eu.view", v); } catch(e){} }
+function rpg3dWanted(){ return rpgView() === "3d"; }
 function rpg3dSupported(){
   if (typeof THREE === "undefined" || typeof RPG_MODELS === "undefined") return false;
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch(e){ return false; }
