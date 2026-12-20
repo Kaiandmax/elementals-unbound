@@ -107,6 +107,10 @@ let bad = 0;
 { const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "art3d", "models");
   const want = ["hero", "anims_general", "anims_move", ...Object.values(S.RPG3D_MOBS).flat(), ...S.RPG3D_FOLK, ...S.RPG3D_GUILD, ...S.RPG3D_HOUSES, ...Object.values(S.RPG3D_TREES).flat(), "rock_a", "rock_b"];
   for (const id of new Set(want)) if (!fs.existsSync(path.join(dir, id + ".glb"))) { console.error("3D: missing model", id); bad++; } }
+// Pixel overworld: every image the renderer asks for exists in artpx.
+{ const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "artpx");
+  const want = [...new Set(Object.values(S.PX_GROUND).map(g => "tex_" + g[0])), ...Object.values(S.PX_OBJ).flat(), ...S.PX_HOUSES, ...Object.values(S.PX_MOBS).flat(), "chest", ...Object.values(S.PX_HERO), ...S.PX_FOLK.young, ...S.PX_FOLK.old, S.PX_FOLK.guard, ...Object.values(S.PX_NPC_BEAST)];
+  for (const id of new Set(want)) if (!fs.existsSync(path.join(dir, id + ".png"))) { console.error("pixel: missing image", id); bad++; } }
 for (const d of decks) if (!d.main || !d.main.length || !d.manifests || !d.manifests.length) { console.error("empty deck", d.id); bad++; }
 (async () => {
   let done = 0, draws = 0;

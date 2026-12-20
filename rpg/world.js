@@ -321,7 +321,7 @@ function rpgDrawBeast(c, px, py, look, kind, now){
 }
 function rpgDraw(now){
   const c = RPG.ctx, s = RPG.save; if (!c || !s) return;
-  if (rpg3dActive() && rpg3dDraw(now)){ c.clearRect(0, 0, RPG_VW*RPG_T, RPG_VH*RPG_T); rpgDrawOverlays(c, now); return; }
+  if ((rpgPxActive() && rpgPxDraw(now)) || (rpg3dActive() && rpg3dDraw(now))){ c.clearRect(0, 0, RPG_VW*RPG_T, RPG_VH*RPG_T); rpgDrawOverlays(c, now); return; }
   const m = rpgMap(), T = RPG_T, W = m.rows[0].length, H = m.rows.length;
   let fx = s.x, fy = s.y;
   if (RPG.move){ const k = Math.min(1, RPG.move.t / RPG_STEP_MS); fx = RPG.move.fx + (RPG.move.x - RPG.move.fx)*k; fy = RPG.move.fy + (RPG.move.y - RPG.move.fy)*k; }
@@ -379,7 +379,7 @@ function renderWorld(){
   }
   const m = rpgMap(), dk = rpgDeckOf(s);
   return `<div class="rpg">
-    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button>${rpg3dSupported() ? `<button class="btn" data-btn="rpg-3d" aria-pressed="${RPG3D.on}">${RPG3D.on ? (RPG3D.ready ? "3D view" : RPG3D.failed ? "3D failed" : "Loading 3D…") : "2D view"}</button>` : ""}<span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
+    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><button class="btn" data-btn="rpg-3d" title="Switch the map art: pixel art, classic or 3D">${rpgView() === "3d" ? (RPG3D.ready ? "Art: 3D" : RPG3D.failed ? "Art: 3D (failed)" : "Art: loading 3D…") : rpgView() === "2d" ? "Art: classic" : RPGPX.ready ? "Art: pixel" : "Art: loading…"}</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
       <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button><button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
       <button class="btn" data-btn="rpg-new">${RPG.eraseArm ? "Click again to erase" : "New adventure"}</button><button class="btn" data-btn="rpg-quit">Playtest menu</button></div></div>
     <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk, Enter or Space to talk."></canvas><div id="rpgui"></div></div>
@@ -408,6 +408,8 @@ function rpgMount(){
   RPG.canvas = cv; RPG.ctx = cv.getContext("2d"); RPG.ctx.imageSmoothingEnabled = false;
   RPG3D.on = rpg3dWanted() && rpg3dSupported(); if (RPG3D.on) rpg3dMount(cv.parentElement);
   else if (RPG3D.canvas && RPG3D.canvas.parentNode) RPG3D.canvas.remove();
+  if (rpgPxWanted() && rpgPxSupported()) rpgPxMount(cv.parentElement);
+  else if (RPGPX.canvas && RPGPX.canvas.parentNode) RPGPX.canvas.remove();
   const s = RPG.save;
   if (RPG.mobsMap !== s.map){ RPG.mobsMap = s.map; rpgSpawnMobs(); rpgReveal(); RPG.areaName = undefined; rpgAreaCheck(); }
   RPG.last = 0; rpgMusic(RPG.cue || rpgMapMusic());
@@ -425,7 +427,7 @@ function rpgClick(el){
     case "rpg-quit": RPG.eraseArm = false; rpgQuit(); return true;
     case "rpg-export": rpgExport(); return true;
     case "rpg-sound": rpgToggleSound(); return true;
-    case "rpg-3d": rpg3dSetWanted(!RPG3D.on); render(); return true;
+    case "rpg-3d": { const v = rpgView(), next = v === "px" ? "2d" : v === "2d" && rpg3dSupported() ? "3d" : "px"; rpgSetView(next); render(); return true; }
     case "rpg-journal": rpgPanel("journal"); return true;
     case "rpg-map": rpgPanel("map"); return true;
     case "rpg-close": rpgPanel(null); return true;
