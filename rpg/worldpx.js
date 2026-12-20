@@ -20,7 +20,23 @@ const PX_GROUND = {
 const PX_OBJ = { "#":["tree_oak1","tree_oak2","tree_pine1"], "P":["tree_pine1","tree_pine2"], "Q":["tree_oak2"], "T":["tree_dead"],
   "o":["rock1","rock2"], "B":["rock2"], "I":["rock1"], "|":["fence"], "X":["fence"] };
 const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern","house_mill"];
-const PX_MOBS = { fire:["mon_fire1"], water:["mon_water1"] };
+const PX_MOBS = { fire:["mon_fire1","mon_fire2","mon_fire3"], water:["mon_water1","mon_water2","mon_water3"], earth:["mon_earth1","mon_earth2","mon_earth3"],
+  wind:["mon_wind1","mon_wind2","mon_wind3"], lightning:["mon_lightning1","mon_lightning2","mon_lightning3"] };
+// Townsfolk: grey-haired NPCs get an older face; guards get the guard. Creature NPCs use a monster sprite.
+const PX_FOLK = { young:["char_folk1","char_folk3","char_folk4","char_folk5"], old:["char_clerk","char_folk2"], guard:"char_folk4" };
+const PX_NPC_BEAST = { beast:"mon_earth3", bird:"mon_wind1", blob:"mon_water3" };
+const PX_HERO = { down:"char_hero", up:"char_hero_up", left:"char_hero_side", right:"char_hero_side" };
+// Named people (from the Story Bible where it says): women folk1/folk5/clerk, men folk2 (old)/folk3/folk4 (guard).
+const PX_NPC_PICK = { dad:"char_folk3", mads:"char_folk2", tilly:"char_folk1", hesk:"char_folk2", brann:"char_folk3", dove:"char_folk5",
+  pell:"char_folk4", nan:"char_clerk", abel:"char_folk3", orla:"char_folk1", davor:"char_folk4", soldier:"char_folk4" };
+function rpgPxNpc(n){
+  const named = PX_NPC_PICK[n.id] || PX_NPC_PICK[String(n.id || "").split("_")[0]]; if (named && !n.sprite) return named;
+  if (n.sprite) return PX_NPC_BEAST[n.sprite] || "mon_water3";
+  if (/guard|watch|sentry/i.test(n.id || "")) return PX_FOLK.guard;
+  const h = ((n.look || {}).hair || "#000").replace("#", ""), lum = h.length === 6 ? (parseInt(h.slice(0,2),16) + parseInt(h.slice(2,4),16) + parseInt(h.slice(4,6),16)) / 765 : 0;
+  const L = lum > 0.5 ? PX_FOLK.old : PX_FOLK.young; let k = 0; for (const ch of String(n.id || "")) k = (k * 31 + ch.charCodeAt(0)) >>> 0;
+  return L[k % L.length];
+}
 
 function rpgPxWanted(){ return rpgView() === "px"; }
 function rpgPxSupported(){ return typeof RPG_PX_IMG !== "undefined" && typeof document !== "undefined"; }
@@ -123,18 +139,19 @@ function rpgPxDraw(now){
     items.push({ y: ch.y + 1, draw: () => { const [px, py] = P(ch.x, ch.y); if (im){ c.globalAlpha = open ? 0.55 : 1; c.drawImage(im, px + 2, py + 2); c.globalAlpha = 1; } } }); }
   for (const sg of (m.signs||[]).filter(ok)) items.push({ y: sg.y + 1, draw: () => { const [px, py] = P(sg.x, sg.y);
     c.fillStyle = "#5a3d22"; c.fillRect(px+14, py+14, 4, 16); c.fillStyle = "#8a6438"; c.fillRect(px+5, py+6, 22, 12); c.fillStyle = "#b8925a"; c.fillRect(px+7, py+8, 18, 8); } });
-  const person = (x, y, id, dir, bob, scale) => { const im = rpgPxImg(id); if (!im) return; const sc = scale || 1, w = im.width*sc, h = im.height*sc;
+  // size: a number below 4 is a scale; otherwise the height in pixels to draw at (people come out of the generator at different heights)
+  const person = (x, y, id, dir, bob, size) => { const im = rpgPxImg(id); if (!im) return; const sc = !size ? 1 : size < 4 ? size : size / im.height, w = im.width*sc, h = im.height*sc;
     const [px, py] = P(x, y); c.save(); c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, w*0.32, 4, 0, 0, Math.PI*2); c.fill();
     if (dir === "left"){ c.translate(px + T/2, 0); c.scale(-1, 1); c.translate(-(px + T/2), 0); }
     c.drawImage(im, Math.round(px + T/2 - w/2), Math.round(py + T - h - 1 - bob), Math.round(w), Math.round(h)); c.restore(); };
-  for (const n of (m.npcs||[]).filter(ok)) items.push({ y: n.y + 1, draw: () => person(n.x, n.y, n.sprite ? "mon_water1" : "char_clerk", n.dir, 0, n.sprite ? 0.75 : 0.9) });
+  for (const n of (m.npcs||[]).filter(ok)) items.push({ y: n.y + 1, draw: () => person(n.x, n.y, rpgPxNpc(n), n.dir, 0, n.sprite ? 0.62 : 42) });
   const step = RPG.move ? (Math.sin(RPG.move.t / RPG_STEP_MS * Math.PI) > 0.5 ? 2 : 0) : 0;
-  items.push({ y: fy + 1, draw: () => person(fx, fy, "char_hero", s.dir, step, 0.95) });
+  items.push({ y: fy + 1, draw: () => person(fx, fy, PX_HERO[s.dir] || "char_hero", s.dir, step, 42) });
   for (const o of RPG.mobs){
     let x = o.x, y = o.y; if (o.move){ const k = Math.min(1, o.move.t/o.move.ms); x = o.move.fx + (o.move.x-o.move.fx)*k; y = o.move.fy + (o.move.y-o.move.fy)*k; }
     const base = CONFLUENCE[o.el] ? CONFLUENCE[o.el][0] : o.el, L = PX_MOBS[base], id = L ? L[o.id % L.length] : null;
     items.push({ y: y + 1, draw: () => {
-      if (id) person(x, y, id, o.dir, Math.sin(now/300 + o.id) > 0 ? 1 : 0, (o.elite ? 0.85 : 0.62));
+      if (id) person(x, y, id, o.dir === "right" ? "left" : "down", Math.sin(now/300 + o.id) > 0 ? 1 : 0, (o.elite ? 0.85 : 0.62));
       else { const [px, py] = P(x, y); rpgDrawBeastPx(c, px, py, o, now); }
       if (o.elite){ const [px, py] = P(x, y); c.fillStyle = "#ffd84a"; c.fillRect(px+13, py-10, 6, 3); c.fillRect(px+14, py-13, 4, 4); }
       if (o.chase){ const [px, py] = P(x, y); c.fillStyle = "#ffd84a"; c.font = "bold 16px Georgia, serif"; c.fillText("!", px+13, py-2); } } });
