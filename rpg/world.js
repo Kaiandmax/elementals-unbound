@@ -1,14 +1,14 @@
 /* ---------------- RPG layer: overworld (owner: Game Dev) ----------------
-   A top-down tile map walked on a grid. Battles run on the existing engine through newGame().
+   A top-down tile map, walked freely (collision is per tile). Battles run on the existing engine through newGame().
    Everything that touches the page is inside functions that only run in the browser, so the
    headless sims (tools/engine.js) load this file without side effects. */
-const RPG_T = 16, RPG_VW = 21, RPG_VH = 13, RPG_STEP_MS = 170, RPG_SAVE_KEY = "eu.save.v1";
+const RPG_T = 16, RPG_VW = 21, RPG_VH = 13, RPG_SAVE_KEY = "eu.save.v1";
 const RPG_TILE = { ".":1, ",":1, "=":1, "f":1, "D":1, "_":1, ">":1, "w":1, "v":1, "S":1, "+":1, "b":1, "a":1, "A":1, "F":1, ":":1, "h":1,
   "N":1, "k":1, "c":1,
   "s":0, "V":0, "#":0, "~":0, "R":0, "H":0, "W":0, "t":0, "P":0, "o":0, "Q":0, "T":0, "^":0, "|":0, "X":0, "I":0, "n":0, "U":0,
   "L":0, "B":0, "G":0, "Z":0, "K":0, "C":0 };
 const RPG_DIRS = { up:[0,-1], down:[0,1], left:[-1,0], right:[1,0] };
-const RPG = { active:false, save:null, held:[], move:null, turnAt:0, dlg:null, reveal:null, fade:null, battle:null,
+const RPG = { active:false, save:null, held:[], pos:null, moving:false, walk:0, dlg:null, reveal:null, fade:null, battle:null,
   canvas:null, ctx:null, raf:0, last:0, cam:null, grace:0, eraseArm:false, pad:{}, toast:null, card:null, cue:null, introShown:false, mobs:[], mobsMap:null, panel:null, banner:null };
 
 function rpgNewSave(el){
@@ -48,28 +48,79 @@ function rpgIntroDone(){ RPG.introShown = true; RPG.card = null; render(); }
 function rpgQuit(){ rpgStore(); RPG.active = false; cancelAnimationFrame(RPG.raf); RPG.raf = 0; render(); }
 function rpgBegin(el){ RPG.save = rpgNewSave(el); RPG.grace = 2; rpgStore(); RPG.cam = null; render(); if (!rpgCheckScenes(true) && RPG_STORY.startText) rpgSay(RPG_STORY.startText); }
 
-/* ---- Movement ---- */
-function rpgFront(){ const s = RPG.save, d = RPG_DIRS[s.dir]; return [s.x+d[0], s.y+d[1]]; }
+/* ---- Movement: freeform. The hero has a float position (feet, in tile units) and a small box that
+   collides with the tile map, sliding along walls and nudged round corners. s.x / s.y stay the tile
+   under the feet, so warps, areas, scenes and saves keep working on tiles. ---- */
+const RPG_SPEED = 4.4, RPG_HIT = { hw:0.27, up:0.2, dn:0.1 };   // tiles per second; box half-width and reach above/below the feet
+// The live position. Anything that sets s.x / s.y / s.map directly (warps, losing a fight, the playtest menu) re-centres it.
+function rpgPos(){
+  const s = RPG.save, p = RPG.pos;
+  if (!p || p.map !== s.map || p.tx !== s.x || p.ty !== s.y) RPG.pos = { map:s.map, tx:s.x, ty:s.y, x:s.x + 0.5, y:s.y + 0.62 };
+  return RPG.pos;
+}
+// Where to draw the hero as a tile-sized box (top-left, in tiles): feet sit near the box's bottom edge.
+function rpgHeroXY(){ const p = rpgPos(); return [p.x - 0.5, p.y - 0.9]; }
+function rpgBoxFree(m, x, y, h, walk){
+  const x0 = Math.floor(x - h.hw), x1 = Math.floor(x + h.hw - 1e-6), y0 = Math.floor(y - h.up), y1 = Math.floor(y + h.dn - 1e-6);
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (!walk(m, tx, ty)) return false;
+  return true;
+}
+// Move p by (dx, dy) one axis at a time. Blocked on one axis with no input on the other: slide toward a gap within ~half a tile.
+function rpgSlide(m, p, dx, dy, h, walk){
+  const x0 = p.x, y0 = p.y;
+  const axis = (ax, d, other) => {
+    if (!d) return;
+    const nx = ax ? p.x + d : p.x, ny = ax ? p.y : p.y + d;
+    if (rpgBoxFree(m, nx, ny, h, walk)){ p.x = nx; p.y = ny; return; }
+    if (other) return;
+    for (const k of [0.15, 0.3, 0.45]) for (const sg of [1, -1]){
+      const ox = ax ? 0 : sg*k, oy = ax ? sg*k : 0;
+      if (rpgBoxFree(m, nx + ox, ny + oy, h, walk) && rpgBoxFree(m, p.x + Math.sign(ox)*Math.abs(d), p.y + Math.sign(oy)*Math.abs(d), h, walk)){
+        if (ax) p.y += sg*Math.abs(d); else p.x += sg*Math.abs(d); return; }
+    }
+  };
+  axis(true, dx, dy); axis(false, dy, dx);
+  return Math.hypot(p.x - x0, p.y - y0);
+}
+// Input as a vector: every held direction key adds in (diagonals), else the gamepad stick or the touch pad.
+function rpgInputVec(){
+  let vx = 0, vy = 0;
+  for (const d of new Set(RPG.held)){ const v = RPG_DIRS[d]; if (v){ vx += v[0]; vy += v[1]; } }
+  if (!vx && !vy && RPG.pad.vx != null && (RPG.pad.vx || RPG.pad.vy)){ vx = RPG.pad.vx; vy = RPG.pad.vy; }
+  else if (!vx && !vy && rpgPadDir()){ const v = RPG_DIRS[rpgPadDir()]; vx = v[0]; vy = v[1]; }
+  const L = Math.hypot(vx, vy); return L ? [vx / Math.max(1, L), vy / Math.max(1, L), RPG.held[RPG.held.length-1] || rpgPadDir()] : null;
+}
+function rpgFaceOf(vx, vy, last){
+  if (Math.abs(vx) > Math.abs(vy) + 0.05) return vx > 0 ? "right" : "left";
+  if (Math.abs(vy) > Math.abs(vx) + 0.05) return vy > 0 ? "down" : "up";
+  return last && RPG_DIRS[last] ? last : (vy > 0 ? "down" : "up");   // a true diagonal keeps the latest key's facing
+}
+// The tile in front of the hero (for talking, signs, chests), plus the two either side of it.
+function rpgFrontTiles(){
+  const s = RPG.save, p = rpgPos(), d = RPG_DIRS[s.dir], cy = p.y - 0.15;
+  const fx = p.x + d[0]*0.75, fy = cy + d[1]*0.8, side = d[0] ? [0, 1] : [1, 0];
+  return [[fx, fy], [fx + side[0]*0.4, fy + side[1]*0.4], [fx - side[0]*0.4, fy - side[1]*0.4]].map(([x, y]) => [Math.floor(x), Math.floor(y)]);
+}
+function rpgFront(){ return rpgFrontTiles()[0]; }
 function rpgBusy(){ return !!(RPG.dlg || RPG.reveal || RPG.fade || RPG.battle || RPG.card || RPG.panel); }
 function rpgUpdate(dt, now){
   const s = RPG.save; if (!s) return;
   if (!RPG.fade && !RPG.panel) rpgMobsUpdate(dt, now);
-  if (RPG.fade){ RPG.fade.t += dt; if (!RPG.fade.done && RPG.fade.t >= RPG.fade.ms/2){ RPG.fade.done = true; RPG.fade.mid && RPG.fade.mid(); } if (RPG.fade && RPG.fade.t >= RPG.fade.ms) RPG.fade = null; return; }
-  if (RPG.move){
-    RPG.move.t += dt;
-    if (RPG.move.t >= RPG_STEP_MS){ s.x = RPG.move.x; s.y = RPG.move.y; RPG.move = null; rpgArrive(); }
-    else return;
-  }
+  if (RPG.fade){ RPG.fade.t += dt; if (!RPG.fade.done && RPG.fade.t >= RPG.fade.ms/2){ RPG.fade.done = true; RPG.fade.mid && RPG.fade.mid(); } if (RPG.fade && RPG.fade.t >= RPG.fade.ms) RPG.fade = null; RPG.moving = false; return; }
+  RPG.moving = false;
   if (rpgBusy()) return;
-  const want = RPG.held[RPG.held.length-1] || rpgPadDir();
-  if (!want) return;
-  if (s.dir !== want){ s.dir = want; RPG.turnAt = now; return; }   // a tap turns; holding walks
-  if (now - RPG.turnAt < 90) return;
-  const m = rpgMap(), d = RPG_DIRS[want], nx = s.x+d[0], ny = s.y+d[1];
-  const mob = RPG.mobs.find(o => o.x===nx && o.y===ny); if (mob){ rpgMobFight(mob); return; }
-  if (rpgWalkable(m, nx, ny)) RPG.move = { fx:s.x, fy:s.y, x:nx, y:ny, t:0 };
-  else RPG.bump = now;
+  const v = rpgInputVec(); if (!v) return;
+  const m = rpgMap(), p = rpgPos(), [vx, vy, last] = v;
+  s.dir = rpgFaceOf(vx, vy, last);
+  let left = RPG_SPEED * dt / 1000, moved = 0;
+  const stuck = !rpgBoxFree(m, p.x, p.y, RPG_HIT, rpgWalkable), walk = stuck ? () => true : rpgWalkable;   // never trap the hero inside something solid
+  while (left > 1e-6){ const st = Math.min(left, 0.12); moved += rpgSlide(m, p, vx*st, vy*st, RPG_HIT, walk); left -= st; }
+  if (moved > 1e-4){ RPG.moving = true; RPG.walk = (RPG.walk || 0) + moved; } else RPG.bump = now;
+  const tx = Math.floor(p.x), ty = Math.floor(p.y);
+  if (tx !== s.x || ty !== s.y){ s.x = tx; s.y = ty; p.tx = tx; p.ty = ty; rpgArrive(); }
 }
+// Walk-cycle frame for drawing: 0 standing, else alternating 1 / 2 by distance walked.
+function rpgStepFrame(){ return RPG.moving ? 1 + (Math.floor((RPG.walk || 0) * 3.2) % 2) : 0; }
 function rpgArrive(){
   const s = RPG.save, m = rpgMap();
   s.steps++; if (RPG.grace > 0) RPG.grace--;
@@ -86,8 +137,14 @@ function rpgAction(){
   if (RPG.card){ rpgCardNext(); return; }
   if (RPG.reveal){ RPG.reveal = null; rpgUI(); if (RPG.after){ const f = RPG.after; RPG.after = null; f(); } return; }
   if (RPG.dlg){ const d = RPG.dlg; d.i++; if (d.i >= d.lines.length){ RPG.dlg = null; rpgUI(); d.then && d.then(); } else rpgUI(); return; }
-  if (rpgBusy() || RPG.move) return;
-  const s = RPG.save, m = rpgMap(), [fx, fy] = rpgFront(), th = rpgThingAt(m, fx, fy);
+  if (rpgBusy()) return;
+  const s = RPG.save, m = rpgMap(); let th = null;
+  for (const [fx, fy] of rpgFrontTiles()){ th = rpgThingAt(m, fx, fy); if (th) break; }
+  if (!th){   // else the nearest thing within reach on the side you're facing
+    const p = rpgPos(), d = RPG_DIRS[s.dir]; let best = 1.35;
+    for (const o of [...(m.npcs||[]), ...(m.signs||[]), ...(m.chests||[])]){ if (!rpgOk(o)) continue;
+      const ox = o.x + 0.5 - p.x, oy = o.y + 0.6 - p.y, L = Math.hypot(ox, oy); if (L < best && (ox*d[0] + oy*d[1]) / (L || 1) > 0.35){ const t2 = rpgThingAt(m, o.x, o.y); if (t2){ best = L; th = t2; } } }
+  }
   if (!th) return;
   if (th.kind==="sign") return rpgPlay(rpgPickLine(th.o.text));
   if (th.kind==="chest"){
@@ -217,7 +274,8 @@ function rpgPollPad(){
   const b = i => gp.buttons[i] && gp.buttons[i].pressed, ax = gp.axes[0]||0, ay = gp.axes[1]||0;
   let dir = b(12) ? "up" : b(13) ? "down" : b(14) ? "left" : b(15) ? "right" : null;
   if (!dir && Math.max(Math.abs(ax),Math.abs(ay)) > 0.5) dir = Math.abs(ax) > Math.abs(ay) ? (ax<0?"left":"right") : (ay<0?"up":"down");
-  if (dir || RPG.pad.src==="gp") RPG.pad = dir ? { dir, src:"gp", a:RPG.pad.a } : { a:RPG.pad.a };
+  const mag = Math.hypot(ax, ay), analog = mag > 0.25 && !(b(12)||b(13)||b(14)||b(15));
+  if (dir || RPG.pad.src==="gp") RPG.pad = dir ? { dir, src:"gp", a:RPG.pad.a, vx: analog ? ax : null, vy: analog ? ay : null } : { a:RPG.pad.a };
   const a = b(0); if (a && !RPG.pad.a) rpgAction(); RPG.pad.a = a;
 }
 
@@ -323,8 +381,7 @@ function rpgDraw(now){
   const c = RPG.ctx, s = RPG.save; if (!c || !s) return;
   if ((rpgPxActive() && rpgPxDraw(now)) || (rpg3dActive() && rpg3dDraw(now))){ c.clearRect(0, 0, RPG_VW*RPG_T, RPG_VH*RPG_T); rpgDrawOverlays(c, now); return; }
   const m = rpgMap(), T = RPG_T, W = m.rows[0].length, H = m.rows.length;
-  let fx = s.x, fy = s.y;
-  if (RPG.move){ const k = Math.min(1, RPG.move.t / RPG_STEP_MS); fx = RPG.move.fx + (RPG.move.x - RPG.move.fx)*k; fy = RPG.move.fy + (RPG.move.y - RPG.move.fy)*k; }
+  const [fx, fy] = rpgHeroXY();
   const clampC = (v, size, view) => size <= view ? (size - view)/2 : Math.max(0, Math.min(size - view, v));
   const cx = clampC(fx - (RPG_VW-1)/2, W, RPG_VW), cy = clampC(fy - (RPG_VH-1)/2, H, RPG_VH);
   RPG.cam = [cx, cy];
@@ -344,7 +401,7 @@ function rpgDraw(now){
   const npcs = (m.npcs||[]).filter(ok);
   const people = npcs.map(n=>({ y:n.y, draw:()=>{ const [px,py] = P(n.x, n.y); n.sprite ? rpgDrawBeast(c, px, py, n.look, n.sprite, now) : rpgDrawPerson(c, px, py, n.dir, n.look, 0); } }));
   const shirt = getComputedStyle(document.documentElement).getPropertyValue("--"+s.starter).trim() || "#cda54d";
-  const step = RPG.move ? (RPG.move.t > RPG_STEP_MS/2 ? 0 : ((s.steps % 2) ? 1 : 2)) : 0;
+  const step = rpgStepFrame();
   people.push({ y:fy, draw:()=>{ const [px,py] = P(fx, fy); rpgDrawPerson(c, px, py, s.dir, { shirt, hair:"#3b2a1e" }, step); } });
   people.sort((a,b)=>a.y-b.y).forEach(p=>p.draw());
   rpgDrawMobs(c, P, now);

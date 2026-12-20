@@ -34,31 +34,42 @@ function rpgSpawnMobs(){
       if (!rpgMobFree(m,x,y) || Math.abs(x-s.x)+Math.abs(y-s.y) < 8 || (sp.roster && rpgNearRoad(m, x, y, 2))) continue;
       const elite = !!sp.roster && Math.random() < (sp.elites == null ? RPG_ELITE_CHANCE : sp.elites);
       const e = sp.roster ? rpgRosterPick(sp.roster, elite ? rpgRankUp(sp.rank) : sp.rank) : rpgPick(tbl.list), dk = DECK_BY_ID[e.deck], el = dk ? dk.el : "earth";
-      RPG.mobs.push({ id:++uid, x, y, hx:x, hy:y, e, tbl, el, elite, kind: RPG_MOB_KINDS[(x*7+y*3+uid) % RPG_MOB_KINDS.length], move:null, next: performance.now() + 400 + Math.random()*1200, chase:false, area:[x0,y0,x1,y1] });
+      RPG.mobs.push({ id:++uid, x, y, px:x+0.5, py:y+0.62, hx:x, hy:y, e, tbl, el, elite, kind: RPG_MOB_KINDS[(x*7+y*3+uid) % RPG_MOB_KINDS.length], goal:null, moving:false, next: performance.now() + 400 + Math.random()*1200, chase:false, area:[x0,y0,x1,y1] });
       i++;
     }
   }
 }
+// Monsters move freely like the hero: wander toward a spot near home, pause, pick another; chase when you come close.
+const RPG_MOB_HIT = { hw:0.3, up:0.2, dn:0.1 }, RPG_MOB_WANDER = 1.5, RPG_MOB_CHASE = 3.3, RPG_MOB_ELITE_CHASE = 2.7;
+function rpgMobWalk(m, x, y){ const t = rpgTile(m, x, y); return !!RPG_TILE[t] && !"=+b".includes(t) && !rpgSafeAt(m, x, y) && !rpgThingAt(m, x, y) && !(m.warps||[]).some(w => w.x===x && w.y===y); }
+// Draw position (top-left of a tile-sized box), shared by every renderer.
+function rpgMobXY(o){ return o.px == null ? [o.x, o.y] : [o.px - 0.5, o.py - 0.9]; }
 function rpgMobsUpdate(dt, now){
-  const s = RPG.save, m = rpgMap();
+  const s = RPG.save, m = rpgMap(), p = rpgPos();
   for (const o of RPG.mobs){
-    if (o.move){ o.move.t += dt; if (o.move.t >= o.move.ms){ o.x = o.move.x; o.y = o.move.y; o.move = null; } else continue; }
-    const dx = s.x - o.x, dy = s.y - o.y, dist = Math.abs(dx) + Math.abs(dy);
-    if (dist <= 1 && now > RPG.mobGrace && !RPG.move && !rpgBusy()){ rpgMobFight(o); return; }
-    o.chase = dist <= 5 && now > RPG.mobGrace;
-    if (now < o.next || rpgBusy()) continue;
-    let step = null;
-    if (o.chase){
-      if (o.elite && RPG.save && dist > 4){ o.next = now + 500; continue; }   // elites are slower to notice you: easier to slip past
-      const opts = Math.abs(dx) >= Math.abs(dy) ? [[Math.sign(dx),0],[0,Math.sign(dy)||1],[0,-(Math.sign(dy)||1)]] : [[0,Math.sign(dy)],[Math.sign(dx)||1,0],[-(Math.sign(dx)||1),0]];
-      step = opts.find(([ax,ay]) => (ax||ay) && !(o.x+ax===s.x && o.y+ay===s.y) && rpgMobFree(m, o.x+ax, o.y+ay));
-      o.next = now + 300;
-    } else {
-      const d = [[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random()*4)], nx = o.x+d[0], ny = o.y+d[1];
-      if (Math.abs(nx-o.hx) + Math.abs(ny-o.hy) <= 6 && rpgMobFree(m, nx, ny)) step = d;
-      o.next = now + 700 + Math.random()*1500;
+    if (o.px == null){ o.px = o.x + 0.5; o.py = o.y + 0.62; }
+    o.moving = false;
+    const dx = p.x - o.px, dy = p.y - o.py, dist = Math.hypot(dx, dy);
+    if (dist < 0.8 && now > RPG.mobGrace && !rpgBusy()){ rpgMobFight(o); return; }
+    o.chase = dist <= (o.elite ? 4 : 5) && now > RPG.mobGrace;
+    if (rpgBusy()) continue;
+    let tx, ty, sp;
+    if (o.chase){ tx = p.x; ty = p.y; sp = o.elite ? RPG_MOB_ELITE_CHASE : RPG_MOB_CHASE; o.goal = null; }
+    else {
+      if (!o.goal){
+        if (now < o.next) continue;
+        for (let k = 0; k < 6 && !o.goal; k++){ const gx = o.hx + 0.5 + (Math.random()*2-1)*4, gy = o.hy + 0.6 + (Math.random()*2-1)*4;
+          if (rpgMobWalk(m, Math.floor(gx), Math.floor(gy))) o.goal = { x:gx, y:gy, t:0 }; }
+        if (!o.goal){ o.next = now + 800; continue; }
+      }
+      tx = o.goal.x; ty = o.goal.y; sp = RPG_MOB_WANDER;
     }
-    if (step){ o.dir = step[0] ? (step[0] > 0 ? "right" : "left") : (step[1] > 0 ? "down" : "up"); o.move = { x:o.x+step[0], y:o.y+step[1], fx:o.x, fy:o.y, t:0, ms: o.chase ? 260 : 420 }; }
+    const ex = tx - o.px, ey = ty - o.py, L = Math.hypot(ex, ey);
+    if (L < 0.08){ o.goal = null; o.next = now + 900 + Math.random()*2200; continue; }
+    const st = Math.min(L, sp * dt / 1000), q = { x:o.px, y:o.py }, moved = rpgSlide(m, q, ex/L*st, ey/L*st, RPG_MOB_HIT, rpgMobWalk); o.px = q.x; o.py = q.y;
+    if (moved > 1e-4){ o.moving = true; o.dir = rpgFaceOf(ex, ey, o.dir); }
+    if (o.goal && (o.goal.t += dt) > 6000 || (o.goal && moved < st*0.2)){ o.goal = null; o.next = now + 600 + Math.random()*1200; }
+    o.x = Math.floor(o.px); o.y = Math.floor(o.py);
   }
 }
 function rpgMobFight(o){
@@ -73,7 +84,7 @@ function rpgMobAfter(b, res){
 }
 function rpgDrawMobs(c, P, now){
   for (const o of RPG.mobs){
-    let x = o.x, y = o.y; if (o.move){ const k = Math.min(1, o.move.t/o.move.ms); x = o.move.fx + (o.move.x-o.move.fx)*k; y = o.move.fy + (o.move.y-o.move.fy)*k; }
+    const [x, y] = rpgMobXY(o);
     const [px, py] = P(x, y), col = RPG_MOB_LOOK[o.el] || "#888";
     if (o.elite){ c.save(); c.translate(px+8, py+14); c.scale(1.35, 1.35); c.translate(-px-8, -py-14); }
     rpgDrawBeast(c, px, py, { shirt:col, hair: o.elite ? "#ff5a3a" : "#fff3c4" }, o.kind === "golem" ? "golem" : o.kind, now);
