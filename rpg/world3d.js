@@ -217,9 +217,9 @@ function rpg3dSync(now){
   const s = RPG.save, m = rpgMap(), sc = RPG3D.scene, seen = new Set();
   const get = (key, make) => { seen.add(key); if (!RPG3D.dyn[key]){ const o = make(); if (!o) return null; RPG3D.dyn[key] = o; sc.add(o); } return RPG3D.dyn[key]; };
   // player
-  let fx = s.x, fy = s.y; if (RPG.move){ const k = Math.min(1, RPG.move.t / RPG_STEP_MS); fx = RPG.move.fx + (RPG.move.x - RPG.move.fx) * k; fy = RPG.move.fy + (RPG.move.y - RPG.move.fy) * k; }
+  const [fx, fy] = rpgHeroXY();
   const hero = get("hero", () => rpg3dActor("hero", 1.05));
-  if (hero){ hero.position.set(fx + 0.5, 0, fy + 0.5); hero.rotation.y = RPG3D_FACE[s.dir] || 0; rpg3dAnim(hero, RPG.move ? "walk" : "idle"); }
+  if (hero){ hero.position.set(fx + 0.5, 0, fy + 0.9); hero.rotation.y = RPG3D_FACE[s.dir] || 0; rpg3dAnim(hero, RPG.moving ? "walk" : "idle"); }
   for (const n of (m.npcs || []).filter(o => rpgOk(o))){
     const key = "npc:" + s.map + ":" + n.id, h = rpg3dHash(n.x, n.y, 2);
     const o = get(key, () => n.sprite ? rpg3dActor(RPG3D_MOBS.earth[0], 1.0) : rpg3dActor(n.trainer ? RPG3D_GUILD[Math.floor(h * 4)] : RPG3D_FOLK[Math.floor(h * 4)], n.trainer ? 1.05 : 0.95));
@@ -233,10 +233,10 @@ function rpg3dSync(now){
       if (a){ rpg3dTint(a, base, 0.28); if (mb.elite) rpg3dAura(a, base, h); }
       return a; });
     if (!o) continue;
-    let x = mb.x, y = mb.y; if (mb.move){ const k = Math.min(1, mb.move.t / mb.move.ms); x = mb.move.fx + (mb.move.x - mb.move.fx) * k; y = mb.move.fy + (mb.move.y - mb.move.fy) * k; }
+    const [x, y] = rpgMobXY(mb);
     const dx = x + 0.5 - o.position.x, dz = y + 0.5 - o.position.z;
     if (Math.abs(dx) + Math.abs(dz) > 0.001) o.rotation.y = Math.atan2(dx, dz);
-    o.position.set(x + 0.5, 0, y + 0.5); rpg3dAnim(o, mb.move ? "walk" : "idle");
+    o.position.set(x + 0.5, 0, y + 0.9); rpg3dAnim(o, mb.moving ? "walk" : "idle");
   }
   for (const ch of (m.chests || []).filter(o => rpgOk(o))){
     const o = get("chest:" + s.map + ":" + ch.id, () => rpg3dChest());
