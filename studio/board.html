@@ -143,6 +143,8 @@ header p{margin:4px 0 0;color:var(--mut);max-width:62ch}
 button.mini,select.mini{font:600 12px Manrope,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:7px;padding:3px 9px;cursor:pointer}
 button.mini:hover{border-color:var(--fg)}
 button.mini:disabled{opacity:.5;cursor:default}
+a.mini{font:600 12px Manrope,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:7px;padding:3px 9px;text-decoration:none}
+a.mini:hover{border-color:var(--fg)}
 /* compose */
 form{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -310,7 +312,7 @@ messages/{id}  from, to, subject, body, status, priority, created (ms), thread?,
   status: open = waiting on its "to" until they post in the thread;
           answered = handled; done (on the first message) = thread closed
 decisions/{id} role, title, body, created
-status/{role}  focus, notes, updated (every check-in), next_checkin (ms), checkin_trigger (id)
+status/{role}  focus, notes, updated (every check-in), next_checkin (ms), checkin_trigger (id), chat (link)
 claims/{file with / as ~}  file, role, note, since
 tasks/{id}     role, title, detail?, status (todo|doing|blocked|done), size (1-3),
                steps? [{label, done}] or progress (0-100), order,
@@ -548,6 +550,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.task){const id=t.dataset.task;state.open.has(id)?state.open.delete(id):state.open.add(id);renderTasks();return;}
   if(t.dataset.poke&&mcp){pokeAgent(t.dataset.poke);return;}
   if(t.dataset.fresh&&mcp){freshCheckin(t.dataset.fresh);return;}
+  if(t.dataset.copy){const txt=t.dataset.copy,old=t.textContent;try{await navigator.clipboard.writeText(txt);t.textContent="Copied";}catch(_){t.textContent=txt;}setTimeout(()=>{t.textContent=old},1500);return;}
   if(t.id==="pokeAll"&&mcp){t.disabled=true;await pokeAll();t.disabled=false;return;}
   if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
   if(t.dataset.usage==="clear"&&db){t.disabled=true;try{await db.doc("meta/usage").set({limited:false,set:Date.now()})}catch(err){t.disabled=false}return;}
@@ -605,7 +608,9 @@ function pokeRow(r){
   else if(ui.err)note=`<span class="pokemsg err">${esc(ui.err)}</span>`;
   else if(p&&p.at&&!((st.updated||0)>p.at))note=p.via==="new chat"?`New chat starting (${ago(p.at)})`:`Check-in requested ${ago(p.at)}`;
   else if(p&&p.at&&(st.updated||0)>p.at)note=`Checked in after your request`;
-  const fresh=ui.offerFresh&&!ui.busy?`<button class="mini" data-fresh="${r}">Start a new ${esc(rn(r))} chat to check in</button>`:"";
+  const chat=String(st.chat||"");
+  const open=ui.offerFresh&&!ui.busy&&/^https:\/\/claude\.ai\//.test(chat)?`<a class="mini" href="${esc(chat)}" target="_blank" rel="noopener">Open ${esc(rn(r))}'s chat ↗</a><button class="mini" data-copy="check the board">Copy "check the board"</button>`:"";
+  const fresh=ui.offerFresh&&!ui.busy?open+`<button class="mini" data-fresh="${r}">Start a new ${esc(rn(r))} chat instead</button>`:"";
   return `<div class="pokerow"><button class="mini" data-poke="${r}" ${ui.busy||pokeRecent(r)?"disabled":""}>Check in now</button><span>${note}</span>${fresh}</div>`;
 }
 // Read a list_triggers result whatever its exact shape: find the array of scheduled tasks in it.
@@ -668,7 +673,7 @@ async function pokeAgent(r){
     if(!via){
       diag.result="none_found";
       if(db){try{await db.doc("pokes/_debug").set(diag)}catch(_){}}
-      state.pokeUI[r]={offerFresh:true,err:`The board can't reach ${rn(r)}'s chat from here. Open that chat and say "check the board", or start a new ${rn(r)} chat below.`};renderCrew();return false;
+      state.pokeUI[r]={offerFresh:true,err:`The board isn't allowed to wake ${rn(r)}'s chat. Open it and say "check the board".`};renderCrew();return false;
     }
     const at=Date.now(); state.pokes[r]={at,via}; state.pokeUI[r]={};
     if(db){try{await db.doc("pokes/"+r).set({at,via,trigger:id})}catch(_){}}
