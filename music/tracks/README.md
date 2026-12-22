@@ -65,6 +65,24 @@ Music.setVolume(0.7); Music.setFinish("chip");
 
 Suggested uses: zone tracks on entering a map; `battle-wild` for grass duels and `battle-contract` for trainers and contract targets (or the enemy element's theme with `setIntensity` for a per-element battle); the named battles for those story fights; element and confluence themes in the deck builder, the Forge and card reveals.
 
+### Book 1 cue sheet (rpg/book1.js, the current demo)
+
+Rows marked * need the cue patch for Game Dev (board m-1797954900001-music) before they play as written.
+
+| Moment | Track |
+|---|---|
+| Intro cards | `cold-open` |
+| The harvest fair; the Ford and Calder Mill day to day | `brindle-ford` |
+| The bell, the attack, the reeds | `battle-crowned` (*from the bell, not from the end of the scene) |
+| Dawn at the mill | `cold-open` |
+| The Stag duel; how it ends | `battle-crowned`; `sting-exalted`* for either result |
+| Seraphine arrives | `seraphine`* until Chapter 1 |
+| Branch hall and inn | `branch-hall` or the map's own track |
+| Jessa's practice duels; Tin wilds | `battle-contract`; `battle-wild` |
+| The bracket in the square, Jessa and Coll | `battle-tournament` |
+| Pell, the final | `battle-rival` |
+| The badges at dusk; Mads at the mill that night | `homecoming`*, with `sting-rankup` on the badge |
+
 ### Act I demo cue sheet (story/demo/act1.md)
 
 | Moment / map | Track |
