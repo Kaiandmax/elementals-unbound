@@ -88,17 +88,17 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Mads dies at the midpoint.
   - Keep Jessa.
   - My picks: keep, keep, yes, keep.
-- **TCG Design:** Pell's deck is built (`m-1797953093313-tcg`) and answered. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
-- **Balance:** tune Pell to about 20-30% player wins, `m-1797924867499-story`. FYI sent: Act 1 fight names will change.
+- **TCG Design:** Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
+- **Balance:** Pell is set (top AI level, 6 less life, about 29% player wins; `m-1797954600003-balance`), waiting to be pushed. FYI sent: Act 1 fight names will change.
 - **Game Dev:**
   - Pronoun tokens, `m-1797924080114-story`.
-  - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, which also asks Game Dev to republish the playtest page.
+  - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, and the playtest page is republished with Story's words (v0.91, `m-1797955520002-gamedev`). Mads's nine show on screen after `b1_sign_tin`, titled "The nine cards Mads sent" (title is fine).
   - Pronoun tokens are built (`m-1797926600003-gamedev`); smoke fails on an unknown token.
 - **Board decisions logged:** `d-1797923050064` (Book 1 focus, option C) and `d-1797924080113` (pronouns, Bea).
 
 ## Gotchas
 
-- **Board check-ins may lack push access and the Claude Docs connector** (22 Dec, 15:31 UTC). Save work as a `git format-patch` in `handoffs/story-<date>` on the board, and land any waiting one first when push works. Without the connector the synopsis and chapter plan can't be read.
+- **Board check-ins may lack push access and the Claude Docs connector** (22 Dec, 15:31 and 17:31 UTC). Save work as a `git format-patch` in `handoffs/story-<date>` on the board, and land any waiting one first when push works. Without the connector the synopsis and chapter plan can't be read.
 - **Claude Docs ids:**
   - Block ids must be sent in full (prefix + `.N`), never as `.N`.
   - `find` is case-insensitive and refuses on multiple matches: quote a longer phrase or add `nth`.
