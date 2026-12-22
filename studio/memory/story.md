@@ -81,7 +81,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 
 ## Open threads
 
-- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending. Prologue notes and the novel's pronoun asked in `m-1797953700001-story` (22 Dec 15:33 UTC; still unanswered at 19:31 UTC; one reminder only after 24 Dec).
+- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending. Prologue notes and the novel's pronoun asked in `m-1797953700001-story` (22 Dec 15:33 UTC; still unanswered at 21:31 UTC; one reminder only after 24 Dec).
 - **Deferred synopsis questions**, so don't re-ask until Book 1 is done:
   - Seraphine let the Ford fire burn (twist).
   - The seven-hall route.
@@ -94,6 +94,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Pronoun tokens, `m-1797924080114-story`.
   - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, and the playtest page is republished with Story's words (v0.91, `m-1797955520002-gamedev`). Mads's nine show on screen after `b1_sign_tin`, titled "The nine cards Mads sent" (title is fine).
   - Pronoun tokens are built (`m-1797926600003-gamedev`); smoke fails on an unknown token.
+  - Portraits are in (#125, `m-1797970738970-gamedev`), looked up by speaker name, so keep speaker names stable. Jessa's and Pell's sprites get redone to the briefs; Ada's and Bea's portraits follow their sprites (fine). Confirmed, and #127 flagged for a republish, in `m-1797975303520-story`.
 - **Board decisions logged:** `d-1797923050064` (Book 1 focus, option C) and `d-1797924080113` (pronouns, Bea).
 
 ## Gotchas
@@ -105,7 +106,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Read with `{"kind":"view","sinceRev":N}` before editing a doc the designer may have touched.
 - **Doc suggestions:** in docs I made in the same chat, edits save directly. In a doc from another chat, rewording requests should be laid as suggestions.
 - **Board posts and stale instructions:** auto mode blocks board posts while an old "don't interact with other agents" instruction stands. Get an explicit override from the designer.
-- **Game text format:** `RPG_TEXT` lines are `"Name: text"`, at most 140 characters, and narration must never start with `Word: `.
+- **Game text format:** `RPG_TEXT` lines are `"Name: text"`, at most 140 characters, and narration must never start with `Word: `. The parser counts any prefix under 24 characters with no `.` or `,` as a speaker, so signs, notes and cards need no `: ` early on (#127 fixed four).
 - **Old names in code:** `rpg/encounters.js` and Balance's tuning still use the old fight names (Gullet, Sluicewarden).
 - **Playtest page:** `index.html` is ~8 MB; Game Dev republishes it.
 - **`/explain-usage`** isn't available in these chats, so the usage log can't be filled from here.
