@@ -19,14 +19,15 @@ const T={
   add:["earth_root_tender","earth_clay_homunculus","earth_burrow_mole","earth_crystal_burrower","earth_seed_bearer","earth_crystal_sprout","earth_unyielding_earth","earth_amber_golem"]},
  roc:{el:"wind",card:"wind_roc_of_the_storm",keep:c=>/airborne|haste/i.test((c.kw||[]).join(" ")),
   add:["wind_gale_rider","wind_gyrfalcon","wind_swiftwing_herald","wind_squall_captain","wind_wingbeat"]},
- zephyra:{el:"wind",card:"wind_sky_sovereign_zephyra",keep:c=>c.type==="creature",
-  add:["wind_flock_leader","wind_gullcaller","wind_updraft_swarm","wind_kestrel_rider","wind_nesting_grounds"]},
+ // TCG Design's list (2026-12-22): a full deck of basics, no Starter cards kept.
+ zephyra:{el:"wind",card:"wind_sky_sovereign_zephyra",
+  main:["gust_sprite","wind_gale_rider","wind_wind_wraith","wind_cirrus_dancer","wind_wind_wanderer","wind_featherblade_duelist","wind_gust_knight","wind_skyline_falcon","wind_gust_of_wind","wind_eye_of_the_gale"]},
  palace:{el:"wind",card:"wind_cloud_palace",keep:c=>c.type==="creature"&&c.cost<=2,
   add:["wind_sparrow_scout","wind_swift_courier","wind_feather_sprite","wind_wind_wanderer","wind_tempest_sprite","wind_updraft_swarm","wind_storm_crow","wind_cirrus_dancer"]},
 };
 const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
 function swapM(ms,card){ const i=ms.map(m=>Math.abs(mc(m)-mc(card))).reduce((b,d,j,a)=>d<a[b]?j:b,0); const r=ms.slice(); r[i]=card; return r; }
-function rebuilt(st,t){ const base=uniq(st.main), keep=base.filter(id=>t.keep(L[id])), add=t.add.filter(id=>L[id]&&!keep.includes(id));
+function rebuilt(st,t){ if(t.main) return t.main.slice(); const base=uniq(st.main), keep=base.filter(id=>t.keep(L[id])), add=t.add.filter(id=>L[id]&&!keep.includes(id));
   const out=keep.concat(add).slice(0,10); for(const id of base) if(out.length<10&&!out.includes(id)) out.push(id); return out; }
 function reg(id,el,ids,ms){ D[id]={...D[el+"_starter"],id,name:id,main:ids.flatMap(x=>[x,x]),manifests:ms}; return id; }
 const opps=Object.values(D).filter(d=>!d.conf&&d.tier==="common").map(d=>d.id);

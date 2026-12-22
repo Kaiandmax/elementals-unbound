@@ -3,7 +3,7 @@
    that element at the area's rank. About 1 in 6 off-road is an elite, one rank up, drawn bigger with a mark.
    Minor chests roll a basic card the same way (seeded by the chest id, so a chest always holds the same card). */
 // decks (optional, design/enemies.md): per element, weighted prebuilt decks the region leans on. The pick uses the ones
-// at the area's tier and falls back to any deck of that element and tier. Weights are placeholders for Balance.
+// at the area's tier and falls back to any deck of that element and tier. Weights checked by Balance 2026-12-22 (Copper: a Starter wins 77-84% per region).
 const RPG_ROSTERS = {
   fields: { els:{ fire:1, water:1, earth:1, wind:1, lightning:1 },
             decks:{ fire:{ fire_swarm:2, fire_pyro:1 }, wind:{ wind_flock:2, wind_zephyr:1 }, lightning:{ lightning_spark:2, lightning_static:1 } } },

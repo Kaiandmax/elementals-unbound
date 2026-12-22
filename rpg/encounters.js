@@ -22,11 +22,11 @@ const RPG_ENCOUNTERS = {
     { deck:"water_tide",        level:2, lifeMod:-5, w:2 } ] },
   // Act I demo (Story's proposals in story/demo/act1.md; Balance tunes):
   // Balance (2026-12-19): Act I wilds L3 -> L2 (a Starter won 42-67% in 4.1-4.8 rounds; now 73-80%, ~4.1). earth_crystal
-  // also life -7 and weight 1 (54% -> ~68%; it still walls one element, so it stays rare).
+  // stays weight 1. (2026-12-22) Its deck was trimmed (EF earth:u 1.399 -> 0.9), so life -7 -> -5: a Starter wins ~80%.
   route1_iron: { rate:0.12, grace:3, list:[
     { deck:"water_riptide", level:2, lifeMod:-5, w:2 },
     { deck:"water_frost",   level:2, lifeMod:-5, w:2 },
-    { deck:"earth_crystal", level:2, lifeMod:-7, w:1 } ] },
+    { deck:"earth_crystal", level:2, lifeMod:-5, w:1 } ] },
   orchard_grass: { rate:0.12, grace:3, list:[
     { deck:"fire_swarm", level:2, lifeMod:-5, w:3 },
     { deck:"fire_pyro",  level:2, lifeMod:-5, w:3 },
@@ -34,7 +34,7 @@ const RPG_ENCOUNTERS = {
   vault_shallows: { rate:0.12, grace:3, list:[
     { deck:"water_riptide", level:2, lifeMod:-5, w:3 },
     { deck:"water_frost",   level:2, lifeMod:-5, w:3 },
-    { deck:"earth_crystal", level:2, lifeMod:-7, w:1 } ] }
+    { deck:"earth_crystal", level:2, lifeMod:-5, w:1 } ] }
 };
 /* Rewards (designer, 2026-12-19, board 24vd7qm4cbqmop6cx4py): duels drop essence, a currency of the enemy deck's
    element, instead of cards. Essence buys basic cards of that element in the Card Shop (Decks panel, B), so no card is
