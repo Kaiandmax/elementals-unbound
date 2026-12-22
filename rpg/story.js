@@ -35,7 +35,7 @@ function rpgSetFlag(k){
 function rpgPlay(x, then){
   if (!x){ then && then(); return; }
   if (x.stinger) rpgSting(x.stinger);
-  if (x.music){ RPG.cue = x.music; rpgMusic(x.music); }
+  if (x.music){ RPG.cue = x.music; rpgMusic(x.music, 1.4); }
   const done = () => {
     rpgList(x.sets).forEach(rpgSetFlag);
     if (x.music){ RPG.cue = null; }
@@ -78,7 +78,8 @@ function rpgCheckScenes(onEnter){ const sc = rpgSceneHere(rpgMap(), onEnter); if
 
 /* ---- Music (music/player.js, loaded in its own script block; absent in headless sims) ---- */
 const rpgHasMusic = () => typeof Music !== "undefined";
-function rpgMusic(id){ if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.play(id); } catch(e){} }
+// fade: seconds of crossfade (the player fades the old track out over it and the new one in over half of it).
+function rpgMusic(id, fade){ if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.play(id, { fade: fade == null ? 1.6 : fade }); } catch(e){} }
 // A boss's side fight held by the crew (src.html calls this): Music's crew-win stinger.
 globalThis.onCrewWin = () => rpgSting("sting-crew-win");
 function rpgSting(id){ if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.stinger(id); } catch(e){} }

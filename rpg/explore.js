@@ -9,7 +9,7 @@ function rpgPlaceName(){ const { m, a } = rpgHere(); return a && a.name ? a.name
 function rpgMapMusic(){ const { m, a } = rpgHere(); return (a && a.music) || m.music; }
 function rpgAreaCheck(){
   const { a } = rpgHere(), name = a ? a.name : null;
-  if (name !== RPG.areaName){ const first = RPG.areaName !== undefined; RPG.areaName = name; if (first && name){ RPG.banner = { text:name, t:performance.now() }; } rpgMusic(RPG.cue || rpgMapMusic()); }
+  if (name !== RPG.areaName){ const first = RPG.areaName !== undefined; RPG.areaName = name; if (first && name){ RPG.banner = { text:name, t:performance.now() }; } rpgMusic(RPG.cue || rpgMapMusic(), 2.6); }
 }
 
 /* ---- Roaming monsters ----
@@ -130,11 +130,22 @@ function rpgRouteTo(at){
   let node = at.map, hop = null; while (prev[node] && prev[node].from !== s.map) node = prev[node].from; hop = prev[node];
   return hop ? { x:hop.w.x, y:hop.w.y, map:s.map, via:RPG_MAPS[hop.w.to] && RPG_MAPS[hop.w.to].name } : null;
 }
+// Keeps the objective pointer live as you walk (called from the frame loop, a few times a second).
+function rpgObjectiveTick(){
+  const el = document.querySelector("#rpgui .rpg-obj"); if (!el || !RPG.save) return;
+  const t = rpgTracked(); if (!t || !t.step) return;
+  const r = rpgRouteTo(t.step.at); if (!r) return;
+  const p = rpgPos(), dx = r.x + 0.5 - p.x, dy = r.y + 0.5 - p.y, d = Math.round(Math.hypot(dx, dy));
+  let ar = el.querySelector(".obj-arrow"), sm = el.querySelector("small");
+  if (d > 0 && !ar){ ar = document.createElement("i"); ar.className = "obj-arrow"; ar.setAttribute("aria-hidden", "true"); ar.textContent = "➤"; el.insertBefore(ar, el.firstChild); }
+  if (ar){ if (d > 0) ar.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`; else ar.remove(); }
+  if (sm){ const txt = d > 0 ? ` · ${d} paces${r.via ? ` toward ${r.via}` : ""}` : ""; if (sm.textContent !== txt) sm.textContent = txt; }
+}
 function rpgObjectiveHTML(){
   const t = rpgTracked(); if (!t || !t.step) return "";
   const r = rpgRouteTo(t.step.at), s = RPG.save;
   let arrow = "", dist = "";
-  if (r){ const dx = r.x - s.x, dy = r.y - s.y, d = Math.round(Math.hypot(dx, dy)); if (d > 0){ arrow = `<i class="obj-arrow" style="transform:rotate(${Math.atan2(dy, dx)}rad)" aria-hidden="true">➤</i>`; dist = ` · ${d} paces${r.via ? ` toward ${esc(r.via)}` : ""}`; } }
+  if (r){ const p = rpgPos(), dx = r.x + 0.5 - p.x, dy = r.y + 0.5 - p.y, d = Math.round(Math.hypot(dx, dy)); if (d > 0){ arrow = `<i class="obj-arrow" style="transform:rotate(${Math.atan2(dy, dx)}rad)" aria-hidden="true">➤</i>`; dist = ` · ${d} paces${r.via ? ` toward ${esc(r.via)}` : ""}`; } }
   return `<div class="rpg-obj" data-btn="rpg-journal" title="Open the journal (J)">${arrow}<span><b>${esc(t.q.title)}</b>${esc(t.step.text)}<small>${dist}</small></span></div>`;
 }
 function rpgJournalHTML(){
