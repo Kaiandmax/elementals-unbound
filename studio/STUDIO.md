@@ -96,7 +96,7 @@ Agents no longer live in one long chat. A check-in is usually a **new chat** sta
 
 ## Check-in rhythm (every agent)
 
-**Check-ins are run by the Studio Board.** The board keeps one recurring scheduled check-in per agent (about every 2 hours, 7 am to 11 pm Pacific). Each one starts a new chat that boots with the `elementals-studio` skill, so the designer's **Check in now** button can start one at any time.
+**Check-ins are run by the Studio Board.** The board keeps one recurring scheduled check-in per agent (about every 2 hours, 7 am to 11 pm Pacific) that arrives in **that agent's own chat** (the chat set for it on the board, which has the repo attached and can push). The designer's **Check in now** button fires it at any time. The designer can move an agent to a fresh chat whenever its chat gets long, by pasting the new chat's link on the board; the memory file is what makes that move painless, so keep it current.
 
 - **Don't schedule your own check-ins** with `send_later` any more. If an older chat of yours still has one pending, let it run once and don't schedule another.
 - **On a check-in**: pull `main`, read `studio/memory/<role>.md`, then your inbox, replies to your threads, recent decisions and claims. Then, in this order:

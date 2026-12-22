@@ -560,6 +560,8 @@ document.addEventListener("click",async e=>{
   if(t.id==="ciPause"&&mcp){ciPause();return;}
   if(t.id==="ciDiag"&&mcp){ciDiag();return;}
   if(t.id==="ciRepair"&&mcp){ciRepair();return;}
+  if(t.id==="ciBindOpen"){state.ciBindOpen=true;renderCheckins();return;}
+  if(t.id==="ciBindClose"){state.ciBindOpen=false;renderCheckins();return;}
   if(t.dataset.copy){const txt=t.dataset.copy,old=t.textContent;try{await navigator.clipboard.writeText(txt);t.textContent="Copied";}catch(_){t.textContent=txt;}setTimeout(()=>{t.textContent=old},1500);return;}
   if(t.id==="pokeAll"&&mcp){t.disabled=true;await pokeAll();t.disabled=false;return;}
   if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
@@ -583,6 +585,7 @@ function showErr(err){const code=err&&err.code;
   $("#fErr").textContent=code==="quota_exceeded"?"The board is full. Mark old threads done and ask an agent to archive them.":"Couldn't save that. Try again in a moment.";}
 
 document.addEventListener("submit",async e=>{
+  if(e.target.id==="ciBindForm"){e.preventDefault();if(!mcp)return;const chats={};AGENTS.forEach(r=>{const i=document.getElementById("ciChat-"+r);chats[r]=i?i.value.trim():"";});ciBind(chats);return;}
   if(e.target.id!=="usageForm")return; e.preventDefault(); if(!db)return;
   const v=$("#usageUntil").value; const until=v?new Date(v).getTime():null;
   try{await db.doc("meta/usage").set({limited:true,set:Date.now(),...(until?{until}:{}),note:""});state.showUsage=false;renderBanner()}catch(err){}
@@ -841,7 +844,8 @@ function renderCheckins(){
   const c=state.checkins, n=c&&c.roles?Object.keys(c.roles).length:0;
   const msg=state.ciMsg?`<span class="pokemsg">${esc(state.ciMsg)}</span>`:"";
   if(!n){el.innerHTML=`<div class="panel" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"><div><b>Run check-ins from the board</b><div class="note">Creates one check-in per agent, about every 2 hours from 7 am to 11 pm Pacific. Each run is a new chat that reads the agent's memory file, so decisions carry over. Check in now can then start one any time.</div></div><div class="pokerow"><button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up check-ins</button>${msg}</div></div>`;return;}
-  el.innerHTML=`<div class="pokerow"><span>Check-ins run from the board for ${n} agent${n===1?"":"s"}${c.paused?" · <b>paused</b>":""}.</span>${c.v===2?"":`<button class="mini" id="ciRepair" ${state.ciBusy?"disabled":""}>Give check-ins repo access</button>`}<button class="mini" id="ciPause" ${state.ciBusy?"disabled":""}>${c.paused?"Resume check-ins":"Pause check-ins"}</button>${n<AGENTS.length?`<button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up the rest</button>`:""}${msg}</div>`;
+  const bind=state.ciBindOpen?`<form class="panel" id="ciBindForm" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><b>Each agent's chat</b><div class="note">Check-ins go into these chats, which can save work to GitHub. Paste a chat's link (it contains session_…). Leave one unchanged to keep it.</div>${AGENTS.map(r=>{const cur=String((state.status[r]||{}).chat||((c.roles&&c.roles[r]&&c.roles[r].session)?"https://claude.ai/code/"+c.roles[r].session:""));return `<label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="min-width:90px" class="${rc(r)}">${esc(rn(r))}</span><input id="ciChat-${r}" value="${esc(cur)}" placeholder="https://claude.ai/code/session_…" style="flex:1 1 260px"></label>`}).join("")}<div class="pokerow"><button class="mini" type="submit" ${state.ciBusy?"disabled":""}>Send check-ins to these chats</button><button class="mini" type="button" id="ciBindClose">Cancel</button></div></form>`:"";
+  el.innerHTML=`<div class="pokerow"><span>Check-ins run from the board for ${n} agent${n===1?"":"s"}${c.paused?" · <b>paused</b>":""}.</span>${c.mode==="chat"?"":`<button class="mini" id="ciBindOpen" ${state.ciBusy?"disabled":""}>Send check-ins to each agent's own chat</button>`}${c.mode==="chat"?`<button class="mini" id="ciBindOpen" ${state.ciBusy?"disabled":""}>Change an agent's chat</button>`:""}<button class="mini" id="ciPause" ${state.ciBusy?"disabled":""}>${c.paused?"Resume check-ins":"Pause check-ins"}</button>${n<AGENTS.length?`<button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up the rest</button>`:""}${msg}</div>${bind}`;
 }
 async function ciSetup(){
   state.ciBusy=true;state.ciMsg="Setting up…";renderCheckins();
@@ -898,6 +902,35 @@ async function ciRepair(){
     state.ciMsg=failed.length?`Couldn't redo: ${failed.join(", ")}.`:"Done. Every check-in chat can now attach the repo and push. The old check-ins are turned off.";
   }catch(e){state.ciMsg=mcpErrText(e);}
   state.ciBusy=false;renderCheckins();
+}
+// Check-ins bound to each agent's own chat (persistent_session_id). Those chats have the repo attached,
+// so they can push; the board made the check-ins, so it can also fire them.
+const sessFrom=u=>{const m=String(u||"").match(/session_[A-Za-z0-9]+/);return m?m[0]:null;};
+function ciChatPrompt(r){return `Board check-in: pull main, read studio/memory/${r}.md, then check the Studio Board and act on what's waiting, following studio/STUDIO.md. Before you finish, update studio/memory/${r}.md, your task list and status/${r}.`;}
+async function ciBind(chats){
+  const c=state.checkins||{roles:{}}; state.ciBusy=true;state.ciMsg="Sending check-ins to the agents' chats…";renderCheckins();
+  const roles=Object.assign({},c.roles||{}), failed=[], changed=[];
+  for(const r of AGENTS){
+    const sess=sessFrom(chats[r]); const cur=roles[r]||{};
+    if(!sess){continue;}
+    if(cur.session===sess&&c.mode==="chat")continue;
+    try{
+      const res=await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${rn(r)} check-in (board)`,prompt:ciChatPrompt(r),cron_expression:`CRON_TZ=America/Los_Angeles ${CI_MIN[r]} 7-23/2 * * *`,initiation:"human_request",persistent_session_id:sess},{cache:false});
+      let id=null;const cands=[res&&res.structuredContent,parseLoose(res&&res.payload),...(((res&&res.content)||[]).filter(b=>b&&b.type==="text").map(b=>parseLoose(b.text)))];
+      for(const x of cands){const t=x&&(x.trigger||x);if(t&&typeof tid(t)==="string"&&/^trig_/.test(tid(t))){id=tid(t);break;}}
+      if(!id){failed.push(rn(r));continue;}
+      if(c.paused){try{await mcp.callTool(CCR,"update_trigger",{trigger_id:id,enabled:false},{cache:false});}catch(_){}}
+      if(cur.id){try{await mcp.callTool(CCR,"update_trigger",{trigger_id:cur.id,enabled:false},{cache:false});}catch(_){}}
+      roles[r]={id,cron:CI_MIN[r],session:sess}; changed.push(rn(r));
+      if(db){try{await db.doc("status/"+r).update({chat:"https://claude.ai/code/"+sess})}catch(_){}}
+    }catch(e){failed.push(rn(r)+" ("+(e&&e.code||"error")+")");
+      if(db){try{await db.doc("pokes/_debug").set({result:"ci_bind_error",role:r,at:Date.now(),code:e&&e.code||"",message:String(e&&e.message||"").slice(0,300)})}catch(_){}}}
+  }
+  const allChat=AGENTS.every(r=>roles[r]&&roles[r].session);
+  try{if(db)await db.doc("meta/checkins").set({roles,paused:!!c.paused,set_at:Date.now(),mode:allChat?"chat":(c.mode||"new"),v:3});}catch(_){}
+  const missing=AGENTS.filter(r=>!(roles[r]&&roles[r].session)).map(rn);
+  state.ciMsg=(changed.length?`Check-ins now go to the chats of: ${changed.join(", ")}.`:"")+(failed.length?` Couldn't: ${failed.join(", ")}.`:"")+(missing.length?` Still needs a chat link: ${missing.join(", ")}.`:"");
+  state.ciBusy=false; if(!failed.length&&!missing.length)state.ciBindOpen=false; renderCheckins();renderCrew();
 }
 async function ciPause(){
   const c=state.checkins; if(!c||!c.roles)return; const want=!c.paused;
