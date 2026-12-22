@@ -3,7 +3,7 @@
 // Face damage each card can deal (used by the level-5 AI to read your hand).
 for (const c of Object.values(LIB)){ let n = 0; for (const m of (c.text||"").matchAll(/deal (\d+) damage to (?:an enemy creature or the enemy|the enemy|every enemy creature and the enemy)/gi)) n += +m[1]; c.burn = n; }
 const DECKS = {}, DECK_BY_ID = {};
-const TIER_NAME = { starter:"Starter", common:"Common", uncommon:"Uncommon", rare:"Rare", special:"Archetype" };
+const TIER_NAME = { starter:"Starter", common:"Common", uncommon:"Uncommon", rare:"Rare", special:"Archetype", story:"Story" };
 function deck(id, el, name, tier, desc, main, manis){
   const conf = CONFLUENCE[el];
   const ref = n => LIB[n] ? n : el+"_"+slug(n);
@@ -38,6 +38,10 @@ deck("fire_fury","fire","Reckless Fury","uncommon","Trade your own life for huge
 deck("fire_inferno","fire","Inferno Dragons","rare","Dragons and phoenixes that burn on arrival and rise again.",
   ["Flamewing Dragon","Ashborn Phoenix","Inferno Champion","Dragonfire","Hellfire Berserker","Chain of Flame","Solar Flare Drake","Pyroclasm Reflex","Embercloak Assassin","Scorchborn Duelist"],
   ["Infernal Dragon King", "Eternal Phoenix", "Legion of Embers", "Crimson Inferno"]);
+// Story deck (TCG Design): Pell's academy deck, Book 1 final. Tier "story" keeps it out of the roaming rosters and the archetype rebuild in catalog.js.
+deck("fire_academy","fire","Academy Drakes","story","Hasty Fire elites and drakes that hit the turn they land, and burn whatever is left.",
+  ["Ember Whelp","Scorchborn Duelist","Embercloak Assassin","Ashborn Phoenix","Hellfire Berserker","Flamewing Dragon","Solar Flare Drake","Inferno Champion","Chain of Flame","Blaze of Insight"],
+  ["Volcano God", "Eternal Phoenix", "phoenix", "combustion_burst"]);
 
 deck("water_tide","water","Tidecaller","common","Draw cards, drain life and outlast the enemy behind big blockers.",
   ["Brook Otter","Kelp Lurker","Tidepool Healer","Reef Guardian","Tidal Shield","Deepwater Scholar","Icy Grip","Tide Caller","Sea Serpent","Soothing Rain"],

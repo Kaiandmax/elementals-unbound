@@ -20,15 +20,15 @@ A loot card passes the loot test in `progression.md`: it rewards a kind of card 
 | Act II-1, Lowmere (drowned town) | Named chest | Tide Sovereign Neris | 4 Water | A Reaction deck that draws (pairs with Slackwater) | Card advantage from the Reaction window |
 | Act II-2, Deepmoot: Root Vault | Vault reward | Ancient Colossus (Story's Rootbound Colossus) | 4 Earth | Stonewall: walls, Vigilant and Fortify | Patience: when not to attack |
 | Act II-2, deep roads | Quest reward (protecting Tamsin) | Throne of Mountains | 3 Earth | Wide Earth boards that a +2/+2 aura multiplies | Going wide versus going tall |
-| Act II-3, Highcourt: Galewright Vault | Vault reward | Roc of the Storm (Story's Windlord's Roc) | 4 Wind | Fast Airborne pressure with a Haste finisher | Racing: pressure before the enemy stabilises |
+| Act II-3, Highcourt: Galewright Vault | Vault reward | Sky Sovereign Zephyra (was Roc of the Storm) | 5 Wind | A deck of fliers that all grow with it | Going wide in the air |
 | Act II-3, the tournament | Tournament prize | Cloud Palace | 2 Wind | Many cheap creatures that all fly | Evasion as a plan, not a keyword |
 
-That's 9 loot moments for Acts I-II (8 Manifests and the Prologue's basic). It leaves 12 found Manifests for Act III and on, including Typhoon Serpent, Bedrock Avatar, Earthbinder Gorr, Zephyra, Phoenix of the Gale and all of Lightning (Tamsin's Act IV).
+That's 9 loot moments for Acts I-II (8 Manifests and the Prologue's basic). It leaves 12 found Manifests for Act III and on, including Typhoon Serpent, Bedrock Avatar, Earthbinder Gorr, Roc of the Storm, Phoenix of the Gale and all of Lightning (Tamsin's Act IV).
 
 ## Why these picks
 
 - **Slackwater first.** It already passes the loot test: 47% dropped into a Starter, 84% in a deck rebuilt around Reactions (`progression.md`).
-- **Each vault card is a found Manifest whose play already fits Story's concept.** Leviathan's freeze-all plus Drain is the control payoff the Tolling Kraken was meant to be. Ancient Colossus is the patient wall. Roc of the Storm is a flying Haste threat. Story can rename each to its vault name; the rules text stays, because the pool is frozen. The original concepts (a trigger on enemy casts, "if you didn't attack", replaying creatures) need new engine rules. They stay on file for when the pool reopens.
+- **Each vault card is a found Manifest whose play already fits Story's concept.** Leviathan's freeze-all plus Drain is the control payoff the Tolling Kraken was meant to be. Ancient Colossus is the patient wall. Zephyra makes every other flier bigger (it replaced Roc of the Storm on 2026-12-22, see below). Story can rename each to its vault name; the rules text stays, because the pool is frozen. The original concepts (a trigger on enemy casts, "if you didn't attack", replaying creatures) need new engine rules. They stay on file for when the pool reopens.
 - **Each act's second find points the same way as its vault card, or one step aside.** Neris pairs with Slackwater, and Throne with Colossus. So a player who rebuilt once is rewarded for going deeper, and a player on another element still gets a reason to try one.
 - **Charge costs climb gently** (2-5) through Act II. The 6-charge bombs (Typhoon Serpent, Bedrock Avatar) wait for Act III, when battles run longer at Silver.
 
@@ -37,3 +37,18 @@ That's 9 loot moments for Acts I-II (8 Manifests and the Prologue's basic). It l
 - **Story:** names and legends (keep or rename the four vault cards), and where each chest or reward sits. The Lowmere chest and the tournament prize are suggestions.
 - **Balance:** a loot-test sim for each pick, like Slackwater's: the Starter unchanged, the card dropped in, and a deck rebuilt around it. Each should give little dropped in and a clear jump rebuilt.
 - **Game Dev:** chests with these card ids when Act I and II maps land. The Act III confluence unlock sets come in a separate list.
+
+## Loot-test results (2026-12-22)
+
+Balance ran the first test (`tools/loottest.js`, 120 games a cell). TCG followed up at 400 games a cell on the two that failed.
+
+| Card | Starter | Swapped in | Rebuilt without | Rebuilt with | Verdict |
+|---|---|---|---|---|---|
+| Blaze Covenant, AI as it is | 37 | 34 | 64 | 59 | The AI casts it in 10% of rebuilt games |
+| Blaze Covenant, AI made to cast it when affordable | 37 | 30 | 65 | **81** | **Keep.** Passes; the AI undervalues it |
+| Sky Sovereign Zephyra | 82 | 80 | 50 | 61 | **Replaces the Roc** (Balance's Roc run: 80 / 87 / 57 / 61) |
+
+- Zephyra adds 11 points to the rebuilt deck and nothing dropped in, which is the shape we want. No Wind rebuild beats the Wind Starter yet; retest once Balance has tuned that Starter.
+- Volcano God also passed (37 / 54 / 67 / 82) but it's a 6-charge showpiece, too big for Act I. Keep it for later.
+- Bonfire Totem, Eternal Phoenix and Phoenix of the Gale failed.
+- Leviathan and Ancient Colossus stay: strong anywhere is fine for a vault reward.
