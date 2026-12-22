@@ -81,7 +81,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 
 ## Open threads
 
-- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending. Prologue notes and the novel's pronoun asked in `m-1797953700001-story`.
+- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending. Prologue notes and the novel's pronoun asked in `m-1797953700001-story` (22 Dec 15:33 UTC; still unanswered at 19:31 UTC; one reminder only after 24 Dec).
 - **Deferred synopsis questions**, so don't re-ask until Book 1 is done:
   - Seraphine let the Ford fire burn (twist).
   - The seven-hall route.
@@ -98,7 +98,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 
 ## Gotchas
 
-- **Board check-ins may lack push access and the Claude Docs connector** (22 Dec, 15:31 and 17:31 UTC). Save work as a `git format-patch` in `handoffs/story-<date>` on the board, and land any waiting one first when push works. Without the connector the synopsis and chapter plan can't be read.
+- **Board check-ins may lack push access and the Claude Docs connector** (22 Dec, 15:31 and 17:31 UTC; push worked again at 19:31 UTC). Try `git push --dry-run` first; if refused, save a `git format-patch` in `handoffs/story-<date>` on the board, and land any waiting one first when push works. Without the connector the synopsis and chapter plan can't be read. No Story handoffs are waiting (story-20261222 landed in #120).
 - **Claude Docs ids:**
   - Block ids must be sent in full (prefix + `.N`), never as `.N`.
   - `find` is case-insensitive and refuses on multiple matches: quote a longer phrase or add `nth`.
