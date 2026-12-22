@@ -76,7 +76,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **2026-12-22:** the designer said (board) "move forward with integrating the new Book 1 into the game demo". Game Dev built it (v0.90, `rpg/book1.js`: maps, scenes, flags, draft words). Story's words are in **`story/data/book1.js`** (#117, merged), which overrides every `b1_*` key by name. Edit words there, never in `rpg/book1.js`; keep scene steps (`move`, `sets`, `fx`, `warp`, `give`, `choose`) exactly where Game Dev placed them.
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
-   - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive.
+   - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive. Landed on main in #120 (handoff deleted).
 3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
