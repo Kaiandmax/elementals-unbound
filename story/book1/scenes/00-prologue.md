@@ -2,7 +2,7 @@
 
 *Story, 2026-12-22. For Game Dev. Prose: `story/book1/00-prologue.md`. Format: `README.md` in this folder. Wren is written "Wren" or "you"; on screen every pronoun follows the player's pick.*
 
-Ten years before the trials. Wren is a child, Bea is four. The harvest fair in Brindle Ford, at dusk. The Burning Stag and a horde of cinder hounds attack. Hob Tanner and Ilse Varr die; a burning beam traps Mads. Dad sends Wren home with Bea and runs to Mads. Wren hides Bea in the mill reeds all night. At dawn the Stag finds them, and Wren stands in front of Bea with a spent card until Seraphine arrives and ends it with one card.
+Ten years before the trials. Wren is seven, Bea is four. The harvest fair in Brindle Ford, at dusk. The Burning Stag and a horde of cinder hounds attack. Hob Tanner and Ilse Varr die; a burning beam traps Mads. Dad sends Wren home with Bea and runs to Mads. Wren hides Bea in the mill reeds all night. At dawn the Stag finds them, and Wren stands in front of Bea with a spent card until Seraphine arrives and ends it with one card.
 
 The demo already plays this end to end (`rpg/book1.js`, v0.90). This sheet is what it should become. The biggest gaps today: the attack is told in four narration lines instead of shown; the walk home is a few steps with nothing in the way; the night in the reeds is one fade; Dad's return and Mads on the door are one line each.
 
@@ -10,7 +10,7 @@ The demo already plays this end to end (`rpg/book1.js`, v0.90). This sheet is wh
 
 | Who | Sprite | Notes |
 |---|---|---|
-| Wren, as a child | small Wren (both looks) | needs a child-size sprite, or the adult one scaled down like Bea's (`size:30`) |
+| Wren, 7 | small Wren (both looks) | needs a child-size sprite, or the adult one scaled down like Bea's (`size:30`) |
 | Bea, 4 | `char_bea`, `size:30`, `follow:true` | one shoe from P5 on, if the sprite can show it; otherwise only the words |
 | Dad, the miller | Dad | sleeves rolled down for the fair; from P9, soot-black, rags round both hands |
 | Mads Orrin, 20s | Mads, younger | the youngest of the Ford's three hunters; the only one who plays tag |
