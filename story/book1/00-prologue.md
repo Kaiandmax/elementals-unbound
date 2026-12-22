@@ -82,7 +82,7 @@ Mads was backing away with a card in each hand, drawing it off, towards the hall
 
 Dad came through the smoke bent double. He got down on his knees and took hold of each of them, one hand on each, and looked them over quickly, front and back, as if he was checking sacks. His hands were shaking. Wren could feel it through his coat.
 
-"Take Bea home," Dad said. "Down the lane, over the bridge. Hold her hand and don't let go of it. Doesn't matter what you see."
+"Take Bea home," Dad said. "Up the mill alley. Hold her hand and don't let go of it. Doesn't matter what you see."
 
 "Where are you going?"
 
@@ -94,9 +94,9 @@ Then Bea tugged, and he went.
 
 ---
 
-The lane was no good. The thatch had caught on both sides, and bits of it were coming down in the road. They went behind the houses, through people's beans. Someone was crying behind a barred door, and Wren knocked on it, and the crying stopped and nobody came.
+The mill alley was no good. The thatch had caught on both sides, and bits of it were coming down in the road. They went behind the houses, through people's beans. Someone was crying behind a barred door, and Wren knocked on it, and the crying stopped and nobody came.
 
-A hound was standing at the end of Weaver's Yard. It was smaller than they'd looked from the square. It turned round and showed them its teeth, and they went back the way they'd come and round by the wash-house instead. Bea had lost a shoe. She didn't mention it until the bridge.
+A hound was standing at the end of Weaver's Yard. It was smaller than they'd looked from the square. It turned round and showed them its teeth, and they went back the way they'd come and out by the north gate instead, across the meadow in the dark. Bea had lost a shoe. She didn't mention it until the hedge.
 
 "Is Dad coming?"
 
