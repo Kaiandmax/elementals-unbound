@@ -15,7 +15,15 @@
      chests  [{ id, x, y, card, text?, sets?, stinger? }]   card is a card id, opened once per save; text plays after the reveal
      scenes  [{ id, at:[x,y] | area:[x0,y0,x1,y1] | (neither: on entering the map), text, sets?, stinger?, music?, end?, repeat? }]
                one-time unless repeat: playing it sets the flag scene_<id>; end: a text key shown as a full-screen end card
+               again?: talking to them twice in a row (ends on another talk, a map change or any new flag); states?: [{ when, unless,
+               talk }] checked first; ambient?: short lines, one floats over them when you walk within 3 tiles. Talking sets met_<id>.
+               Story can set these by NPC id in RPG_NPC_TEXT (rpg/story.js) instead of here.
    Text spec: "key" | { text, sets?, stinger?, music?, end? } | a list of those with when/unless, where the first match wins.
+   when/unless take a flag or a list; "!flag" means not.
+   Lines: "Name: words"; "[PORTRAIT: Grin] Name: words" picks an expression (artpx/port_<name>_<expr>.png, else no portrait).
+   Text lists may also hold { choose:[{ label, then:"key" | [lines], sets?, when?, unless? }] } (put it after the line it answers;
+   replies can hold more choices) and conditional inserts { text, when?, unless?, sets? }. Choices don't work on full-screen cards.
+   Wren's pronouns: {they} {them} {their} {theirs} {themself}; {x|y} = she/he | they ({is|are}); {x|y|z} = he | she | they.
    Keys are RPG_TEXT entries (placeholders below; Story's real words in story/data/*.js). smoke.js checks every reference. */
 
 /* Story setup: the cold open before the first map, the deck-pick prompt, hunter ranks (first match wins) and their stinger. */

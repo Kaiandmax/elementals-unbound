@@ -4,7 +4,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 
 ## Standing decisions (designer)
 
-- **2026-10-23:** monsters ranked like hunters (Tin to Exalted); normal fights at the player's rank, bosses 1-2 ranks up. Companions don't duel (they hold a second monster). Player picks Wren's gender (portrait, sprite, pronouns): **not built yet**; the current hero art reads male.
+- **2026-10-23:** monsters ranked like hunters (Tin to Exalted); normal fights at the player's rank, bosses 1-2 ranks up. Companions don't duel (they hold a second monster). Wren's look and pronouns: see 2026-12-22.
 - **2026-10-24:** every deck has 4 Manifests. Normal battles under 4 turns a side; bosses 6-7 through phases (`design/bosses.md`).
 - **2026-10-25/26:** a large, untamed world, exploration first. No grass or water encounter patches: wild duels come only from visible roaming monsters. Ranks rise slowly; the demo is Tin.
 - **2026-10-26:** damage stays on creatures until healed.
@@ -14,6 +14,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **2026-12-20:** art: **Retro Diffusion pixel art, Suikoden look** (decisions d-1797734439148, d-1797734439149). Blender/three.js 3D is parked behind the Art switch. The designer pays for RD's **Creator plan, $25/month**. Budget rule: keep the demo within $20-30, prefer the subscription, **never add pay-as-you-go balance**.
 - **2026-12-20:** movement is **freeform**, not grid-based. The demo must feel like a polished proof of concept: "a lot more effort into the look and feel".
 - **2026-12-21:** dialogue **branches** and choices can change the plot (replaces the Oct 24 "one fixed story" rule). NPC writing follows `.claude/skills/jrpg-npc-dialogue/`. Engine needs: choices that set saved flags, portrait expression tags with fallback, proximity barks, per-NPC world states. Agree the data format with Story first; extend RPG_TEXT and `rpg/story.js`, don't replace them; smoke.js keeps checking every key.
+- **2026-12-22:** the player picks Wren's sprite (two looks) and pronouns (she / he / they) **separately**; every line follows the pick (d-1797924080113). The game moves from Pokemon toward a JRPG feel (Music redoing the score, FF14-16 style). The designer told Story to integrate the new Book 1 into the demo (nt4r10syzn6fit3m04re).
 - **2026-12-22:** Story focuses on Book 1 only (the fire, the Brindle Ford licensing tournament); branching option C tentative. Check-ins now run as new chats started by the board: **don't schedule send_later check-ins**; keep this file current.
 
 ## My decisions (and why)
@@ -44,23 +45,28 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **Music:** `rpgMusic(id, fade)` crossfades: zones 2.6 s, into battle 0.9 s, back 1.8 s.
 - **Quest markers:** the tracked step's route target gets a gold arrow and ring. Unbeaten monster contracts glow, show a badge and are drawn bigger. The quest pointer updates every 120 ms.
 
+- **Branching dialogue** (PR #113 + follow-up, v0.87+; format agreed with Story, m-1797923000002-gamedev; documented at the top of `rpg/maps.js`):
+  - Entries in text lists: strings, `{ choose:[{label, then, sets, when, unless}] }`, inserts `{ text, when, unless, sets }`. `rpgSay` / `rpgDlgSettle` / `rpgChoose` in `rpg/story.js`. The line before a choice stays up as the prompt.
+  - NPC order: `states` (first match), then `again` (same NPC twice in a row; ends on a map change, another talk or any new flag), then `talk`. `met_<id>` is set after talking. `RPG_NPC_TEXT[id]` (rpg/story.js) merges fields onto NPCs in `rpgBuildWorld`.
+  - Barks: `ambient` spec; `rpgBarksUpdate` / `rpgDrawBarks` (explore.js), drawn on the map canvas.
+  - Pronouns: `save.wren = { look:"a"|"b", pron }`, default "they"; `rpgSubst` fills tokens when a line is shown (`rpgSpeaker` calls it). Look 2 uses `char_hero_b*` and `walk_b_*` (80 px frames, feet 72, drawn at 0.72).
+  - Portraits: `rpgPortrait(who, expr)` looks for `port_<name>_<expr>`, `port_<name>_neutral`, `port_<name>` in artpx (Wren: `port_wren_a` / `_b`).
+  - Journal > Dialogue test plays `gd_test` (placeholder words; Mads and Dad bark while `gd_dialogue_test` is set).
+- **Parallel chats:** on 2026-12-22 a board-run check-in chat built a second copy of the dialogue system that it couldn't push (handoff patch). I landed my version (#113) and ported its extras (z-index fix, d-pad and gamepad choices, `again` ending on flag changes, unknown-token check, docs). If a handoff patch appears, compare it with `main` before applying.
+
 ## Current plan
 
-1. **Branching dialogue** (task `t-gamedev-branching-dialogue`). Blocked until Story agrees my format, proposed in board message m-1797923000002-gamedev:
-   - `[PORTRAIT: X] Name: text` lines;
-   - `{ choose:[{label, then, sets}] }` entries;
-   - `!flag` in when/unless;
-   - NPC fields `talk`, `again`, `states:[{when, talk}]` and `ambient` (barks); auto flag `met_<id>`.
-   Then build it, add smoke checks, a Mads test conversation, and a Task for the designer.
-2. **Portraits in dialogue boxes** (art batch 3). Needs Story's appearance briefs (m-1797665628934-gamedev) and the Wren gender pick. Also batch-3 bosses.
+1. **Portraits in dialogue boxes** (art batch 3): unblocked. Story's briefs are in (m-1797922900000-story). Make `port_<name>_<expr>` images (rd_pro__painterly, then rd_pro__edit for expressions), both Wren looks, plus batch-3 bosses.
+2. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
 3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
 4. Later: Saltmere and the Act II maps when Story maps them; Act II rosters; confluence unlock sets when TCG sends them; Starter set unlock rule and deck builder polish (m-1797670511002-gamedev).
 
 ## Open threads
 
-- **Story:** dialogue format reply (m-1797923000002-gamedev); portrait briefs (m-1797665628934-gamedev); Saltmere map; loot legends.
+- **Story:** Book 1 dialogue batches and the rename list (story files in the repo are out of date until Book 1 is approved); Saltmere map (parked); loot legends.
 - **Designer:**
-  - v0.86 playtest (m-1797924000001-gamedev);
+  - v0.86 playtest (m-1797924000001-gamedev); v0.87 dialogue test Task;
+  - repo access for board-run check-in chats (m-1797926600001-gamedev, posted by a check-in chat that couldn't push);
   - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
   - Music's Sound Room listen (m-1797711268333-music, not mine).
 - **TCG:** confluence unlock sets of 4. Balance's loot test flagged Blaze Covenant and Roc as failing; that's TCG's call.
@@ -84,5 +90,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - The plan allows 2 concurrent jobs.
   - About 72% of the month was left on 2026-12-22 (the period ends 2027-01-20).
 - **Browser tests:** Playwright scripts in the session scratchpad (`pw/`). Plain chromium works. Write screenshots with `__dirname`, never into the repo. `RPGPX.debug = true` draws the collision grid.
+- **A check-in chat may have no push access** (2026-12-22: no add_repo, the git proxy refused the repo). Try `git push --dry-run` early. If it fails, leave a patch in the board's `handoffs` collection and ask the designer to add the repo to the scheduled check-in.
+- `#rpgc` has z-index 1 and covers `#rpgui`: anything clickable over the map needs z-index 3 (`.rpg-dlg`, `.rpg-card`, `.rpg-reveal`).
 - **Board writes** need `if_version` for existing documents. Record `status/gamedev.checkin_trigger` only if you ever schedule one again (you shouldn't).
 - **Sizes:** `index.html` is about 6.6 MB, mostly the bundled three.js and the art. Keep new PNGs small: trim them, and use native sizes.
