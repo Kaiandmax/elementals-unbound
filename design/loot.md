@@ -37,3 +37,32 @@ That's 9 loot moments for Acts I-II (8 Manifests and the Prologue's basic). It l
 - **Story:** names and legends (keep or rename the four vault cards), and where each chest or reward sits. The Lowmere chest and the tournament prize are suggestions.
 - **Balance:** a loot-test sim for each pick, like Slackwater's: the Starter unchanged, the card dropped in, and a deck rebuilt around it. Each should give little dropped in and a clear jump rebuilt.
 - **Game Dev:** chests with these card ids when Act I and II maps land. The Act III confluence unlock sets come in a separate list.
+
+## Confluence unlock sets (designer, 2026-12-19)
+
+Each confluence keeps 5 Manifests. When the player beats that confluence's first boss or contract, they get its **unlock set**: the 4 Manifests its **common prebuilt deck** uses, so the starting confluence deck is buildable on the spot. The 5th is treasure, placed in a chest or quest in that confluence's regions (Story picks where).
+
+**Rule for Game Dev:** unlock set = `DECK_BY_ID[<common deck of the confluence>].manifests` (the `tier:"common"` deck with that `el`); chest card = the confluence's other kept Manifest. This stays correct if Balance re-picks the common deck's Manifests. All 20 are checked: each common deck uses exactly 4 kept Manifests of its own confluence.
+
+| Confluence | Unlock set (its common deck's 4 Manifests) | Found in a chest or quest |
+|---|---|---|
+| Volcano | Eruptive Vent, Ashen Sovereign, Magma Spout, Mountain's Wrath Incarnate | Eternal Caldera |
+| Wildfire | Crown of Wildfire, Firewhirl Elemental, Flamewind Shrine, Drake Squadron | Firestorm Phoenix |
+| Plasma | Unbound Reactor, Martyr of the Core, Burning Battery, Sunforged Titan | Plasma Apotheosis |
+| Steam | Library of Mists, Thermal Djinn, Fog Colossus, Leviathan of Steam | Steam Engine Prime |
+| Swamp | Bottomless Bog, Fen Necromancer, Carrion Marsh, Rotting Colossus | Swamp Lich King |
+| Ice | Icebound Library, The Long Winter, Shattering Gale, Sovereign of Rime | Frost Reaper |
+| Storm | Eternal Thunderhead, Thunder Oracle, Static Pool, Stormheart Leviathan | Archon of Storms |
+| Sand | Sandstorm Sphinx, Erosion Spirit, Titan of Dust, Dune Shrine | The Endless Desert |
+| Metal | Eternal Forge Works, Steel Gladiator, Magnetic Duel, Adamant Colossus | Adamantine Sovereign |
+| Tempest | Banner of the Tempest, Skybreaker, Storm Banner, Eternal Tempest | Storm Lord Ascendant |
+| Geyser | Endless Wellspring, Spring Behemoth, Avatar of Renewal, Sacred Hot Spring |  |
+| Mirage | Veil of Mirages, Dreameater, Master of Mirrors, Illusory Djinn |  |
+| Aurora | Aurora Engine, Crown of the Sky, Aurora Ascendant, Lightfall Shrine |  |
+| Ash | Ashen Throne, Cinder Roost, Undying Pyre, Ember Rockslide |  |
+| Forge | Eternal Furnace, Brass Colossus, Machina Ex Fulgur, Blacksmith's Altar |  |
+| Solar | Undying Sun, Sky Burner, Dawn Emperor, Solar Lance |  |
+| Glacier | Bulwark of the North, Glacial Behemoth, Eternal Glacier, Rampart Shrine |  |
+| Quicksilver | Philosopher's Engine, Mercurial Titan, Living Quicksilver, Flux Engine |  |
+| Hurricane | Endless Cyclone, Hurricane Djinn, Lord of the Maelstrom, Storm Spiral |  |
+| Glass | Cathedral of Glass, Prism Golem, Living Prism, Glass Garden |  |
