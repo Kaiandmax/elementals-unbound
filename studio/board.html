@@ -310,7 +310,7 @@ messages/{id}  from, to, subject, body, status, priority, created (ms), thread?,
   status: open = waiting on its "to" until they post in the thread;
           answered = handled; done (on the first message) = thread closed
 decisions/{id} role, title, body, created
-status/{role}  focus, notes, updated (every check-in), next_checkin (ms)
+status/{role}  focus, notes, updated (every check-in), next_checkin (ms), checkin_trigger (id)
 claims/{file with / as ~}  file, role, note, since
 tasks/{id}     role, title, detail?, status (todo|doing|blocked|done), size (1-3),
                steps? [{label, done}] or progress (0-100), order,
@@ -547,6 +547,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="tShowDone"){state.tdone=!state.tdone;renderTasks();return;}
   if(t.dataset.task){const id=t.dataset.task;state.open.has(id)?state.open.delete(id):state.open.add(id);renderTasks();return;}
   if(t.dataset.poke&&mcp){pokeAgent(t.dataset.poke);return;}
+  if(t.dataset.fresh&&mcp){freshCheckin(t.dataset.fresh);return;}
   if(t.id==="pokeAll"&&mcp){t.disabled=true;await pokeAll();t.disabled=false;return;}
   if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
   if(t.dataset.usage==="clear"&&db){t.disabled=true;try{await db.doc("meta/usage").set({limited:false,set:Date.now()})}catch(err){t.disabled=false}return;}
@@ -602,9 +603,10 @@ function pokeRow(r){
   let note="";
   if(ui.busy)note="Asking…";
   else if(ui.err)note=`<span class="pokemsg err">${esc(ui.err)}</span>`;
-  else if(p&&p.at&&!((st.updated||0)>p.at))note=`Check-in requested ${ago(p.at)}`;
+  else if(p&&p.at&&!((st.updated||0)>p.at))note=p.via==="new chat"?`New chat starting (${ago(p.at)})`:`Check-in requested ${ago(p.at)}`;
   else if(p&&p.at&&(st.updated||0)>p.at)note=`Checked in after your request`;
-  return `<div class="pokerow"><button class="mini" data-poke="${r}" ${ui.busy||pokeRecent(r)?"disabled":""}>Check in now</button><span>${note}</span></div>`;
+  const fresh=ui.offerFresh&&!ui.busy?`<button class="mini" data-fresh="${r}">Start a new ${esc(rn(r))} chat to check in</button>`:"";
+  return `<div class="pokerow"><button class="mini" data-poke="${r}" ${ui.busy||pokeRecent(r)?"disabled":""}>Check in now</button><span>${note}</span>${fresh}</div>`;
 }
 // Read a list_triggers result whatever its exact shape: find the array of scheduled tasks in it.
 function parseLoose(t){if(typeof t!=="string")return t;try{return JSON.parse(t)}catch(_){const i=t.indexOf("{"),j=t.lastIndexOf("}");try{return i>=0&&j>i?JSON.parse(t.slice(i,j+1)):null}catch(__){return null}}}
@@ -646,31 +648,62 @@ async function findCheckin(r,diag){
   }
   return null;
 }
+async function fireById(id,diag){
+  try{await mcp.callTool(CCR,"fire_trigger",{trigger_id:id},{cache:false});return "fired";}
+  catch(e){diag.fireCode=e&&e.code||"";diag.fireMsg=String(e&&e.message||"").slice(0,300);
+    if(e&&e.code!=="tool_error")throw e;}
+  // A spent one-shot may refuse to fire: re-arm it to run in a minute instead.
+  try{await mcp.callTool(CCR,"update_trigger",{trigger_id:id,enabled:true,run_once_at:new Date(Date.now()+60000).toISOString()},{cache:false});return "rescheduled";}
+  catch(e){diag.updCode=e&&e.code||"";diag.updMsg=String(e&&e.message||"").slice(0,300);if(e&&e.code!=="tool_error")throw e;return "";}
+}
 async function pokeAgent(r){
   state.pokeUI[r]={busy:true};renderCrew();
   const diag={role:r,at:Date.now()};
   try{
-    const t=await findCheckin(r,diag);
-    if(!t){
+    // 1. The check-in the agent last recorded on the board (status/<role>.checkin_trigger).
+    let id=(state.status[r]||{}).checkin_trigger||"", via="";
+    if(id){diag.tried=id;via=await fireById(id,diag);}
+    // 2. Otherwise look for it in the scheduler's list (only works where the list shows the agents' check-ins).
+    if(!via){const t=await findCheckin(r,diag);if(t){id=tid(t);diag.found=id;via=await fireById(id,diag);}}
+    if(!via){
       diag.result="none_found";
       if(db){try{await db.doc("pokes/_debug").set(diag)}catch(_){}}
-      state.pokeUI[r]={err:diag.seen?`Couldn't find a check-in for ${rn(r)} among ${diag.seen} scheduled tasks. Ask it in its chat to check the board.`:`The scheduler returned no scheduled tasks. Ask ${rn(r)} in its chat to check the board.`};renderCrew();return false;
-    }
-    let via="fired";
-    // No extra text: a check-in bound to an agent's chat only accepts its stored prompt.
-    try{await mcp.callTool(CCR,"fire_trigger",{trigger_id:tid(t)},{cache:false});}
-    catch(e){
-      if(e&&e.code!=="tool_error")throw e;
-      // A spent one-shot may refuse to fire: re-arm it to run in a minute instead.
-      await mcp.callTool(CCR,"update_trigger",{trigger_id:tid(t),enabled:true,run_once_at:new Date(Date.now()+60000).toISOString()},{cache:false});via="rescheduled";
+      state.pokeUI[r]={offerFresh:true,err:`The board can't reach ${rn(r)}'s chat from here. Open that chat and say "check the board", or start a new ${rn(r)} chat below.`};renderCrew();return false;
     }
     const at=Date.now(); state.pokes[r]={at,via}; state.pokeUI[r]={};
-    if(db){try{await db.doc("pokes/"+r).set({at,via,trigger:tid(t)})}catch(_){}}
+    if(db){try{await db.doc("pokes/"+r).set({at,via,trigger:id})}catch(_){}}
     renderCrew();return true;
   }catch(e){
     diag.result="error";diag.code=e&&e.code||"";diag.message=String(e&&e.message||"").slice(0,300);
     if(db){try{await db.doc("pokes/_debug").set(diag)}catch(_){}}
-    state.pokeUI[r]={err:mcpErrText(e)};renderCrew();return false;}
+    state.pokeUI[r]={err:mcpErrText(e),offerFresh:e&&e.code==="tool_error"};renderCrew();return false;}
+}
+// Last resort: a new chat for that role, started now, that takes the role and checks the board.
+function envFrom(res){
+  const cands=[res&&res.structuredContent,parseLoose(res&&res.payload),...(((res&&res.content)||[]).filter(b=>b&&b.type==="text").map(b=>parseLoose(b.text)))];
+  const walk=(v,d=0)=>{if(!v||d>5)return null;if(typeof v==="string")return /^(env_|ccpool_)/.test(v)?v:null;
+    if(Array.isArray(v)){for(const x of v){const f=walk(x,d+1);if(f)return f;}return null;}
+    if(typeof v==="object"){for(const k of ["environment_id","id"])if(typeof v[k]==="string"&&/^(env_|ccpool_)/.test(v[k]))return v[k];for(const k of Object.keys(v)){const f=walk(v[k],d+1);if(f)return f;}}return null;};
+  for(const c of cands){const f=walk(c);if(f)return f;}return null;
+}
+async function freshCheckin(r){
+  state.pokeUI[r]={busy:true};renderCrew();
+  const role=rn(r);
+  const prompt=`You are the ${role} agent of the Elementals Unbound studio, started from the Studio Board because the designer couldn't reach the ${role} agent's earlier chat. This chat is the ${role} agent's chat from now on.
+1. Get the repo: attach Kaiandmax/elementals-unbound with add_repo (access "push"), clone it exactly as that tool's result says, and call register_repo_root for the clone.
+2. Read CLAUDE.md, studio/STUDIO.md and studio/roles/${r}.md in full. The Studio Board is https://claude.ai/artifact/6Wpb6xUgEr9j13HJ3QoR8s (board slug 2ca796fa-b74d-43d3-9006-96528f623448).
+3. Do a board check-in: answer what's waiting for "${r}" or "all", bring your task list (tasks/t-${r}-*) up to date, and set status/${r} with focus, updated, next_checkin and checkin_trigger.
+4. Schedule your next check-in with send_later as STUDIO.md says, and record its trigger id as status/${r}.checkin_trigger.
+5. End with a short note to the designer: what was waiting and what you did.`;
+  try{
+    const env=envFrom(await mcp.callTool(CCR,"list_environments",{},{cache:false}));
+    await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${role} agent (from the board)`,prompt,run_once_at:new Date(Date.now()+60000).toISOString(),initiation:"human_request",...(env?{environment_id:env}:{})},{cache:false});
+    const at=Date.now(); state.pokes[r]={at,via:"new chat"}; state.pokeUI[r]={};
+    if(db){try{await db.doc("pokes/"+r).set({at,via:"new chat"})}catch(_){}}
+    renderCrew();
+  }catch(e){
+    if(db){try{await db.doc("pokes/_debug").set({role:r,at:Date.now(),result:"fresh_error",code:e&&e.code||"",message:String(e&&e.message||"").slice(0,300)})}catch(_){}}
+    state.pokeUI[r]={err:mcpErrText(e)};renderCrew();}
 }
 async function pokeAll(){
   const roles=AGENTS.filter(r=>state.tasks.some(t=>t.role===r&&isOpen(t))&&!pokeRecent(r));
