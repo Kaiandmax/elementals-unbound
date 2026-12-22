@@ -61,6 +61,17 @@ function rpgPos(){
 // Where to draw the hero as a tile-sized box (top-left, in tiles): feet sit near the box's bottom edge.
 function rpgHeroXY(){ const p = rpgPos(); return [p.x - 0.5, p.y - 0.9]; }
 function rpgBoxFree(m, x, y, h, walk){
+  // The pixel view collides on a fine grid built from what's drawn (rpgPxColl in worldpx.js); people, signs and chests
+  // still block their tile, all but its top quarter.
+  const fine = walk === rpgWalkable && typeof rpgPxColl === "function" ? rpgPxColl(m) : null;
+  if (fine){
+    const C = PX_FINE, CW = fine.W * C, CH = fine.H * C;
+    const cx0 = Math.floor((x - h.hw) * C), cx1 = Math.floor((x + h.hw - 1e-6) * C), cy0 = Math.floor((y - h.up) * C), cy1 = Math.floor((y + h.dn - 1e-6) * C);
+    for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) if (cx < 0 || cy < 0 || cx >= CW || cy >= CH || fine.c[cy * CW + cx]) return false;
+    for (let ty = Math.floor(y - h.up); ty <= Math.floor(y + h.dn - 1e-6); ty++) for (let tx = Math.floor(x - h.hw); tx <= Math.floor(x + h.hw - 1e-6); tx++)
+      if (rpgThingAt(m, tx, ty) && y + h.dn > ty + 0.25) return false;
+    return true;
+  }
   const x0 = Math.floor(x - h.hw), x1 = Math.floor(x + h.hw - 1e-6), y0 = Math.floor(y - h.up), y1 = Math.floor(y + h.dn - 1e-6);
   for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (!walk(m, tx, ty)) return false;
   return true;
@@ -179,7 +190,7 @@ function rpgBattle(b){
   const mine = rpgUseDeck(RPG.save);
   if (!DECK_BY_ID[b.deck] || !mine) { RPG.fade = null; return rpgSay(["(Missing deck: "+b.deck+")"]); }
   b.myDeck = mine; RPG.battle = b; cancelAnimationFrame(RPG.raf); RPG.raf = 0; RPG.fade = null;
-  rpgMusic(b.music);
+  rpgMusic(b.music, 0.9);
   newGame(mine, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks });
 }
 /* ---- Rewards: a won duel gives essence of the enemy deck's element (see RPG_DROPS) ---- */
@@ -421,6 +432,7 @@ function rpgLoop(now){
   if (!RPG.active || g || !RPG.canvas || !RPG.canvas.isConnected){ RPG.raf = 0; return; }
   const dt = Math.min(60, now - (RPG.last || now)); RPG.last = now;
   rpgPollPad(); rpgUpdate(dt, now); rpgDraw(now);
+  if (now - (RPG.objAt || 0) > 120){ RPG.objAt = now; rpgObjectiveTick(); }
   RPG.raf = requestAnimationFrame(rpgLoop);
 }
 
@@ -469,7 +481,7 @@ function rpgMount(){
   else if (RPGPX.canvas && RPGPX.canvas.parentNode) RPGPX.canvas.remove();
   const s = RPG.save;
   if (RPG.mobsMap !== s.map){ RPG.mobsMap = s.map; rpgSpawnMobs(); rpgReveal(); RPG.areaName = undefined; rpgAreaCheck(); }
-  RPG.last = 0; rpgMusic(RPG.cue || rpgMapMusic());
+  RPG.last = 0; rpgMusic(RPG.cue || rpgMapMusic(), 1.8);
   if (!RPG.raf) RPG.raf = requestAnimationFrame(rpgLoop);
 }
 function rpgClick(el){

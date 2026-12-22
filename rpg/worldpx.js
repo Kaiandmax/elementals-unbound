@@ -36,6 +36,35 @@ const PX_HOUSE_AT = { hearthvale: { "55,47":"house_mill", "59,51":"house_tavern"
 const PX_HOUSE_DOOR = { house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3 };
 // Furniture for groups of table tiles ("t"): by the group's shape. Wall pieces stand against a back wall.
 const PX_FURN = { one:["furn_barrel","furn_crates","furn_plant","furn_cabinet"], wide:"furn_counter", block:"furn_table", wall:["furn_shelf","furn_hearth"] };
+// Named furniture per map (top-left tile of a table group).
+const PX_FURN_AT = { hall_ford: { "2,5":"furn_plant", "9,5":"furn_plant" }, house: { "7,2":"furn_cabinet" } };
+// Decorations placed by hand: w is the drawn width in tiles; solid is how much of the picture, from the bottom, blocks walking;
+// flat ones (rugs) lie under everything; hang ones are on a wall and never block.
+const PX_DECO = {
+  well:{ img:"deco_well", w:1.6, solid:0.4 }, lamp:{ img:"deco_lamp", w:0.46, solid:0.1 }, bench:{ img:"deco_bench", w:1.5, solid:0.45 },
+  planter:{ img:"deco_planter", w:1.35, solid:0.55 }, barrels:{ img:"deco_barrels", w:1.3, solid:0.45 }, cart:{ img:"deco_cart", w:1.7, solid:0.4 },
+  woodpile:{ img:"deco_woodpile", w:1.25, solid:0.45 }, laundry:{ img:"deco_laundry", w:2.6, solid:0.12 }, hedge:{ img:"deco_hedge", w:1, solid:0.6 },
+  bed:{ img:"deco_bed", w:1.2, solid:0.8 }, rug:{ img:"deco_rug", w:2.6, flat:true }, wardrobe:{ img:"deco_wardrobe", w:1.15, solid:0.3 },
+  dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:1.25, solid:0.3 },
+  hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:1.1, solid:0.45 },
+  barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:2.1, solid:0.12 }, pine:{ img:"tree_pine2", w:1.7, solid:0.12 }
+};
+// [deco, x centre, y feet] per map. Brindle Ford: a market square with a well, lamps along the high street, planters by the
+// doors, yards with woodpiles and laundry, a few trees. Kept off doors, warps, signs and people (smoke.js checks).
+const PX_PLACE = {
+  house: [ ["rug", 5, 6.3], ["hearth", 4.5, 1.95], ["dresser", 1.6, 1.95], ["wardrobe", 6.6, 1.95], ["bed", 8.4, 5.6], ["plant", 1.5, 6.95], ["barrel", 8.5, 6.95] ],
+  hall_ford: [ ["rug", 5.9, 6.6], ["shelf", 2.6, 1.95], ["shelf", 4.4, 1.95], ["dresser", 6.4, 1.95], ["banner", 3.5, 1.05], ["banner", 8.5, 1.05], ["bench", 2.4, 7.85], ["bench", 9.6, 7.85], ["crates", 10.5, 4.9] ],
+  hearthvale: [
+    ["well", 81.5, 52.95], ["bench", 79.6, 54.9], ["bench", 83.4, 54.9], ["planter", 80.2, 50.95], ["planter", 84, 50.95], ["cart", 87.95, 50.9],
+    ["lamp", 56.5, 55.8], ["lamp", 64.5, 55.8], ["lamp", 73.7, 55.8], ["lamp", 80.5, 55.8], ["lamp", 88.5, 55.8], ["lamp", 60.5, 57.95], ["lamp", 76.5, 57.95], ["lamp", 85.5, 57.95],
+    ["planter", 60.6, 50.25], ["planter", 66.5, 50.25], ["planter", 68.45, 50.25], ["planter", 61, 54.25], ["planter", 64.6, 54.25], ["planter", 85.7, 54.25],
+    ["barrels", 64.9, 49.95], ["barrels", 77.6, 50.05], ["crates", 90.3, 50.05], ["barrels", 91.2, 54], ["woodpile", 53.6, 54.1], ["woodpile", 75.4, 61.1],
+    ["laundry", 58.0, 61.4], ["laundry", 86.3, 61.4], ["woodpile", 91.1, 61.1], ["hedge", 74.5, 65.4], ["hedge", 75.5, 65.4], ["hedge", 90.5, 65.4],
+    ["tree", 53.2, 65.6], ["tree", 91.3, 57.4], ["pine", 74.3, 54.4], ["planter", 68.7, 61.25], ["planter", 79.6, 61.25], ["barrels", 85.3, 64.95], ["crates", 61.5, 65.4]
+  ]
+};
+// Town streets: path tiles inside these rectangles are cobbled; "all" also cobbles open ground (a square).
+const PX_COBBLE = { hearthvale: [ [52, 46, 92, 66], [78, 50, 85, 53, "all"] ] };
 const PX_MOBS = { fire:["mon_fire1","mon_fire2","mon_fire3"], water:["mon_water1","mon_water2","mon_water3"], earth:["mon_earth1","mon_earth2","mon_earth3"],
   wind:["mon_wind1","mon_wind2","mon_wind3"], lightning:["mon_lightning1","mon_lightning2","mon_lightning3"] };
 // Townsfolk: grey-haired NPCs get an older face; guards get the guard. Creature NPCs use a monster sprite.
@@ -132,12 +161,14 @@ function rpgPxAnalyse(m, id){
     classes.push({ ch, tex: rpgPxPixels(cliff ? "grass" : g[0]), tint: cliff ? [1.04, 1.04, 0.94] : g[1] || [1,1,1], h: cliff ? 3 : rpgPxHeight(ch), cliff, natural: !PX_CRISP.includes(ch) && !wall, wall: wall ? ch : null, water: PX_WATER.includes(ch), proc: "~wc".includes(ch) && !wall });
     return ckey[key] = classes.length - 1;
   };
+  const cob = PX_COBBLE[id] || [];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     const ch = m.rows[y][x];
     let c;
     if (walls.includes(ch)) c = cls(ch, true);
     else if (PX_OBJ[ch] || PX_FENCE.includes(ch) || PX_STRUCT[ch] || "RHDs".includes(ch) || !PX_GROUND[ch]) c = cls(rpgPxUnder(m, x, y));
     else if (ch === "t") c = cls("_");
+    else if (cob.some(([x0, y0, x1, y1, all]) => x >= x0 && x <= x1 && y >= y0 && y <= y1 && (ch === "=" || (all && ".f".includes(ch))))) c = cls("+");
     else c = cls(ch);
     grid[y*W + x] = c;
   }
@@ -148,7 +179,11 @@ function rpgPxAnalyse(m, id){
   for (let i = 0; i < depth.length; i++) if (depth[i] > 4) depth[i] = 4;
   const an = { id, W, H, classes, grid, isCave, depth, walls, indoor: m.rows.some(r => r.includes("W")), outside: cls(isCave ? "^" : "#", isCave), objs: [], shadows: [], houses: [] };
   if (!isCave) an.outside = cls(".");
-  // houses: connected roof/wall/door tiles become one building
+  const T = PX_T;
+  // Everything that stands is a sprite with a rectangle in world pixels. `band` (world px, top..bottom) is the part of its
+  // silhouette that blocks walking: collision comes from what's drawn, so there's no invisible wall and no walking into a wall.
+  const spr = o => { an.objs.push(Object.assign({ kind:"spr", x0: Math.floor(o.L / T) - 1, x1: Math.ceil((o.L + o.w) / T) + 1, y0: Math.floor(o.Y / T) - 1, y1: Math.ceil((o.Y + o.h) / T) }, o)); return o; };
+  // houses: connected roof/wall/door tiles become one building, its drawn door placed exactly on the door tile
   for (const hs of rpgPxGroups(m, "RHD")){
     const w = hs.x1 - hs.x0 + 1, named = (PX_HOUSE_AT[id] || {})[hs.x0 + "," + hs.y0];
     const pool = named ? [named] : w >= 6 ? ["house_tavern", "house_mill"] : w >= 4 ? ["house_cottage1", "house_cottage2", "house_shop"] : ["house_cottage1", "house_cottage2"];
@@ -156,49 +191,133 @@ function rpgPxAnalyse(m, id){
     const want = dx < 0 ? null : (dx - hs.x0 + 0.5) / w;
     let hid = pool[Math.floor(rpgHash(hs.x0, hs.y0, 5) * pool.length)], flip = false;
     if (want != null){ let best = 9;
-      for (let i = 0; i < pool.length; i++){ const id = pool[(i + Math.floor(rpgHash(hs.x0, hs.y0, 5) * pool.length)) % pool.length], f = PX_HOUSE_DOOR[id];
-        for (const fl of [false, true]){ const e = Math.abs((fl ? 1 - f : f) - want); if (e < best - 0.04){ best = e; hid = id; flip = fl; } } } }
-    an.houses.push({ ...hs, id: hid });
-    an.objs.push({ kind:"house", x0: hs.x0 - 1, x1: hs.x1 + 1, y0: hs.y0 - 3, y1: hs.y1, foot: hs.y1 + 0.95, hs, img: hid, flip, door: dx });
-    an.shadows.push({ kind:"ell", x: (hs.x0 + w/2)*PX_T + 6, y: (hs.y1+1)*PX_T - 3, rx: w*PX_T*0.52, ry: 8, soft: true });
+      for (let i = 0; i < pool.length; i++){ const id3 = pool[(i + Math.floor(rpgHash(hs.x0, hs.y0, 5) * pool.length)) % pool.length], f = PX_HOUSE_DOOR[id3];
+        for (const fl of [false, true]){ const e = Math.abs((fl ? 1 - f : f) - want); if (e < best - 0.04){ best = e; hid = id3; flip = fl; } } } }
+    const im = rpgPxImg(hid); if (!im) continue;
+    const fw = w * T, fh = (hs.y1 - hs.y0 + 1) * T, k = Math.max(fw / im.width, fh / im.height * 0.85), W2 = im.width * k, H2 = im.height * k;
+    let L = hs.x0 * T + fw/2 - W2/2; if (dx >= 0){ const fr = flip ? 1 - PX_HOUSE_DOOR[hid] : PX_HOUSE_DOOR[hid]; L = (dx + 0.5) * T - fr * W2; }
+    const Y = (hs.y1 + 1) * T - H2 + 2;
+    an.houses.push({ ...hs, id: hid, door: dx });
+    spr({ img: hid, L, Y, w: W2, h: H2, flip, foot: hs.y1 + 0.95, band: [hs.y0 * T + 6, (hs.y1 + 1) * T - 3] });
+    an.shadows.push({ kind:"ell", x: L + W2/2 + 6, y: (hs.y1+1)*T - 3, rx: W2*0.5, ry: 8 });
   }
-  for (const [ch, img] of Object.entries(PX_STRUCT)){ if (walls.includes(ch)) continue;
-    for (const gp of rpgPxGroups(m, ch)){ const w = gp.x1 - gp.x0 + 1;
-      an.objs.push({ kind:"furn", x0: gp.x0 - 1, x1: gp.x1 + 1, y0: gp.y0 - 2, y1: gp.y1, foot: gp.y1 + 0.9, gp, img, big: true });
-      an.shadows.push({ kind:"ell", x: (gp.x0 + w/2)*PX_T + 4, y: (gp.y1 + 1)*PX_T - 4, rx: w*PX_T*0.55, ry: 7 }); } }
-  // furniture: groups of table tiles
+  for (const [ch, img] of Object.entries(PX_STRUCT)){ if (walls.includes(ch)) continue; const im = rpgPxImg(img); if (!im) continue;
+    for (const gp of rpgPxGroups(m, ch)){ const fw = (gp.x1 - gp.x0 + 1) * T, fh = (gp.y1 - gp.y0 + 1) * T, k = Math.max(fw * 1.1 / im.width, fh / im.height), W2 = im.width * k, H2 = im.height * k;
+      const L = gp.x0 * T + fw/2 - W2/2, Y = (gp.y1 + 1) * T - H2 + 2;
+      spr({ img, L, Y, w: W2, h: H2, foot: gp.y1 + 0.9, band: [Y + H2 * 0.35, Y + H2 - 2] });
+      an.shadows.push({ kind:"ell", x: L + W2/2 + 4, y: (gp.y1 + 1)*T - 4, rx: W2*0.5, ry: 7 }); } }
+  // furniture: groups of table tiles, by shape (or named per map)
   for (const gp of rpgPxGroups(m, "t")){
     const w = gp.x1 - gp.x0 + 1, h = gp.y1 - gp.y0 + 1, wallBehind = walls.includes(rpgTile(m, gp.x0, gp.y0 - 1));
-    let img;
-    if (w >= 3 && h === 1) img = PX_FURN.wide;
-    else if (w >= 2 && h >= 2) img = PX_FURN.block;
-    else if (wallBehind) img = PX_FURN.wall[Math.floor(rpgHash(gp.x0, gp.y0, 3) * PX_FURN.wall.length)];
-    else img = PX_FURN.one[Math.floor(rpgHash(gp.x0, gp.y0, 4) * PX_FURN.one.length)];
-    an.objs.push({ kind:"furn", x0: gp.x0, x1: gp.x1, y0: gp.y0 - 1, y1: gp.y1, foot: gp.y1 + 0.9, gp, img });
-    an.shadows.push({ kind:"ell", x: (gp.x0 + w/2)*PX_T + 3, y: (gp.y1 + 1)*PX_T - 5, rx: w*PX_T*0.45, ry: 6 });
+    let img = ((PX_FURN_AT[id] || {})[gp.x0 + "," + gp.y0]);
+    if (!img){
+      if (w >= 3 && h === 1) img = PX_FURN.wide;
+      else if (w >= 2 && h >= 2) img = PX_FURN.block;
+      else if (wallBehind) img = PX_FURN.wall[Math.floor(rpgHash(gp.x0, gp.y0, 3) * PX_FURN.wall.length)];
+      else img = PX_FURN.one[Math.floor(rpgHash(gp.x0, gp.y0, 4) * PX_FURN.one.length)];
+    }
+    const im = rpgPxImg(img); if (!im) continue;
+    const fw = w * T, fh = h * T, k = Math.min(fw * 1.08 / im.width, (fh + T*0.7) / im.height), W2 = im.width * k, H2 = im.height * k;
+    const L = gp.x0 * T + fw/2 - W2/2, Y = (gp.y1 + 1) * T - H2 + 2;
+    spr({ img, L, Y, w: W2, h: H2, foot: gp.y1 + 0.9, band: [gp.y0 * T + 4, (gp.y1 + 1) * T - 2] });
+    an.shadows.push({ kind:"ell", x: L + W2/2 + 3, y: (gp.y1 + 1)*T - 5, rx: W2*0.45, ry: 6 });
   }
-  // trees and rocks: jittered, sized and mirrored by a hash so a forest doesn't read as a grid
+  // trees, rocks, stones, tents: jittered, sized and mirrored by a hash so a forest doesn't read as a grid
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
-    const ch = m.rows[y][x], L = PX_OBJ[ch]; if (!L) continue;
-    const img = L[Math.floor(rpgHash(x, y, 9) * L.length)], tree = img.startsWith("tree");
+    const ch = m.rows[y][x], Ls = PX_OBJ[ch]; if (!Ls) continue;
+    const img = Ls[Math.floor(rpgHash(x, y, 9) * Ls.length)], tree = img.startsWith("tree"), im = rpgPxImg(img); if (!im) continue;
     const sc = tree ? 1.05 + rpgHash(x, y, 11) * 0.3 : 0.9 + rpgHash(x, y, 11) * 0.25;
     const jx = (rpgHash(x, y, 12) - 0.5) * (tree ? 12 : 8), jy = (rpgHash(x, y, 13) - 0.5) * (tree ? 8 : 4);
-    an.objs.push({ kind:"prop", x0: x - 1, x1: x + 1, y0: y - 3, y1: y, foot: y + 0.88 + jy/PX_T, x, y, img, sc, jx, jy, flip: rpgHash(x, y, 14) < 0.5 });
-    an.shadows.push({ kind:"ell", x: x*PX_T + 16 + jx + (tree ? 5 : 3), y: y*PX_T + 27 + jy, rx: (tree ? 15 : 11) * sc, ry: (tree ? 6 : 4) * sc });
+    const W2 = im.width * sc, H2 = im.height * sc, L = x*T + T/2 - W2/2 + jx, Y = y*T + T - H2 + jy + (tree ? 5 : 1);
+    spr({ img, L, Y, w: W2, h: H2, flip: rpgHash(x, y, 14) < 0.5, foot: y + 0.88 + jy/T, band: tree ? null : [Y + H2 * 0.55, Y + H2 - 1], tree });
+    an.shadows.push({ kind:"ell", x: x*T + 16 + jx + (tree ? 5 : 3), y: y*T + 27 + jy, rx: (tree ? 15 : 11) * sc, ry: (tree ? 6 : 4) * sc });
+  }
+  // hand-placed decorations (wells, lamps, beds...): x is the centre and y the feet line, in tiles
+  an.flat = [];
+  for (const [key, x, y, opt] of (PX_PLACE[id] || [])){
+    const d = PX_DECO[key], im = d && rpgPxImg(d.img); if (!im) continue;
+    const W2 = d.w * T, H2 = im.height * W2 / im.width, L = x * T - W2/2, Y = y * T - H2, o = { img: d.img, L, Y, w: W2, h: H2, flip: !!(opt && opt.flip) };
+    if (d.flat){ an.flat.push(o); continue; }
+    if (d.hang){ spr(Object.assign(o, { foot: -1 })); continue; }
+    spr(Object.assign(o, { foot: y - 0.05, band: [Y + H2 * (1 - d.solid), y * T - 1] }));
+    an.shadows.push({ kind:"ell", x: x * T + 3, y: y * T - 3, rx: W2 * 0.42, ry: Math.max(3, Math.min(8, H2 * 0.12)) });
   }
   // fences
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     if (!PX_FENCE.includes(m.rows[y][x])) continue;
     const f = (dx, dy) => PX_FENCE.includes(rpgTile(m, x+dx, y+dy));
     an.objs.push({ kind:"fence", x0: x, x1: x + 1, y0: y - 1, y1: y + 1, foot: y + 0.86, x, y, r: f(1, 0), d: f(0, 1) });
-    an.shadows.push({ kind:"ell", x: x*PX_T + 18, y: y*PX_T + 28, rx: 6, ry: 2.5 });
-    if (f(1, 0)) an.shadows.push({ kind:"rect", x: x*PX_T + 18, y: y*PX_T + 28, w: PX_T, h: 2 });
+    an.shadows.push({ kind:"ell", x: x*T + 18, y: y*T + 28, rx: 6, ry: 2.5 });
+    if (f(1, 0)) an.shadows.push({ kind:"rect", x: x*T + 18, y: y*T + 28, w: T, h: 2 });
   }
-  for (const sg of m.signs || []) an.shadows.push({ kind:"ell", x: sg.x*PX_T + 18, y: sg.y*PX_T + 29, rx: 9, ry: 3 });
-  for (const ch of m.chests || []) an.shadows.push({ kind:"ell", x: ch.x*PX_T + 17, y: ch.y*PX_T + 28, rx: 13, ry: 4 });
-  // a bucket index of objects by chunk row for culling
+  for (const sg of m.signs || []) an.shadows.push({ kind:"ell", x: sg.x*T + 18, y: sg.y*T + 29, rx: 9, ry: 3 });
+  for (const ch of m.chests || []) an.shadows.push({ kind:"ell", x: ch.x*T + 17, y: ch.y*T + 28, rx: 13, ry: 4 });
   an.objs.sort((a, b) => a.y0 - b.y0);
+  rpgPxCollide(an, m);
   return an;
+}
+// A sprite's alpha mask, read once.
+function rpgPxAlpha(id){
+  const e = RPGPX.img[id]; if (!e) return null; if (e.alpha) return e.alpha;
+  const c = document.createElement("canvas"); c.width = e.im.width; c.height = e.im.height; const x = c.getContext("2d"); x.drawImage(e.im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data, a = new Uint8Array(c.width * c.height); for (let i = 0; i < a.length; i++) a[i] = d[i*4 + 3] > 96 ? 1 : 0;
+  return e.alpha = { a, w: c.width, h: c.height };
+}
+// Walking collision on a fine grid (4 cells per tile, 8 px each). Built from the tiles, then from what's drawn:
+// buildings, furniture, props and decorations block where their silhouette is within their `band`; doors and warps stay open.
+const PX_FINE = 4;
+function rpgPxCollide(an, m){
+  const C = PX_FINE, CW = an.W * C, CH = an.H * C, c = new Uint8Array(CW * CH), T = PX_T, S = T / C;
+  const set = (tx, ty, r0, r1, c0, c1, v) => { for (let r = r0; r <= r1; r++) for (let q = c0; q <= c1; q++){ const cx = tx*C + q, cy = ty*C + r; if (cx >= 0 && cy >= 0 && cx < CW && cy < CH) c[cy*CW + cx] = v; } };
+  const isTree = ch => "#PQT".includes(ch);
+  for (let y = 0; y < an.H; y++) for (let x = 0; x < an.W; x++){
+    const ch = m.rows[y][x];
+    if (RPG_TILE[ch]) continue;
+    if ("RHDt".includes(ch) || (PX_STRUCT[ch] && !an.walls.includes(ch)) || (PX_OBJ[ch] && !isTree(ch))) continue;   // from silhouettes
+    if (PX_FENCE.includes(ch)){
+      const f = (dx, dy) => PX_FENCE.includes(rpgTile(m, x+dx, y+dy));
+      set(x, y, 2, 3, 1, 2, 1);
+      if (f(-1, 0)) set(x, y, 2, 3, 0, 1, 1); if (f(1, 0)) set(x, y, 2, 3, 2, 3, 1);
+      if (f(0, -1)) set(x, y, 0, 1, 1, 2, 1); if (f(0, 1)) set(x, y, 2, 3, 1, 2, 1);
+      continue;
+    }
+    if (isTree(ch)){ set(x, y, isTree(rpgTile(m, x, y - 1)) ? 0 : 1, 3, 0, 3, 1); continue; }
+    set(x, y, 0, 3, 0, 3, 1);
+  }
+  // banks: water and cliff edges follow the same noise warp as the drawn ground, so you stop where the water starts
+  { const warpA = rpgPxNoise(32, 1), warpB = rpgPxNoise(32, 2), fine = rpgPxNoise(8, 3), edge = PX_WATER + (an.walls.includes("^") ? "" : "^G");
+    const tAt = (tx, ty) => (tx < 0 || ty < 0 || tx >= an.W || ty >= an.H) ? "#" : m.rows[ty][tx];
+    for (let cy = 0; cy < CH; cy++) for (let cx = 0; cx < CW; cx++){
+      const gx = Math.floor((cx + 0.5) * S), gy = Math.floor((cy + 0.5) * S), tx = Math.floor(gx / T), ty = Math.floor(gy / T), base = tAt(tx, ty);
+      if (!an.classes[an.grid[ty * an.W + tx]].natural) continue;
+      const ni = ((gy & 255) << 8) | (gx & 255), nj = (((gy + 97) & 255) << 8) | ((gx + 53) & 255);
+      const wx = Math.floor((gx + warpA[ni] * 9 + fine[nj] * 3) / T), wy = Math.floor((gy + warpB[ni] * 9 + fine[ni] * 3) / T), wch = tAt(wx, wy);
+      if (wx < 0 || wy < 0 || wx >= an.W || wy >= an.H || !an.classes[an.grid[wy * an.W + wx]].natural) continue;
+      if (edge.includes(base) || edge.includes(wch)){ if (edge.includes(wch) && !RPG_TILE[wch]) c[cy * CW + cx] = 1; else if (edge.includes(base) && RPG_TILE[wch] !== undefined && RPG_TILE[wch]) c[cy * CW + cx] = 0; }
+    } }
+  for (const o of an.objs){
+    if (o.kind !== "spr" || !o.band) continue;
+    const al = rpgPxAlpha(o.img); if (!al) continue;
+    const y0 = Math.max(o.Y, o.band[0]), y1 = Math.min(o.Y + o.h, o.band[1]);
+    for (let cy = Math.floor(y0 / S); cy * S < y1; cy++) for (let cx = Math.floor(o.L / S); cx * S < o.L + o.w; cx++){
+      if (cx < 0 || cy < 0 || cx >= CW || cy >= CH) continue;
+      let hit = 0;
+      for (let sy = 0; sy < 4; sy++) for (let sx = 0; sx < 4; sx++){
+        const wx = cx * S + (sx + 0.5) * S / 4, wy = cy * S + (sy + 0.5) * S / 4; if (wy < y0 || wy >= y1) continue;
+        let ix = Math.floor((wx - o.L) / o.w * al.w), iy = Math.floor((wy - o.Y) / o.h * al.h); if (o.flip) ix = al.w - 1 - ix;
+        if (ix >= 0 && iy >= 0 && ix < al.w && iy < al.h && al.a[iy * al.w + ix]) hit++;
+      }
+      if (hit >= 5) c[cy * CW + cx] = 1;
+    }
+  }
+  for (let y = 0; y < an.H; y++) for (let x = 0; x < an.W; x++) if (m.rows[y][x] === "D"){ set(x, y, 0, 3, 0, 3, 0); set(x, y + 1, 0, 3, 0, 3, 0); }
+  for (const w of m.warps || []){ set(w.x, w.y, 0, 3, 0, 3, 0); }
+  an.coll = c;
+}
+// For world.js: the fine collision grid of the current map in the pixel view, else null (tiles are used).
+function rpgPxColl(m){
+  if (!rpgPxActive() || !RPG.save || RPG_MAPS[RPG.save.map] !== m) return null;
+  const an = rpgPxMapData(); return an && an.coll ? { c: an.coll, W: an.W, H: an.H } : null;
 }
 function rpgPxMapData(){
   const id = RPG.save.map, m = RPG_MAPS[id];
@@ -412,22 +531,14 @@ function rpgPxDraw(now){
       const [px, py] = P(tx, ty), gx = px + 4 + Math.floor(rpgHash(tx, ty, 42 + i) * 22) + Math.round(Math.sin(now / 900 + tx) * 2), gy = py + 5 + Math.floor(rpgHash(tx, ty, 44 + i) * 22);
       c.fillStyle = ch === "L" ? "rgba(255,220,120,.8)" : `rgba(235,248,255,${((ph - 0.55) * 1.6).toFixed(2)})`; c.fillRect(gx, gy, 4, 1); c.fillRect(gx + 1, gy - 1, 2, 1); }
   }
+  for (const f of an.flat || []){ const im = rpgPxImg(f.img); if (im) c.drawImage(im, Math.round(f.L) - camX, Math.round(f.Y) - camY, Math.round(f.w), Math.round(f.h)); }
   // standing things, back to front by their feet
   const items = [], inView = (x0t, x1t, y0t, y1t) => x1t >= cx - 1 && x0t <= cx + RPG_VW + 1 && y1t >= cy - 1 && y0t <= cy + RPG_VH + 1;
   for (const o of an.objs){
     if (!inView(o.x0, o.x1, o.y0, o.y1)) continue;
-    if (o.kind === "prop"){ const im = rpgPxImg(o.img); if (!im) continue; const w = im.width * o.sc, h = im.height * o.sc, tree = o.img.startsWith("tree");
-      items.push({ y: o.foot, draw: () => { const [px, py] = P(o.x, o.y), dx = Math.round(px + T/2 - w/2 + o.jx), dy = Math.round(py + T - h + o.jy + (tree ? 5 : 1));
-        if (o.flip){ c.save(); c.translate(dx + w, dy); c.scale(-1, 1); c.drawImage(im, 0, 0, Math.round(w), Math.round(h)); c.restore(); } else c.drawImage(im, dx, dy, Math.round(w), Math.round(h)); } }); }
-    else if (o.kind === "house"){ const im = rpgPxImg(o.img); if (!im) continue; const hs = o.hs;
-      const fw = (hs.x1 - hs.x0 + 1) * T, fh = (hs.y1 - hs.y0 + 1) * T, k = Math.max(fw / im.width, fh / im.height * 0.85), w = im.width*k, h = im.height*k;
-      items.push({ y: o.foot, draw: () => { const [px, py] = P(hs.x0, hs.y0); let left = px + fw/2 - w/2;
-        if (o.door >= 0){ const fr = o.flip ? 1 - PX_HOUSE_DOOR[o.img] : PX_HOUSE_DOOR[o.img], dl = px + (o.door - hs.x0 + 0.5) * T - fr * w; left = Math.max(left - T*0.8, Math.min(left + T*0.8, dl)); }
-        const L = Math.round(left), Y = Math.round(py + fh - h + 2);
-        if (o.flip){ c.save(); c.translate(L + Math.round(w), Y); c.scale(-1, 1); c.drawImage(im, 0, 0, Math.round(w), Math.round(h)); c.restore(); } else c.drawImage(im, L, Y, Math.round(w), Math.round(h)); } }); }
-    else if (o.kind === "furn"){ const im = rpgPxImg(o.img), gp = o.gp; if (!im) continue;
-      const fw = (gp.x1 - gp.x0 + 1) * T, fh = (gp.y1 - gp.y0 + 1) * T, k = o.big ? Math.max(fw * 1.1 / im.width, fh / im.height) : Math.min(fw * 1.08 / im.width, (fh + T*0.7) / im.height), w = im.width*k, h = im.height*k;
-      items.push({ y: o.foot, draw: () => { const [px, py] = P(gp.x0, gp.y0); c.drawImage(im, Math.round(px + fw/2 - w/2), Math.round(py + fh - h + 2), Math.round(w), Math.round(h)); } }); }
+    if (o.kind === "spr"){ const im = rpgPxImg(o.img); if (!im) continue;
+      items.push({ y: o.foot, draw: () => { const L = Math.round(o.L) - camX, Y = Math.round(o.Y) - camY, w = Math.round(o.w), h = Math.round(o.h);
+        if (o.flip){ c.save(); c.translate(L + w, Y); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); c.restore(); } else c.drawImage(im, L, Y, w, h); } }); }
     else if (o.kind === "fence") items.push({ y: o.foot, draw: () => { const [px, py] = P(o.x, o.y); rpgPxFence(c, px, py, o); } });
   }
   const ok = o => rpgOk(o);
@@ -442,17 +553,35 @@ function rpgPxDraw(now){
     c.drawImage(im, Math.round(px + T/2 - w/2), Math.round(py + T - h - 1 - bob), Math.round(w), Math.round(h)); c.restore();
     if (grass){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); } };
   const inGrass = (x, y) => rpgTile(m, Math.floor(x + 0.5), Math.floor(y + 0.9)) === ",";
-  for (const n of (m.npcs||[]).filter(ok)) if (inView(n.x, n.x, n.y, n.y)) items.push({ y: n.y + 0.62, draw: () => person(n.x, n.y - 0.28, rpgPxNpc(n), n.dir, 0, n.sprite ? 0.62 : 42) });
+  // quest markers: the tracked step's target gets a bobbing arrow; unbeaten monster contracts get a glow, a badge and a bigger sprite
+  const tr = typeof rpgTracked === "function" ? rpgTracked() : null, goal = tr && tr.step && tr.step.at ? rpgRouteTo(tr.step.at) : null;   // the target, or the door that leads toward it
+  const isGoal = (x, y) => goal && Math.abs(goal.x - x) <= 1 && Math.abs(goal.y - y) <= 1;
+  const marker = (px, py, kind) => { const b = Math.round(Math.sin(now / 260) * 3), x = px + T/2, y = py - 22 + b;
+    if (kind === "goal"){ c.fillStyle = "#2a1a08"; c.beginPath(); c.moveTo(x - 9, y - 7); c.lineTo(x + 9, y - 7); c.lineTo(x, y + 5); c.closePath(); c.fill();
+      c.fillStyle = "#ffd84a"; c.beginPath(); c.moveTo(x - 6, y - 5); c.lineTo(x + 6, y - 5); c.lineTo(x, y + 2); c.closePath(); c.fill(); }
+    else { c.fillStyle = "#2a1a08"; c.fillRect(x - 5, y - 10, 10, 15); c.fillStyle = "#ff8a3a"; c.fillRect(x - 3, y - 8, 6, 7); c.fillRect(x - 3, y + 1, 6, 2); } };
+  const glow = (px, py, col) => { const k = 0.5 + 0.5 * Math.sin(now / 300); c.save(); c.globalAlpha = 0.25 + 0.25 * k; c.fillStyle = col; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 16 + 3*k, 6 + k, 0, 0, Math.PI*2); c.fill(); c.restore(); };
+  if (goal && !(m.npcs||[]).some(n => rpgOk(n) && isGoal(n.x, n.y)) && inView(goal.x, goal.x, goal.y, goal.y)){
+    items.push({ y: -0.5, draw: () => { const [px, py] = P(goal.x, goal.y), k = 0.5 + 0.5 * Math.sin(now / 300); c.save(); c.strokeStyle = "#ffd84a"; c.globalAlpha = 0.5 + 0.4 * k; c.lineWidth = 2; c.beginPath(); c.ellipse(px + T/2, py + T/2 + 6, 12 + 4*k, 6 + 2*k, 0, 0, Math.PI*2); c.stroke(); c.restore(); } });
+    items.push({ y: 999, draw: () => { const [px, py] = P(goal.x, goal.y); marker(px, py + 8, "goal"); } }); }
+  for (const n of (m.npcs||[]).filter(ok)) if (inView(n.x, n.x, n.y, n.y)){
+    const hunt = n.sprite && n.trainer && !(n.flag && s.flags[n.flag]), here = isGoal(n.x, n.y);
+    items.push({ y: n.y + 0.62, draw: () => { const [px, py] = P(n.x, n.y - 0.28);
+      if (hunt || (here && n.sprite)) glow(px, py, here ? "#ffd84a" : "#ff7a3a");
+      person(n.x, n.y - 0.28, rpgPxNpc(n), n.dir, hunt ? (Math.sin(now / 200 + n.x) > 0 ? 1 : 0) : 0, n.sprite ? (hunt || here ? 0.9 : 0.62) : 42); } });
+    if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(n.x, n.y - 0.28); marker(px, py - (n.sprite ? 10 : 6), here ? "goal" : "hunt"); } });
+  }
   const step = rpgStepFrame(), p = rpgPos();
   const sheet = rpgPxImg(PX_WALK[s.dir]);
-  items.push({ y: p.y, draw: () => {
+  const heroDraw = () => {
     if (!sheet) return person(fx, fy, PX_HERO[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
     const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = 0.95, [px, py] = P(fx, fy);
     c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 9, 3.5, 0, 0, Math.PI*2); c.fill();
     if (s.dir === "left"){ c.translate(px + T/2, 0); c.scale(-1, 1); c.translate(-(px + T/2), 0); }
     c.drawImage(sheet, (f % 4) * 64, Math.floor(f / 4) * 64, 64, 64, Math.round(px + T/2 - 32*k), Math.round(py + T - 1 - 56*k), Math.round(64*k), Math.round(64*k)); c.restore();
     if (inGrass(fx, fy)){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); }
-  } });
+  };
+  items.push({ y: p.y, draw: heroDraw });
   for (const o of RPG.mobs){
     const [x, y] = rpgMobXY(o); if (!inView(x, x, y, y)) continue;
     const base = CONFLUENCE[o.el] ? CONFLUENCE[o.el][0] : o.el, L = PX_MOBS[base], id = L ? L[o.id % L.length] : null;
@@ -463,6 +592,12 @@ function rpgPxDraw(now){
       if (o.chase){ const [px, py] = P(x, y), b = Math.round(Math.sin(now / 90) * 1.5); c.fillStyle = "#2a1a08"; c.fillRect(px+14, py-9+b, 5, 10); c.fillStyle = "#ffd84a"; c.fillRect(px+15, py-8+b, 3, 5); c.fillRect(px+15, py-2+b, 3, 2); } } });
   }
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
+  // behind a building or a big tree: show the hero as a faint ghost on top, so you never lose them
+  { const hx = (p.x - 0.4) * T, hy = (p.y - 1.25) * T, hw = 0.8 * T, hh = 1.3 * T;
+    const hidden = an.objs.some(o => o.kind === "spr" && o.foot > p.y && o.h > T * 1.2 && o.L < hx + hw && o.L + o.w > hx && o.Y < hy + hh && o.Y + o.h > hy + hh * 0.4);
+    if (hidden){ c.save(); c.globalAlpha = 0.45; heroDraw(); c.restore(); } }
+  if (RPGPX.debug && an.coll){ const C = PX_FINE, CW = W * C, S = T / C; c.fillStyle = "rgba(255,0,0,.35)";
+    for (let y = Math.max(0, Math.floor(camY / S)); y < Math.min(H * C, (camY + VH) / S); y++) for (let x = Math.max(0, Math.floor(camX / S)); x < Math.min(CW, (camX + VW) / S); x++) if (an.coll[y*CW + x]) c.fillRect(x*S - camX, y*S - camY, S, S); }
   // light: drifting cloud shadows outdoors, then a soft vignette
   const fxo = rpgPxFx();
   if (!an.isCave && !m.rows.some(r => r.includes("W"))){ c.save(); c.globalAlpha = 0.22; c.globalCompositeOperation = "multiply";

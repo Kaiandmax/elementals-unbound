@@ -109,7 +109,7 @@ let bad = 0;
   for (const id of new Set(want)) if (!fs.existsSync(path.join(dir, id + ".glb"))) { console.error("3D: missing model", id); bad++; } }
 // Pixel overworld: every image the renderer asks for exists in artpx.
 { const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "artpx");
-  const want = [...new Set(Object.values(S.PX_GROUND).map(g => "tex_" + g[0])), ...Object.values(S.PX_OBJ).flat(), ...S.PX_HOUSES, ...Object.values(S.PX_MOBS).flat(), "chest", ...Object.values(S.PX_HERO), ...S.PX_FOLK.young, ...S.PX_FOLK.old, S.PX_FOLK.guard, ...Object.values(S.PX_NPC_BEAST), ...Object.values(S.PX_FURN).flat(), ...Object.values(S.PX_STRUCT), ...Object.values(S.PX_WALK)];
+  const want = [...new Set(Object.values(S.PX_GROUND).map(g => "tex_" + g[0])), ...Object.values(S.PX_OBJ).flat(), ...S.PX_HOUSES, ...Object.values(S.PX_MOBS).flat(), "chest", ...Object.values(S.PX_HERO), ...S.PX_FOLK.young, ...S.PX_FOLK.old, S.PX_FOLK.guard, ...Object.values(S.PX_NPC_BEAST), ...Object.values(S.PX_FURN).flat(), ...Object.values(S.PX_STRUCT), ...Object.values(S.PX_WALK), ...Object.values(S.PX_DECO).map(d => d.img)];
   for (const id of new Set(want)) if (!fs.existsSync(path.join(dir, id + ".png"))) { console.error("pixel: missing image", id); bad++; } }
 // Freeform movement: the hero's box slides along walls and never walks through one (start house: walls all round).
 { const m = S.RPG_MAPS.house; S.RPG.save = { map:"house", opened:{}, flags:{} };
@@ -123,6 +123,14 @@ let bad = 0;
   const n = {}; let x = 1; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 3000; i++){ const p = S.rpgRosterPick("fields", "copper", rnd); n[p.deck] = (n[p.deck] || 0) + 1; }
   if (!(n.fire_swarm > n.fire_pyro * 1.4)) { console.error("rosters: fields doesn't lean on fire_swarm", n); bad++; } }
+// Hand-placed decorations: known kinds, inside their map, and never standing on a door, warp, person, sign or chest.
+for (const [id, list] of Object.entries(S.PX_PLACE)){ const m = S.RPG_MAPS[id]; if (!m) { console.error("decor: no map", id); bad++; continue; }
+  for (const [k, x, y] of list){ const tx = Math.floor(x), ty = Math.floor(y - 0.01), d = S.PX_DECO[k];
+    if (!d) { console.error("decor: unknown kind", k, "on", id); bad++; continue; }
+    if (tx < 0 || ty < 0 || ty >= m.rows.length || tx >= m.rows[0].length) { console.error("decor: off the map", id, k, x, y); bad++; continue; }
+    if (d.flat || d.hang) continue;
+    const ch = m.rows[ty][tx], hit = [...(m.npcs||[]), ...(m.signs||[]), ...(m.chests||[]), ...(m.warps||[])].find(o => o.x === tx && o.y === ty);
+    if (ch === "D" || (m.rows[ty-1] && m.rows[ty-1][tx] === "D") || hit) { console.error("decor: blocks a door or thing", id, k, x, y); bad++; } } }
 for (const d of decks) if (!d.main || !d.main.length || !d.manifests || !d.manifests.length) { console.error("empty deck", d.id); bad++; }
 (async () => {
   let done = 0, draws = 0;
