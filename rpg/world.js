@@ -169,7 +169,10 @@ function rpgAction(){
       const ox = o.x + 0.5 - p.x, oy = o.y + 0.6 - p.y, L = Math.hypot(ox, oy); if (L < best && (ox*d[0] + oy*d[1]) / (L || 1) > 0.35){ const t2 = rpgThingAt(m, o.x, o.y, true); if (t2){ best = L; th = t2; } } }
   }
   if (!th){ for (const [fx, fy] of rpgFrontTiles()){ const t = rpgDoorLocked(m, fx, fy); if (t) return rpgPlay(t); } return; }
-  if (th.kind==="sign") return rpgPlay(rpgPickLine(th.o.text));
+  if (th.kind==="sign"){
+    const x = rpgPickLine(th.o.text), o = th.o;
+    return rpgPlay(x && o.sets && !x.sets ? { ...x, sets:o.sets } : x, o.show === "mads" ? () => { RPG.reveal = { set:rpgMadsNine(s), title:"The nine cards Mads sent" }; rpgSfx("card-reveal", { el:s.starter }); render(); } : null);
+  }
   if (th.kind==="chest"){
     if (th.open) return rpgSay("chest_empty");
     const c = th.o;
@@ -200,7 +203,7 @@ function rpgAction(){
 
 /* ---- Battles ---- */
 function rpgPick(list){ const tot = list.reduce((a,e)=>a+(e.w||1),0); let r = Math.random()*tot; for (const e of list){ r -= (e.w||1); if (r<0) return e; } return list[list.length-1]; }
-function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, boss:t.boss, name:t.name || n.name, music:t.music || n.music || "battle-contract", barks:rpgBarks(n.barks), grace:3 }), reduceMotion() ? 150 : 700); }
+function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, boss:t.boss, contract:t.contract, name:t.name || n.name, music:t.music || n.music || "battle-contract", barks:rpgBarks(n.barks), grace:3 }), reduceMotion() ? 150 : 700); }
 // Boss barks on an NPC: { crown:"key", breaks:["key", ...], held:"key" } -> the lines themselves.
 function rpgBarks(k){ if (!k) return null; const L = key => key && RPG_TEXT[key] ? rpgText(key) : null; return { crown:L(k.crown), breaks:(k.breaks||[]).map(L), held:L(k.held) }; }
 function rpgBattle(b){
@@ -232,6 +235,7 @@ function rpgSettle(){
   const s = RPG.save, edk = DECK_BY_ID[b.deck];
   if (edk){ s.beat = s.beat || {}; for (const e of (CONFLUENCE[edk.el] || [edk.el])) s.beat[e] = true; } b.loot = rpgRollDrops(b.deck, b.kind, { elite:b.elite, boss:!!b.boss });
   rpgAddEssence(s, b.loot.essence);
+  if (edk && (b.boss || b.contract)) b.loot.unlock = rpgConfUnlock(s, edk.el);   // a confluence's first boss or contract
   rpgStore();
 }
 function rpgDropHTML(){
@@ -255,6 +259,8 @@ function rpgEndBattle(fled){
     msg = { text: (a && a.lost) || m.lost || "lost" };
     s.map = h.map; s.x = h.x; s.y = h.y; s.dir = "down";
   }
+  const un = res==="you" && b && b.loot && b.loot.unlock;
+  if (un){ RPG.reveal = { set:un, title:`You unlocked ${ELS[LIB[un[0]].el]}: four Manifests` }; if (msg) RPG.after = () => rpgPlay(msg); msg = null; }
   rpgStore(); render(); if (msg) rpgPlay(msg);
 }
 // Where you wake up after losing: the map's heal point ([x, y] on this map, or { map, x, y }), else the start.
@@ -502,7 +508,9 @@ function rpgUI(){
         <ol class="rpg-choices">${opts.map((o, i) => `<li><button class="${i === (d.sel || 0) ? "on" : ""}" data-choice="${i}">${esc(rpgSubst(o.label || "…"))}</button></li>`).join("")}</ol></div></div>`;
     } else { const [who, txt, ex] = rpgSpeaker(cur || ""), port = rpgPortrait(who, ex);
       h += `<div class="rpg-dlg${port ? " has-port" : ""}" data-rpgnext role="status" aria-live="polite">${port}<div class="dl-body">${who ? `<b>${esc(who)}</b>` : ""}<span>${esc(txt)}</span></div><i aria-hidden="true">▼</i></div>`; } }
-  if (RPG.reveal){ const d = RPG.reveal.card;
+  if (RPG.reveal && RPG.reveal.set){
+    h += `<div class="rpg-reveal" data-rpgnext role="dialog" aria-label="${esc(RPG.reveal.title)}"><div class="rv-in rv-set"><span class="lbl">${esc(RPG.reveal.title)}</span><div class="dk-grid">${RPG.reveal.set.map(id => cardHTML(LIB[id])).join("")}</div><span class="muted">In your collection (B). Press Enter or tap to continue.</span></div></div>`; }
+  else if (RPG.reveal){ const d = RPG.reveal.card;
     h += `<div class="rpg-reveal" data-rpgnext role="dialog" aria-label="New card"><div class="rays el-${d.el}"></div><div class="rv-in"><span class="lbl">You found a card</span>${cardHTML(d,{cls:"bigcard"})}<span class="muted">Added to your collection. Press Enter or tap to continue.</span>${rpgDeckable(d) ? `<button class="btn primary" data-build="${esc(d.id)}">Build around it</button>` : ""}</div></div>`; }
   if (RPG.save && !RPG.card && !RPG.panel) h = rpgObjectiveHTML() + h;
   if (RPG.panel === "journal") h += rpgJournalHTML();

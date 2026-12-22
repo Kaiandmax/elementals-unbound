@@ -26,6 +26,24 @@ function rpgSetEls(s){
   if (RPG_COLL.starterSets === "beaten") for (const e of Object.keys(s.beat || {})) if (BASE_ELS.includes(e)) els.add(e);
   return BASE_ELS.filter(e => els.has(e));
 }
+// Mads's nine (TCG Design, design/book1.md; confirmed by Story): the picked element's 4 Starter Manifests plus these 5
+// basics. The other 5 Starter basics are Wren's own, so together they are the normal Starter deck.
+const RPG_MADS = {
+  fire: ["cinder_hound", "pyre_dancer", "magma_golem", "kindling_hearth", "fireball"],
+  water: ["riverbank_sage", "whirlpool_mage", "leviathan_calf", "healing_spring", "undertow"],
+  earth: ["stonecaller", "geode_burrower", "ironbark_treant", "granite_behemoth", "mountains_patience"],
+  wind: ["skyward_scout", "featherfall_hawk", "wind_dancer", "storm_roc", "sky_temple"],
+  lightning: ["volt_runner", "thunderclap_adept", "galvanic_golem", "overclock", "tesla_coil"]
+};
+function rpgMadsNine(s){ return [...RPG_MADS[s.starter], ...DECK_BY_ID[s.starter+"_starter"].manifests]; }
+// Confluence unlock sets (design/confluence-sets.md): the four Manifests of the confluence's Common deck, given once, by
+// its first boss or contract (a trainer with `boss` or `contract:true`). Returns the set, or null if there's nothing to give.
+function rpgConfSet(el){ return CONFLUENCE[el] ? rpgBaseDeck(el).manifests.slice() : null; }
+function rpgConfUnlock(s, el){
+  const set = rpgConfSet(el); s.confSets = s.confSets || {}; if (!set || s.confSets[el]) return null;
+  s.confSets[el] = true; for (const id of set) if (!s.collection.includes(id)) s.collection.push(id);
+  return set;
+}
 // Every card id you own and can build with.
 function rpgOwned(s){
   const own = new Set();

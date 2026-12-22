@@ -289,6 +289,7 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 .rpg-reveal .rays{position:absolute;width:160%;aspect-ratio:1;background:repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--el) 38%, transparent) 0 10deg, transparent 10deg 20deg);animation:rpgspin 14s linear infinite;opacity:.55}
 .rpg-reveal .rv-in{position:relative;display:grid;justify-items:center;gap:10px;text-align:center;padding:12px;animation:rpgpop .6s cubic-bezier(.2,1.4,.4,1)}
 .rpg-reveal .lbl{color:var(--brass);font-size:13px}
+.rpg-reveal .rv-set{max-width:1000px;max-height:100%;overflow:auto}.rpg-reveal .rv-set .dk-grid{justify-content:center;text-align:left}
 .rpg-reveal .muted{max-width:34ch;font-size:13px}
 @keyframes rpgspin{to{transform:rotate(360deg)}}
 @keyframes rpgpop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
@@ -2236,10 +2237,10 @@ function forgeHTML(){
 /* ---------------- Win rates tab ----------------
    Every deck against every other deck (WINRATES, from simulation). Two views: element vs element (all of an element's
    decks pooled) and deck vs deck. Rows are the deck or element whose win rate is shown. */
-const WR_SHORT = { starter:"S", common:"C", uncommon:"U", rare:"R", special:"A" };
+const WR_SHORT = { starter:"S", common:"C", uncommon:"U", rare:"R", special:"A", story:"T" };
 function wrDecks(){
   const f = setup.wr, grpOf = el => BASE_ELS.includes(el) ? "mono" : CONFLUENCE[el].length===2 ? "dual" : "tri";
-  const order = [...BASE_ELS, ...DUAL_ELS, ...TRIPLE_ELS], tOrd = { starter:0, common:1, uncommon:2, rare:3, special:4 };
+  const order = [...BASE_ELS, ...DUAL_ELS, ...TRIPLE_ELS], tOrd = { starter:0, common:1, uncommon:2, rare:3, special:4, story:5 };
   return Object.values(DECK_BY_ID).filter(d => (f.group==="all" || grpOf(d.el)===f.group) && (f.tier==="all" || d.tier===f.tier))
     .sort((a,b)=> order.indexOf(a.el)-order.indexOf(b.el) || tOrd[a.tier]-tOrd[b.tier] || a.id.localeCompare(b.id));
 }
@@ -2266,7 +2267,7 @@ function winratesHTML(){
     <div class="frow"><span class="lbl">View</span>${opt("view","el","Element vs element")}${opt("view","deck","Deck vs deck")}</div>
     <div class="frow"><span class="lbl">Decks</span>${opt("group","all","All")}${opt("group","mono","Mono")}${opt("group","dual","Dual")}${opt("group","tri","Triple")}</div>
     <div class="frow"><span class="lbl">Order</span>${opt("sort","el","By element and rarity")}${opt("sort","wr","Strongest first")}</div>
-    <div class="frow"><span class="lbl">Rarity</span>${opt("tier","all","All")}${["starter","common","uncommon","rare","special"].map(t=>opt("tier",t,TIER_NAME[t])).join("")}</div>
+    <div class="frow"><span class="lbl">Rarity</span>${opt("tier","all","All")}${["starter","common","uncommon","rare","special","story"].map(t=>opt("tier",t,TIER_NAME[t])).join("")}</div>
     <p class="muted" style="margin:0">Each number is the <b>row's</b> win % against the column, from ${wrSet().meta.games} games per pairing (seats alternated) with both sides on AI level ${wrSet().meta.level}, starting life by element. At ${wrSet().meta.games} games a single cell can be off by about ${Math.round(100/Math.sqrt(wrSet().meta.games)/2)} points; pooled cells and "All" are steadier. Green means the row wins more, red less. Hover a cell for the exact games. "All" is the row's win % against every deck in the current filter.</p>
   </div>`;
   let table;
@@ -2285,7 +2286,7 @@ function winratesHTML(){
   }
   let focus = "";
   if (f.view==="el" && f.focus){
-    const A = Object.values(DECK_BY_ID).filter(d=>d.el===f.focus).sort((x,y)=>["starter","common","uncommon","rare","special"].indexOf(x.tier)-["starter","common","uncommon","rare","special"].indexOf(y.tier));
+    const A = Object.values(DECK_BY_ID).filter(d=>d.el===f.focus).sort((x,y)=>["starter","common","uncommon","rare","special","story"].indexOf(x.tier)-["starter","common","uncommon","rare","special","story"].indexOf(y.tier));
     const rows = A.map(a => { let w=0, n=0; for (const b of decks){ const x = wrPair(a.id, b.id); if (x){ w+=x[0]; n+=x[1]; } }
       return `<tr><th class="wr-row el-${a.el}" scope="row"><b>${esc(a.name)}</b><span class="muted"> · ${TIER_NAME[a.tier]}</span></th>${wrCell(w, n, a.name+" vs all")}${[...new Set(decks.map(d=>d.el))].map(c => { let w2=0, n2=0; for (const b of decks.filter(d=>d.el===c)){ const x = wrPair(a.id, b.id); if (x){ w2+=x[0]; n2+=x[1]; } } return wrCell(w2, n2, a.name+" vs "+ELS[c]); }).join("")}</tr>`; }).join("");
     focus = `<div class="wr-focus"><div class="row"><span class="lbl">${esc(ELS[f.focus])} decks, one by one</span><button class="fbtn" data-wr="focus:">Close</button></div>
