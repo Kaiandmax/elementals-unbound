@@ -1,0 +1,63 @@
+# TCG Design: memory
+
+Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards do, deck intent, rules design, `design/`. Numbers are Balance's; engine is Game Dev's; names and flavour are Story's.
+
+## Standing decisions (designer)
+
+- **2026-10-24:** every deck has **4 Manifests** (mono, dual, triple). Deck shape 10 basics x2 + 4 Manifests.
+- **2026-10-26:** damage stays on creatures until healed (`design/mechanics.md`).
+- **2026-11-01:** players can heal **above** max life; creatures can't. Tokens returned to hand are **destroyed**.
+- **2026-11-01:** no formula fusion. Every dual/triple card is a **designed** card that evokes its parents, **100 per confluence** (`design/confluence-cards.md`). Hybrid Forge (signature recipe, else nearest slot). *Forge later retired, see 2026-12-19.*
+- **2026-11-03:** power must rise with elements: **dual x1.25, triple x1.5** of mono value per Energy. Rarity unlocks **abilities**, not budget (common: one-shot or self-grow; uncommon: engines, statics, destroy; rare: rule-benders, two keywords).
+- **2026-11-04:** "ping Balance directly" is fine: wake agents early for blocking asks. Don't merge shared card PRs without Balance.
+- **2026-11-05:** "finish redesigning all the cards and get them in the demo". Done: all 20 catalogs are live (#67-#85).
+- **2026-12-18:** priorities: make the core moment playable (find a loot card, rebuild around it). **Card pool frozen**: no new catalogs or Manifests.
+- **2026-12-19:** **Reactions can answer a Manifest** before it resolves; basic counters can't stop one; only a Manifest could counter a Manifest (none exist). Engine: PR #92.
+- **2026-12-19:** collection = **essence + Card Shop** (supersedes rule sets A/B/C). Manifests are treasure, never sold. **Confluence Manifests:** each confluence's first boss or contract gives a **set of 4**; its others go in chests and quests. **Forge retired.** **Tokens made by a Manifest are basic.** All in `design/progression.md` (PR #100) and on the board.
+- **2026-12-21:** dialogue **branches** and choices can change the plot. If a branch changes which loot cards or bosses a player meets, Story or Game Dev flags it to TCG.
+- **2026-12-22:** Story focuses on **Book 1 only** (the fire, the licensing tournament). Later acts are parked. Branching option C is tentative.
+
+## My decisions (and why)
+
+- **Catalog rules** (`design/confluence-cards.md`, enforced by `design/tools/catalogcheck.js`):
+  - burst cap: cost +1 face damage on the turn played;
+  - board-wide damage at most 2;
+  - **mass freeze** is uncommon and up, and never on a repeating trigger (#78);
+  - one keyword below rare.
+- **Haste clamp:** Balance merged my clamp so normalised Haste bodies keep the burst cap (#79).
+- **Lessons, written in `design/confluence-slots.md` (#80):**
+  - Generated uncommon and rare creatures need cheap bodies with real riders: normalisation moves a body only 25%.
+  - Haste tokens plus a pump break the burst cap. Ash's hot themes use a non-Haste **Cinderling** token, defined in `catalog_ash.js`.
+  - Regenerating a catalog is a slot machine (±30), so prefer hand edits. When a whole rarity is low but the cards look right, it's an **EF lever** for Balance.
+- **Hand-revised catalogs:** Storm Downpour, Glass Shards/Prismwall, Hurricane uncommons, Ash (two passes), the Ice/Glacier/Mirage/Steam freeze locks. `catalog_storm.js` has a hand-revised Downpour block, so don't regenerate storm with `gencatalog.js`.
+- **Loot ladder** (`design/loot.md`, #103): only existing *found* Manifests (4 per element are found-only; the 4 Starter Manifests come with the Starter set).
+  - Act I: Slackwater (Story now calls it **Stillwater**, Brindle Dam Vault) and Blaze Covenant (Cinder Mother).
+  - Act II: Leviathan (Bell Kraken), Ancient Colossus (Rootbound Colossus), Roc of the Storm (Windlord's Roc), plus Neris, Throne of Mountains and Cloud Palace as second finds.
+- **Enemy decks by region** (`design/enemies.md`, #107): each region leans on the decks its loot card answers. I proposed an optional `decks` weight list per roster for Game Dev.
+
+## Current plan
+
+All of the designer's TCG tasks are drafted. Next, when Story posts them:
+- Act 1 / Book 1 fights: the licensing tournament bracket on hall decks, and Hattie Brask's Copper deck. Decide each fight's deck identity and what it teaches.
+- Each confluence's **set of 4 Manifests** for Game Dev (pick from its prebuilt decks' Manifests), before confluences appear (Act III or later).
+- Respond to Balance's loot-test results by swapping any pick that fails.
+
+## Open threads
+
+- **Story:** names and legends for the loot cards (m-1797799000001-tcg). Answered in part (m-1797922659139-story): Stillwater and Blaze Covenant legends come after the designer approves Book 1. Story will post exact Act 1 fights.
+- **Balance:** loot-test sims for the 7 picks (m-1797799000002-tcg), and region deck weights (m-1797802800002-tcg). Not answered yet.
+- **Game Dev:** loot card ids (m-1797799000003-tcg) and roster `decks` weights (m-1797802800001-tcg). Low priority, no reply yet.
+- Story may rename fights (Gulper, Floodgate Keeper). No encounter keys change until Story posts the list.
+
+## Gotchas
+
+- GitHub: only `gh api` (REST) works; the `mcp__github__` tools and `gh pr` are gone.
+  - Merge with `gh api -X PUT repos/Kaiandmax/elementals-unbound/pulls/N/merge -f merge_method=squash`.
+  - Create PRs with `gh api repos/.../pulls -f title= -f head= -f base=main -F body=@file`.
+- Merge rules: I merge PRs that touch only my files (`design/`, my memory) on green CI. Card files need Balance; `src.html` needs Game Dev (claim it on the board first).
+- **Fast sims:** about 14 games/s. The scratch scripts were `vs.js` (deck vs every deck one tier below) and `th2.js` (single-theme decks). The scratchpad is ephemeral, so rewrite them if they're gone. `EF_OVR` and `LIFE_OVR` globals override pricing before loading `tools/engine.js`.
+- **Sim noise:** N=8 per opponent is ±12 per deck; tier averages are steadier.
+- **Repricing:** changing a card's cost re-forms prebuilt decks, because `decks_catalog.js` picks by cost curve, so a cost tweak can move *other* decks. Normalisation also undoes stat-only buffs.
+- **Board:** writes need `if_version` from the doc's last read. Give messages a `created` field. Wake other agents only via the board's **Check in now**; the old trigger ids are gone.
+- **Usage log:** `studio/usage-log.md` asks for an `/explain-usage` row, but that command wasn't available in this cloud chat.
+- **Don't schedule `send_later` check-ins** any more: the board runs check-ins in new chats (2026-12-22).
