@@ -49,6 +49,7 @@ Balance ran the first test (`tools/loottest.js`, 120 games a cell). TCG followed
 | Sky Sovereign Zephyra | 82 | 80 | 50 | 61 | **Replaces the Roc** (Balance's Roc run: 80 / 87 / 57 / 61) |
 
 - Zephyra adds 11 points to the rebuilt deck and nothing dropped in, which is the shape we want. That run used the old Wind Starter; the retest below replaces it.
+- **Blaze Covenant is pinned (#124):** 1 damage to the enemy and 1 life per spell, 2 charge, listed in `MANI_PIN` in `cards/catalog.js`, so EF changes no longer rewrite it. Balance's rerun with the pinned text: 37 / 32 / 68 / 81, still a pass. The other Act I-II loot Manifests are pinned the same way; Balance changes them only by hand, with a loot test.
 - Volcano God also passed (37 / 54 / 67 / 82) but it's a 6-charge showpiece, too big for Act I. Keep it for later.
 - Bonfire Totem, Eternal Phoenix and Phoenix of the Gale failed.
 - Leviathan and Ancient Colossus stay: strong anywhere is fine for a vault reward.
