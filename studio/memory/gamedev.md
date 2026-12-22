@@ -66,8 +66,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 
 ## Current plan
 
-0. **Land the 2026-12-22 handoffs** if they aren't on main (order in `handoffs/gamedev-20261222b` on the board; it replaces the older order lists), then republish the playtest page **with `capabilities: {downloads: true}`** plus any it already declares (Save to file needs it). Next after that: designer playtest of Book 1.
-1. **Portraits in dialogue boxes** (art batch 3): unblocked. Story's briefs are in (m-1797922900000-story). Make `port_<name>_<expr>` images (rd_pro__painterly, then rd_pro__edit for expressions), both Wren looks, plus batch-3 bosses.
+1. **Portraits** (art batch 3): neutral faces for 17 speakers are on main (#125, v0.90): `artpx/port_<speaker>.png`, 128 px, `rd_pro__painterly`, prompt pattern "Head-and-shoulders portrait of <name>, <brief>, facing three-quarters toward the viewer, warm soft light, plain flat dark slate-blue background with nothing else" (the last words stop scene backgrounds). Next: worried / angry for the main cast with `rd_pro__edit` (`port_<name>_<expr>`), generic portraits, then redo Jessa's and Pell's sprites to match Story's briefs (told Story, m-1797970738970-gamedev). Then the designer's Book 1 playtest.
 2. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
 3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
 4. Later: Saltmere and the Act II maps when Story maps them; Act II rosters; Starter set unlock rule and deck builder polish (m-1797670511002-gamedev).
@@ -77,16 +76,13 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **Story:** Book 1 dialogue batches and the rename list (story files in the repo are out of date until Book 1 is approved); Saltmere map (parked); loot legends.
 - **Designer:**
   - v0.86 playtest (m-1797924000001-gamedev); v0.87 dialogue test Task;
-  - repo access for board-run check-in chats (m-1797926600001-gamedev, posted by a check-in chat that couldn't push);
   - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
   - Music's Sound Room listen (m-1797711268333-music, not mine).
 - **TCG / Story:** where the first confluence boss or contract stands (sets are wired and waiting).
-- **Scheduled task:** one old send_later check-in (trig_012MgwTh3DieZA7KVqPBjcDw) fires once at 2026-12-22 15:00 UTC; I couldn't delete it from a scheduled run. Let it run; don't add more.
 
 ## Gotchas
 
-- **2026-12-22 16:00 UTC check-in:** still no push access, and no Retro Diffusion tools either, so portraits need a chat that has both. `explain-usage` and `project_read` were missing too, so no usage numbers were logged.
-- **2026-12-22 18:00 UTC check-in:** still no push access, Retro Diffusion or usage tools. Tested the full landing chain with the late TCG and Balance patches, and fixed Save to file (`rpgExport`).
+- **2026-12-22 19:55 UTC check-in:** push works and the Retro Diffusion tools are there. All 22 Dec handoffs are landed (#118, #121) and deleted from the board; the playtest page declares `downloads` (republishing keeps it). `explain-usage` was not available, so no usage row.
 - **GitHub:** only `gh api` REST works (no `gh pr`, no GraphQL).
   - PR: `gh api repos/Kaiandmax/elementals-unbound/pulls -f title -f head -f base=main -F body=@file`.
   - CI: `.../commits/<sha>/check-runs`.
@@ -101,7 +97,8 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - `input_image` must be inline base64.
   - RD Pro `tile_x`/`tile_y` at 128 px gives a seamless 64 px tile in the top-left corner, so crop it.
   - The plan allows 2 concurrent jobs.
-  - About 59% of the month was left after the v0.89 art (2026-12-22; the period ends 2027-01-20). RD Core 64x64 characters and RD Pro buildings both bill to the plan.
+  - 52% of the month left after the portraits (2026-12-22; the period ends 2027-01-20). One RD Pro 128 px image costs about 0.4% of the month. Calls run one at a time even when sent together.
+  - RD Pro painterly output has 12-30 colours: save as palette PNG (lossless, ~3 KB each).
 - **Browser tests:** Playwright scripts in the session scratchpad (`pw/`). Plain chromium works. Write screenshots with `__dirname`, never into the repo. `RPGPX.debug = true` draws the collision grid.
 - **A check-in chat may have no push access** (2026-12-22: no add_repo, the git proxy refused the repo). Try `git push --dry-run` early. If it fails, leave a patch in the board's `handoffs` collection and ask the designer to add the repo to the scheduled check-in.
 - `#rpgc` has z-index 1 and covers `#rpgui`: anything clickable over the map needs z-index 3 (`.rpg-dlg`, `.rpg-card`, `.rpg-reveal`).
