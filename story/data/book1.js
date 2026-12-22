@@ -127,7 +127,7 @@ Object.assign(RPG_TEXT, {
   b1_sign_tin: [
     "The tin on the shelf. Nine cards in it, one for every year since the fire. And one more, worn soft, that does nothing.",
     "Mads sends a card every year on the night of the fire, with a note from wherever he is.",
-    "This year's: \"Off a wild in the Saltmere canals. It bites. Don't let your sister play with it. M.\""
+    "This year's reads, \"Off a wild in the Saltmere canals. It bites. Don't let your sister play with it. M.\""
   ],
   b1_bea_ch1: ["Bea's doing the mill's accounts at the kitchen table, ink to the elbow.", "Bea: Dad's added the oats twice again. Don't tell him. I'll fix it."],
   b1_bea_ch1b: ["Bea doesn't look up from the accounts. Which means she heard every word."],
@@ -173,8 +173,8 @@ Object.assign(RPG_TEXT, {
   b1_notice: [
     "BRINDLE FORD LICENSING TRIALS",
     "Four Tin places this spring.",
-    "Day one: the bound-wild test. Days two and three: the bracket, in the market square.",
-    "Examiner: a Gold hunter. Name to follow. (H. Brask, Branch Master)"
+    "Day one is the bound-wild test. Days two and three are the bracket, in the market square.",
+    "The examiner is a Gold hunter, name to follow. (H. Brask, Branch Master)"
   ],
   b1_sowerby: [
     "Sowerby: Calder's child. I hear you've a tin of Orrin's cards up at the mill.",
@@ -510,7 +510,7 @@ Object.assign(RPG_TEXT, {
     "Dad: The hall will have you.",
     { sets:"b1_done" }
   ],
-  b1_end_card: ["End of Book 1: The Trials.", "The gates of Brindle Ford are open. The Hearthvale is yours to explore."],
+  b1_end_card: ["The Trials. End of Book 1.", "The gates of Brindle Ford are open. The Hearthvale is yours to explore."],
 
   /* ---- Folk in the town, by chapter ---- */
   b1_bark_hattie: ["WHO left the east gate open?", "Teo! Ink!", "Mind that cart!"],
