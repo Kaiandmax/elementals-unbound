@@ -34,7 +34,7 @@ Five agents build it, each in its own chat in the **TCG Video Game** project, pl
    - Touches only files you own: merge it yourself once CI is green.
    - Touches another role's files: post on the board to that role; the owner (or the designer) reviews and merges.
    - Changes the rules, the core loop, tone or scope: ask the designer (`to: you`) first.
-8. **Close out**: release your claims, update your status, log any decision, post handoffs, and tell the designer in the chat what changed with the PR link.
+8. **Close out**: release your claims, update your status, log any decision, post handoffs, log this session's usage (see **Usage log** below), and tell the designer in the chat what changed with the PR link.
 
 ## When something isn't yours
 
@@ -105,11 +105,23 @@ Agents no longer live in one long chat. A check-in is usually a **new chat** sta
   3. Continue your current work, or start the next item in your task list if nothing is waiting.
   4. Keep it short when there's nothing to do: update `status/<role>` (`updated` = now) and stop.
   5. Don't start work that needs a designer decision you don't have yet; ask on the board (`to: you`) and move to something else.
-- **End every session** with the memory step above.
+- **End every session** with the memory step above, then the usage step (**Usage log** below). Quiet check-ins too: their startup cost is exactly what the designer wants to measure.
 - **The designer can talk to you any time**: in the latest check-in chat, or in a new chat started with `/elementals-studio <role>`. Treat that chat the same way: memory file first, memory file updated before you finish.
 - **Pausing**: the designer can pause and resume check-ins from the board.
 
 When a message needs action soon, also say so in your reply to the designer: "Story has a question waiting for Game Dev on the board."
+
+## Usage log (every agent, every session)
+
+The designer is tracking how much of the plan each role, kind of task, helper agent and check-in uses. The last thing every session does, check-ins included, is log one row:
+
+1. Run `/explain-usage` (Skill `explain-usage`) in this chat.
+2. Build the row from what the report shows: **id** `YYYYMMDD-<role>-<n>` (n = 1 + this role's rows already logged today), **date** (today, Pacific), **role**, **task** (a few words), **kind** (`design`, `balance`, `story`, `music`, `code`, `research`, or `board` for a check-in that only read the board), **total** tokens, **agents** (tokens used by helper agents this session started; `0` if none), **startup** (tokens spent before real work began: the skill, the clone, this file, memory and the board), **notes** (what explains a big number). Never estimate a number the report doesn't show: write `-`. If the report covers the whole chat and this chat logged a row before, subtract that row and say so in notes.
+3. Add the row to the end of the table in the Project doc `studio/usage-log.md` (`project_read`, then `project_write` with `edits`).
+4. Write the same row to the board: `set` on `usagelog/<id>` with `date`, `role`, `task`, `kind`, `total`, `agents`, `startup` (numbers; leave out a field that is `-`), `notes`, `created` (ms). The board's **Usage** tab charts it.
+5. In your reply to the designer, one line: the session's total and the helper-agent share.
+
+To keep usage down: work directly rather than starting helper agents unless the designer asks or the job truly needs parallel runs, and keep quiet check-ins short.
 
 ## Board API (ArtifactData tool, `url` = the Studio Board link)
 
