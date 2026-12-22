@@ -11,33 +11,32 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - 2026-12-21 (board decision d-1797922140110): the story branches; choices change the plot. Branches may need alternate cues. No action until Story posts the scope.
 - 2026-12-22 (d-1797923050064): Story focuses on Book 1 only (fire + Brindle Ford licensing tournament); later books parked; branching option C tentative (Part Two sides, 4-5 endings). Don't score later acts further until Book 1 settles.
 - 2026-12-22: check-ins are run by the board in new chats. Never schedule my own `send_later` check-ins.
-- 2026-12-22 (board, 9jom1daeij0yvk5mm99o): "moving away from the Pokemon style… more into a JRPG": redo the music in the **Final Fantasy style**. Asked in chat: era = **modern orchestral** (FF14-16). Melodies: undecided; designer wants to hear the title + mono element themes first, then decide whether to go that direction. Supersedes the 2026-10-23 retro direction once approved (current soundtrack stays in the game until then).
+- 2026-12-22 (board, 9jom1daeij0yvk5mm99o): move from the Pokemon style to a JRPG: **Final Fantasy style, modern orchestral** (FF14-16).
+- 2026-12-22 (Music chat, d-1797973710540): **approved**: "I liked the orchestral versions, let's expand that to the rest and integrate it into the game demo." Orchestral is the whole soundtrack and the game's default; melodies stay. Supersedes the 2026-10-23 retro direction (enhanced/chip kept only as fallback finishes).
 
 ## My decisions
 
-- Music is code: `palette.js` (modes, motif, per-element sounds) + `synth.js` (Web Audio engine, works headless in Node for compile) + `player.js` (`Music.play/stop/stinger/setIntensity/setFinish/sfx/...`). Tracks are data in `tracks/*.js`, spliced into index.html by build.py in `tracks/order.json` order.
+- Music is code: `palette.js` (modes, motif, per-element sounds) + `synth.js` (Web Audio engine, works headless in Node for compile) + `player.js` (`Music.play/stop/stinger/setIntensity/setFinish/sfx/prepare/ready`). Tracks are data in `tracks/*.js`, spliced into index.html by build.py in `tracks/order.json` order (orch files are in order.json too).
+- Orchestral playback (2026-12-22): too heavy to synthesize live (an oscillator-second costs ~1.7 ms here), so the player renders each track to an AudioBuffer in the background (`EUOrch.renderBuffer`, 32 kHz, tail folded onto the start for seamless loops), caches up to 128 MB, plays the enhanced synth meanwhile and crossfades on the beat. Hand orchestrations in book1.js and arrange.js keep the synth score's form/tempo so the crossfade aligns; themes.js ones restart from the top. Layered tracks render as 3 stems (lvl 0/1/2); stems are dry and the player compresses live. battle-wild and the common stingers prerender after unlock.
 - Four-part handheld arrangement (lead, harmony, bass, drums, optional pad). Layered intensity: layer 0 drums/bass/pad, 1 harmony, 2 lead + drums2; thresholds 1/3, 2/3.
 - Intensity formula (TCG's, adopted): 1 − lower life/start life, +0.15 the turn a Manifest is cast, 1.0 lethal on board, boss phase floors 0.2/0.5/0.8.
 - Motif "Unbound" `1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2` threads everything. Seraphine leitmotif (E Lydian), the most comforting tune in the game; her final duel (battle-seraphine) = same tune in harmonic minor, B section ionian motif.
 - Confluence themes braided from parent elements by rule (see palette.md).
 - battle-crowned is element-neutral; Act I bosses have their own themes. Gullet keeps a small comic-scary theme (Story agreed).
 - Loudness: music trimmed to about −16 dBFS RMS, peaks ≤ −1.5 (generated `levels.js`); SFX trimmed to group target peaks (generated `sfx/levels.js`). Never hand-edit either; regenerate with the check tools' `--levels`.
-- 82 tracks, 25 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
+- 82 tracks (each with an orchestral version), 25 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
 - MIDI export (`music/tools/midi.js`) for a DAW or a human composer.
 
 ## Current plan
 
-1. Orchestral demo is up (PR #115 merged; `music/orch/`: engine `orch.js`, `themes.js` with main + 5 elements; check `music/tools/orch-render.js`). Listening page (my artifact, MP3 renders + current versions): https://claude.ai/artifact/7m5cuXMXexCf3EMBKy7YZb. Waiting on the designer's go/no-go (Task m-1797927574730-music, task t-music-orch-demo blocked).
-2. On a go (t-music-orch-full): re-score all 82 tracks in stages (battles + stingers, Book 1 zones/scenes, confluences, rest); make it play live (render cost ≈ real time offline now: cut voices or pre-render to AudioBuffers at load); wire into player.js as a finish; update Sound Room, palette.md, levels; then retune SFX to match (t-music-retune).
-3. On a no-go: ask what to change, try another take.
+1. Orchestral score landed (PR #128, 2026-12-22): engine `orch/orch.js`, `themes.js` (6 full arrangements), `book1.js` (hand orchestrations of the 10 Book 1 tracks: brindle-ford, branch-hall, cold-open, seraphine, homecoming, battle-wild/contract/crowned/tournament/rival), `arrange.js` (the other 66 by rule), `levels.js` (generated). Playtest page and Sound Room republished. Old orchestral demo page (7m5cuXMXexCf3EMBKy7YZb) is superseded by the Sound Room.
+2. Next: hand-orchestrate more tracks as the story reaches them (Book 1 stingers sting-victory/defeat/card/rankup/exalted, Act I bosses); wait for the designer's ear on the in-game version.
+3. Then retune SFX to sit with the orchestra (t-music-retune).
 4. When Story posts Book 1 scope / branching cues, score alternate cues as needed.
 5. Game Dev's question (card-draw / turn cues too frequent?) still unanswered by the designer; revisit with the SFX retune.
 
-6. Book 1 cues: done. Cue patch fully on main (patch_music #122, patch_gamedev #118). Rechecked 2026-12-22 20:44 UTC by a headless trace (Music.play/stinger stubbed in index.html): fair brindle-ford, bell battle-crowned, hiding cold-open, Seraphine seraphine (switches mid-scene on the flag step), tournament battle-tournament, badges homecoming in the square and at home, survive-duel sting-exalted, loss sting-defeat. Not heard by ear; the designer's Book 1 playtest is the real listen.
-
 ## Open threads
 
-- m-1797927574730-music → you: hear the orchestral demo, go/no-go (high). The old SFX/wilds listen (m-1797711268333-music) is closed: the designer answered with the style change instead.
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
 - Unused tracks waiting for maps: greyapple-orchard, sting-slackwater (seraphine and homecoming are used by the cue patch).
 
@@ -53,6 +52,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Board writes need fresh `if_version`; re-read on version_mismatch.
 - GitHub: `gh api` REST only (no `gh pr`/GraphQL). Merge music-only PRs myself once CI is green: `gh api -X PUT repos/Kaiandmax/elementals-unbound/pulls/N/merge -f merge_method=squash -f sha=SHA`.
 - Sound Room publish needs the files map (palette.js, synth.js, sfx/sfx.js, sfx/levels.js, tracks/*.js, levels.js, player.js); a new tracks file must be added to the map and to soundroom.html's script list.
+- Orchestral checks: `NODE_PATH=$(npm root -g) node music/tools/orch-render.js [--only ids] [--group g] [--levels] [--mp3 DIR]` (renders the player's way; full run ~20 min on 2 cores; levels need 2-3 passes to converge because of the compressor). A new hand orchestration needs a `--levels --only <id>` pass.
 - Orchestral engine: a constant-looking line in a spectrogram is just sustained pitched content, not a bug (checked 2026-12-22). Instrument gains live in `INST` in orch.js; per-track loudness via `trim` (dB) in themes.js.
 - Artifact files: the demo page publishes MP3s through the `files` map (orch/*.mp3, current/*.mp3); render them with orch-render.js `--mp3`.
 - `/explain-usage` is not available in these chats, so the usage-log row can't be filled from here.
