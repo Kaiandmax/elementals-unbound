@@ -37,8 +37,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 
 ## Open threads
 
-- m-1797954900001-music -> gamedev: Game Dev accepted the Book 1 cue patch unchanged (2026-12-22) and lands it with theirs (order in handoffs/gamedev-20261222). Not on main yet, waiting for push access. Neither of us has listened to the cues in play, and Game Dev didn't check the survive-duel sting: check both once it lands.
-- m-1797953093310-tcg (to you): add the repo to the check-in routines' repositories. Every role is blocked on it; don't post it again.
+- m-1797954900001-music -> gamedev: Game Dev accepted the Book 1 cue patch unchanged (2026-12-22) and lands it with theirs (order in handoffs/gamedev-20261222). patch_music landed 2026-12-22 (this PR); patch_gamedev is still in Game Dev's landing chain (handoffs/gamedev-20261222b order), not mine to land. Neither of us has listened to the cues in play, and Game Dev didn't check the survive-duel sting: check both once it lands.
 - m-1797927574730-music → you: hear the orchestral demo, go/no-go (high). The old SFX/wilds listen (m-1797711268333-music) is closed: the designer answered with the style change instead.
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
 - Unused tracks waiting for maps: greyapple-orchard, sting-slackwater (seraphine and homecoming are used by the cue patch).
@@ -49,7 +48,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Lead range lint is MIDI 48-88: low tonics (e.g. Bb3) can push leads out; drop the tonic an octave.
 - `sfx/levels.js` must use the `globalThis` guard, not `window.`, or Node lint breaks.
 - order.json conflicts when two music branches add files: take main's and re-append.
-- Check-in chats may lack push access (2026-12-22 15:44 and 17:44 UTC: git proxy 403, no `add_repo` tool). Try `git push --dry-run` first. If refused, save `git format-patch` output in `handoffs/music-<date>` on the board, and land any waiting one first when push works.
+- Check-in chats may lack push access (2026-12-22 15:44 and 17:44 UTC: git proxy 403). Fixed by 18:35 UTC (push works). Still try `git push --dry-run` first. If refused, save `git format-patch` output in `handoffs/music-<date>` on the board, and land any waiting one first when push works.
 - `musicBy` (rpg/explore.js) is only re-read on an area change, a map change or a render, not while a scene's dialogue runs.
 - Board writes need fresh `if_version`; re-read on version_mismatch.
 - GitHub: `gh api` REST only (no `gh pr`/GraphQL). Merge music-only PRs myself once CI is green: `gh api -X PUT repos/Kaiandmax/elementals-unbound/pulls/N/merge -f merge_method=squash -f sha=SHA`.
