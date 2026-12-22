@@ -11,6 +11,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - 2026-12-21 (board decision d-1797922140110): the story branches; choices change the plot. Branches may need alternate cues. No action until Story posts the scope.
 - 2026-12-22 (d-1797923050064): Story focuses on Book 1 only (fire + Brindle Ford licensing tournament); later books parked; branching option C tentative (Part Two sides, 4-5 endings). Don't score later acts further until Book 1 settles.
 - 2026-12-22: check-ins are run by the board in new chats. Never schedule my own `send_later` check-ins.
+- 2026-12-22 (board, 9jom1daeij0yvk5mm99o): "moving away from the Pokemon style… more into a JRPG": redo the music in the **Final Fantasy style**. Asked in chat: era = **modern orchestral** (FF14-16). Melodies: undecided; designer wants to hear the title + mono element themes first, then decide whether to go that direction. Supersedes the 2026-10-23 retro direction once approved (current soundtrack stays in the game until then).
 
 ## My decisions
 
@@ -26,14 +27,15 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 
 ## Current plan
 
-1. Wait for the designer's listen (Task m-1797711268333-music, sent 2026-12-19). When notes come: do t-music-retune (SFX and wild tracks), re-run checks, republish Sound Room.
-2. A single reminder about the listen is allowed after two days (due now, 2026-12-22+); after that, don't re-ask.
-3. When Story posts Book 1 scope / branching cues, score alternate cues as needed.
-4. Game Dev asked if card-draw / turn cues are too frequent; answer from the designer's listen (or suggest Game Dev throttle if the designer says so).
+1. Orchestral demo is up (PR #115 merged; `music/orch/`: engine `orch.js`, `themes.js` with main + 5 elements; check `music/tools/orch-render.js`). Listening page (my artifact, MP3 renders + current versions): https://claude.ai/artifact/7m5cuXMXexCf3EMBKy7YZb. Waiting on the designer's go/no-go (Task m-1797927574730-music, task t-music-orch-demo blocked).
+2. On a go (t-music-orch-full): re-score all 82 tracks in stages (battles + stingers, Book 1 zones/scenes, confluences, rest); make it play live (render cost ≈ real time offline now: cut voices or pre-render to AudioBuffers at load); wire into player.js as a finish; update Sound Room, palette.md, levels; then retune SFX to match (t-music-retune).
+3. On a no-go: ask what to change, try another take.
+4. When Story posts Book 1 scope / branching cues, score alternate cues as needed.
+5. Game Dev's question (card-draw / turn cues too frequent?) still unanswered by the designer; revisit with the SFX retune.
 
 ## Open threads
 
-- m-1797711268333-music → you: 10-minute listen (SFX + wilds). Task t-music-listen blocked on it.
+- m-1797927574730-music → you: hear the orchestral demo, go/no-go (high). The old SFX/wilds listen (m-1797711268333-music) is closed: the designer answered with the style change instead.
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
 - Unused tracks waiting for maps: greyapple-orchard, seraphine, homecoming, sting-slackwater.
 
@@ -46,4 +48,6 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Board writes need fresh `if_version`; re-read on version_mismatch.
 - GitHub: `gh api` REST only (no `gh pr`/GraphQL). Merge music-only PRs myself once CI is green: `gh api -X PUT repos/Kaiandmax/elementals-unbound/pulls/N/merge -f merge_method=squash -f sha=SHA`.
 - Sound Room publish needs the files map (palette.js, synth.js, sfx/sfx.js, sfx/levels.js, tracks/*.js, levels.js, player.js); a new tracks file must be added to the map and to soundroom.html's script list.
+- Orchestral engine: a constant-looking line in a spectrogram is just sustained pitched content, not a bug (checked 2026-12-22). Instrument gains live in `INST` in orch.js; per-track loudness via `trim` (dB) in themes.js.
+- Artifact files: the demo page publishes MP3s through the `files` map (orch/*.mp3, current/*.mp3); render them with orch-render.js `--mp3`.
 - `/explain-usage` is not available in these chats, so the usage-log row can't be filled from here.
