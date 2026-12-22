@@ -30,12 +30,14 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 ## Current plan
 
 1. Orchestral score landed (PR #128, 2026-12-22): engine `orch/orch.js`, `themes.js` (6 full arrangements), `book1.js` (hand orchestrations of the 10 Book 1 tracks: brindle-ford, branch-hall, cold-open, seraphine, homecoming, battle-wild/contract/crowned/tournament/rival), `arrange.js` (the other 66 by rule), `levels.js` (generated). Playtest page and Sound Room republished. Old orchestral demo page (7m5cuXMXexCf3EMBKy7YZb) is superseded by the Sound Room.
-2. Next: hand-orchestrate more tracks as the story reaches them (Book 1 stingers sting-victory/defeat/card/rankup/exalted, Act I bosses); wait for the designer's ear on the in-game version.
+2. Book 1 stingers hand-orchestrated (PR #129, 2026-12-22: sting-victory/defeat/card/rankup/exalted in book1.js; no roll/swell roles in one-shots, they land on the last bar's tail). Next hand orchestrations: Act I bosses, then tracks as the story reaches them; wait for the designer's ear on the in-game version.
 3. Then retune SFX to sit with the orchestra (t-music-retune).
 4. When Story posts Book 1 scope / branching cues, score alternate cues as needed.
 5. Game Dev's question (card-draw / turn cues too frequent?) still unanswered by the designer; revisit with the SFX retune.
 
 ## Open threads
+
+- Game Dev offered to check orchestral in the demo (stutter, crossfade, finish switch); replied m-1797975995725-music that #128 already landed (order.json carries the orch files, no build.py change). Wait for any stutter report.
 
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
 - Unused tracks waiting for maps: greyapple-orchard, sting-slackwater (seraphine and homecoming are used by the cue patch).
