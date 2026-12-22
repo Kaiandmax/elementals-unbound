@@ -1,0 +1,101 @@
+# Book 1, Chapter 9: Four Tins (scene sheet)
+
+*Story, 2026-12-22. For Game Dev. Drafted from the chapter plan and the demo (v0.90), ahead of the prose. Format: `README.md`. Shared needs: `00-prologue.md`.*
+
+Dusk on day three. Hattie pins tin badges on the four semi-finalists: Wren, Pell, Coll and Ada. Jessa isn't in the crowd; then Wren sees her at the back. That night Mads finally comes to the mill. He and Dad drink cider and talk about flour prices and the roads. They don't talk about the fire. Wren listens from the stairs. At the door, Mads says he'll stay the season. Book 2 starts from there.
+
+**Today in the demo:** the badge ceremony is narration with Hattie's lines; Jessa is a talkable NPC at the back; the mill scene plays as narration and ends the book with the end card. **What's missing:** the badge isn't pinned on screen; the four don't stand in a line; Jessa's appearance at the back isn't a moment (she's just standing there); and the mill scene, the most important quiet scene in the book, is told ("He and Dad sit at the kitchen table...") with Wren never on the stairs. The designer's note applies here above all: *show, don't tell; Mads's leg locks and he swears at it; nobody describes it.*
+
+**Order (Story's call, see `08-the-final.md` P6):** P1 the badges at dusk; P2 Pell at the counter that night (moved from Chapter 8); P3 the mill. If Game Dev keeps the counter in Chapter 8, skip P2 here.
+
+## Cast in this chapter
+
+| Who | Where | Notes |
+|---|---|---|
+| Hattie | the hall steps (61,51) | a small tin box of badges |
+| Wren, Pell, Coll, Ada | a line below the steps (60-65, 52) | Pell's jacket with the torn threads; Ada's ankle |
+| Mads | the hall porch, then gone before the end (`b1_crowd_badge3`: "Where's Mads got to?") | |
+| Dad, Tilly, Bea | the crowd's front (64,54) | *Bea comes for this one*, the only time in the book she leaves the mill for the trials |
+| Jessa | the very back of the crowd (55,57) | |
+| Teo | beside Hattie, with the ledger | writes each name as she pins |
+| The crowd | the whole square | lanterns lit along the bunting, the fair's lanterns again, the first time since the fire they've been lit at night |
+
+---
+
+### P1. The badges (cutscene, then control)
+
+**Where:** the square at dusk (`tod: dusk`). The lanterns strung from the hall to the inn to the well are lit. *Ask:* the lanterns lit should look like the Prologue's fair, deliberately.
+**Sound:** the crowd hushed; the Brindle Ford theme in its fullest arrangement for the pinning.
+**Beats** (`b1_badges`, staged):
+1. SEE: the four stand in a line below the steps, facing up (scripted moves to marks). Hattie on the steps with a small tin box.
+2. Hattie: "Four new Tins for the Brindle Ford hall. Step up when I call your name, and not before."
+3. SEE: for each name, the person steps up one tile; Hattie pins a badge on them (a pin motion: she leans in); Teo writes in the ledger; the crowd cheers that person's people (Coll's father's roar; Ada's nobody, so Coll cheers for her; Pell's nobody, so a polite clap).
+   - "Hattie: Ada Quill." / "Coll Barrow." / "Pell Varrane."
+4. Hattie: "Wren Calder."
+5. SEE: Wren steps up. Hattie pins the badge. Close-up of the tin badge on Wren's coat.
+6. Narration: "She pins the tin badge on you. It's lighter than you thought it would be."
+7. SEE: Hattie, quietly, so only Wren hears (no crowd sound under it): new key `b1_hattie_pin`: "Hattie: Your mother would have had something to say about this. She'd have said it loud." (Hattie knew Bryn; the only time anyone mentions her in the book.)
+8. SEE: Wren turns to the crowd. Dad, at the front: he doesn't cheer. He nods, once (the same nod Mads gave at the landing). Tilly on his shoulders is screaming. Bea, beside him, is clapping with her hands over her head.
+9. Narration: "You look for Jessa in the crowd. She isn't there."
+10. SEE: camera searches the crowd (a slow pan across it), finds nothing, and comes back. Then it finds her: at the very back, by the corner of the back lane (55,57), arms folded. She's looking at Wren.
+11. Narration: "Then you see her, right at the back."
+12. SEE: she doesn't wave. She doesn't leave either. Control returns.
+**Player:** the four's lines (exist: `b1_hattie_badge`, `b1_pell_badge`, `b1_coll_badge`, `b1_ada_badge` / `b1_ada_badge_helped`). Jessa at the back (`b1_jessa_back` / `b1_jessa_back_warm`): if Wren walks over, she says her line and leaves (cold) or stays a moment (warm). The crowd (`b1_crowd_badge1`-`4`); `b1_crowd_badge4` (the woman who saw Wren stand in front of Bea) should be placed near Seraphine's spot from the Prologue's lane, if any of the crowd can be.
+**Must have:** the line of four; the pin and the badge close-up; Dad's nod; the pan that finds Jessa.
+**Needs:** a pin motion; a badge close-up; a camera pan across the crowd; lanterns lit at night.
+**Point:** the licence as a big moment, in the same square, under the same lanterns, as the worst night of Wren's life.
+
+### P2. The counter (moved from Chapter 8, P6)
+
+At night, in the hall: Pell sells the academy deck to Sowerby. Staged as in `08-the-final.md` P6, with one change: SEE the new Tin badge on Pell's jacket, pinned just below the torn threads where the academy badges were. The scene ends with no chapter card (we're already in Chapter 9); narration: "Up at the mill, there's a lamp still lit too." Then Wren is free to walk home.
+
+### P3. The mill (cutscene, on entering the mill)
+
+**Where:** Calder Mill, night, lamplit; the kitchen table; the stairs (Chapter 6).
+**Sound:** the wheel; no music until the last beat.
+**On stage:** Dad and Mads at the kitchen table (4,3 and 5,3) with a jug of cider and two cups. Mads's stick leans against the table. Bea's door shut upstairs.
+**Beats** (`b1_home9` and `b1_mads_home`, staged; *mostly without narration*):
+1. SEE: Wren comes in. Dad looks up and tips his head at the stairs: *go on up.* (A head motion, no line.)
+2. SEE: Wren walks to the stairs and sits on the third step, in the shadow, where they sat in Chapter 6. Control is gone; from here it's watched.
+3. The two men talk. Lines only, no narration, all ordinary. New wording, into `b1_home9` (Story will finalise it in the data file):
+   - "Mads: Barley's dear in Saltmere. Dearer than here."
+   - "Dad: It'll come down. It always comes down after the thaw."
+   - "Mads: Road from Hollin's Cross is worse than I remember."
+   - "Dad: It's always worse than you remember."
+   - SEE: Dad refills both cups.
+   - "Mads: Hattie's put a new roof on the barn."
+   - "Dad: Last autumn. Took her a month. She did most of it herself."
+4. SEE: a long pause. Neither man says anything. The wheel. Mads turns his cup round on the table. Dad looks at Mads's leg, under the table, for a second, then away. Hold three seconds.
+5. Narration, the only narration in the scene: "They don't talk about the fire."
+6. SEE: Mads gets up to go. On the second step toward the door, his leg locks; he stops dead, a hand on the table.
+7. Mads: "Oh, for the love of — come on, you useless bloody thing." (He's talking to the leg.)
+8. SEE: Dad, without a word, gets up, picks up Mads's stick from where it leans, and holds it out. Mads takes it. Neither of them looks at the other.
+9. SEE: at the door, Mads stops and looks back at the kitchen (the table, the two cups, the shelf with the tin on it; a camera hold on the room from the door).
+10. Mads: "I might stay the season. If the hall will have me."
+11. Dad: "The hall will have you."
+12. SEE: Mads looks up, past Dad, at the stairs, where Wren is sitting in the shadow. He doesn't say anything. One corner of his mouth goes up. He goes out.
+13. SEE: Dad stands at the open door a moment, then shuts it. He doesn't look at the stairs. Dad: "Bed." (The same word as Chapter 6.)
+14. Music: the Brindle Ford theme, the main melody, alone, for the first time since the Prologue's fair. Fade. End card (`b1_end_card`).
+**Must have:** Wren on the stairs, watching; the talk that is only flour and roads; the silence; the leg locking and the swearing; Dad handing him the stick without a word; Mads seeing Wren on the stairs; "Bed."
+**Needs:** stairs (Chapter 6); a head-tip gesture; a "freeze in place" for the leg locking (Mads stops mid-walk with a hand on the table); a camera hold from the door; cups and a jug as props.
+**Cut from the game:** the narration lines that describe the scene ("He and Dad sit at the kitchen table with a jug of cider and talk about flour prices, and the state of the roads", "You listen from the stairs"). The player sees it.
+**Point:** what the two men are to each other is in what they don't say, and in the stick handed across without a look. That's the end of Book 1.
+
+---
+
+## Lines to add or change in `story/data/book1.js`
+
+- New: `b1_hattie_pin`.
+- Change: `b1_home9` to the dialogue above (flour, roads, the barn roof, the leg, the door), with only the one narration line; `b1_mads_home` stays for talking to Mads if the scene allows control.
+- If the counter scene moves here: its closing lines change (no chapter card; "Up at the mill, there's a lamp still lit too.").
+
+## Needs (new in this chapter)
+
+| Need | Used in | What the player should see |
+|---|---|---|
+| A line of four on marks, a pin motion, a badge close-up | P1 | being licensed |
+| Camera pan across a crowd that finds one person | P1 | Jessa at the back |
+| The fair's lanterns lit at night | P1 | the same square as the Prologue |
+| A head-tip gesture | P3 | Dad sending Wren upstairs without a word |
+| An NPC freezing mid-walk | P3 | Mads's leg locking |
+| Props: jug, cups, stick leaning on the table | P3 | the kitchen table, and the stick handed across |
