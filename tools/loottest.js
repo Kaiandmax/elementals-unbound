@@ -1,7 +1,7 @@
 // Loot-card test (design/loot.md, progression.md): for each loot Manifest, the element's Starter unchanged, the card swapped
 // in for the Starter Manifest nearest in charge, a deck rebuilt around it without the card, and rebuilt with it.
 // Each row plays N games (default 120) at AI level 3 against the ten mono common decks, seats alternating.
-// node loottest.js [N] [card,card]   cards: blaze leviathan neris colossus throne roc palace (default all)
+// node loottest.js [N] [card,card]   cards: blaze leviathan neris colossus throne roc zephyra palace (default all)
 require(require("path").join(__dirname,"engine.js"));const S=globalThis.__sim,L=S.LIB,D=S.DECK_BY_ID;
 const N=+(process.argv[2]||120), ONLY=process.argv[3]&&process.argv[3].split(","), LV=+(process.env.LV||3);
 const mc=id=>Object.values(L[id].mcost||{}).reduce((a,b)=>a+b,0);
@@ -19,6 +19,8 @@ const T={
   add:["earth_root_tender","earth_clay_homunculus","earth_burrow_mole","earth_crystal_burrower","earth_seed_bearer","earth_crystal_sprout","earth_unyielding_earth","earth_amber_golem"]},
  roc:{el:"wind",card:"wind_roc_of_the_storm",keep:c=>/airborne|haste/i.test((c.kw||[]).join(" ")),
   add:["wind_gale_rider","wind_gyrfalcon","wind_swiftwing_herald","wind_squall_captain","wind_wingbeat"]},
+ zephyra:{el:"wind",card:"wind_sky_sovereign_zephyra",keep:c=>c.type==="creature",
+  add:["wind_flock_leader","wind_gullcaller","wind_updraft_swarm","wind_kestrel_rider","wind_nesting_grounds"]},
  palace:{el:"wind",card:"wind_cloud_palace",keep:c=>c.type==="creature"&&c.cost<=2,
   add:["wind_sparrow_scout","wind_swift_courier","wind_feather_sprite","wind_wind_wanderer","wind_tempest_sprite","wind_updraft_swarm","wind_storm_crow","wind_cirrus_dancer"]},
 };
