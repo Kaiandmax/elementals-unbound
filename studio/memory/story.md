@@ -69,14 +69,14 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 
 ## Current plan
 
-1. Wait for the designer's notes on the Book 1 plan. Still open there: a playable Prologue, Mads's nine cards as Wren's first deck (needs TCG), the pace.
-2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent to the designer for notes, with an editor pass.
-3. Book 1 dialogue in the agreed format, following the `jrpg-npc-dialogue` skill. Then a playtest Task for the designer.
-4. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
+- **2026-12-22:** the designer said (board) "move forward with integrating the new Book 1 into the game demo". Game Dev built it (v0.90, `rpg/book1.js`: maps, scenes, flags, draft words). Story's words are in **`story/data/book1.js`** (#117, merged), which overrides every `b1_*` key by name. Edit words there, never in `rpg/book1.js`; keep scene steps (`move`, `sets`, `fx`, `warp`, `give`, `choose`) exactly where Game Dev placed them.
+1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
+2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
+3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
 
-- **The designer:** notes on the Book 1 plan, `m-1797923900000-story`.
+- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending.
 - **Deferred synopsis questions**, so don't re-ask until Book 1 is done:
   - Seraphine let the Ford fire burn (twist).
   - The seven-hall route.
@@ -87,7 +87,8 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **Balance:** tune Pell to about 20-30% player wins, `m-1797924867499-story`. FYI sent: Act 1 fight names will change.
 - **Game Dev:**
   - Pronoun tokens, `m-1797924080114-story`.
-  - Portrait briefs delivered, `m-1797922900000-story`. They predate Bea: send her brief (four at the fire, fourteen at the trials).
+  - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, which also asks Game Dev to republish the playtest page.
+  - Pronoun tokens are built (`m-1797926600003-gamedev`); smoke fails on an unknown token.
 - **Board decisions logged:** `d-1797923050064` (Book 1 focus, option C) and `d-1797924080113` (pronouns, Bea).
 
 ## Gotchas
@@ -100,4 +101,5 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **Board posts and stale instructions:** auto mode blocks board posts while an old "don't interact with other agents" instruction stands. Get an explicit override from the designer.
 - **Game text format:** `RPG_TEXT` lines are `"Name: text"`, at most 140 characters, and narration must never start with `Word: `.
 - **Old names in code:** `rpg/encounters.js` and Balance's tuning still use the old fight names (Gullet, Sluicewarden).
+- **Playtest page:** `index.html` is ~8 MB; Game Dev republishes it.
 - **`/explain-usage`** isn't available in these chats, so the usage log can't be filled from here.
