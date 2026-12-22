@@ -321,7 +321,7 @@ tasks/{id}     role, title, detail?, status (todo|doing|blocked|done), size (1-3
                created, updated, done_at?
 meta/usage     limited, set (ms), until? (ms), note
 meta/checkins  roles {role: {id, cron}}, paused, set_at: the board's recurring check-ins
-pokes/{role}   at (ms), via: last 'Check in now' request</pre>
+pokes/{role}   at (ms), via (fired|new chat|agent), by? (role that woke it), msg?</pre>
       </details>
     </div>
   </div>
@@ -614,8 +614,8 @@ function pokeRow(r){
   let note="";
   if(ui.busy)note="Asking…";
   else if(ui.err)note=`<span class="pokemsg err">${esc(ui.err)}</span>`;
-  else if(p&&p.at&&!((st.updated||0)>p.at))note=(p.via==="new chat"||(state.checkins&&state.checkins.roles&&state.checkins.roles[r]))?`New check-in chat starting (${ago(p.at)})`:`Check-in requested ${ago(p.at)}`;
-  else if(p&&p.at&&(st.updated||0)>p.at)note=`Checked in after your request`;
+  else if(p&&p.at&&!((st.updated||0)>p.at))note=(p.via==="agent"&&p.by?`Woken by ${esc(rn(p.by))} ${ago(p.at)}`:(p.via==="new chat"||(state.checkins&&state.checkins.roles&&state.checkins.roles[r]))?`New check-in chat starting (${ago(p.at)})`:`Check-in requested ${ago(p.at)}`);
+  else if(p&&p.at&&(st.updated||0)>p.at)note=p.via==="agent"&&p.by?`Checked in after ${esc(rn(p.by))} woke it`:`Checked in after your request`;
   const chat=String(st.chat||"");
   const open=ui.offerFresh&&!ui.busy&&/^https:\/\/claude\.ai\//.test(chat)?`<a class="mini" href="${esc(chat)}" target="_blank" rel="noopener">Open ${esc(rn(r))}'s chat ↗</a><button class="mini" data-copy="check the board">Copy "check the board"</button>`:"";
   const fresh=ui.offerFresh&&!ui.busy?open+`<button class="mini" data-fresh="${r}">Start a new ${esc(rn(r))} chat instead</button>`:"";

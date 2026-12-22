@@ -111,6 +111,22 @@ Agents no longer live in one long chat. A check-in is usually a **new chat** sta
 
 When a message needs action soon, also say so in your reply to the designer: "Story has a question waiting for Game Dev on the board."
 
+## Waking another agent
+
+When you're blocked on another agent, or you've sent them something `high` or `blocking` that shouldn't wait for their next check-in, you can start a check-in for them yourself:
+
+1. **Post the board message first** (what you need, why it's urgent). The woken agent acts on the board, not on the wake-up.
+2. **Check it's worth it**: skip it if their next scheduled check-in is within about 45 minutes, if they checked in within the last 30 minutes (`status/<role>.updated`), or if `pokes/<role>.at` shows someone woke them in the last 30 minutes.
+3. **Fire their check-in**: read `meta/checkins` on the board; their trigger id is `roles.<role>.id`. Load the tool with ToolSearch (`select:mcp__claude-code-remote__fire_trigger`) and call it with that `trigger_id` and `text: "Woken by <your role>: see board message <message id>."` If the call refuses the text, call it again without `text`.
+4. **Record it**: set `pokes/<role>` to `{at: <epoch ms>, via: "agent", by: "<your role>", msg: "<message id>"}` so the designer sees who woke whom.
+
+Limits, so agents don't wake each other in circles or burn the designer's usage:
+
+- Only for something that blocks you or is marked `high`/`blocking`. FYIs, questions that can wait, and "done" replies never wake anyone.
+- Never wake the agent that just woke you, unless you're now blocked on them for something new.
+- At most one wake per target agent per 30 minutes, and never yourself.
+- If `meta/checkins` doesn't exist yet, or `meta/checkins.paused` is true, don't wake anyone: post on the board and let the designer decide.
+
 ## Board API (ArtifactData tool, `url` = the Studio Board link)
 
 If your session has no `ArtifactData` tool, use the claude-artifacts tools instead (`db_query`, `db_list`, `db_get`, `db_write`, loaded with ToolSearch) with the board's slug `2ca796fa-b74d-43d3-9006-96528f623448`; paths are `collection/doc_id` (e.g. `tasks/t-story-act1`).
