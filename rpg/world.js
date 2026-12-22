@@ -271,10 +271,18 @@ function rpgHealPoint(m, a){
 }
 
 /* ---- Save file export / import (saves live in this browser; a file moves them between devices) ---- */
-function rpgExport(){
+// On claude.ai a page can't start a download itself: it goes through the page's "downloads" capability, and the player confirms.
+async function rpgExport(){
   if (!RPG.save) return;
-  const blob = new Blob([JSON.stringify(RPG.save, null, 1)], { type:"application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "elementals-save.json";
+  const name = "elementals-save.json", text = JSON.stringify(RPG.save, null, 1), say = t => { RPG.toast = t; render(); };
+  if (window.claude && window.claude.use){
+    let d = null; try { d = await window.claude.use("downloads"); } catch(e){}
+    if (!d) return say("Saving to a file isn't available here. Your save is still kept in this browser.");
+    try { await d.save({ filename:name, data:text }); say("Save file downloaded."); }
+    catch(e){ if (!e || e.code !== "declined") say(e && e.code === "rate_limited" ? "Wait a moment, then try saving again." : "The file couldn't be saved. Your save is still kept in this browser."); }
+    return;
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type:"application/json" })); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 function rpgImport(file){
