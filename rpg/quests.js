@@ -1,50 +1,57 @@
 /* ---------------- RPG layer: quests (owner: Game Dev; titles and objective lines are Story's) ----------------
    A quest shows in the journal once its `start` flag is set (or always, without one). Its current step is the first
    step whose `done` flag isn't set; `at` is where the pointer and the map marker lead ({ map, x, y }, or { chest:id }).
-   kind: "main" | "contract" | "side". Titles and objectives are from story/demo/prologue.md; Story can edit them here.
-   gd_* flags are Game Dev's helper flags for the steps inside a contract. */
-const PRO_MADS = { map:"hall_ford", x:8, y:3 };
+   kind: "main" | "contract" | "side".
+   Book 1 (v0.89): one main quest per chapter of Story's plan (https://claude.ai/artifact/Stt5cfufji6qawxPDtDzNC). The
+   objective lines are Game Dev drafts for Story to rewrite; flags are b1_* (rpg/book1.js lists them). */
+const B1_HOME = { map:"house", x:5, y:6 }, B1_HALL = { map:"hall_ford", x:6, y:7 }, B1_SQUARE = { map:"hearthvale", x:62, y:55 };
 const RPG_QUESTS = [
-  { id:"pro_licence", kind:"main", title:"Licence Day", steps:[
-    { done:"scene_hall_first", text:"Go to the branch hall.", at:{ map:"hearthvale", x:62, y:54 } },
-    { done:"pro_licensed",     text:"Speak with Mads.", at:PRO_MADS },
+  { id:"b1_pro", kind:"main", title:"Prologue: The Fire", steps:[
+    { done:"b1_card",        text:"Find Mads at the fair. He said he'd show Bea something.", at:{ map:"hearthvale", x:64, y:53 } },
+    { done:"scene_b1_out",   text:"The mill lane is burning. Get out by the north gate.", at:{ map:"hearthvale", x:65, y:45 } },
+    { done:"b1_hid",         text:"Get Bea to the mill, round by the meadow.", at:{ map:"hearthvale", x:56, y:38 } },
+    { done:"b1_pro_done",    text:"Stand in front of Bea.", at:{ map:"hearthvale", x:57, y:45 } },
   ] },
-  { id:"pro_q1", kind:"contract", title:"Ember Mice (Tin)", start:"pro_licensed", steps:[
-    { done:"gd_hesk_asked",   text:"Find Hesk's woodpile by the east gate.", at:{ map:"hearthvale", x:88, y:58 } },
-    { done:"pro_mice_beaten", text:"Drive out the ember mice.", at:{ map:"hearthvale", x:89, y:61 } },
-    { done:"pro_q1_done",     text:"Report to the hall ledger.", at:PRO_MADS },
+  { id:"b1_ch1", kind:"main", title:"Chapter 1: Spring", start:"b1_pro_done", steps:[
+    { done:"b1_dad_talk1",   text:"Morning at the mill. Talk to Dad.", at:{ map:"house", x:8, y:2 } },
+    { done:"b1_flour",       text:"Carry the morning's flour to the bakery.", at:{ map:"hearthvale", x:88, y:55 } },
   ] },
-  { id:"pro_q2", kind:"contract", title:"The Pruett Well (Tin)", start:"gd_well", steps:[
-    { done:"scene_pruett",      text:"Go south to Pruett's Farm.", at:{ map:"hearthvale", x:59, y:91 } },
-    { done:"pro_sprite_beaten", text:"Find what is fouling the well.", at:{ map:"hearthvale", x:66, y:91 } },
-    { done:"pro_q2_done",       text:"Report to the hall ledger.", at:PRO_MADS },
+  { id:"b1_ch2", kind:"main", title:"Chapter 2: The Notice Board", start:"b1_flour", steps:[
+    { done:"b1_signed",      text:"Sign up for the trials at the branch hall.", at:{ map:"hall_ford", x:3, y:2 } },
+    { done:"b1_jessa_met",   text:"Jessa's in the hall. Talk to her.", at:{ map:"hall_ford", x:6, y:5 } },
+    { done:"b1_ch3",         text:"Go home.", at:B1_HOME },
   ] },
-  { id:"pro_q3", kind:"contract", title:"Tail on a Copper Hunt (Tin, crew)", start:"gd_crew", steps:[
-    { done:"gd_briefed",        text:"Meet Brann and Dove at the north gate.", at:{ map:"hearthvale", x:62, y:44 } },
-    { done:"scene_pack_leader", text:"Follow them up the Millrace Road.", at:{ map:"hearthvale", x:58, y:27 } },
-    { done:"pro_pack_done",     text:"Keep the stragglers off them.", at:{ map:"hearthvale", x:62, y:23 } },
-    { done:"pro_q3_done",       text:"Report to the hall ledger.", at:{ map:"hall_ford", x:5, y:7 } },
+  { id:"b1_ch3", kind:"main", title:"Chapter 3: Practice", start:"b1_ch3", steps:[
+    { done:"b1_duel1",       text:"Meet Jessa in the river meadow below the mill.", at:{ map:"hearthvale", x:66, y:39 } },
+    { done:"b1_duel2",       text:"Again. This time, build around Mads's cards.", at:{ map:"hearthvale", x:66, y:39 } },
+    { done:"b1_ch3_done",    text:"A wild in the reeds. Drive it off.", at:{ map:"hearthvale", x:63, y:41 } },
   ] },
-  { id:"pro_q4", kind:"contract", title:"Letters for Ketter's Crossing (Tin)", start:"gd_letters", steps:[
-    { done:"scene_crossing", text:"Take the hall's letters east across Brennock Heath.", at:{ map:"hearthvale", x:136, y:56 } },
-    { done:"gd_orla_reply",  text:"Deliver them to the toll-keeper, Orla Ketter.", at:{ map:"hearthvale", x:139, y:53 } },
-    { done:"pro_q4_done",    text:"Bring back her reply.", at:PRO_MADS },
+  { id:"b1_ch4", kind:"main", title:"Chapter 4: The Examiner", start:"b1_ch4", steps:[
+    { done:"b1_landed",      text:"Half the town is at the landing to see the barge come in.", at:{ map:"hearthvale", x:67, y:61 } },
+    { done:"b1_ch5",         text:"Go home for supper.", at:B1_HOME },
   ] },
-  { id:"pro_q5", kind:"main", title:"Assessment: The Calder Millrace (Copper)", start:"pro_assess", steps:[
-    { done:"gd_board2",       text:"Prepare your deck.", at:{ map:"hall_ford", x:10, y:2 } },
-    { done:"gd_witness",      text:"Meet your witness at the mill.", at:{ map:"hearthvale", x:55, y:50 } },
-    { done:"pro_beat_gullet", text:"Bind the wild in the millrace.", at:{ map:"hearthvale", x:57, y:40 } },
-    { done:"pro_rank_copper", text:"Return to the hall for the vote.", at:{ map:"hall_ford", x:5, y:7 } },
+  { id:"b1_ch5", kind:"main", title:"Chapter 5: Day One", start:"b1_ch5", steps:[
+    { done:"b1_rules",       text:"Be in the hall yard at dawn.", at:B1_SQUARE },
+    { done:"b1_bound",       text:"Go out through the south gate, beat a wild and bind something from it.", at:{ map:"hearthvale", x:69, y:74 } },
+    { done:"b1_ch5_done",    text:"Back through the south gate before the dusk bell.", at:{ map:"hearthvale", x:63, y:64 } },
   ] },
-  { id:"pro_thatch", kind:"side", title:"Sparks in the Thatch (Tin)", start:"gd_board2", steps:[
-    { done:"gd_thatch", text:"An ember wild is on the roofs of Mill Lane.", at:{ map:"hearthvale", x:57, y:56 } },
+  { id:"b1_ch6", kind:"main", title:"Chapter 6: The Draw", start:"b1_ch5_done", steps:[
+    { done:"b1_drawn",       text:"The draw is at the hall tonight.", at:B1_HALL },
+    { done:"b1_ch7",         text:"Go home. Try to sleep.", at:B1_HOME },
   ] },
-  { id:"pro_ewe", kind:"side", title:"Pruett's Lost Ewe (Tin)", start:"gd_board2", steps:[
-    { done:"gd_ewe", text:"Find the ewe at the Sallow Wood edge, inside the Waymark Stone.", at:{ map:"hearthvale", x:47, y:74 } },
+  { id:"b1_ch7", kind:"main", title:"Chapter 7: Jessa", start:"b1_ch7", steps:[
+    { done:"b1_jessa_beaten", text:"The square is a duelling ground today. Jessa's waiting.", at:{ map:"hearthvale", x:63, y:54 } },
+    { done:"b1_ch7_done",    text:"Jessa went home. Go after her.", at:{ map:"hearthvale", x:55, y:61 } },
+    { done:"b1_ch8",         text:"Go home.", at:B1_HOME },
   ] },
-  { id:"pro_evening", kind:"main", title:"Copper of the Ford", start:"pro_rank_copper", steps:[
-    { done:"scene_pell_arrives", text:"Walk down to the river landing.", at:{ map:"hearthvale", x:66, y:60 } },
-    { done:"pro_done",           text:"Go home to the mill.", at:{ map:"house", x:4, y:5 } },
+  { id:"b1_ch8", kind:"main", title:"Chapter 8: The Final", start:"b1_ch8", steps:[
+    { done:"b1_coll_beaten", text:"Semi-final: Coll, in the square.", at:{ map:"hearthvale", x:61, y:55 } },
+    { done:"b1_final",       text:"The final: Pell.", at:{ map:"hearthvale", x:63, y:55 } },
+    { done:"b1_ch8_done",    text:"That night, the hall.", at:{ map:"hall_ford", x:9, y:4 } },
+  ] },
+  { id:"b1_ch9", kind:"main", title:"Chapter 9: Four Tins", start:"b1_ch8_done", steps:[
+    { done:"b1_badges",      text:"Dusk. The badges, in the square.", at:B1_SQUARE },
+    { done:"b1_done",        text:"Go home.", at:B1_HOME },
   ] },
   { id:"hv_barrow", kind:"side", title:"The Breathing Barrow", start:"scene_met_barrow", steps:[
     { done:"barrow_c2_found", text:"Something cold breathes out of the barrow in the hills. Find the bottom of it.", at:{ chest:"barrow_c2" } },

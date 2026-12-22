@@ -12,6 +12,9 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `struct_*`, `stone_standing`, `tent` | Landmarks (vault door, standing stones, camp tents) | `rd_core__fantasy`, background removed |
 | `deco_*` | Town and indoor decorations (well, lamps, benches, planters, beds, rug, banners...), placed by hand per map | `rd_core__fantasy`, background removed |
 | `walk_*` | Hero walk cycles, 8 frames in a 4×2 sheet per facing (look 1: 64×64; look 2, `walk_b_*`: 80×80) | `rd_advanced_animation__walking`, looped |
-| `mon_*` | Wild monsters, 3 per base element | `rd_core__fantasy`, background removed |
+| `mon_*` | Wild monsters, 3 per base element; `mon_stag` (the Burning Stag) and `mon_hound` (cinder hound) for Book 1's Prologue | `rd_core__fantasy`, background removed |
+| `char_jessa`, `char_pell`, `char_mads`... | Book 1's named cast (Jessa, Pell, Mads, Dad, Bea, Tilly, Seraphine, Hattie, Teo, Coll, Ada, Sowerby), v0.89 | `rd_core__fantasy`, background removed |
+| `house_hall`, `house_smithy`, `house_barn`, `house_ruin`, `house_thatch` | Brindle Ford's branch hall, smithy, hall barn, the house burnt in the fire, thatched cottages (v0.89) | `rd_pro__fantasy`, background removed |
+| `deco_stall*`, `deco_barge`, `deco_reeds*`, `deco_garden*`, `deco_tower` | Market stalls, the Hollin's Cross barge, millpond reeds, cottage gardens, the watchtower with the alarm bell (v0.89) | `rd_core__fantasy`, background removed |
 
 Renderer: `rpg/worldpx.js`. Collision in this view comes from the drawn silhouettes (a fine grid). Water, ground blending, wall faces, fences, decor and shadows are drawn by code there, not from images. `tools/smoke.js` fails if a referenced image is missing.

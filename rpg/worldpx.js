@@ -29,15 +29,25 @@ const PX_OBJ = { "#":["tree_oak1","tree_oak2","tree_pine1"], "P":["tree_pine1","
 // Landmarks: connected groups of a tile drawn as one image (V is a dungeon wall in generated dungeons, a vault door elsewhere).
 const PX_STRUCT = { "V":"struct_vault" };
 const PX_FENCE = "|X";
-const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern","house_mill"];
+const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern","house_mill","house_hall","house_smithy","house_barn","house_ruin","house_thatch"];
 // Where each building's own door sits, as a fraction of its width; buildings are picked and mirrored so it lines up with the map's door tile.
-// Named buildings (top-left of the footprint): the mill on the millrace and the Covenant branch hall in Brindle Ford.
-const PX_HOUSE_AT = { hearthvale: { "55,47":"house_mill", "59,51":"house_tavern" } };
-const PX_HOUSE_DOOR = { house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3 };
+// Named buildings (top-left of the footprint). Brindle Ford (v0.89): every building is picked by hand so the town reads as
+// a place: the branch hall on the square, the inn, the smithy and the bakery on the main street, the hall's barn, thatched
+// cottages by the gates, the house burnt in the fire and never rebuilt, and Calder Mill outside the wall.
+const PX_HOUSE_AT = { hearthvale: {
+  "53,41":"house_mill", "58,48":"house_hall", "53,47":"house_thatch", "66,47":"house_thatch", "74,47":"house_cottage1", "79,47":"house_barn",
+  "85,47":"house_thatch", "74,52":"house_tavern", "83,52":"house_smithy", "87,52":"house_shop", "54,58":"house_cottage2", "59,58":"house_cottage1",
+  "74,58":"house_ruin", "78,58":"house_cottage2", "83,58":"house_thatch", "87,58":"house_cottage1" } };
+// Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
+// The burnt house was a whole house on the night of the fair (the Prologue is ten years before the rest).
+const PX_HOUSE_WHEN = { hearthvale: { "74,58": [ { unless:"b1_pro_done", img:"house_cottage2" } ] } };
+const PX_HOUSE_DOOR = { house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3, house_hall:0.365, house_smithy:0.31,
+  house_barn:0.4, house_ruin:0.58, house_thatch:0.2 };
 // Furniture for groups of table tiles ("t"): by the group's shape. Wall pieces stand against a back wall.
 const PX_FURN = { one:["furn_barrel","furn_crates","furn_plant","furn_cabinet"], wide:"furn_counter", block:"furn_table", wall:["furn_shelf","furn_hearth"] };
 // Named furniture per map (top-left tile of a table group).
-const PX_FURN_AT = { hall_ford: { "2,5":"furn_plant", "9,5":"furn_plant" }, house: { "7,2":"furn_cabinet" } };
+const PX_FURN_AT = { house: { "2,1":"furn_hearth", "5,1":"furn_shelf", "9,1":"furn_cabinet" }, hall_ford: { "2,1":"furn_shelf", "11,1":"furn_shelf" },
+  inn_ford: { "2,1":"furn_hearth", "9,1":"furn_shelf" } };
 // Decorations placed by hand: w is the drawn width in tiles; solid is how much of the picture, from the bottom, blocks walking;
 // flat ones (rugs) lie under everything; hang ones are on a wall and never block.
 const PX_DECO = {
@@ -47,24 +57,42 @@ const PX_DECO = {
   bed:{ img:"deco_bed", w:1.2, solid:0.8 }, rug:{ img:"deco_rug", w:2.6, flat:true }, wardrobe:{ img:"deco_wardrobe", w:1.15, solid:0.3 },
   dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:1.25, solid:0.3 },
   hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:1.1, solid:0.45 },
-  barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:2.1, solid:0.12 }, pine:{ img:"tree_pine2", w:1.7, solid:0.12 }
+  barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:2.1, solid:0.12 }, pine:{ img:"tree_pine2", w:1.7, solid:0.12 },
+  stall:{ img:"deco_stall", w:1.9, solid:0.4 }, stall2:{ img:"deco_stall2", w:1.9, solid:0.4 }, reeds:{ img:"deco_reeds", w:1.15, solid:0 },
+  reeds2:{ img:"deco_reeds2", w:1.1, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
+  tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
+  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }
 };
-// [deco, x centre, y feet] per map. Brindle Ford: a market square with a well, lamps along the high street, planters by the
-// doors, yards with woodpiles and laundry, a few trees. Kept off doors, warps, signs and people (smoke.js checks).
+// [deco, x centre, y feet] per map. Brindle Ford (v0.89): the square has the well, stalls and benches where the fire was;
+// lamps line the main street and the bridge; the landing has barrels and crates; houses have gardens, woodpiles and washing
+// in their back yards; the watchtower with the alarm bell stands by the east gate. Calder Mill has reeds round its pond.
+// Kept off doors, warps, signs and people (smoke.js checks).
 const PX_PLACE = {
-  house: [ ["rug", 5, 6.3], ["hearth", 4.5, 1.95], ["dresser", 1.6, 1.95], ["wardrobe", 6.6, 1.95], ["bed", 8.4, 5.6], ["plant", 1.5, 6.95], ["barrel", 8.5, 6.95] ],
-  hall_ford: [ ["rug", 5.9, 6.6], ["shelf", 2.6, 1.95], ["shelf", 4.4, 1.95], ["dresser", 6.4, 1.95], ["banner", 3.5, 1.05], ["banner", 8.5, 1.05], ["bench", 2.4, 7.85], ["bench", 9.6, 7.85], ["crates", 10.5, 4.9] ],
+  house: [ ["rug", 6, 6.4], ["dresser", 1.7, 1.95], ["plant", 10.5, 6.95], ["crates", 1.5, 6.95], ["barrels", 10.4, 4.1], ["wardrobe", 7.6, 1.95] ],
+  hall_ford: [ ["rug", 7, 6.9], ["banner", 4.5, 1.05], ["banner", 9.5, 1.05], ["bench", 2.6, 8.1], ["bench", 11.4, 8.1], ["crates", 12.3, 5.9], ["plant", 1.6, 5.95] ],
+  inn_ford: [ ["rug", 6, 7.1], ["barrels", 1.6, 3.95], ["banner", 4.5, 1.05], ["plant", 10.5, 7.95] ],
+  tanner_house: [ ["rug", 4, 4.6], ["bed", 6.3, 2.6], ["wardrobe", 1.6, 1.95], ["plant", 6.5, 5.95] ],
   hearthvale: [
-    ["well", 81.5, 52.95], ["bench", 79.6, 54.9], ["bench", 83.4, 54.9], ["planter", 80.2, 50.95], ["planter", 84, 50.95], ["cart", 87.95, 50.9],
-    ["lamp", 56.5, 55.8], ["lamp", 64.5, 55.8], ["lamp", 73.7, 55.8], ["lamp", 80.5, 55.8], ["lamp", 88.5, 55.8], ["lamp", 60.5, 57.95], ["lamp", 76.5, 57.95], ["lamp", 85.5, 57.95],
-    ["planter", 60.6, 50.25], ["planter", 66.5, 50.25], ["planter", 68.45, 50.25], ["planter", 61, 54.25], ["planter", 64.6, 54.25], ["planter", 85.7, 54.25],
-    ["barrels", 64.9, 49.95], ["barrels", 77.6, 50.05], ["crates", 90.3, 50.05], ["barrels", 91.2, 54], ["woodpile", 53.6, 54.1], ["woodpile", 75.4, 61.1],
-    ["laundry", 58.0, 61.4], ["laundry", 86.3, 61.4], ["woodpile", 91.1, 61.1], ["hedge", 74.5, 65.4], ["hedge", 75.5, 65.4], ["hedge", 90.5, 65.4],
-    ["tree", 53.2, 65.6], ["tree", 91.3, 57.4], ["pine", 74.3, 54.4], ["planter", 68.7, 61.25], ["planter", 79.6, 61.25], ["barrels", 85.3, 64.95], ["crates", 61.5, 65.4]
+    // the square
+    ["well", 62, 53.95], ["stall", 57.2, 52.9], ["stall2", 66.6, 52.9], ["bench", 58.6, 55.1], ["bench", 65.6, 55.1], ["planter", 55.6, 51.3], ["planter", 68.7, 51.3],
+    ["lamp", 54.6, 53.4], ["lamp", 69.4, 54.4], ["cart", 54.2, 55.2],
+    // the main street, the bridge and the east side
+    ["lamp", 69.5, 55.2], ["lamp", 73.5, 55.2], ["lamp", 69.5, 57.9], ["lamp", 73.5, 57.9], ["lamp", 78.5, 57.9], ["lamp", 86.5, 57.9], ["lamp", 81.5, 55.2],
+    ["planter", 79.3, 55.25], ["barrels", 86.4, 55.0], ["woodpile", 87.5, 51.0], ["tower", 91.0, 58.7], ["crates", 90.5, 55.1],
+    // the north lane
+    ["barrels", 78.2, 50.95], ["cart", 84.3, 50.9], ["planter", 88.6, 50.25], ["hedge", 73.6, 47.9],
+    // the landing
+    ["crates", 68.9, 58.9], ["crates", 65.6, 63.9], ["barrels", 68.8, 64.6], ["bench", 67.1, 62.0], ["lamp", 69.6, 59.6],
+    // back yards and gardens
+    ["garden", 56.2, 64.4], ["garden2", 60.5, 64.4], ["laundry", 57.6, 62.6], ["woodpile", 62.5, 62.5], ["woodpile", 77.2, 62.6], ["laundry", 81.2, 62.6],
+    ["garden", 87.2, 64.4], ["hedge", 73.9, 65.4], ["hedge", 78.5, 65.4], ["planter", 84.6, 62.25], ["barrels", 90.9, 62.0],
+    // Calder Mill
+    ["reeds", 53.5, 36.6], ["reeds2", 53.4, 38.3], ["reeds", 59.6, 36.0], ["reeds2", 60.4, 37.9], ["reeds", 54.2, 35.1], 
+    ["barrels", 58.3, 44.4], ["cart", 53.6, 45.6], ["reeds2", 63.0, 43.3], ["reeds", 68.6, 42.6], ["reeds2", 69.2, 37.5]
   ]
 };
 // Town streets: path tiles inside these rectangles are cobbled; "all" also cobbles open ground (a square).
-const PX_COBBLE = { hearthvale: [ [52, 46, 92, 66], [78, 50, 85, 53, "all"] ] };
+const PX_COBBLE = { hearthvale: [ [52, 46, 92, 66] ] };
 const PX_MOBS = { fire:["mon_fire1","mon_fire2","mon_fire3"], water:["mon_water1","mon_water2","mon_water3"], earth:["mon_earth1","mon_earth2","mon_earth3"],
   wind:["mon_wind1","mon_wind2","mon_wind3"], lightning:["mon_lightning1","mon_lightning2","mon_lightning3"] };
 // Townsfolk: grey-haired NPCs get an older face; guards get the guard. Creature NPCs use a monster sprite.
@@ -77,9 +105,14 @@ const PX_WALK = { down:"walk_down", up:"walk_up", left:"walk_side", right:"walk_
 const PX_WALK_B = { down:"walk_b_down", up:"walk_b_up", left:"walk_b_side", right:"walk_b_side" };
 const PX_HERO_B = { down:"char_hero_b", up:"char_hero_b_up", left:"char_hero_b_side", right:"char_hero_b_side" };
 // Named people (from the Story Bible where it says): women folk1/folk5/clerk, men folk2 (old)/folk3/folk4 (guard).
-const PX_NPC_PICK = { dad:"char_folk3", mads:"char_folk2", tilly:"char_folk1", hesk:"char_folk2", brann:"char_folk3", dove:"char_folk5",
-  pell:"char_folk4", nan:"char_clerk", abel:"char_folk3", orla:"char_folk1", davor:"char_folk4", soldier:"char_folk4" };
+// Book 1's cast have their own sprites (v0.89); id prefixes count, so "jessa_square" is Jessa.
+const PX_NPC_PICK = { dad:"char_dad", mads:"char_mads", tilly:"char_tilly", bea:"char_bea", jessa:"char_jessa", pell:"char_pell", seraphine:"char_seraphine",
+  hattie:"char_hattie", teo:"char_teo", coll:"char_coll", ada:"char_ada", sowerby:"char_sowerby", hob:"char_folk4", ilse:"char_folk5", hesk:"char_folk2",
+  keeper:"char_clerk", smith:"char_folk3", baker:"char_folk1", nan:"char_clerk", abel:"char_folk3", orla:"char_folk1" };
+// Art drawn facing left (monsters): mirrored when they face right instead.
+const PX_FACES_LEFT = { mon_stag:1, mon_hound:1 };
 function rpgPxNpc(n){
+  if (n.px) return n.px;
   const named = PX_NPC_PICK[n.id] || PX_NPC_PICK[String(n.id || "").split("_")[0]]; if (named && !n.sprite) return named;
   if (n.sprite) return PX_NPC_BEAST[n.sprite] || "mon_water3";
   if (/guard|watch|sentry/i.test(n.id || "")) return PX_FOLK.guard;
@@ -180,7 +213,7 @@ function rpgPxAnalyse(m, id){
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const ch = m.rows[y][x]; if (PX_WATER.includes(ch) || (ch === "b" && PX_WATER.includes(rpgTile(m, x, y+1)))) depth[y*W+x] = 9; else q.push([x, y]); }
   for (let d = 1; d <= 4 && q.length; d++){ const nq = []; for (const [x, y] of q) for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx = x+dx, ny = y+dy; if (nx<0||ny<0||nx>=W||ny>=H) continue; const i = ny*W+nx; if (depth[i] > d){ depth[i] = d; nq.push([nx, ny]); } } q = nq; }
   for (let i = 0; i < depth.length; i++) if (depth[i] > 4) depth[i] = 4;
-  const an = { id, W, H, classes, grid, isCave, depth, walls, indoor: m.rows.some(r => r.includes("W")), outside: cls(isCave ? "^" : "#", isCave), objs: [], shadows: [], houses: [] };
+  const an = { id, W, H, classes, grid, isCave, depth, walls, indoor: m.rows.some(r => r.includes("W")), outside: cls(isCave ? "^" : "#", isCave), objs: [], shadows: [], houses: [], lights: [] };
   if (!isCave) an.outside = cls(".");
   const T = PX_T;
   // Everything that stands is a sprite with a rectangle in world pixels. `band` (world px, top..bottom) is the part of its
@@ -188,7 +221,8 @@ function rpgPxAnalyse(m, id){
   const spr = o => { an.objs.push(Object.assign({ kind:"spr", x0: Math.floor(o.L / T) - 1, x1: Math.ceil((o.L + o.w) / T) + 1, y0: Math.floor(o.Y / T) - 1, y1: Math.ceil((o.Y + o.h) / T) }, o)); return o; };
   // houses: connected roof/wall/door tiles become one building, its drawn door placed exactly on the door tile
   for (const hs of rpgPxGroups(m, "RHD")){
-    const w = hs.x1 - hs.x0 + 1, named = (PX_HOUSE_AT[id] || {})[hs.x0 + "," + hs.y0];
+    const alt = ((PX_HOUSE_WHEN[id] || {})[hs.x0 + "," + hs.y0] || []).find(rpgOk);
+    const w = hs.x1 - hs.x0 + 1, named = alt ? alt.img : (PX_HOUSE_AT[id] || {})[hs.x0 + "," + hs.y0];
     const pool = named ? [named] : w >= 6 ? ["house_tavern", "house_mill"] : w >= 4 ? ["house_cottage1", "house_cottage2", "house_shop"] : ["house_cottage1", "house_cottage2"];
     let dx = -1; for (let x = hs.x0; x <= hs.x1; x++) if (rpgTile(m, x, hs.y1) === "D"){ dx = x; break; }
     const want = dx < 0 ? null : (dx - hs.x0 + 0.5) / w;
@@ -200,7 +234,7 @@ function rpgPxAnalyse(m, id){
     const fw = w * T, fh = (hs.y1 - hs.y0 + 1) * T, k = Math.max(fw / im.width, fh / im.height * 0.85), W2 = im.width * k, H2 = im.height * k;
     let L = hs.x0 * T + fw/2 - W2/2; if (dx >= 0){ const fr = flip ? 1 - PX_HOUSE_DOOR[hid] : PX_HOUSE_DOOR[hid]; L = (dx + 0.5) * T - fr * W2; }
     const Y = (hs.y1 + 1) * T - H2 + 2;
-    an.houses.push({ ...hs, id: hid, door: dx });
+    an.houses.push({ ...hs, id: hid, door: dx, L, Y, w: W2, h: H2, flip });
     spr({ img: hid, L, Y, w: W2, h: H2, flip, foot: hs.y1 + 0.95, band: [hs.y0 * T + 6, (hs.y1 + 1) * T - 3] });
     an.shadows.push({ kind:"ell", x: L + W2/2 + 6, y: (hs.y1+1)*T - 3, rx: W2*0.5, ry: 8 });
   }
@@ -222,6 +256,7 @@ function rpgPxAnalyse(m, id){
     const im = rpgPxImg(img); if (!im) continue;
     const fw = w * T, fh = h * T, k = Math.min(fw * 1.08 / im.width, (fh + T*0.7) / im.height), W2 = im.width * k, H2 = im.height * k;
     const L = gp.x0 * T + fw/2 - W2/2, Y = (gp.y1 + 1) * T - H2 + 2;
+    if (img === "furn_hearth") an.lights.push({ x: L + W2 / 2, y: Y + H2 * 0.6, r: 140, kind: "hearth" });
     spr({ img, L, Y, w: W2, h: H2, foot: gp.y1 + 0.9, band: [gp.y0 * T + 4, (gp.y1 + 1) * T - 2] });
     an.shadows.push({ kind:"ell", x: L + W2/2 + 3, y: (gp.y1 + 1)*T - 5, rx: W2*0.45, ry: 6 });
   }
@@ -236,10 +271,12 @@ function rpgPxAnalyse(m, id){
     an.shadows.push({ kind:"ell", x: x*T + 16 + jx + (tree ? 5 : 3), y: y*T + 27 + jy, rx: (tree ? 15 : 11) * sc, ry: (tree ? 6 : 4) * sc });
   }
   // hand-placed decorations (wells, lamps, beds...): x is the centre and y the feet line, in tiles
-  an.flat = [];
+  an.flat = []; an.lights = an.lights || [];
   for (const [key, x, y, opt] of (PX_PLACE[id] || [])){
     const d = PX_DECO[key], im = d && rpgPxImg(d.img); if (!im) continue;
     const W2 = d.w * T, H2 = im.height * W2 / im.width, L = x * T - W2/2, Y = y * T - H2, o = { img: d.img, L, Y, w: W2, h: H2, flip: !!(opt && opt.flip) };
+    if (key === "lamp") an.lights.push({ x: x * T, y: Y + H2 * 0.12, r: 70, kind: "lamp" });
+    if (key === "hearth") an.lights.push({ x: x * T, y: Y + H2 * 0.55, r: 120, kind: "hearth" });
     if (d.flat){ an.flat.push(o); continue; }
     if (d.hang){ spr(Object.assign(o, { foot: -1 })); continue; }
     spr(Object.assign(o, { foot: y - 0.05, band: [Y + H2 * (1 - d.solid), y * T - 1] }));
@@ -324,7 +361,8 @@ function rpgPxColl(m){
 }
 function rpgPxMapData(){
   const id = RPG.save.map, m = RPG_MAPS[id];
-  if (RPGPX.mapId !== id || !RPGPX.an || RPGPX.an.rows !== m.rows){ RPGPX.an = rpgPxAnalyse(m, id); RPGPX.an.rows = m.rows; RPGPX.mapId = id; RPGPX.chunks.clear(); }
+  const state = Object.values(PX_HOUSE_WHEN[id] || {}).map(L => L.findIndex(rpgOk)).join(",");
+  if (RPGPX.mapId !== id || !RPGPX.an || RPGPX.an.rows !== m.rows || RPGPX.an.state !== state){ RPGPX.an = rpgPxAnalyse(m, id); RPGPX.an.rows = m.rows; RPGPX.an.state = state; RPGPX.mapId = id; RPGPX.chunks.clear(); }
   return RPGPX.an;
 }
 
@@ -509,6 +547,56 @@ function rpgPxFx(){
   return RPGPX.fx = { vig: v, cloud: cl };
 }
 
+/* ---- Time of day (rpgTod in actors.js): the scene is multiplied by an ambient colour, with warm pools of light from lamps,
+   windows, hearths and fires cut into it. "fire" also sets roofs burning, with smoke and embers (the Prologue). ---- */
+const PX_TOD = {
+  dusk:    { amb:[232, 160, 128], win:0.8, lamp:0.95, flies:0 },
+  night:   { amb:[62, 74, 128], win:1, lamp:1, flies:14, hero:0.55 },
+  dawn:    { amb:[146, 138, 192], win:0.35, lamp:0.5, flies:0 },
+  fire:    { amb:[150, 64, 52], win:0.6, lamp:0.6, flies:0, fire:true, hero:0.3 },
+  lamplit: { amb:[150, 122, 112], win:0, lamp:1, flies:0 }
+};
+function rpgPxFlames(c, x, y, w, now, seed){
+  // a cluster of licking flames, base at (x, y), about w wide
+  const n = Math.max(3, Math.round(w / 9));
+  for (let i = 0; i < n; i++){
+    const fx = x - w/2 + (i + 0.5) * w / n + Math.sin(now / 140 + seed + i) * 2, h = w * (0.55 + 0.35 * Math.abs(Math.sin(now / 110 + seed * 1.7 + i * 2.1)));
+    const fw = w / n * 1.35;
+    for (const [col, k] of [["#7a1a0a", 1], ["#e0461a", 0.78], ["#ffb02e", 0.5], ["#fff2a8", 0.22]]){
+      c.fillStyle = col; c.beginPath(); c.moveTo(fx - fw/2 * k, y); c.quadraticCurveTo(fx - fw/2 * k, y - h * k * 0.6, fx + Math.sin(now / 90 + i) * 2, y - h * k); c.quadraticCurveTo(fx + fw/2 * k, y - h * k * 0.6, fx + fw/2 * k, y); c.closePath(); c.fill(); }
+  }
+}
+function rpgPxBurning(an){ return an.houses.filter(h => h.id !== "house_mill" && rpgHash(h.x0, h.y0, 21) < 0.7); }
+function rpgPxLight(c, an, m, camX, camY, VW, VH, now, tod, p){
+  const L = PX_TOD[tod] || PX_TOD.night, T = PX_T;
+  const cv = RPGPX.lightCv || (RPGPX.lightCv = document.createElement("canvas")); if (cv.width !== VW || cv.height !== VH){ cv.width = VW; cv.height = VH; }
+  const x = cv.getContext("2d"), flick = 0.92 + 0.08 * Math.sin(now / 70) * Math.sin(now / 37);
+  x.globalCompositeOperation = "source-over"; x.fillStyle = `rgb(${L.amb[0]},${L.amb[1]},${L.amb[2]})`; x.fillRect(0, 0, VW, VH);
+  x.globalCompositeOperation = "lighter";
+  const pool = (wx, wy, r, col, a) => { const sx = wx - camX, sy = wy - camY; if (sx < -r || sy < -r || sx > VW + r || sy > VH + r) return;
+    const g2 = x.createRadialGradient(sx, sy, 0, sx, sy, r); g2.addColorStop(0, `rgba(${col},${a})`); g2.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g2; x.fillRect(sx - r, sy - r, r * 2, r * 2); };
+  for (const l of an.lights) pool(l.x, l.y, l.r * (l.kind === "hearth" ? flick : 1), l.kind === "hearth" ? "255,150,70" : "255,190,110", (l.kind === "hearth" ? 0.95 : 0.8) * L.lamp);
+  if (L.win && !an.indoor) for (const h of an.houses) if (h.id !== "house_ruin" && h.id !== "house_barn"){ const wy = h.Y + h.h * 0.66;
+    pool(h.L + h.w * 0.3, wy, 40, "255,180,90", 0.75 * L.win); pool(h.L + h.w * 0.72, wy, 36, "255,180,90", 0.7 * L.win); }
+  const burning = L.fire && !an.indoor ? rpgPxBurning(an) : [];
+  for (const h of burning) pool(h.L + h.w / 2, h.Y + h.h * 0.45, h.w * 0.95 * flick, "255,120,40", 0.95);
+  for (const n of m.npcs || []) if (n.px === "fx_fire" && rpgOk(n)) pool(n.x * T + T/2, n.y * T + T/2, 90 * flick, "255,120,40", 0.9);
+  if (L.hero) pool(p.x * T, p.y * T - 10, 80, "255,220,170", L.hero);
+  c.save(); c.globalCompositeOperation = "multiply"; c.drawImage(cv, 0, 0); c.restore();
+  // a soft bloom over the brightest sources
+  c.save(); c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.18;
+  for (const l of an.lights) if (L.lamp > 0.5){ const sx = l.x - camX, sy = l.y - camY; if (sx < -60 || sy < -60 || sx > VW + 60 || sy > VH + 60) continue; const g2 = c.createRadialGradient(sx, sy, 0, sx, sy, 26); g2.addColorStop(0, "rgba(255,200,120,1)"); g2.addColorStop(1, "rgba(255,200,120,0)"); c.fillStyle = g2; c.fillRect(sx - 26, sy - 26, 52, 52); }
+  c.restore();
+  // burning roofs: flames along the ridge, smoke rising, embers drifting up the screen
+  for (const h of burning){ const sx = h.L - camX, sy = h.Y - camY; if (sx > VW || sy > VH || sx + h.w < 0 || sy + h.h < -60) continue;
+    for (let i = 0; i < 3; i++){ const fx = sx + h.w * (0.22 + i * 0.28), fy = sy + h.h * (0.34 + 0.08 * Math.sin(i * 2.3)); rpgPxFlames(c, fx, fy, h.w * 0.26, now, h.x0 + i * 5); }
+    c.save(); for (let i = 0; i < 6; i++){ const t = ((now / 2600 + i / 6 + rpgHash(h.x0, i, 3)) % 1), r = 10 + t * 26;
+      c.globalAlpha = 0.28 * (1 - t); c.fillStyle = "#2a2226"; c.beginPath(); c.arc(sx + h.w * (0.3 + 0.4 * rpgHash(h.y0, i, 4)) + Math.sin(now / 900 + i) * 8, sy + h.h * 0.25 - t * 90, r, 0, Math.PI * 2); c.fill(); } c.restore(); }
+  if (L.fire){ c.save(); for (let i = 0; i < 46; i++){ const t = ((now / 4200 + rpgHash(i, 1, 9)) % 1), ex = (rpgHash(i, 2, 9) * VW + Math.sin(now / 700 + i) * 18) % VW, ey = VH - t * (VH + 30);
+      c.globalAlpha = 0.9 * (1 - t); c.fillStyle = i % 3 ? "#ffb347" : "#fff0a0"; c.fillRect(Math.round(ex), Math.round(ey), 2, 2); } c.restore(); }
+  if (L.flies && !an.indoor){ c.save(); for (let i = 0; i < L.flies; i++){ const fx = (rpgHash(i, 5, 2) * VW + Math.sin(now / 1900 + i * 1.3) * 40 + VW) % VW, fy = (rpgHash(i, 6, 2) * VH + Math.cos(now / 2300 + i) * 30 + VH) % VH, a = 0.5 + 0.5 * Math.sin(now / 400 + i * 2);
+      c.globalAlpha = a; c.fillStyle = "#e8ff9a"; c.fillRect(Math.round(fx), Math.round(fy), 2, 2); c.globalAlpha = a * 0.25; c.fillRect(Math.round(fx) - 2, Math.round(fy) - 2, 6, 6); } c.restore(); }
+}
 function rpgPxDraw(now){
   const c = RPGPX.ctx, s = RPG.save; if (!c || !RPGPX.canvas.isConnected) return false;
   const m = rpgMap(), an = rpgPxMapData(), T = PX_T, W = an.W, H = an.H, VW = RPG_VW * T, VH = RPG_VH * T;
@@ -516,7 +604,7 @@ function rpgPxDraw(now){
   const clampC = (v, size, view) => size <= view ? (size - view)/2 : Math.max(0, Math.min(size - view, v));
   const cx = clampC(fx - (RPG_VW-1)/2, W, RPG_VW), cy = clampC(fy - (RPG_VH-1)/2, H, RPG_VH);
   RPG.cam = [cx, cy];
-  const camX = Math.round(cx * T), camY = Math.round(cy * T);           // whole pixels, so nothing shimmers
+  const sh = rpgShake(now), camX = Math.round(cx * T) + sh[0], camY = Math.round(cy * T) + sh[1];   // whole pixels, so nothing shimmers
   const P = (x, y) => [Math.round(x * T) - camX, Math.round(y * T) - camY];
   c.fillStyle = an.isCave ? "#08070a" : "#0b0d11"; c.fillRect(0, 0, VW, VH);
   // ground chunks (only the parts inside the map)
@@ -558,21 +646,25 @@ function rpgPxDraw(now){
   const inGrass = (x, y) => rpgTile(m, Math.floor(x + 0.5), Math.floor(y + 0.9)) === ",";
   // quest markers: the tracked step's target gets a bobbing arrow; unbeaten monster contracts get a glow, a badge and a bigger sprite
   const tr = typeof rpgTracked === "function" ? rpgTracked() : null, goal = tr && tr.step && tr.step.at ? rpgRouteTo(tr.step.at) : null;   // the target, or the door that leads toward it
-  const isGoal = (x, y) => goal && Math.abs(goal.x - x) <= 1 && Math.abs(goal.y - y) <= 1;
+  const quiet = !!RPG.dlg, isGoal = (x, y) => !quiet && goal && Math.abs(goal.x - x) <= 1 && Math.abs(goal.y - y) <= 1;
+  const npcGoal = goal && (m.npcs || []).find(n => rpgOk(n) && n.x === goal.x && n.y === goal.y);
   const marker = (px, py, kind) => { const b = Math.round(Math.sin(now / 260) * 3), x = px + T/2, y = py - 22 + b;
     if (kind === "goal"){ c.fillStyle = "#2a1a08"; c.beginPath(); c.moveTo(x - 9, y - 7); c.lineTo(x + 9, y - 7); c.lineTo(x, y + 5); c.closePath(); c.fill();
       c.fillStyle = "#ffd84a"; c.beginPath(); c.moveTo(x - 6, y - 5); c.lineTo(x + 6, y - 5); c.lineTo(x, y + 2); c.closePath(); c.fill(); }
     else { c.fillStyle = "#2a1a08"; c.fillRect(x - 5, y - 10, 10, 15); c.fillStyle = "#ff8a3a"; c.fillRect(x - 3, y - 8, 6, 7); c.fillRect(x - 3, y + 1, 6, 2); } };
   const glow = (px, py, col) => { const k = 0.5 + 0.5 * Math.sin(now / 300); c.save(); c.globalAlpha = 0.25 + 0.25 * k; c.fillStyle = col; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 16 + 3*k, 6 + k, 0, 0, Math.PI*2); c.fill(); c.restore(); };
-  if (goal && !(m.npcs||[]).some(n => rpgOk(n) && isGoal(n.x, n.y)) && inView(goal.x, goal.x, goal.y, goal.y)){
+  if (goal && !quiet && !npcGoal && inView(goal.x, goal.x, goal.y, goal.y)){
     items.push({ y: -0.5, draw: () => { const [px, py] = P(goal.x, goal.y), k = 0.5 + 0.5 * Math.sin(now / 300); c.save(); c.strokeStyle = "#ffd84a"; c.globalAlpha = 0.5 + 0.4 * k; c.lineWidth = 2; c.beginPath(); c.ellipse(px + T/2, py + T/2 + 6, 12 + 4*k, 6 + 2*k, 0, 0, Math.PI*2); c.stroke(); c.restore(); } });
     items.push({ y: 999, draw: () => { const [px, py] = P(goal.x, goal.y); marker(px, py + 8, "goal"); } }); }
-  for (const n of (m.npcs||[]).filter(ok)) if (inView(n.x, n.x, n.y, n.y)){
-    const hunt = n.sprite && n.trainer && !(n.flag && s.flags[n.flag]), here = isGoal(n.x, n.y);
-    items.push({ y: n.y + 0.62, draw: () => { const [px, py] = P(n.x, n.y - 0.28);
+  for (const n of (m.npcs||[]).filter(ok)){ const [nx, ny] = rpgNpcXY(n); if (!inView(nx, nx, ny, ny)) continue;
+    if (n.px === "fx_fire"){ items.push({ y: ny + 0.7, draw: () => { const [px, py] = P(nx, ny); rpgPxFlames(c, px + T/2, py + T - 2, T * 0.9, now, n.x * 7 + n.y); } }); continue; }
+    const hunt = n.sprite && n.trainer && !(n.flag && s.flags[n.flag]) && !quiet, here = !quiet && npcGoal === n, id = rpgPxNpc(n), fl = PX_FACES_LEFT[id];
+    const bob = n.walking ? (Math.sin(now / 85 + nx * 3) > 0 ? 2 : 0) : hunt ? (Math.sin(now / 200 + nx) > 0 ? 1 : 0) : 0;
+    const size = n.size || n.scale || (n.sprite || fl ? (hunt || here ? 0.9 : 0.62) : 42);
+    items.push({ y: ny + 0.62, draw: () => { const [px, py] = P(nx, ny - 0.28);
       if (hunt || (here && n.sprite)) glow(px, py, here ? "#ffd84a" : "#ff7a3a");
-      person(n.x, n.y - 0.28, rpgPxNpc(n), n.dir, hunt ? (Math.sin(now / 200 + n.x) > 0 ? 1 : 0) : 0, n.sprite ? (hunt || here ? 0.9 : 0.62) : 42); } });
-    if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(n.x, n.y - 0.28); marker(px, py - (n.sprite ? 10 : 6), here ? "goal" : "hunt"); } });
+      person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size); } });
+    if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 10 : 6), here ? "goal" : "hunt"); } });
   }
   const step = rpgStepFrame(), p = rpgPos();
   const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = look === "b" ? 0.72 : 0.95;
@@ -601,9 +693,11 @@ function rpgPxDraw(now){
     if (hidden){ c.save(); c.globalAlpha = 0.45; heroDraw(); c.restore(); } }
   if (RPGPX.debug && an.coll){ const C = PX_FINE, CW = W * C, S = T / C; c.fillStyle = "rgba(255,0,0,.35)";
     for (let y = Math.max(0, Math.floor(camY / S)); y < Math.min(H * C, (camY + VH) / S); y++) for (let x = Math.max(0, Math.floor(camX / S)); x < Math.min(CW, (camX + VW) / S); x++) if (an.coll[y*CW + x]) c.fillRect(x*S - camX, y*S - camY, S, S); }
-  // light: drifting cloud shadows outdoors, then a soft vignette
+  const tod = rpgTod(m);
+  if (tod !== "day") rpgPxLight(c, an, m, camX, camY, VW, VH, now, tod, p);
+  // light: drifting cloud shadows outdoors (by day), then a soft vignette
   const fxo = rpgPxFx();
-  if (!an.isCave && !m.rows.some(r => r.includes("W"))){ c.save(); c.globalAlpha = 0.22; c.globalCompositeOperation = "multiply";
+  if (tod === "day" && !an.isCave && !m.rows.some(r => r.includes("W"))){ c.save(); c.globalAlpha = 0.22; c.globalCompositeOperation = "multiply";
     const ox = -((camX * 0.9 + now * 0.012) % 512), oy = -((camY * 0.9 + now * 0.005) % 512);
     for (let yy = oy; yy < VH; yy += 512) for (let xx = ox; xx < VW; xx += 512) c.drawImage(fxo.cloud, Math.round(xx), Math.round(yy));
     c.restore(); }

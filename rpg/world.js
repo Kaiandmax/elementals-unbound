@@ -27,9 +27,9 @@ function rpgFixSave(s){
 function rpgStore(){ if (!RPG.save) return; try { localStorage.setItem(RPG_SAVE_KEY, JSON.stringify(RPG.save)); } catch(e){} }
 function rpgMap(){ return RPG_MAPS[RPG.save.map]; }
 function rpgTile(m, x, y){ return (m.rows[y] || "")[x] || "#"; }
-function rpgThingAt(m, x, y){
+function rpgThingAt(m, x, y, talk){
   const s = RPG.save;
-  const at = o => o.x===x && o.y===y && rpgOk(o);
+  const at = o => o.x===x && o.y===y && rpgOk(o) && (!o.follow || talk);
   const n = (m.npcs||[]).find(at); if (n) return { kind:"npc", o:n };
   const c = (m.chests||[]).find(at); if (c) return { kind:"chest", o:c, open:!!s.opened[c.id] };
   const g2 = (m.signs||[]).find(at); if (g2) return { kind:"sign", o:g2 };
@@ -125,6 +125,8 @@ function rpgUpdate(dt, now){
   if (RPG.fade){ RPG.fade.t += dt; if (!RPG.fade.done && RPG.fade.t >= RPG.fade.ms/2){ RPG.fade.done = true; RPG.fade.mid && RPG.fade.mid(); } if (RPG.fade && RPG.fade.t >= RPG.fade.ms) RPG.fade = null; RPG.moving = false; return; }
   RPG.moving = false;
   rpgBarksUpdate(now);
+  rpgActorsUpdate(dt, now);
+  if (rpgActTick(dt, now)) return;
   if (rpgBusy()) return;
   const v = rpgInputVec(); if (!v) return;
   const m = rpgMap(), p = rpgPos(), [vx, vy, last] = v;
@@ -145,6 +147,7 @@ function rpgArrive(){
   const w = (m.warps||[]).find(o=>o.x===s.x && o.y===s.y && rpgOk(o));
   if (w){ RPG.held = RPG.held.filter(d=>d===w.dir); RPG.lastTalk = null; return rpgFade(()=>{ s.map = w.to; s.x = w.tx; s.y = w.ty; s.dir = w.dir || s.dir; RPG.cam = null; RPG.grace = Math.max(RPG.grace, 1); rpgStore(); render(); rpgCheckScenes(true); }); }
   rpgStore();
+  if (rpgDoorBump()) return;
   if (rpgCheckScenes(false)) return;
 }
 function rpgFade(mid, ms){ RPG.fade = { t:0, ms: ms || (reduceMotion() ? 120 : 420), mid }; }
@@ -153,18 +156,19 @@ function rpgFade(mid, ms){ RPG.fade = { t:0, ms: ms || (reduceMotion() ? 120 : 4
 function rpgAction(){
   if (RPG.card){ rpgCardNext(); return; }
   if (RPG.reveal){ RPG.reveal = null; rpgUI(); if (RPG.after){ const f = RPG.after; RPG.after = null; f(); } return; }
+  if (RPG.dlg && RPG.dlg.act){ RPG.skipAct = true; return; }
   if (RPG.dlg){ const d = RPG.dlg;
     if (rpgChoices(d.lines[d.i]).length) return rpgChoose(d.sel || 0);
     d.i++; rpgDlgSettle(d); if (d.i >= d.lines.length){ RPG.dlg = null; rpgUI(); d.then && d.then(); } else rpgUI(); return; }
   if (rpgBusy()) return;
   const s = RPG.save, m = rpgMap(); let th = null;
-  for (const [fx, fy] of rpgFrontTiles()){ th = rpgThingAt(m, fx, fy); if (th) break; }
+  for (const [fx, fy] of rpgFrontTiles()){ th = rpgThingAt(m, fx, fy, true); if (th) break; }
   if (!th){   // else the nearest thing within reach on the side you're facing
     const p = rpgPos(), d = RPG_DIRS[s.dir]; let best = 1.35;
     for (const o of [...(m.npcs||[]), ...(m.signs||[]), ...(m.chests||[])]){ if (!rpgOk(o)) continue;
-      const ox = o.x + 0.5 - p.x, oy = o.y + 0.6 - p.y, L = Math.hypot(ox, oy); if (L < best && (ox*d[0] + oy*d[1]) / (L || 1) > 0.35){ const t2 = rpgThingAt(m, o.x, o.y); if (t2){ best = L; th = t2; } } }
+      const ox = o.x + 0.5 - p.x, oy = o.y + 0.6 - p.y, L = Math.hypot(ox, oy); if (L < best && (ox*d[0] + oy*d[1]) / (L || 1) > 0.35){ const t2 = rpgThingAt(m, o.x, o.y, true); if (t2){ best = L; th = t2; } } }
   }
-  if (!th) return;
+  if (!th){ for (const [fx, fy] of rpgFrontTiles()){ const t = rpgDoorLocked(m, fx, fy); if (t) return rpgPlay(t); } return; }
   if (th.kind==="sign") return rpgPlay(rpgPickLine(th.o.text));
   if (th.kind==="chest"){
     if (th.open) return rpgSay("chest_empty");
@@ -181,7 +185,7 @@ function rpgAction(){
     render(); return;
   }
   if (th.kind==="npc"){
-    const n = th.o, back = { up:"down", down:"up", left:"right", right:"left" };
+    const n = th.o, back = { up:"down", down:"up", left:"right", right:"left" }; RPG.talkNpc = n;
     if (!n.still) n.dir = back[s.dir];
     // world states: `states` (first whose `when`/`unless` hold), then `again` (talking to them twice in a row), then talk / after
     const met = "met_" + n.id, nf = Object.keys(rpgFlags()).length, again = RPG.lastTalk === n.id && RPG.lastTalkFlags === nf && rpgFlags()[met];
@@ -196,7 +200,7 @@ function rpgAction(){
 
 /* ---- Battles ---- */
 function rpgPick(list){ const tot = list.reduce((a,e)=>a+(e.w||1),0); let r = Math.random()*tot; for (const e of list){ r -= (e.w||1); if (r<0) return e; } return list[list.length-1]; }
-function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, boss:t.boss, name:t.name || n.name, music:t.music || n.music || "battle-contract", barks:rpgBarks(n.barks), grace:3 }), reduceMotion() ? 150 : 700); }
+function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, boss:t.boss, name:t.name || n.name, music:t.music || n.music || "battle-contract", barks:rpgBarks(n.barks), grace:3 }), reduceMotion() ? 150 : 700); }
 // Boss barks on an NPC: { crown:"key", breaks:["key", ...], held:"key" } -> the lines themselves.
 function rpgBarks(k){ if (!k) return null; const L = key => key && RPG_TEXT[key] ? rpgText(key) : null; return { crown:L(k.crown), breaks:(k.breaks||[]).map(L), held:L(k.held) }; }
 function rpgBattle(b){
@@ -204,7 +208,7 @@ function rpgBattle(b){
   if (!DECK_BY_ID[b.deck] || !mine) { RPG.fade = null; return rpgSay(["(Missing deck: "+b.deck+")"]); }
   b.myDeck = mine; RPG.battle = b; cancelAnimationFrame(RPG.raf); RPG.raf = 0; RPG.fade = null;
   rpgMusic(b.music, 0.9);
-  newGame(mine, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks });
+  newGame(mine, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks, survive:b.survive });
 }
 /* ---- Rewards: a won duel gives essence of the enemy deck's element (see RPG_DROPS) ---- */
 function rpgEssenceRoll(deckId, kind, o){
@@ -224,7 +228,7 @@ function rpgAddEssence(s, e){ if (!e) return; s.essence = s.essence || {}; s.ess
 function rpgSettle(){
   const b = RPG.battle; if (!b || b.settled || !g || !g.over) return; b.settled = true;
   rpgSting(g.over==="you" ? "sting-victory" : "sting-defeat");
-  if (g.over!=="you") return;
+  if (g.over!=="you" || g.survived) return;
   const s = RPG.save, edk = DECK_BY_ID[b.deck];
   if (edk){ s.beat = s.beat || {}; for (const e of (CONFLUENCE[edk.el] || [edk.el])) s.beat[e] = true; } b.loot = rpgRollDrops(b.deck, b.kind, { elite:b.elite, boss:!!b.boss });
   rpgAddEssence(s, b.loot.essence);
@@ -242,6 +246,9 @@ function rpgEndBattle(fled){
   rpgMobAfter(b, res);
   let msg = null;
   if (res==="you"){ s.wins++; if (b.kind==="trainer" && RPG_TEXT[b.win]) msg = { text:b.win, sets:b.flag }; else if (b.flag) rpgSetFlag(b.flag); }
+  else if ((res==="enemy" || res==="draw") && b && b.lossOk){   // a story duel that goes on either way (the trials final)
+    s.losses++; msg = { text: RPG_TEXT[b.lose] ? b.lose : null, sets: rpgList(b.lostFlag) };
+  }
   else if (res==="enemy" || res==="draw"){
     s.losses++;
     const m = rpgMap(), a = rpgAreaAt(m, s.x, s.y), h = rpgHealPoint(m, a);
@@ -431,7 +438,7 @@ function rpgDraw(now){
     c.fillStyle="#6a3f1e"; c.fillRect(px+2,py+5,12,9); c.fillStyle= open ? "#2a1a0e" : "#9a6430"; c.fillRect(px+3, py+(open?5:6), 10, open?3:7);
     c.fillStyle="#e2c46a"; c.fillRect(px+2,py+8,12,1); if (!open){ c.fillRect(px+7,py+8,2,3); const glint = Math.sin(now/300) > 0.7; if (glint){ c.fillStyle="#fff6c8"; c.fillRect(px+11,py+4,1,1); } } }
   const npcs = (m.npcs||[]).filter(ok);
-  const people = npcs.map(n=>({ y:n.y, draw:()=>{ const [px,py] = P(n.x, n.y); n.sprite ? rpgDrawBeast(c, px, py, n.look, n.sprite, now) : rpgDrawPerson(c, px, py, n.dir, n.look, 0); } }));
+  const people = npcs.map(n=>{ const [nx, ny] = rpgNpcXY(n); return { y:ny, draw:()=>{ const [px,py] = P(nx, ny); if (n.px === "fx_fire"){ c.fillStyle = Math.sin(now/90 + nx) > 0 ? "#ff8a2a" : "#ffd04a"; c.fillRect(px+3, py+4, 10, 11); return; } n.sprite ? rpgDrawBeast(c, px, py, n.look || {}, n.sprite, now) : rpgDrawPerson(c, px, py, n.dir, n.look || { shirt:"#777", hair:"#333" }, n.walking ? 1 + (Math.floor(now/160) % 2) : 0); } }; });
   const shirt = getComputedStyle(document.documentElement).getPropertyValue("--"+s.starter).trim() || "#cda54d";
   const step = rpgStepFrame();
   people.push({ y:fy, draw:()=>{ const [px,py] = P(fx, fy); rpgDrawPerson(c, px, py, s.dir, { shirt, hair:"#3b2a1e" }, step); } });
@@ -439,6 +446,8 @@ function rpgDraw(now){
   rpgDrawMobs(c, P, now);
   rpgDrawBarks(c, T, RPG.cam, now);
   { // tall grass covers the lower half of anyone standing in it
+    const tod = rpgTod(m), TINT = { dusk:"rgba(255,150,80,.18)", night:"rgba(20,30,80,.45)", dawn:"rgba(120,110,170,.22)", fire:"rgba(140,30,10,.35)", lamplit:"rgba(60,30,10,.25)" };
+    if (TINT[tod]){ c.fillStyle = TINT[tod]; c.fillRect(0, 0, RPG_VW*T, RPG_VH*T); }
     for (const who of [{x:fx,y:fy}, ...npcs]){ const tx = Math.round(who.x), ty = Math.round(who.y); if (rpgTile(m,tx,ty)!==",") continue; const [px,py] = P(tx,ty); c.fillStyle="#3f7a34"; c.fillRect(px+1,py+11,14,5); c.fillStyle="#5fa34c"; for (let i=1;i<15;i+=3) c.fillRect(px+i,py+10,1,4); }
   }
   rpgDrawOverlays(c, now);
@@ -448,6 +457,7 @@ function rpgDrawOverlays(c, now){
   const T = RPG_T;
   if (RPG.banner){ const t = now - RPG.banner.t; if (t > 2600) RPG.banner = null; else { const al = Math.min(1, t/300, (2600-t)/400); c.globalAlpha = al; c.font = "bold 13px Georgia, serif"; c.textAlign = "center";
     const w = c.measureText(RPG.banner.text).width + 24; c.fillStyle = "rgba(10,12,16,.75)"; c.fillRect(RPG_VW*T/2 - w/2, 12, w, 22); c.fillStyle = "#f0d58a"; c.fillText(RPG.banner.text, RPG_VW*T/2, 28); c.globalAlpha = 1; c.textAlign = "left"; } }
+  rpgDrawActFx(c, RPG_VW*T, RPG_VH*T, now);
   if (RPG.fade){ const k = RPG.fade.t / RPG.fade.ms, a = k < .5 ? k*2 : (1-k)*2; c.fillStyle = `rgba(8,10,14,${Math.max(0,Math.min(1,a)).toFixed(3)})`; c.fillRect(0,0,RPG_VW*T,RPG_VH*T); }
 }
 function rpgLoop(now){
@@ -485,7 +495,7 @@ function renderWorld(){
 function rpgUI(){
   const box = document.getElementById("rpgui"); if (!box) return;
   let h = "";
-  if (RPG.dlg){ const d = RPG.dlg, cur = d.lines[d.i], opts = rpgChoices(cur);
+  if (RPG.dlg && !RPG.dlg.act){ const d = RPG.dlg, cur = d.lines[d.i], opts = rpgChoices(cur);
     if (opts.length){   // a choice: the line before it stays up as the prompt
       const prev = d.lines.slice(0, d.i).reverse().find(e => typeof e === "string") || "", [who, txt, ex] = rpgSpeaker(prev), port = rpgPortrait(who, ex);
       h += `<div class="rpg-dlg has-choice${port ? " has-port" : ""}" role="dialog" aria-label="Choose a reply">${port}<div class="dl-body">${who ? `<b>${esc(who)}</b>` : ""}<span>${esc(txt)}</span>
@@ -498,7 +508,7 @@ function rpgUI(){
   if (RPG.panel === "journal") h += rpgJournalHTML();
   if (RPG.panel === "map") h += rpgMapPanelHTML();
   if (RPG.panel === "decks") h += rpgDecksHTML();
-  h += rpgCardHTML();
+  h += rpgCardHTML() + rpgChapHTML();
   box.innerHTML = h;
   if (RPG.panel === "map") rpgDrawRegionMap();
 }

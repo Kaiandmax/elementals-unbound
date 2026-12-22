@@ -16,6 +16,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **2026-12-21:** dialogue **branches** and choices can change the plot (replaces the Oct 24 "one fixed story" rule). NPC writing follows `.claude/skills/jrpg-npc-dialogue/`. Engine needs: choices that set saved flags, portrait expression tags with fallback, proximity barks, per-NPC world states. Agree the data format with Story first; extend RPG_TEXT and `rpg/story.js`, don't replace them; smoke.js keeps checking every key.
 - **2026-12-22:** the player picks Wren's sprite (two looks) and pronouns (she / he / they) **separately**; every line follows the pick (d-1797924080113). The game moves from Pokemon toward a JRPG feel (Music redoing the score, FF14-16 style). The designer told Story to integrate the new Book 1 into the demo (nt4r10syzn6fit3m04re).
 - **2026-12-22:** Story focuses on Book 1 only (the fire, the Brindle Ford licensing tournament); branching option C tentative. Check-ins now run as new chats started by the board: **don't schedule send_later check-ins**; keep this file current.
+- **2026-12-22 (chat):** "redo the demo as Book 1": improve the look and feel; design the village so it feels natural, not random buildings; some buildings enterable, the rest say why not (locked etc.); NPCs move in scenes and on predefined routes in the village and the world. Done in PR #116 (v0.89).
 
 ## My decisions (and why)
 
@@ -39,7 +40,12 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - Every image lives in `artpx/`, documented in `artpx/NOTICE.md`; `build.py` inlines them as `RPG_PX_IMG`.
 - **Buildings:**
   - Each one is picked and mirrored so its drawn door lands exactly on the `D` tile (`PX_HOUSE_DOOR`).
-  - Named buildings are set in `PX_HOUSE_AT`: the mill at 55,47 and the branch hall (tavern art) at 59,51.
+  - Every Brindle Ford building is named in `PX_HOUSE_AT` (v0.89): mill 53,41 (outside the wall), hall 58,48 (`house_hall`), inn 74,52 (tavern art), smithy, bakery (shop art), barn, burnt house (`house_ruin`; `PX_HOUSE_WHEN` swaps it for a whole cottage during the Prologue), thatched cottages. Doors were moved so each art's own door lines up.
+- **Brindle Ford layout** (v0.89): hand-drawn `RPG_FORD_ROWS` (x 53-91, y 47-65) and `RPG_MILL_ROWS` (x 53-60, y 35-45) stamps in `regions.js`. Gates: north 65,46 · mill 57,46 · south 64,66 · east 92,56 (closed by signs per chapter in `book1.js`). The meadow (62-69, 34-45) joins the mill yard by a hedge gap at 61,40.
+- **Book 1** (`rpg/book1.js`, v0.89): all NPCs, scenes, gates, door words, `tod` and `musicBy` for the story; flags `b1_*` listed at the top. Every word is a Game Dev draft for Story. People who move in a scene but must also rest somewhere use two NPC entries (a walker shown until a flag, then a resting one). Home scenes in the mill advance chapters.
+- **Actors** (`rpg/actors.js`, v0.89): `route`, `follow`, scene steps in dialogue lists (`move`/`face`/`wait`/`fx`/`chapter`/`warp`/`sets`/`give`/`battle`; settle clones each step so it can replay), `doors` words (`rpgDoorLocked`, `rpgDoorBump` steps Wren back), `tod` modes day/dawn/dusk/night/fire/lamplit. NPC floats `fx`/`fy`; `rpgNpcXY(n)`. Followers never block (`rpgThingAt(..., talk)`).
+- **Lighting** (`rpgPxLight`, `PX_TOD`): multiply an ambient colour, add pools from `an.lights` (lamps, hearths), windows, fires; fire mode burns ~70% of roofs (`rpgPxBurning`), with smoke and embers. Chapter cards are HTML (`.rpg-chap`).
+- **Battles:** trainer `survive:N` (`g.survive` in `src.html`) and `lossOk` with NPC `lose` / `lostFlag`.
 - **Hand-placed decor:** `PX_DECO` and `PX_PLACE`, as [kind, x centre, y feet] per map. smoke.js keeps decor off doors, warps, people, signs and chests. Town cobbles are set in `PX_COBBLE`.
 - **Region deck leans:** `RPG_ROSTERS[...].decks` for Act I (PR #110). Balance owns the weights.
 - **Music:** `rpgMusic(id, fade)` crossfades: zones 2.6 s, into battle 0.9 s, back 1.8 s.
@@ -56,6 +62,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 
 ## Current plan
 
+0. **Book 1 follow-ups:** Story rewrites the `b1_*` drafts (and may move them to story/data); TCG picks Pell's final deck and Mads's nine; Balance tunes the `b1_*` trainers; designer playtest of v0.89.
 1. **Portraits in dialogue boxes** (art batch 3): unblocked. Story's briefs are in (m-1797922900000-story). Make `port_<name>_<expr>` images (rd_pro__painterly, then rd_pro__edit for expressions), both Wren looks, plus batch-3 bosses.
 2. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
 3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
@@ -88,7 +95,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - `input_image` must be inline base64.
   - RD Pro `tile_x`/`tile_y` at 128 px gives a seamless 64 px tile in the top-left corner, so crop it.
   - The plan allows 2 concurrent jobs.
-  - About 72% of the month was left on 2026-12-22 (the period ends 2027-01-20).
+  - About 59% of the month was left after the v0.89 art (2026-12-22; the period ends 2027-01-20). RD Core 64x64 characters and RD Pro buildings both bill to the plan.
 - **Browser tests:** Playwright scripts in the session scratchpad (`pw/`). Plain chromium works. Write screenshots with `__dirname`, never into the repo. `RPGPX.debug = true` draws the collision grid.
 - **A check-in chat may have no push access** (2026-12-22: no add_repo, the git proxy refused the repo). Try `git push --dry-run` early. If it fails, leave a patch in the board's `handoffs` collection and ask the designer to add the repo to the scheduled check-in.
 - `#rpgc` has z-index 1 and covers `#rpgui`: anything clickable over the map needs z-index 3 (`.rpg-dlg`, `.rpg-card`, `.rpg-reveal`).
