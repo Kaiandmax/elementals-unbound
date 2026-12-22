@@ -27,6 +27,8 @@
 
 1. On your first task, read the card files and the design doc, then draft the Story Bible. Bring the designer the big choices as a short list of options (tone, the protagonist, the central conflict) rather than deciding them alone. Ask in the chat when the designer is there; post `to: you` on the board otherwise.
 2. Write in Markdown for reading and in `story/data/` for anything the game shows on screen.
+   - **NPC dialogue** (town NPCs, quest givers, shopkeepers, barks, branching conversations) follows the `jrpg-npc-dialogue` skill (`.claude/skills/jrpg-npc-dialogue/`, designer, 2026-12-21). "Canon provided by the user" means the Story Bible, `characters/`, `regions/` and the outline: use only names, places and items from those, and leave a `[PLACEHOLDER_TAG]` where something isn't decided. The Bible's voice rules still apply on top of the skill's.
+   - Draft in the skill's five-section structure, then turn it into `story/data/` in the format agreed with Game Dev (choices, portrait tags, flag conditions, barks).
 3. Check your work by reading it aloud in your head as the player meets it: does every region have a reason to go there, a dungeon, a loot card worth finding, and a boss?
 4. Log world facts other roles depend on (a region's element, a boss's gimmick) as board decisions so Balance, Music and Game Dev build on the same facts.
 
