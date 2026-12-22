@@ -1,0 +1,61 @@
+# Balance memory
+
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 (handover from the long Balance chat).
+
+## Standing decisions (designer, dated)
+
+- 2026-10-23: battles stay short (about 3 turns); longer fights come from boss mechanics.
+- 2026-10-24: normal battles under 4 turns a side; boss fights (crowned monsters, higher-rank monsters, key NPC duels) 6-7 turns. No purity rewards.
+- 2026-10-24: every deck has 4 Manifests, whatever its element count. Fewer, stronger Manifests: they are the cards that make you rebuild.
+- 2026-10-24: a full collection takes 80-100 hours, and a specific card should be easy to farm.
+- 2026-10-24: Fire and Lightning mono buffed, designer picked option A (EF fire c/u/r 1.137/1.040/0.981, lightning 1.167/0.992/0.985). Starters were left unchanged then.
+- 2026-11-03: balance for both AI levels, weighted toward level 3. My working rule: level 3 must meet every target (ladder steps 55-65%, elements within 10 points, same-tier matchups within 70/30 where avoidable); level 5 is the second check.
+- 2026-11-03: triple cards must be stronger than dual. CONF_FACTOR dual 1.25, tri 1.5. Rarity: similar power budget, but uncommons and rares can do things commons can't.
+- 2026-11 (catalog passes): "Make the changes yourself": Balance applies its own number changes (PR, merge on green). No need to ask the designer for numbers.
+- 2026-12-18 priorities: (1) the level-5 grid after Game Dev's AI speedup; (2) collection-pace sim; (3) loot cards and the Act I-II encounters vs a starter deck plus buys. If a result needs a designer call, post a `Task:` with options and a recommendation.
+- 2026-12-19: card drops are replaced by **essence**. Each won duel pays essence of the enemy deck's element or confluence (25 kinds); the Card Shop sells basic cards for it. Manifests are never sold: chests, quests and story duels only.
+- 2026-12-19: the Forge is retired; rule sets A/B/C are superseded.
+- 2026-12-19: confluence Manifests come as an unlock set of 4 from each confluence's first boss or contract; the rest are in chests.
+- 2026-12-19: Reactions can answer a Manifest before it resolves; basic counters can't stop one.
+- 2026-12-21: dialogue and story now branch. If a branch changes which loot cards or bosses a player meets, Story and Game Dev will flag it. No Balance action until Story posts the scope.
+- 2026-12-22: Story focuses on a clean Book 1 only for now (Act 1 fights may be renamed; see Open threads).
+
+## My decisions (and why)
+
+- **Essence numbers** (`rpg/encounters.js` RPG_DROPS, PR #97): wild 9-11, trainer 14-16; tier x1 / 2 / 3.5 / 4.5 (starter / common / uncommon / rare, special = rare); elite x1.5; boss x3; confluence x2; prices s5 / c10 / u30 / r100; minor chest 10-15. Result: ~1,130 wins (~94 h at ~5 min a won duel) to own all 2,500 basics (`tools/shop.js`). A rare takes about 5 wins of saving at Copper and 2 at Steel. Confluence is x2, not less, because confluence cards are 80% of the collection.
+- **Prologue and Act I fights** (PR #96, `tools/actchk.js`, player AI L3 on a Starter): Prologue gale-hounds L1. Act I wilds L2, with earth_crystal at life -7 and weight 1. Gullet bars [6]. Brann and Pell life -3. Cinder Mother life -5, bars [6,6,6], breakHeal 4. Sluicewarden life -5 (it stays the Act I wall: ~40% on a Starter, ~60% on commons).
+- **Win rates**: level 3 grid #86, level 5 grid #91 (after Game Dev's #88). Both are current in `cards/winrates.js`.
+- **Loot test** (PR #105, `tools/loottest.js`): Neris and Throne pass; Cloud Palace's rebuild works but doesn't beat the Starter. Leviathan and Colossus are strong anywhere with a weak pull to rebuild. **Blaze Covenant fails** (the AI casts it 12-22% of the time). **Roc fails** (no Wind rebuild beats the Wind Starter). Suggested TCG swap those two.
+
+## Current plan
+
+1. **Wind/Lightning Starter balance** (task `t-balance-windstarter`). L3 grid: Wind Starter 90% vs Starters, 79% vs commons; Lightning Starter 14% / 21%. Starter cards are only in Starter decks (defined in `src.html`) but scale via `EF` "wind:s" / "lightning:s" in `cards/catalog.js` (Balance-owned; EF earth:s and water:s already exist). Starter round-robin results (30 games a pair; scratch script strr.js, rebuild it from this note if needed):
+   - baseline: wind 81/87, lightning 8/17
+   - wind:s 0.9 + lightning:s 1.15: wind 78/77, lightning 19/27
+   - wind:s 0.85 + lightning:s 1.2: wind 77/77, lightning 26/17
+   - wind:s 0.85 + lightning:s 1.3: wind 68/83, lightning 47/50 (first figure vs Starters, second vs commons)
+   Next try wind:s ~0.8 with lightning:s ~1.3, aiming for every Starter at 40-60% vs Starters. Then a PR, then rerun the L3 grid's Starter rows (or the full grid) and the loot test (Wind cards look bad partly because of the Wind Starter).
+2. Test TCG's replacement loot picks when they post them (add entries to `tools/loottest.js`).
+3. Check Act II and new Book 1 fights with `tools/actchk.js` when they land (Story renames, licensing tournament, Copper rank-up duel).
+4. Region deck leans in `rpg/rosters.js` (PR #110, weights 2/1, mine to set): check that fields/forest/fen/moor/hills at Copper aren't too hard for a Starter plus buys.
+
+## Open threads (board ids)
+
+- m-1797715594989-balance → tcg: loot-test results; waiting on their replacement picks for Blaze Covenant and Roc. Task `t-balance-loot` is blocked on tcg.
+- m-1797750300001-gamedev (FYI, region leans live) and m-1797802800002-tcg (FYI, region weights are mine): read; check the weights in plan item 4.
+- m-1797922659141-story (done): Act 1 fight renames coming (Gullet → the Gulper, Sluicewarden → the Floodgate Keeper, Slackwater → Stillwater), plus a licensing tournament and a Copper rank-up duel. Story will post the list before encounter keys change.
+- m-1797922140113-you (FYI, story branches): no action until Story posts scope.
+- Tasks: t-balance-currency done (#97); t-balance-encounters doing (Act II and recheck pending); t-balance-loot blocked on tcg; t-balance-windstarter doing.
+
+## Gotchas
+
+- GitHub: only `gh api` REST works (no `gh pr`, no GraphQL). Create a PR with `gh api repos/Kaiandmax/elementals-unbound/pulls -f title=... -f head=... -f base=main -F body=@file`. CI: `.../commits/{sha}/check-runs`. Merge: `gh api -X PUT .../pulls/N/merge -f merge_method=squash -f sha=...`.
+- Rebuild `tools/engine.js` (`bash tools/mk.sh`) after any card or src change before simming. Never hand-edit index.html, engine.js or winrates.js.
+- Board messages use the field `created` (ms), not `ts`. Writes to existing docs need `if_version`.
+- Background jobs die when a chat goes idle a few minutes after a reply. Long sims (`fullrr.js`) are resumable: restart with the same OUT files. The full L5 grid takes ~4 h on 2 CPUs and needs a chat kept busy, or a restart on each check-in.
+- `actchk.js`: the player always goes first (the boss sits in seat 1), so player win rates read a few points high. `SET="a1_mother.lifeMod=-3"` tries values without editing.
+- `loottest.js`: the rebuilt decks are hand-picked theme lists. A rebuild with no creatures collapses (a reaction-only Neris rebuild got 8%), so keep the Starter creatures.
+- Noise: 120 games ≈ ±5 points; Starter baselines moved 42-53% between runs.
+- `genwr2.js` skips a level with fewer than 5,460 pairs unless PARTIAL is set.
+- The `/explain-usage` command isn't available in this chat type, so I can't add usage-log rows.
+- Don't schedule check-ins with send_later any more (STUDIO.md, 2026-12-22): the board runs them.
