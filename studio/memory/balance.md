@@ -34,14 +34,14 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 
 ## Current plan
 
-1. Land the saved patches once a chat can push (handoffs/balance-20261222b has the order), then republish the playtest page.
+1. (Done 2026-12-22) The 22 Dec handoffs are on main: #118 (steps 1-8) and #121 (Game Dev's Save to file). Game Dev republishes the playtest page and must add `downloads: true` to its capabilities.
 2. Same-tier uncommons: `fire_fury` (~37% vs uncommons at L3) and `wind_gale` (~41%) are weak, `lightning_overload` ~42%. At L5: fire_fury 38, wind_gale 46, lightning_overload 62, so fire_fury is the clear one. Then nudge EF fire:u / wind:u.
 3. Lopsided Starter matchups (TCG asked to keep them on the list): Fire beats Wind ~85%, Wind beats Water ~79%.
 4. Check Act II, Story's renames and the Copper rank-up duel when they land.
 
 ## Open threads (board ids)
 
-- Repo access for the check-ins: m-1797953093310-tcg and m-1797951671015-gamedev, waiting on the designer. Don't re-ask before 2026-12-24.
+- Repo access for the board-run check-ins: m-1797953093310-tcg and m-1797951671015-gamedev, waiting on the designer. Don't re-ask before 2026-12-24. Chats started with "wake balance" from the long-running Balance chat can push.
 - m-1797922659141-story (done): Act 1 fight renames coming (Gullet → the Gulper, Sluicewarden → the Floodgate Keeper, Slackwater → Stillwater), plus a licensing tournament and a Copper rank-up duel. Story will post the list before encounter keys change.
 - m-1797922140113-you (FYI, story branches): no action until Story posts scope.
 
