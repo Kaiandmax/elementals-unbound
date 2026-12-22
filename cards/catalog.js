@@ -238,6 +238,9 @@ const MANI_PIN = Object.assign({
   earth_throne_of_mountains:         { fx:"static: lord all 2 2 | play: draw 2", cost:3 },
   wind_sky_sovereign_zephyra:        { fx:"static: lord oair 1 1", cost:5, atk:6, hp:6 },
   wind_cloud_palace:                 { fx:"static: grant all airborne; lord all 1 0", cost:2 },
+  // Not loot: Storm Conductor is pinned at 2/2 (the pass makes it 1/1) to lift lightning_overload at AI level 3
+  // (in-tier 36 -> 51%) without the jump EF lightning:u gives Chain Lightning, which made the deck beat rares at level 5.
+  lightning_storm_conductor:         { atk:2, hp:2 },
 }, globalThis.MANIPIN_OVR||{});
 for (const [id, p] of Object.entries(MANI_PIN)){ const d = LIB[id]; if (!d || !p) continue;
   if (p.cost != null) d.mcost[d.el] = p.cost;

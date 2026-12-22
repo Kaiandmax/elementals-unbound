@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 19:30 UTC (#124: health floor, Blaze Covenant, pinned loot Manifests).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 21:50 UTC (Lightning uncommons: Storm Conductor pinned 2/2).
 
 ## Standing decisions (designer, dated)
 
@@ -35,11 +35,13 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 
 - **Pinned loot Manifests** (#124, 2026-12-22, TCG asked): `MANI_PIN` in `cards/catalog.js` fixes effect, charge and stats of the 8 Act I-II loot Manifests after the pass, so EF moves no longer rewrite them. Change them by hand, with a loot test. Pin the whole text, not just riders (the pass picks the riders). Pin later acts' found Manifests when TCG places them. Sims: `globalThis.MANIPIN_OVR`.
 - **Blaze Covenant 1/1 at 2 charge** (#124): loot test 37/32/68/81, cast 99% (2,000 a cell). 1/1 at 3 got 63, 2/2 at 3 got 75. fire_swarm/fire_pyro moved within noise (45/43% vs mono commons; both weak, pre-existing).
+- **Lightning uncommons: Storm Conductor pinned 2/2** (2026-12-22 check-in, `MANI_PIN`, the only non-loot pin). EF lightning:u has one useful step: at 1.065 Chain Lightning turns into "4 damage + chain" for 2, at 1.07 Storm Conductor goes 1/1 -> 2/2. Conductor alone is the L3 lift. lightning_overload vs mono c/u/r, L3 (800-2,000 a cell): 54/36/32 -> 63/51/42. L5 (160-320 a cell): vs uncommons 53 -> 59, vs rares 41 -> 55 (high: other uncommons 23-37 vs rares at L5). EF 1.08 instead: L3 61/51/37 but L5 vs rares ~60. Weighted to L3 per the designer's rule. If L5 must come down, ask Game Dev why L3 plays Overload worse (the L3/L5 gap is largest for this deck).
+- **fire_fury at L5** after fire:u 1.14: 66% vs uncommons, 50 vs rares (160 a cell); L3 56/46 and 77 vs commons. The 1.13 -> 1.14 step (Inferno Charger 6/7, Fury Unleashed gives 2 charge) is the only lift; 1.08-1.13 all read ~40 in tier at L3. Kept 1.14. wind_gale at L5: 46 vs uncommons, 36 vs rares (fine).
 - **Health floor** (#124): normalization never leaves a creature under 1 health. Storm Crow is written 2/0, now 2/1.
 
 ## Current plan
 
-1. Lightning uncommons (`lightning_overload` 41% in tier at L3, ~62% at L5): find a value that fits both, or accept. Then L5 rows for fire_fury and wind_gale, and fire_fury vs commons (75% at L3).
+1. Uncommons done (L3 in tier: fire 56, water ~54, earth ~51, wind ~45-49, lightning 51). Watch: fire_fury 75-77% vs commons at L3 and 66 in tier at L5; lightning_overload 55 vs rares at L5.
 2. Fire common decks are weak (fire_swarm 45%, fire_pyro 43% vs other mono commons at L3): look at it after the uncommons.
 3. Lopsided Starter matchups (TCG asked to keep them on the list): Fire beats Wind ~85%, Wind beats Water ~79%.
 4. Check Act II, Story's renames and the Copper rank-up duel when they land.
