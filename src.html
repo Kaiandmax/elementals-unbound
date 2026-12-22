@@ -271,10 +271,10 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 .rpg-dlg b{font-family:var(--f-display);color:var(--brass)}
 .rpg-dlg .dl-body{display:grid;gap:4px;min-width:0}
 .rpg-dlg.has-port{grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:14px}
-.rpg-dlg .dl-port{width:clamp(64px,12vw,112px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated;border:2px solid var(--brass);border-radius:6px;background:#1c2028}
+.rpg-dlg .dl-port{width:clamp(64px,12vw,128px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated;border:2px solid var(--brass);border-radius:6px;background:#1c2028}
 .rpg-dlg,.rpg-card,.rpg-reveal{z-index:3} /* above the map canvas (#rpgc is z-index 1), so clicks and taps land */
 .rpg-choices{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
-@media (max-width:720px){.rpg-dlg{max-height:94%;overflow:auto;bottom:2%;padding:8px 12px 10px;font-size:13px}.rpg-dlg .dl-port{width:52px}.rpg-choices button{min-height:36px;padding:5px 10px}}
+@media (max-width:720px){.rpg-dlg{max-height:94%;overflow:auto;bottom:2%;padding:8px 12px 10px;font-size:13px}.rpg-dlg .dl-port{width:64px}.rpg-choices button{min-height:36px;padding:5px 10px}}
 .rpg-choices button{width:100%;text-align:left;font:inherit;color:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 10px;cursor:pointer}
 .rpg-choices button.on,.rpg-choices button:hover,.rpg-choices button:focus-visible{border-color:var(--brass);background:rgba(205,165,77,.16)}
 .rpg-choices button.on::before{content:"▸ ";color:var(--brass)}
