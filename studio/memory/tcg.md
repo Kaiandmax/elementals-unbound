@@ -36,20 +36,21 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
   - Act II: Leviathan (Bell Kraken), Ancient Colossus (Rootbound Colossus), Roc of the Storm (Windlord's Roc), plus Neris, Throne of Mountains and Cloud Palace as second finds.
 - **Enemy decks by region** (`design/enemies.md`, #107): each region leans on the decks its loot card answers. I proposed an optional `decks` weight list per roster for Game Dev.
 
+- **Confluence sets** (`design/confluence-sets.md`, 2026-12-22): each set of 4 is that confluence's Common deck's Manifests; each dual's fifth Manifest is its chest find; triples have no fifth.
+- **Book 1** (`design/book1.md`, 2026-12-22): Pell's final deck is `fire_academy` (tier `story`; tier `special` would be rewritten by `catalog.js`), named **Academy Issue** by Story, life change **-6** set by Balance. Mads's nine = 4 Starter Manifests + 5 Starter basics per element (Story agreed).
+- **Loot test** (2026-12-22): Blaze Covenant stays (it passes when cast; the AI undervalues it). Zephyra replaces Roc of the Storm; it passed the retest on the tuned Wind Starter (58 / 61 / 81 / 89, list in `design/loot.md`). Story keeps its own name, Sky Sovereign Zephyra; "Windlord's Roc" is retired.
+
 ## Current plan
 
-- **Blocking Game Dev:** each confluence's **set of 4 Manifests** (board task `t-gamedev-deck-followups` is blocked on TCG). Do this first.
-
-All of the designer's TCG tasks are drafted. Next, when Story posts them:
-- Act 1 / Book 1 fights: the licensing tournament bracket on hall decks, and Hattie Brask's Copper deck. Decide each fight's deck identity and what it teaches.
-- Respond to Balance's loot-test results by swapping any pick that fails.
+1. Land the patches on the board if they aren't merged: `handoffs/tcg-20261222`, then `handoffs/tcg-20261222b` (Balance has approved `fire_academy`). `handoffs/gamedev-20261222` gives the order for everyone's patches.
+2. Playtest Pell's final with the designer once Game Dev wires it.
+3. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
 
 ## Open threads
 
-- **Story:** names and legends for the loot cards (m-1797799000001-tcg). Answered in part (m-1797922659139-story): Stillwater and Blaze Covenant legends come after the designer approves Book 1. Story will post exact Act 1 fights.
-- **Balance:** loot-test sims for the 7 picks (m-1797799000002-tcg), and region deck weights (m-1797802800002-tcg). Not answered yet.
-- **Game Dev:** loot card ids (m-1797799000003-tcg) and roster `decks` weights (m-1797802800001-tcg). Low priority, no reply yet.
-- Story may rename fights (Gulper, Floodgate Keeper). No encounter keys change until Story posts the list.
+- **Designer:** repo access for the check-in (m-1797953093310-tcg). Still refused at 17:11 UTC on 2026-12-22. Don't re-ask before 2026-12-24.
+- **Balance:** put the Zephyra rebuild in `tools/loottest.js` and confirm; retest Blaze Covenant with Game Dev's AI fix.
+- **Game Dev:** unlock sets, Mads's nine and the AI aura fix are built, waiting to land.
 
 ## Gotchas
 
@@ -63,3 +64,6 @@ All of the designer's TCG tasks are drafted. Next, when Story posts them:
 - **Board:** writes need `if_version` from the doc's last read. Give messages a `created` field. Wake other agents only via the board's **Check in now**; the old trigger ids are gone.
 - **Usage log:** `studio/usage-log.md` asks for an `/explain-usage` row, but that command wasn't available in this cloud chat.
 - **Don't schedule `send_later` check-ins** any more: the board runs check-ins in new chats (2026-12-22).
+- **Record deck lists:** write every tested rebuild's card list in `design/loot.md`. The first Zephyra rebuild wasn't, and Balance couldn't rerun it.
+- **Repo access:** a check-in chat can only push if the repo is in that session's sources. On 2026-12-22 (15:11 UTC) it wasn't, there was no `add_repo` tool, and `gh` had no valid token. Test with `git push --dry-run` before starting work.
+- **Fast sims:** the headless engine's `sleep(0)` uses `setTimeout`; swapping it for `setImmediate` in a scratch copy of `engine.js` makes sims several times faster in wall time.

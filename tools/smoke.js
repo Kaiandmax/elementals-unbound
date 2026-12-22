@@ -103,6 +103,13 @@ let bad = 0;
   if (p.deck.length !== 20 || p.manifests.length !== 4 || p.el !== "water") { console.error("collection: a saved deck didn't load as 20 + 4"); bad++; }
   S.rpgDropDeck(id); if (S.DECK_BY_ID[id]) { console.error("collection: saved deck stayed registered"); bad++; }
   sv.decks[0].main[0] = "no_such_card"; if (S.rpgDeckOf(sv).id !== "water_starter") { console.error("collection: a broken saved deck didn't fall back to the Starter"); bad++; } }
+// Mads's nine are Starter cards of the picked element; a confluence's first boss or contract gives its set of 4 once.
+{ for (const el of ["fire", "water", "earth", "wind", "lightning"]){ const dk = S.DECK_BY_ID[el + "_starter"], nine = S.rpgMadsNine({ starter:el });
+    if (new Set(nine).size !== 9 || nine.some(id => !dk.main.includes(id) && !dk.manifests.includes(id))) { console.error("mads: not nine Starter cards for", el, nine); bad++; } }
+  for (const el of Object.keys(S.CONFLUENCE)){ const sv = S.rpgFixSave(S.rpgNewSave("fire")), set = S.rpgConfUnlock(sv, el);
+    if (!set || new Set(set).size !== 4 || set.some(id => !S.LIB[id] || !S.LIB[id].manifest || S.LIB[id].el !== el || !S.rpgOwned(sv).has(id))) { console.error("unlock: bad set for", el, set); bad++; }
+    if (S.rpgConfUnlock(sv, el) || sv.collection.length !== 4) { console.error("unlock: given twice", el); bad++; } }
+  if (S.rpgConfUnlock(S.rpgNewSave("fire"), "water")) { console.error("unlock: a single element gave a set"); bad++; } }
 // 3D overworld: every model id the renderer asks for exists in art3d/models.
 { const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "art3d", "models");
   const want = ["hero", "anims_general", "anims_move", ...Object.values(S.RPG3D_MOBS).flat(), ...S.RPG3D_FOLK, ...S.RPG3D_GUILD, ...S.RPG3D_HOUSES, ...Object.values(S.RPG3D_TREES).flat(), "rock_a", "rock_b"];

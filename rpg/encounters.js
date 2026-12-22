@@ -22,11 +22,11 @@ const RPG_ENCOUNTERS = {
     { deck:"water_tide",        level:2, lifeMod:-5, w:2 } ] },
   // Act I demo (Story's proposals in story/demo/act1.md; Balance tunes):
   // Balance (2026-12-19): Act I wilds L3 -> L2 (a Starter won 42-67% in 4.1-4.8 rounds; now 73-80%, ~4.1). earth_crystal
-  // also life -7 and weight 1 (54% -> ~68%; it still walls one element, so it stays rare).
+  // stays weight 1. (2026-12-22) Its deck was trimmed (EF earth:u 1.399 -> 0.9), so life -7 -> -5: a Starter wins ~80%.
   route1_iron: { rate:0.12, grace:3, list:[
     { deck:"water_riptide", level:2, lifeMod:-5, w:2 },
     { deck:"water_frost",   level:2, lifeMod:-5, w:2 },
-    { deck:"earth_crystal", level:2, lifeMod:-7, w:1 } ] },
+    { deck:"earth_crystal", level:2, lifeMod:-5, w:1 } ] },
   orchard_grass: { rate:0.12, grace:3, list:[
     { deck:"fire_swarm", level:2, lifeMod:-5, w:3 },
     { deck:"fire_pyro",  level:2, lifeMod:-5, w:3 },
@@ -34,7 +34,7 @@ const RPG_ENCOUNTERS = {
   vault_shallows: { rate:0.12, grace:3, list:[
     { deck:"water_riptide", level:2, lifeMod:-5, w:3 },
     { deck:"water_frost",   level:2, lifeMod:-5, w:3 },
-    { deck:"earth_crystal", level:2, lifeMod:-7, w:1 } ] }
+    { deck:"earth_crystal", level:2, lifeMod:-5, w:1 } ] }
 };
 /* Rewards (designer, 2026-12-19, board 24vd7qm4cbqmop6cx4py): duels drop essence, a currency of the enemy deck's
    element, instead of cards. Essence buys basic cards of that element in the Card Shop (Decks panel, B), so no card is
@@ -52,7 +52,7 @@ const RPG_ENCOUNTERS = {
 // ~5 wins of saving at Copper and ~2 at Steel. Trainers pay ~1.5x a wild, bosses x3.
 const RPG_DROPS = {
   essence: { wild:[9,11], trainer:[14,16] },
-  tier: { starter:1, common:2, uncommon:3.5, rare:4.5, special:4.5 },
+  tier: { starter:1, common:2, uncommon:3.5, rare:4.5, special:4.5, story:4.5 },
   elite: 1.5, boss: 3, confluence: 2,
   prices: { s:5, c:10, u:30, r:100 },
   minor: [10, 15]
@@ -61,15 +61,18 @@ const RPG_TRAINERS = {
   // Book 1 (v0.89, story plan https://claude.ai/artifact/Stt5cfufji6qawxPDtDzNC). Placeholder decks and numbers from Game Dev:
   // Balance owns the numbers and TCG Design picks Pell's final deck (board m-1797924867498-story). survive: you win by lasting
   // that many enemy turns (the Prologue can't be won outright). lossOk: losing carries the story on instead of sending you home.
+  // Balance (2026-12-22, tools/actchk.js, player AI L3 on a Starter): the must-win duels, Jessa 3 and Coll, life -3 -> -5
+  // (~60% -> ~70-74%). The Stag is held ~79% of the time; practice duels 72-83%; wilds 100%. Pell ~24% with fire_swarm (target
+  // 20-30%); with TCG Design's fire_academy, life -6 gives ~29% (-5 gives ~19%, -7 ~35%).
   b1_stag:   { name:"The Burning Stag", deck:"fire_fury", level:3, lifeMod:10, survive:3, lossOk:true, music:"battle-crowned" },
   b1_jessa1: { name:"Jessa", deck:"earth_starter", level:2, lifeMod:-3, lossOk:true, music:"battle-contract" },
   b1_jessa2: { name:"Jessa", deck:"earth_wall", level:2, lifeMod:-3, lossOk:true, music:"battle-contract" },
   b1_sprite: { name:"Grass sprite", deck:"wind_starter", level:1, lifeMod:-5, music:"battle-wild" },
   b1_reed:   { name:"Reed sprite", deck:"water_starter", level:1, lifeMod:-5, music:"battle-wild" },
   b1_hedge:  { name:"Hedge wild", deck:"earth_starter", level:1, lifeMod:-5, music:"battle-wild" },
-  b1_jessa3: { name:"Jessa", deck:"earth_wall", level:3, lifeMod:-3, music:"battle-tournament" },
-  b1_coll:   { name:"Coll", deck:"wind_flock", level:3, lifeMod:-3, music:"battle-tournament" },
-  b1_pell:   { name:"Pell", deck:"fire_swarm", level:5, lifeMod:0, lossOk:true, music:"battle-rival" },
+  b1_jessa3: { name:"Jessa", deck:"earth_wall", level:3, lifeMod:-5, music:"battle-tournament" },
+  b1_coll:   { name:"Coll", deck:"wind_flock", level:3, lifeMod:-5, music:"battle-tournament" },
+  b1_pell:   { name:"Pell", deck:"fire_academy", level:5, lifeMod:-6, lossOk:true, music:"battle-rival" },
   // The Prologue (story/demo/prologue.md): Tin wild duels, Story's proposals pending Balance.
   pro_mice:      { name:"Ember mice", deck:"fire_starter", level:1, lifeMod:-5 },
   pro_sprite:    { name:"Well-sprite", deck:"water_starter", level:1, lifeMod:-5 },

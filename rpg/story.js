@@ -78,7 +78,7 @@ function rpgDlgSettle(d){
     let e = d.lines[d.i];
     if (typeof e === "string" || (e && e.choose && rpgChoices(e).length)) return;
     if (rpgIsAct(e)){   // scene steps (rpg/actors.js): flags and facing happen at once, the rest hold the dialogue while they run
-      if (e.sets != null && !e.move && !e.wait && !e.fx && !e.chapter && !e.warp){ d.lines.splice(d.i, 1); rpgList(e.sets).forEach(rpgSetFlag); continue; }
+      if (e.sets != null && !e.move && !e.wait && !e.fx && !e.chapter && !e.warp){ d.lines.splice(d.i, 1); rpgList(e.sets).forEach(rpgSetFlag); if (RPG.save) rpgMusic(RPG.cue || rpgMapMusic(), 1.4); continue; }   // a flag can change the music (musicBy)
       if (e.face && !e.move){ d.lines.splice(d.i, 1); const n = e.face === "wren" ? null : rpgNpcById(rpgMap(), e.face); if (n) n.dir = e.dir; else if (e.face === "wren" && RPG.save) RPG.save.dir = e.dir; continue; }
       if (d.act !== e) e = d.lines[d.i] = Object.assign({}, e);   // a fresh copy: the step keeps its progress on it
       rpgActStart(d, e); return; }

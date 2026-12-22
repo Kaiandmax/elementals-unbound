@@ -55,7 +55,7 @@ const RPG_MAPS = {
       "W__________W",
       "WWWW>>WWWWWW" ],
     warps:[ { x:4, y:8, to:"hearthvale", tx:54, ty:44, dir:"down" }, { x:5, y:8, to:"hearthvale", tx:54, ty:44, dir:"down" } ],
-    npcs:[], signs:[ { x:6, y:1, text:"b1_sign_tin", sets:"b1_tin" } ], chests:[], scenes:[]
+    npcs:[], signs:[ { x:6, y:1, text:"b1_sign_tin", sets:"b1_tin", show:"mads" } ], chests:[], scenes:[]
   },
   hall_ford: {
     name:"Brindle Ford Branch Hall", parent:"hearthvale", music:"branch-hall", heal:PRO_FORD_HEAL, lost:"b1_lost",

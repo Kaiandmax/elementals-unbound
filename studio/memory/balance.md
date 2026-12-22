@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 (handover from the long Balance chat).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 evening (loot tests closed, region leans, Earth uncommon trim, grid rows).
 
 ## Standing decisions (designer, dated)
 
@@ -24,37 +24,40 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 
 - **Essence numbers** (`rpg/encounters.js` RPG_DROPS, PR #97): wild 9-11, trainer 14-16; tier x1 / 2 / 3.5 / 4.5 (starter / common / uncommon / rare, special = rare); elite x1.5; boss x3; confluence x2; prices s5 / c10 / u30 / r100; minor chest 10-15. Result: ~1,130 wins (~94 h at ~5 min a won duel) to own all 2,500 basics (`tools/shop.js`). A rare takes about 5 wins of saving at Copper and 2 at Steel. Confluence is x2, not less, because confluence cards are 80% of the collection.
 - **Prologue and Act I fights** (PR #96, `tools/actchk.js`, player AI L3 on a Starter): Prologue gale-hounds L1. Act I wilds L2, with earth_crystal at life -7 and weight 1. Gullet bars [6]. Brann and Pell life -3. Cinder Mother life -5, bars [6,6,6], breakHeal 4. Sluicewarden life -5 (it stays the Act I wall: ~40% on a Starter, ~60% on commons).
-- **Win rates**: level 3 grid #86, level 5 grid #91 (after Game Dev's #88). Both are current in `cards/winrates.js`.
-- **Loot test** (PR #105, `tools/loottest.js`): Neris and Throne pass; Cloud Palace's rebuild works but doesn't beat the Starter. Leviathan and Colossus are strong anywhere with a weak pull to rebuild. **Blaze Covenant fails** (the AI casts it 12-22% of the time). **Roc fails** (no Wind rebuild beats the Wind Starter). Suggested TCG swap those two.
+- **Win rates**: level 3 grid #86, level 5 grid #91. On 2026-12-22 the rows of the five Starters, earth_crystal and fire_academy were rerun at both levels; they're in handoffs/balance-20261222b until merged. L5 rows are only 6 games a pair: Starters vs Starters read 46/58/29/62/54 (24 games each, noisy; the 48-a-pair run gave Earth 41). Earth is the one to recheck at L5.
+- **Starters** (2026-12-22): EF wind:s 0.8, lightning:s 1.35, water:s 1.12, plus `STARTER_COST` in `cards/catalog.js` (Sky Temple 3, Updraft 2; the pass was cutting both to 1). Win % vs the other Starters, L3 (300 games a pair): fire 53, water 46, earth 48, wind 54, lightning 51 (was wind 83-90, lightning 14-18). L5 (48 a pair): 49/52/41/53/56. Still lopsided by matchup: Fire beats Wind ~85%, Wind beats Water ~79% and Earth ~75%, Lightning beats Fire ~70%. Tried and rejected: Skyguard on Earth/Water cards (no real help), wind:s under 0.7 (1/1 creatures, little gain), a Starter-only life total (would jump when the player edits the deck).
+- **Book 1 fights** (2026-12-22, player L3 on a Starter): Jessa 3 and Coll life -5 (69%, 74%; they must be won). Stag held 79%, unchanged. Practice duels 72-83%, wilds 100%. Pell: his deck is TCG's `fire_academy` (tier `story`) at life -6: 29% over ~510 games (-3 12%, -5 19%, -7 35%). The fire_swarm placeholder gives 24% at life 0 (50 games). RPG_DROPS tier `story` pays like rare.
+- **Loot test** (PR #105, `tools/loottest.js`): Neris and Throne pass; Cloud Palace's rebuild works but doesn't beat the Starter. Leviathan and Colossus are strong anywhere with a weak pull to rebuild. **Blaze Covenant fails** (the AI casts it 12-22% of the time). **Roc fails** (no Wind rebuild beats the Wind Starter). Suggested TCG swap those two. **Closed 2026-12-22, everything passes** except the retired Roc. Zephyra with TCG's list, 3,200 games a cell: 56 / 61 / 79 / 86, cast 72%. Blaze Covenant with Game Dev's AI fix, 1,600 a cell: 40 / 30 / 67 / 82, cast 99%. Earlier rerun on the new Starters: Cloud Palace now passes (Starter 59, swapped 57, rebuilt 83); Roc still fails (59 / 57 / 49). TCG keeps Blaze Covenant (it passes when the AI is made to cast it; Game Dev has the AI fix) and swapped Roc for Zephyra.
+- **Zephyra's Wind shell is not nerfed** (2026-12-22): without her it wins 81/72/61% against mono common/uncommon/rare, with her 86/82/70. Removing any one card costs at most 16 points (the two bounce spells matter most), so no single card is broken: it's a well-built deck against prebuilt ones. Revisit if real players find it dominant.
+- **Earth uncommons trimmed** (2026-12-22): EF earth:u 1.399 -> 0.9. `earth_crystal` won 81/75/75% against mono common/uncommon/rare at L3, now 65/60/40 (L5 grid: 73 commons, 46 uncommons). No other prebuilt deck uses those cards. Throne and Colossus loot tests hold. Its Act I wild goes from life -7 to -5 (a Starter wins ~80%).
+- **Region leans** (2026-12-22, Copper, player L3, 3,000 games a region): Starter 77-84%, common decks 79-86%. Weights kept. Worst cell: Earth Starter in the hills, 64%.
 
 ## Current plan
 
-1. **Wind/Lightning Starter balance** (task `t-balance-windstarter`). L3 grid: Wind Starter 90% vs Starters, 79% vs commons; Lightning Starter 14% / 21%. Starter cards are only in Starter decks (defined in `src.html`) but scale via `EF` "wind:s" / "lightning:s" in `cards/catalog.js` (Balance-owned; EF earth:s and water:s already exist). Starter round-robin results (30 games a pair; scratch script strr.js, rebuild it from this note if needed):
-   - baseline: wind 81/87, lightning 8/17
-   - wind:s 0.9 + lightning:s 1.15: wind 78/77, lightning 19/27
-   - wind:s 0.85 + lightning:s 1.2: wind 77/77, lightning 26/17
-   - wind:s 0.85 + lightning:s 1.3: wind 68/83, lightning 47/50 (first figure vs Starters, second vs commons)
-   Next try wind:s ~0.8 with lightning:s ~1.3, aiming for every Starter at 40-60% vs Starters. Then a PR, then rerun the L3 grid's Starter rows (or the full grid) and the loot test (Wind cards look bad partly because of the Wind Starter).
-2. Test TCG's replacement loot picks when they post them (add entries to `tools/loottest.js`).
-3. Check Act II and new Book 1 fights with `tools/actchk.js` when they land (Story renames, licensing tournament, Copper rank-up duel).
-4. Region deck leans in `rpg/rosters.js` (PR #110, weights 2/1, mine to set): check that fields/forest/fen/moor/hills at Copper aren't too hard for a Starter plus buys.
+1. Land the saved patches once a chat can push (handoffs/balance-20261222b has the order), then republish the playtest page.
+2. Same-tier uncommons: `fire_fury` (~37% vs uncommons at L3) and `wind_gale` (~41%) are weak, `lightning_overload` ~42%. At L5: fire_fury 38, wind_gale 46, lightning_overload 62, so fire_fury is the clear one. Then nudge EF fire:u / wind:u.
+3. Lopsided Starter matchups (TCG asked to keep them on the list): Fire beats Wind ~85%, Wind beats Water ~79%.
+4. Check Act II, Story's renames and the Copper rank-up duel when they land.
 
 ## Open threads (board ids)
 
-- m-1797715594989-balance → tcg: loot-test results; waiting on their replacement picks for Blaze Covenant and Roc. Task `t-balance-loot` is blocked on tcg.
-- m-1797750300001-gamedev (FYI, region leans live) and m-1797802800002-tcg (FYI, region weights are mine): read; check the weights in plan item 4.
+- Repo access for the check-ins: m-1797953093310-tcg and m-1797951671015-gamedev, waiting on the designer. Don't re-ask before 2026-12-24.
 - m-1797922659141-story (done): Act 1 fight renames coming (Gullet → the Gulper, Sluicewarden → the Floodgate Keeper, Slackwater → Stillwater), plus a licensing tournament and a Copper rank-up duel. Story will post the list before encounter keys change.
 - m-1797922140113-you (FYI, story branches): no action until Story posts scope.
-- Tasks: t-balance-currency done (#97); t-balance-encounters doing (Act II and recheck pending); t-balance-loot blocked on tcg; t-balance-windstarter doing.
 
 ## Gotchas
 
+- Scheduled check-in chats may lack push access (403 "not in this session's authorized repository set", no `add_repo`). Then leave a patch in the board's `handoffs/` collection and a message to yourself; a chat with access lands it.
+- `survive` fights: the engine counts every AI turn, and sims have two AIs, so `actchk.js` doubles the count.
 - GitHub: only `gh api` REST works (no `gh pr`, no GraphQL). Create a PR with `gh api repos/Kaiandmax/elementals-unbound/pulls -f title=... -f head=... -f base=main -F body=@file`. CI: `.../commits/{sha}/check-runs`. Merge: `gh api -X PUT .../pulls/N/merge -f merge_method=squash -f sha=...`.
 - Rebuild `tools/engine.js` (`bash tools/mk.sh`) after any card or src change before simming. Never hand-edit index.html, engine.js or winrates.js.
 - Board messages use the field `created` (ms), not `ts`. Writes to existing docs need `if_version`.
 - Background jobs die when a chat goes idle a few minutes after a reply. Long sims (`fullrr.js`) are resumable: restart with the same OUT files. The full L5 grid takes ~4 h on 2 CPUs and needs a chat kept busy, or a restart on each check-in.
 - `actchk.js`: the player always goes first (the boss sits in seat 1), so player win rates read a few points high. `SET="a1_mother.lifeMod=-3"` tries values without editing.
 - `loottest.js`: the rebuilt decks are hand-picked theme lists. A rebuild with no creatures collapses (a reaction-only Neris rebuild got 8%), so keep the Starter creatures.
+- Fast L3 sims: in a scratch copy of `engine.js`, swap the headless `setTimeout` in `sleep()` for `setImmediate`: ~8 ms a game instead of ~46. L5 is still ~0.8 s a game.
+- Rerun only some grid rows: `ONLY='regex' ... node fullrr.js`, then `MERGE=1 node genwr2.js`.
+- `globalThis.EF_OVR={"earth:u":0.9}` before loading the engine tries an EF value without a rebuild.
 - Noise: 120 games ≈ ±5 points; Starter baselines moved 42-53% between runs.
 - `genwr2.js` skips a level with fewer than 5,460 pairs unless PARTIAL is set.
 - The `/explain-usage` command isn't available in this chat type, so I can't add usage-log rows.
