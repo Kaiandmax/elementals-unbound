@@ -15,7 +15,7 @@ let bad = 0;
     const w = m.rows[0].length;
     m.rows.forEach((r, y) => { if (r.length !== w) err(id, `row ${y} is ${r.length} wide, expected ${w}`); for (const ch of r) if (!(ch in S.RPG_TILE)) err(id, `unknown tile '${ch}' in row ${y}`); });
     for (const o of m.warps||[]) { if (!M[o.to]) err(id, `warp to missing map ${o.to}`); else if (!walk(M[o.to], o.tx, o.ty)) err(id, `warp lands on a solid tile ${o.to} ${o.tx},${o.ty}`); if (!S.RPG_TILE[m.rows[o.y][o.x]]) err(id, `warp at ${o.x},${o.y} is on a solid tile`); }
-    for (const n of m.npcs||[]) { keys(`${id} npc ${n.id}`, n.talk); keys(`${id} npc ${n.id}`, n.after); if (n.barks) keys(`${id} npc ${n.id} barks`, [n.barks.crown, ...(n.barks.breaks||[]), n.barks.held].filter(Boolean)); if (n.trainer && !S.RPG_TRAINERS[n.trainer]) err(id, `npc ${n.id} trainer ${n.trainer} missing`); if (!S.rpgSpecKeys(n.talk).length) err(id, `npc ${n.id} has no talk`); }
+    for (const n of m.npcs||[]) { keys(`${id} npc ${n.id}`, n.talk); keys(`${id} npc ${n.id}`, n.after); keys(`${id} npc ${n.id} again`, n.again); keys(`${id} npc ${n.id} ambient`, n.ambient); for (const st of n.states||[]) keys(`${id} npc ${n.id} state`, st.talk); if (n.barks) keys(`${id} npc ${n.id} barks`, [n.barks.crown, ...(n.barks.breaks||[]), n.barks.held].filter(Boolean)); if (n.trainer && !S.RPG_TRAINERS[n.trainer]) err(id, `npc ${n.id} trainer ${n.trainer} missing`); if (!S.rpgSpecKeys(n.talk).length) err(id, `npc ${n.id} has no talk`); }
     for (const sg of m.signs||[]) { keys(`${id} sign`, sg.text); if (!S.rpgSpecKeys(sg.text).length) err(id, `sign at ${sg.x},${sg.y} has no text`); }
     for (const c of m.chests||[]) { if (c.minor ? !S.RPG_ROSTERS[c.minor.roster] || !(S.rpgMinorEssence(c).n > 0) : ![].concat(c.card).some(k => S.LIB[k])) err(id, `chest ${c.id} card ${c.card} missing`); keys(`${id} chest ${c.id}`, c.text && { text:c.text }); }
     for (const sc of m.scenes||[]) { keys(`${id} scene ${sc.id}`, sc.text); if (sc.end) keys(`${id} scene ${sc.id}`, sc.end); if (sc.at && !walk(m, sc.at[0], sc.at[1])) err(id, `scene ${sc.id} is on a solid tile`); }
@@ -131,6 +131,16 @@ for (const [id, list] of Object.entries(S.PX_PLACE)){ const m = S.RPG_MAPS[id]; 
     if (d.flat || d.hang) continue;
     const ch = m.rows[ty][tx], hit = [...(m.npcs||[]), ...(m.signs||[]), ...(m.chests||[]), ...(m.warps||[])].find(o => o.x === tx && o.y === ty);
     if (ch === "D" || (m.rows[ty-1] && m.rows[ty-1][tx] === "D") || hit) { console.error("decor: blocks a door or thing", id, k, x, y); bad++; } } }
+// Dialogue: every key a choice or conditional insert points at exists; tokens and portrait tags resolve.
+{ for (const [k, list] of Object.entries(S.RPG_TEXT)) for (const key of S.rpgEntryKeys(list)) if (!S.RPG_TEXT[key]) { console.error(`text ${k}: choice or insert points at missing key '${key}'`); bad++; }
+  S.RPG.save = { flags:{}, wren:{ look:"a", pron:"she" } };
+  const t = S.rpgSubst("{they} said {their} piece. {They} {is|are} ready, {son|daughter|child}."), sp = S.rpgSpeaker("[PORTRAIT: Grin] Mads: Hello.");
+  if (t !== "She said her piece. She is ready, daughter.") { console.error("pronoun tokens:", t); bad++; }
+  S.RPG.save.wren.pron = "they"; const t2 = S.rpgSubst("Is {they} here? {they} {is|are}.");
+  if (t2 !== "Is they here? They are.") { console.error("pronoun tokens (they):", t2); bad++; }
+  if (sp[0] !== "Mads" || sp[1] !== "Hello." || sp[2] !== "Grin") { console.error("portrait tag:", sp); bad++; }
+  S.RPG.save.flags.x = true; if (!S.rpgOk({ when:"x", unless:"!x" }) || S.rpgOk({ when:"!x" })) { console.error("'!flag' conditions"); bad++; }
+  S.RPG.save = null; }
 for (const d of decks) if (!d.main || !d.main.length || !d.manifests || !d.manifests.length) { console.error("empty deck", d.id); bad++; }
 (async () => {
   let done = 0, draws = 0;

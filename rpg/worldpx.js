@@ -73,6 +73,9 @@ const PX_NPC_BEAST = { beast:"mon_earth3", bird:"mon_wind1", blob:"mon_water3" }
 const PX_HERO = { down:"char_hero", up:"char_hero_up", left:"char_hero_side", right:"char_hero_side" };
 // Hero walk cycles: 8 frames of 64x64 in a 4x2 sheet per facing (Retro Diffusion walking animation, looped). Feet at y=56.
 const PX_WALK = { down:"walk_down", up:"walk_up", left:"walk_side", right:"walk_side" };
+// Wren's second look (board decision 2026-12-22): 80x80 frames, feet at y=72.
+const PX_WALK_B = { down:"walk_b_down", up:"walk_b_up", left:"walk_b_side", right:"walk_b_side" };
+const PX_HERO_B = { down:"char_hero_b", up:"char_hero_b_up", left:"char_hero_b_side", right:"char_hero_b_side" };
 // Named people (from the Story Bible where it says): women folk1/folk5/clerk, men folk2 (old)/folk3/folk4 (guard).
 const PX_NPC_PICK = { dad:"char_folk3", mads:"char_folk2", tilly:"char_folk1", hesk:"char_folk2", brann:"char_folk3", dove:"char_folk5",
   pell:"char_folk4", nan:"char_clerk", abel:"char_folk3", orla:"char_folk1", davor:"char_folk4", soldier:"char_folk4" };
@@ -572,13 +575,13 @@ function rpgPxDraw(now){
     if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(n.x, n.y - 0.28); marker(px, py - (n.sprite ? 10 : 6), here ? "goal" : "hunt"); } });
   }
   const step = rpgStepFrame(), p = rpgPos();
-  const sheet = rpgPxImg(PX_WALK[s.dir]);
+  const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = look === "b" ? 0.72 : 0.95;
   const heroDraw = () => {
-    if (!sheet) return person(fx, fy, PX_HERO[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
-    const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = 0.95, [px, py] = P(fx, fy);
+    if (!sheet) return person(fx, fy, (look === "b" ? PX_HERO_B : PX_HERO)[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
+    const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK, [px, py] = P(fx, fy);
     c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 9, 3.5, 0, 0, Math.PI*2); c.fill();
     if (s.dir === "left"){ c.translate(px + T/2, 0); c.scale(-1, 1); c.translate(-(px + T/2), 0); }
-    c.drawImage(sheet, (f % 4) * 64, Math.floor(f / 4) * 64, 64, 64, Math.round(px + T/2 - 32*k), Math.round(py + T - 1 - 56*k), Math.round(64*k), Math.round(64*k)); c.restore();
+    c.drawImage(sheet, (f % 4) * FS, Math.floor(f / 4) * FS, FS, FS, Math.round(px + T/2 - FS/2*k), Math.round(py + T - 1 - FEET*k), Math.round(FS*k), Math.round(FS*k)); c.restore();
     if (inGrass(fx, fy)){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); }
   };
   items.push({ y: p.y, draw: heroDraw });
@@ -605,6 +608,7 @@ function rpgPxDraw(now){
     for (let yy = oy; yy < VH; yy += 512) for (let xx = ox; xx < VW; xx += 512) c.drawImage(fxo.cloud, Math.round(xx), Math.round(yy));
     c.restore(); }
   c.drawImage(fxo.vig, 0, 0);
+  rpgDrawBarks(c, T, [camX / T, camY / T], now);
   return true;
 }
 // Monsters without generated art yet: the old procedural beast, drawn at 2x and tinted by element.
