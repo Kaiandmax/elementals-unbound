@@ -99,6 +99,7 @@ function clampResources(d, written, mc){
   respecCard(d, fx); return true;
 }
 function normalizeCard(d, f){
+  if (d.type==="creature" && d.hp!=null && !(d.hp >= 1)) d.hp = 1;   // a creature always has at least 1 health (Storm Crow was written 2/0)
   const written = writtenAmounts(d.fx);
   normalizeCore(d, f);
   const cost = () => d.manifest ? d.mcost[d.el] : d.cost;
@@ -222,6 +223,28 @@ function normalizeDesigned(d, f){
     (d.catalog && !d.manifest ? normalizeDesigned : normalizeCard)(d, ef*(d.manifest ? (d.special ? (SPMF[d.el]||1) : 1) : d.special ? (SPF[d.el]||1) : 1)); }
   BAL_READY = true;
 })();
+
+/* ---- Pinned Manifests: the loot cards keep their text whatever EF does ----
+   Found Manifests are treasure the player rebuilds around (design/loot.md), so the normalization pass must not rewrite
+   them when a tier's EF moves (TCG Design, 2026-12-22). A pinned card gets exactly this effect, charge cost and stats;
+   Balance changes them here by hand, with a loot test. Values are what the cards read on main after #123, except
+   Blaze Covenant, which goes back to 1 damage and 1 life per spell (its job is "spells as your engine", not burn). */
+const MANI_PIN = Object.assign({
+  water_slackwater_the_weir_serpent: { fx:"react: buff self 1 1; dmg face 1", cost:3, atk:2, hp:5 },
+  fire_blaze_covenant:               { fx:"spell: dmg face 1; heal 1", cost:2 },
+  water_leviathan_of_the_abyss:      { fx:"play: freeze all_e", cost:5, atk:7, hp:8 },
+  water_tide_sovereign_neris:        { fx:"react: draw 1", cost:4, atk:5, hp:6 },
+  earth_ancient_colossus:            { fx:"", cost:4, atk:7, hp:9 },
+  earth_throne_of_mountains:         { fx:"static: lord all 2 2 | play: draw 2", cost:3 },
+  wind_sky_sovereign_zephyra:        { fx:"static: lord oair 1 1", cost:5, atk:6, hp:6 },
+  wind_cloud_palace:                 { fx:"static: grant all airborne; lord all 1 0", cost:2 },
+}, globalThis.MANIPIN_OVR||{});
+for (const [id, p] of Object.entries(MANI_PIN)){ const d = LIB[id]; if (!d || !p) continue;
+  if (p.cost != null) d.mcost[d.el] = p.cost;
+  if (p.atk != null) d.atk = p.atk; if (p.hp != null) d.hp = p.hp;
+  if (p.fx != null && p.fx !== d.fx) respecCard(d, p.fx); }
+// Last check on the whole pass: no creature, basic or Manifest, of any tier ends with less than 1 health.
+for (const d of Object.values(LIB)) if (d.type==="creature" && d.hp!=null && !(d.hp >= 1)) d.hp = 1;
 
 /* ---- Tuning: fixed costs for Starter basics ----
    The pass above cuts these two to 1 Energy when "wind:s" is low, which undoes the trim (they carry the Wind Starter).
