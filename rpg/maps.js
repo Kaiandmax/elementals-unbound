@@ -24,68 +24,83 @@
    Text lists may also hold { choose:[{ label, then:"key" | [lines], sets?, when?, unless? }] } (put it after the line it answers;
    replies can hold more choices) and conditional inserts { text, when?, unless?, sets? }. Choices don't work on full-screen cards.
    Wren's pronouns: {they} {them} {their} {theirs} {themself}; {x|y} = she/he | they ({is|are}); {x|y|z} = he | she | they.
-   Keys are RPG_TEXT entries (placeholders below; Story's real words in story/data/*.js). smoke.js checks every reference. */
+   Keys are RPG_TEXT entries (placeholders below; Story's real words in story/data/*.js). smoke.js checks every reference.
+   Since v0.89 (rpg/actors.js): NPC routes (route:{ pts, loop, speed, wait }) and followers (follow:true), scene steps inside any
+   text list ({ move }, { face }, { wait }, { fx }, { chapter }, { warp }, { sets }, { give }, { battle }), locked-door words per map
+   (doors:{ "x,y": text spec }), time of day (tod:[{ when, unless, mode }]) and music by story state (musicBy). Book 1 lives in
+   rpg/book1.js. Trainers may set survive:N (win by lasting N enemy turns) and lossOk (losing carries the story on). */
 
-/* Story setup: the cold open before the first map, the deck-pick prompt, hunter ranks (first match wins) and their stinger. */
+/* Story setup: the cold open before the first map, the deck-pick prompt, hunter ranks (first match wins) and their stinger.
+   Book 1 (v0.89): you start as a hopeful and earn the Tin licence at the trials. */
 const RPG_STORY = {
-  intro: "pro_intro", introMusic: "cold-open", pickPrompt: "pro_pick_deck", startText: null,
-  firstRank: "Tin", ranks: [ { flag:"pro_rank_copper", name:"Copper" } ], rankStinger: "sting-rankup"
+  intro: "b1_intro", introMusic: "cold-open", pickPrompt: "b1_pick_deck", startText: null,
+  firstRank: "Hopeful", ranks: [ { flag:"b1_licensed", name:"Tin" } ], rankStinger: "sting-rankup"
 };
-const RPG_START = { map:"house", x:4, y:5, dir:"up" };
-// The Prologue demo (story/demo/prologue.md). Flags are Story's (pro_*); gd_* are Game Dev's helper flags for steps
-// inside a contract; scene_<id> flags are set by scenes when they play.
-const PRO_FORD_HEAL = { map:"house", x:4, y:4 };
+// Book 1 opens on the night of the fire: the harvest fair in Brindle Ford's square (rpg/book1.js has the story).
+const RPG_START = { map:"hearthvale", x:60, y:55, dir:"up" };
+const PRO_FORD_HEAL = { map:"house", x:4, y:6 };
+// Interiors. Calder Mill, the branch hall and the inn always open; the Tanners' house only when Jessa lets you in.
+// Story NPCs, scenes and lighting for these rooms come from rpg/book1.js.
 const RPG_MAPS = {
   house: {
-    name:"Calder Mill", parent:"hearthvale", music:"brindle-ford", heal:[4,4], lost:"pro_lost",
-    rows:[
-      "WWWWWWWWWW",
-      "W________W",
-      "W_tt___t_W",
-      "W_tt_____W",
-      "W________W",
-      "W________W",
-      "W________W",
-      "WWWW>>WWWW" ],
-    warps:[ { x:4, y:7, to:"hearthvale", tx:58, ty:50, dir:"down" }, { x:5, y:7, to:"hearthvale", tx:58, ty:50, dir:"down" } ],
-    npcs:[ { id:"dad", x:6, y:3, dir:"down", look:{ shirt:"#4f8a6e", hair:"#2b1d14" },
-             talk:[ { when:"pro_assess", unless:"pro_beat_gullet", text:"pro_dad_assessment" },
-                    { when:"scene_evening", text:"pro_dad_evening" },
-                    { text:"pro_dad_morning" } ] } ],
-    signs:[ { x:8, y:1, text:"pro_sign_wheel" } ],
-    chests:[],
-    scenes:[ { id:"evening", when:"scene_pell_arrives", text:"pro_dad_evening", end:"pro_end", sets:"pro_done" } ]
-  },
-  hall_ford: {
-    name:"Brindle Ford Branch Hall", parent:"hearthvale", music:"branch-hall", heal:PRO_FORD_HEAL, lost:"pro_lost",
+    name:"Calder Mill", parent:"hearthvale", music:"brindle-ford", heal:[4,6], lost:"b1_lost",
     rows:[
       "WWWWWWWWWWWW",
+      "W_t__t___t_W",
       "W__________W",
-      "W_tttttt___W",
+      "W___tt_____W",
+      "W___tt_____W",
       "W__________W",
       "W__________W",
+      "W__________W",
+      "WWWW>>WWWWWW" ],
+    warps:[ { x:4, y:8, to:"hearthvale", tx:54, ty:44, dir:"down" }, { x:5, y:8, to:"hearthvale", tx:54, ty:44, dir:"down" } ],
+    npcs:[], signs:[ { x:6, y:1, text:"b1_sign_tin", sets:"b1_tin" } ], chests:[], scenes:[]
+  },
+  hall_ford: {
+    name:"Brindle Ford Branch Hall", parent:"hearthvale", music:"branch-hall", heal:PRO_FORD_HEAL, lost:"b1_lost",
+    rows:[
+      "WWWWWWWWWWWWWW",
+      "W_t________t_W",
+      "W____________W",
+      "W_ttt____ttt_W",
+      "W____________W",
+      "W____________W",
+      "W____________W",
+      "W____________W",
+      "W____________W",
+      "WWWWWW>>WWWWWW" ],
+    warps:[ { x:6, y:9, to:"hearthvale", tx:60, ty:51, dir:"down" }, { x:7, y:9, to:"hearthvale", tx:60, ty:51, dir:"down" } ],
+    npcs:[], signs:[ { x:7, y:1, text:"b1_notice", sets:"b1_read_notice" } ], chests:[], scenes:[]
+  },
+  inn_ford: {
+    name:"The Ford Inn (working name)", parent:"hearthvale", music:"brindle-ford", heal:PRO_FORD_HEAL, lost:"b1_lost",
+    rows:[
+      "WWWWWWWWWWWW",
       "W_t______t_W",
       "W__________W",
+      "W____ttt___W",
       "W__________W",
-      "WWWWW>>WWWWW" ],
-    warps:[ { x:5, y:8, to:"hearthvale", tx:62, ty:54, dir:"down" }, { x:6, y:8, to:"hearthvale", tx:62, ty:54, dir:"down" } ],
-    npcs:[ { id:"mads", x:8, y:2, dir:"down", look:{ shirt:"#6b5a3a", hair:"#9a9a9a" },
-             talk:[ { when:"pro_rank_copper", text:"gd_mads_after" },
-                    { when:"pro_assess", text:"gd_mads_wait" },
-                    { when:"gd_orla_reply", text:["pro_report_4", "pro_mads_assessment"], sets:["pro_q4_done", "pro_assess"] },
-                    { when:"gd_crew", text:"gd_mads_wait" },
-                    { when:"pro_sprite_beaten", text:["pro_mads_report_2", "pro_brann_dove_arrive"], sets:["pro_q2_done", "gd_crew"] },
-                    { when:"gd_well", text:"gd_mads_wait" },
-                    { when:"pro_mice_beaten", text:["pro_mads_report_1", "pro_mads_well"], sets:["pro_q1_done", "gd_well"] },
-                    { when:"pro_licensed", text:"pro_mads_hint_1" },
-                    { text:"pro_mads_licence", sets:"pro_licensed" } ] } ],
-    signs:[ { x:10, y:1, text:[ { when:"pro_assess", text:"pro_board_2", sets:"gd_board2" }, { text:"pro_board_1" } ] } ],
-    chests:[],
-    scenes:[
-      { id:"hall_first" },
-      { id:"report3", when:"pro_pack_done", unless:"pro_q3_done", text:["pro_report_3", "pro_mads_letters"], sets:["pro_q3_done", "gd_letters"] },
-      { id:"ceremony", when:"pro_beat_gullet", text:"pro_ceremony", sets:"pro_rank_copper", stinger:"sting-rankup" },
-    ]
+      "W_tt____tt_W",
+      "W_tt____tt_W",
+      "W__________W",
+      "WWWW>>WWWWWW" ],
+    warps:[ { x:4, y:8, to:"hearthvale", tx:76, ty:55, dir:"down" }, { x:5, y:8, to:"hearthvale", tx:76, ty:55, dir:"down" } ],
+    npcs:[], signs:[], chests:[], scenes:[]
+  },
+  tanner_house: {
+    name:"The Tanners' house", parent:"hearthvale", music:"brindle-ford", heal:PRO_FORD_HEAL, lost:"b1_lost",
+    rows:[
+      "WWWWWWWW",
+      "W______W",
+      "W______W",
+      "W__tt__W",
+      "W__tt__W",
+      "W______W",
+      "W______W",
+      "WWW>>WWW" ],
+    warps:[ { x:3, y:7, to:"hearthvale", tx:55, ty:61, dir:"down" }, { x:4, y:7, to:"hearthvale", tx:55, ty:61, dir:"down" } ],
+    npcs:[], signs:[], chests:[], scenes:[]
   }
 };
 
@@ -97,8 +112,7 @@ const RPG_TEXT = {
   gd_gate_east:     ["(placeholder) The east gate is shut. The Toll Road is no place for a Tin without a reason."],
   gd_gate_millrace: ["(placeholder) The mill's back gate is latched. Something big moves in the millrace."],
   gd_road_south:    ["(placeholder) South: the river road to Hollin's Cross. The road is out past the fen; not today."],
-  gd_mads_wait:     ["Mads: (placeholder) The ledger can wait. Your contract can't."],
-  gd_mads_after:    ["Mads: (placeholder) Copper suits you. Go and see the town; they came for you."],
+  gd_door_locked:   ["(placeholder) Locked."],
   hv_sign_barrow: ["(placeholder) An old barrow mouth, half buried in the hill. Cold air breathes out of it."],
   lost:        ["(placeholder) You were defeated and made your way back to safety."],
   chest_empty: ["The chest is empty."]

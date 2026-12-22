@@ -58,6 +58,18 @@ const RPG_DROPS = {
   minor: [10, 15]
 };
 const RPG_TRAINERS = {
+  // Book 1 (v0.89, story plan https://claude.ai/artifact/Stt5cfufji6qawxPDtDzNC). Placeholder decks and numbers from Game Dev:
+  // Balance owns the numbers and TCG Design picks Pell's final deck (board m-1797924867498-story). survive: you win by lasting
+  // that many enemy turns (the Prologue can't be won outright). lossOk: losing carries the story on instead of sending you home.
+  b1_stag:   { name:"The Burning Stag", deck:"fire_fury", level:3, lifeMod:10, survive:3, lossOk:true, music:"battle-crowned" },
+  b1_jessa1: { name:"Jessa", deck:"earth_starter", level:2, lifeMod:-3, lossOk:true, music:"battle-contract" },
+  b1_jessa2: { name:"Jessa", deck:"earth_wall", level:2, lifeMod:-3, lossOk:true, music:"battle-contract" },
+  b1_sprite: { name:"Grass sprite", deck:"wind_starter", level:1, lifeMod:-5, music:"battle-wild" },
+  b1_reed:   { name:"Reed sprite", deck:"water_starter", level:1, lifeMod:-5, music:"battle-wild" },
+  b1_hedge:  { name:"Hedge wild", deck:"earth_starter", level:1, lifeMod:-5, music:"battle-wild" },
+  b1_jessa3: { name:"Jessa", deck:"earth_wall", level:3, lifeMod:-3, music:"battle-tournament" },
+  b1_coll:   { name:"Coll", deck:"wind_flock", level:3, lifeMod:-3, music:"battle-tournament" },
+  b1_pell:   { name:"Pell", deck:"fire_swarm", level:5, lifeMod:0, lossOk:true, music:"battle-rival" },
   // The Prologue (story/demo/prologue.md): Tin wild duels, Story's proposals pending Balance.
   pro_mice:      { name:"Ember mice", deck:"fire_starter", level:1, lifeMod:-5 },
   pro_sprite:    { name:"Well-sprite", deck:"water_starter", level:1, lifeMod:-5 },

@@ -262,6 +262,11 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 .rpg-stage{position:relative;width:100%;max-width:min(1200px, calc((100vh - 150px) * 21 / 13));margin:0 auto;aspect-ratio:21/13;background:#0b0d11;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .rpg-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #rpgc{position:relative;z-index:1}.rpg-stage canvas#rpg3d{position:absolute;inset:0;image-rendering:auto}.rpg-stage canvas#rpgpx{position:absolute;inset:0}
+.rpg-chap{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#07070b;color:#f3e2b0;font-family:Georgia,serif;animation:rpgchap 3.6s ease forwards;pointer-events:none}
+.rpg-chap span{letter-spacing:.32em;font-size:13px;color:#b9a36a;text-transform:uppercase}
+.rpg-chap b{font-size:34px;font-weight:600;padding:6px 28px 10px;border-bottom:1px solid rgba(240,213,138,.55)}
+@keyframes rpgchap{0%{opacity:0}14%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rpg-chap{animation:none}}
 .rpg-dlg{position:absolute;left:3%;right:3%;bottom:4%;background:rgba(16,19,24,.94);border:2px solid var(--brass);border-radius:8px;padding:12px 16px 14px;display:grid;gap:4px;font-size:clamp(14px,2.2vw,19px);cursor:pointer}
 .rpg-dlg b{font-family:var(--f-display);color:var(--brass)}
 .rpg-dlg .dl-body{display:grid;gap:4px;min-width:0}
@@ -1091,6 +1096,7 @@ async function runGame(){
       render();
       if (p.isAI) await aiTurn(p); else await humanTurn(p);
       endTurn(p);
+      if (g.survive && p.isAI){ g.survive.left--; if (g.survive.left <= 0 && g.P[0].life > 0){ g.over = "you"; g.survived = true; throw OVER; } }
       const o = opp(p);
       if (o.isAI){ g.phase = "end"; await aiInstantWindow(o); }
       g.active = 1-g.active;
@@ -1733,6 +1739,8 @@ function newGame(myDeck, enemyDeck, enemyLife, kinds, opts){
   g.P = [ newPlayer(0, myDeck, "You", HEADLESS, deckLife(myDeck)), newPlayer(1, enemyDeck, "Enemy", true, deckLife(enemyDeck) + ((enemyLife ?? 15) - 15)) ];
   if (opts && opts.boss){ g.P[1].boss = opts.boss; g.P[1].phase = 1; if (opts.boss.side) g.P[1].sideHp = opts.boss.side.hp || 3; }
   if (opts && opts.name) g.P[1].name = opts.name;
+  // A fight you can't win, only last (the Prologue): you win by surviving this many enemy turns.
+  if (opts && opts.survive) g.survive = { left: opts.survive, of: opts.survive };
   // Story barks for boss fights: { crown:[lines], breaks:[[lines], ...], held:[lines] } shown at the start, on each break, when the crew wins.
   if (!HEADLESS && opts && opts.barks){ g.barks = opts.barks; if (opts.barks.crown){ g.bark = { lines: opts.barks.crown, t: Date.now() }; if (typeof rpgSting === "function") rpgSting("sting-crown"); } }
   g.P.forEach(p=>drawN(p,5));
@@ -1972,7 +1980,7 @@ function renderGame(){
     modal = `<div class="modal"><div class="box"><h2>Respond to ${esc(ui.card.name)}?</h2><p>${esc(ui.text)}</p><div class="cards">${cardHTML(ui.card)}</div><div class="row">${ui.options.map(i=>`<button class="btn primary" data-btn="opt-${i}">${me.hand[i].counter?"Counter with ":"Play "}${esc(me.hand[i].name)} (${costOf(me.hand[i],me)} Energy)</button>`).join("")}<button class="btn" data-btn="pass">Let it resolve</button></div></div></div>`;
   } else if (g.over){
     modal = `<div class="modal"><div class="box"><h2>${g.over==="you"?"Victory":g.over==="enemy"?"Defeat":"Draw"}</h2><p>${g.over==="you"?"The enemy is out of life.":"Your life reached 0."} The game lasted ${g.turnNo} turns.</p><div class="row"><button class="btn primary" data-btn="again">Play again</button><button class="btn" data-btn="decks">Change decks</button><button class="btn" data-hist="go">Match history</button><button class="btn" data-btn="close">Look at the board</button></div>${g.matchSaved===false?`<p class="muted">This browser wouldn't let the fight be saved to your match history.</p>`:""}</div></div>`;
-    if (RPG.battle){ rpgSettle(); modal = `<div class="modal"><div class="box"><h2>${g.over==="you"?"Victory":g.over==="enemy"?"Defeat":"Draw"}</h2><p>${g.over==="you"?"The enemy is out of life.":"Your life reached 0."} The duel lasted ${g.turnNo} turns.</p>${rpgDropHTML()}<div class="row"><button class="btn primary" data-btn="rpg-return">Continue</button><button class="btn" data-btn="close">Look at the board</button></div></div></div>`; }
+    if (RPG.battle){ rpgSettle(); modal = `<div class="modal"><div class="box"><h2>${g.over==="you"?"Victory":g.over==="enemy"?"Defeat":"Draw"}</h2><p>${g.survived?"You held on.":g.over==="you"?"The enemy is out of life.":"Your life reached 0."} The duel lasted ${g.turnNo} turns.</p>${g.survived?"":rpgDropHTML()}<div class="row"><button class="btn primary" data-btn="rpg-return">Continue</button><button class="btn" data-btn="close">Look at the board</button></div></div></div>`; }
     if (g.closed) modal = "";
   }
 
@@ -1981,7 +1989,7 @@ function renderGame(){
   if (g.bark && !g.over){ modal += `<div class="bark" role="status" aria-live="polite"><button class="bark-x" data-btn="bark-x" aria-label="Dismiss">✕</button>${g.bark.lines.map(l=>{ const [w,t] = rpgSpeaker(l); return `<p>${w ? `<b>${esc(w)}:</b> ` : ""}${esc(t)}</p>`; }).join("")}</div>`;
     const bk = g.bark; setTimeout(()=>{ if (g && g.bark===bk){ g.bark = null; render(); } }, 4000 + 2200*bk.lines.length); }
   if (g.flash) modal += `<div class="flash" aria-live="polite"><div class="flash-in"><span class="flash-lbl">${esc(g.flash.who)}</span>${cardHTML(g.flash.m,{cls:"bigcard"})}</div></div>`;
-  return `<div class="top"><h1>Elementals Unbound ${versionHTML()}</h1><div class="row"><span class="muted">Turn ${g.turnNo} · ${myTurn?"Your turn":"Enemy turn"}</span>${RPG.battle ? (g.over ? `<button class="btn primary" data-btn="rpg-return">Continue</button>` : RPG.battle.kind==="wild" ? `<button class="btn" data-btn="rpg-flee">Run away</button>` : "") : `<button class="btn" data-btn="decks">Change decks</button><button class="btn" data-btn="again">Restart</button>`}</div></div>
+  return `<div class="top"><h1>Elementals Unbound ${versionHTML()}</h1><div class="row"><span class="muted">Turn ${g.turnNo} · ${myTurn?"Your turn":"Enemy turn"}${g.survive && !g.over ? ` · <b>Hold on: ${g.survive.left} more enemy turn${g.survive.left===1?"":"s"}</b>` : ""}</span>${RPG.battle ? (g.over ? `<button class="btn primary" data-btn="rpg-return">Continue</button>` : RPG.battle.kind==="wild" ? `<button class="btn" data-btn="rpg-flee">Run away</button>` : "") : `<button class="btn" data-btn="decks">Change decks</button><button class="btn" data-btn="again">Restart</button>`}</div></div>
   <div class="game" style="margin-top:12px">
     <section class="table">
       ${sideHTML(en, validPl.has(1))}

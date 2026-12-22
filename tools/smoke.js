@@ -34,7 +34,7 @@ let bad = 0;
   for (const q of S.RPG_QUESTS) for (const st of q.steps) { const a = st.at; if (!a || !M[a.map]) { err("quests", `${q.id}: step '${st.done}' has no place`); continue; }
     if (!M[a.map].rows[a.y] || a.x >= M[a.map].rows[0].length) err("quests", `${q.id}: step '${st.done}' points off the map`); }
   for (const [id, m] of Object.entries(M)) if (m.generated) for (const o of [...(m.npcs||[]), ...(m.chests||[]), ...(m.signs||[])])
-    if (![[0,1],[1,0],[-1,0],[0,-1]].some(([dx,dy]) => S.RPG_TILE[(m.rows[o.y+dy]||"")[o.x+dx]])) err(id, `${o.id || o.text} at ${o.x},${o.y} can't be reached`);
+    if (!o.float && ![[0,1],[1,0],[-1,0],[0,-1]].some(([dx,dy]) => S.RPG_TILE[(m.rows[o.y+dy]||"")[o.x+dx]])) err(id, `${o.id || o.text} at ${o.x},${o.y} can't be reached`);
   for (const [id, m] of Object.entries(M)) for (const sp of m.wilds||[]) if (sp.roster ? !S.RPG_ROSTERS[sp.roster] || !S.RPG_RANK_DECKS[sp.rank] : !S.RPG_ENCOUNTERS[sp.table]) err(id, `roaming ${sp.roster || sp.table} missing`);
   for (const [id, t] of Object.entries(S.RPG_ENCOUNTERS)) for (const e of t.list) if (!S.DECK_BY_ID[e.deck]) err("encounters", `${id}: deck ${e.deck} missing`);
   // Chests never hold a reserve Manifest (design/manifests.md: only the kept pool can be found).
@@ -111,6 +111,27 @@ let bad = 0;
 { const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "artpx");
   const want = [...new Set(Object.values(S.PX_GROUND).map(g => "tex_" + g[0])), ...Object.values(S.PX_OBJ).flat(), ...S.PX_HOUSES, ...Object.values(S.PX_MOBS).flat(), "chest", ...Object.values(S.PX_HERO), ...S.PX_FOLK.young, ...S.PX_FOLK.old, S.PX_FOLK.guard, ...Object.values(S.PX_NPC_BEAST), ...Object.values(S.PX_FURN).flat(), ...Object.values(S.PX_STRUCT), ...Object.values(S.PX_WALK), ...Object.values(S.PX_DECO).map(d => d.img)];
   for (const id of new Set(want)) if (!fs.existsSync(path.join(dir, id + ".png"))) { console.error("pixel: missing image", id); bad++; } }
+// Book 1 (v0.89): NPC routes keep to open ground, NPC sprites exist, scene steps name people on that map, locked doors have words.
+{ const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "artpx"), M = S.RPG_MAPS, E = (t) => { console.error("book1:", t); bad++; };
+  for (const [id, m] of Object.entries(M)) for (const n of m.npcs || []){
+    if (n.px && n.px !== "fx_fire" && !fs.existsSync(path.join(dir, n.px + ".png"))) E(`${id} ${n.id}: missing sprite ${n.px}`);
+    const pts = n.route && n.route.pts; if (!pts) continue;
+    if (pts[0][0] !== n.x || pts[0][1] !== n.y) E(`${id} ${n.id}: a route starts where the NPC stands`);
+    const segs = pts.map((p, i) => [p, pts[i + 1] || (n.route.loop ? pts[0] : null)]).filter(s => s[1]);
+    for (const [a, b] of segs) for (let t = 0; t <= 1.0001; t += 0.1){ const x = Math.round(a[0] + (b[0] - a[0]) * t), y = Math.round(a[1] + (b[1] - a[1]) * t);
+      if (!S.RPG_TILE[(m.rows[y] || "")[x]]) { E(`${id} ${n.id}: route crosses a solid tile at ${x},${y}`); break; } } }
+  const people = {}; for (const [id, m] of Object.entries(M)) for (const n of m.npcs || []) (people[n.id] = people[n.id] || new Set()).add(id);
+  const walkSteps = (list, where) => { for (const e of S.rpgList(list)){ if (!e || typeof e !== "object") continue;
+      for (const k of ["move", "face", "battle"]) if (e[k] && e[k] !== "wren" && !people[e[k]]) E(`${where}: scene step names nobody: ${e[k]}`);
+      if (e.give && !S.LIB[e.give]) E(`${where}: gives a missing card ${e.give}`);
+      if (e.warp && (!M[e.warp.map] || !S.RPG_TILE[(M[e.warp.map].rows[e.warp.y] || "")[e.warp.x]])) E(`${where}: warps onto a solid tile`);
+      for (const o of S.rpgList(e.choose)) walkSteps(o.then, where); } };
+  for (const [k, list] of Object.entries(S.RPG_TEXT)) walkSteps(list, "text " + k);
+  for (const [id, m] of Object.entries(M)) for (const [xy, spec] of Object.entries(m.doors || {})){ const [x, y] = xy.split(",").map(Number);
+    if ((m.rows[y] || "")[x] !== "D") E(`${id}: door words at ${xy}, which isn't a door`);
+    for (const k of S.rpgSpecKeys(spec)) if (!S.RPG_TEXT[k]) E(`${id}: door ${xy} text '${k}' missing`); }
+  for (const [id, m] of Object.entries(M)) for (const t of m.tod || []) if (!["day", "dawn", "dusk", "night", "fire", "lamplit"].includes(t.mode)) E(`${id}: unknown time of day ${t.mode}`);
+}
 // Freeform movement: the hero's box slides along walls and never walks through one (start house: walls all round).
 { const m = S.RPG_MAPS.house; S.RPG.save = { map:"house", opened:{}, flags:{} };
   const p = { x:4.5, y:5.62 }; for (let i = 0; i < 100; i++) S.rpgSlide(m, p, 0, -0.1, S.RPG_HIT, S.rpgWalkable);

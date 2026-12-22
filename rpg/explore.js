@@ -6,7 +6,7 @@
 function rpgAreaAt(m, x, y){ return (m.areas || []).find(a => { const [x0,y0,x1,y1] = a.rect; return x>=x0 && x<=x1 && y>=y0 && y<=y1; }) || null; }
 function rpgHere(){ const s = RPG.save, m = rpgMap(); return { m, a: rpgAreaAt(m, s.x, s.y) }; }
 function rpgPlaceName(){ const { m, a } = rpgHere(); return a && a.name ? a.name : m.name; }
-function rpgMapMusic(){ const { m, a } = rpgHere(); return (a && a.music) || m.music; }
+function rpgMapMusic(){ const { m, a } = rpgHere(), s = RPG.save, o = (m.musicBy || []).find(e => rpgOk(e) && (!e.rect || (s.x >= e.rect[0] && s.y >= e.rect[1] && s.x <= e.rect[2] && s.y <= e.rect[3]))); return (o && o.music) || (a && a.music) || m.music; }
 function rpgAreaCheck(){
   const { a } = rpgHere(), name = a ? a.name : null;
   if (name !== RPG.areaName){ const first = RPG.areaName !== undefined; RPG.areaName = name; if (first && name){ RPG.banner = { text:name, t:performance.now() }; } rpgMusic(RPG.cue || rpgMapMusic(), 2.6); }

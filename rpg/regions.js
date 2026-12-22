@@ -4,15 +4,43 @@
 
 // A building for a stamp: two rows of roof, then wall with an optional door at `door` (offset from the left).
 function rpgHouse(x, y, w, door){ return { at:[x, y], rows:[ "R".repeat(w), "R".repeat(w), [...Array(w)].map((_,i)=> i===door ? "D" : "H").join("") ] }; }
-const RPG_FORD_HOUSES = [
-  [55,47,6,3],                                         // Calder Mill, on the millrace at the north wall
-  [59,51,7,3],                                         // the Covenant branch hall
-  [54,58,4,1], [59,58,5,2], [54,62,4,2], [59,62,5,1], [66,47,3,1],
-  [77,47,5,2], [83,47,6,3], [89,47,2,0],
-  [77,58,4,1], [82,58,3,1], [77,62,4,2], [82,62,3,1],
-  [54,52,4,1], [87,51,4,1],
-];
-
+/* Brindle Ford inside the palisade (x 53-91, y 47-65), drawn by hand (v0.89, Book 1). Doors all face down onto a street:
+   the square in front of the branch hall (rebuilt where the fire was), the main street over the ford bridge to the east gate,
+   back lanes behind the houses, the river landing below the bridge, and the mill alley up to the mill gate.
+   Which doors open, and what the locked ones say: RPG_FORD_DOORS below. Building art per house: PX_HOUSE_AT (rpg/worldpx.js). */
+const RPG_FORD_ROWS = [
+    "RRR.=.......=RRR.w~w.RRRR.RRRRR.RRR...#",
+    "RRR.=RRRRRRR=RRR.w~w.RRRR.RRRRR.RRR....",
+    "DHH.=RRRRRRR=HHD.w~w.HDHH.HHDHH.DHH....",
+    "....=HHDHHHH=....w~w===================",
+    "..+++++++++++++++w~w........==.........",
+    "#.+++++++++++++++w~w.RRRRRRR==RRR.RRRR.",
+    "..+++++++++++++++w~w.RRRRRRR==RRR.RRRR#",
+    "#.+++++++++++++++w~w.HHDHHHH==HDH.HHDH.",
+    "..+++++++++++++++bbb........==.........",
+    ".======================================",
+    "...........=.....bbb...................",
+    ".RRRR.RRRR.=+++++w~w.RRR.RRRR.RRR.RRRR.",
+    ".RRRR.RRRR.=+++++w~w.RRR.RRRR.RRR.RRRR.",
+    ".HDHH.HHDH.=+++++b~w.HDH.HHDH.DHH.HDHH.",
+    ".===========+++++b~w===================",
+    "...........=+++++~~~w..................",
+    "...,.......=+++++~~~w..................",
+    "#....,.....=+++++~~~w..#.......#......#",
+    ".......,...=.....~~~w.................." ];
+// Calder Mill's yard outside the north-west wall (x 53-60, y 35-45): the millpond, the race past the wheel, the mill.
+const RPG_MILL_ROWS = [
+    ",ww~~w,,",
+    ",w~~~~~,",
+    ",ww~~w~,",
+    ",,....~,",
+    "......~.",
+    "......b.",
+    "RRRRR.~.",
+    "RRRRR.~.",
+    "HDHHH.~.",
+    "......~~",
+    "..===..." ];
 const RPG_REGIONS = {
   /* The Hearthvale, north end (story/demo/prologue.md, story/regions/hearthvale.md): Brindle Ford, the last walled
      town before wild country, on the River Brindle. North: the Millrace Road, the Old Weir, the Brindle Hills.
@@ -32,17 +60,17 @@ const RPG_REGIONS = {
     rivers:[
       { pts:[[72,2],[71,14],[70,28],[72,40],[70,50],[70,60],[72,72],[74,86],[72,98],[73,107]], width:3 },   // the Brindle
       { pts:[[147,2],[145,28],[147,54],[146,80],[147,107]], width:3 },                                        // the Ash
-      { pts:[[69,41],[60,41],[54,41]], width:1 },                                                              // the millrace
+      { pts:[[69,44],[61,44]], width:1 },                                                                      // the millrace, from the wheel to the Brindle
     ],
-    clear:[ [53,47,91,65], [53,39,60,44], [54,86,72,95], [134,48,144,64], [27,60,33,66], [106,40,118,48] ],
+    clear:[ [53,47,91,65], [53,35,60,45], [62,35,69,43], [54,86,72,95], [134,48,144,64], [27,60,33,66], [106,40,118,48] ],
     walls:[
       { pts:[[52,46],[92,46]], width:1, tile:"X" },          // the Ford's palisade
       { pts:[[52,66],[92,66]], width:1, tile:"X" },
       { pts:[[52,46],[52,66]], width:1, tile:"X" },
       { pts:[[92,46],[92,66]], width:1, tile:"X" },
-      { pts:[[52,38],[61,38]], width:1, tile:"|" },          // the millrace's hedge, reached by the mill's back gate
-      { pts:[[52,38],[52,45]], width:1, tile:"|" },
-      { pts:[[61,38],[61,45]], width:1, tile:"|" },
+      { pts:[[52,34],[61,34]], width:1, tile:"|" },          // Calder Mill's yard hedge, reached by the mill gate
+      { pts:[[52,34],[52,45]], width:1, tile:"|" },
+      { pts:[[61,34],[61,45]], width:1, tile:"|" },
       { pts:[[43,2],[43,107]], width:1, tile:"P" },          // the edge of Sallow Wood: one way in, at the Waymark Stone
       { pts:[[44,46],[51,46]], width:1, tile:"P" },          // the wood closes in on the palisade's west side
       // Brennock Scarp: the heath sits above the valley, reached only by the Toll Road from the east gate.
@@ -51,10 +79,10 @@ const RPG_REGIONS = {
     ],
     roads:[
       { pts:[[53,56],[92,56],[110,52],[125,57],[139,56],[147,56],[157,56]] },   // the main street, the east gate, the Toll Road to the Ash bridge
-      { pts:[[62,56],[62,45],[63,36],[61,26],[63,16],[60,8],[58,3]] }, // north gate, the Millrace Road, up into the hills
+      { pts:[[65,56],[65,45],[65,38],[64,33],[61,26],[63,16],[60,8],[58,3]] }, // north gate, past the river meadow, the Millrace Road, up into the hills
       { pts:[[64,56],[64,67],[64,80],[61,90]] },                        // south gate to the fields and Pruett's Farm
       { pts:[[61,90],[66,100],[68,107]] },                              // the river road south (Act I)
-      { pts:[[54,50],[54,45],[56,42]], tile:"." },                      // the mill's back gate to the millrace
+      { pts:[[57,50],[57,45],[55,45]], tile:"=" },                      // the mill alley, through the mill gate to Calder Mill
       { pts:[[64,76],[41,76],[30,63]], tile:"." },                      // the field path to the Waymark Stone and on into the wood
       { pts:[[63,16],[66,13]], tile:"." },                              // the overgrown turn-off to the Old Weir
       { pts:[[61,18],[50,14],[46,10]], tile:"." },                      // a sheep track to the hill barrow
@@ -64,10 +92,9 @@ const RPG_REGIONS = {
       { pts:[[68,95],[84,101]], tile:"." },                             // a causeway into the fen
     ],
     stamps:[
-      ...RPG_FORD_HOUSES.map(h => rpgHouse(...h)),
-      { at:[70,47], rows:[...Array(19)].map((_,i)=> i>=8 && i<=10 ? "bbb" : "~~~") },     // the Brindle through the town, and the ford bridge
-      { at:[53,41], rows:["~~~b~~~~"] },                                                    // the millrace, with a plank across
-      { at:[78,50], rows:["++++++++","+......+","+..f...+","++++++++"] },      // the market square
+      { at:[53,47], rows:RPG_FORD_ROWS },                                                   // Brindle Ford
+      { at:[53,35], rows:RPG_MILL_ROWS },                                                   // Calder Mill and its pond
+      { at:[61,40], rows:["."] },                                                           // the gap in the mill hedge to the river meadow
       { at:[66,12], rows:["^^^^^^^^^^^^"] },                                               // the Old Weir across the river
       { at:[64,10], rows:["VVV","VVV"] },                                                  // the Weir Vault's sealed door
       { at:[55,23], rows:["RRRR","RRRR","HDHH"] },                                          // the carters' hut
@@ -79,10 +106,11 @@ const RPG_REGIONS = {
       { at:[134,58], rows:["n.n.n",".....","n.n.n"] },                                      // the Pyrrhen relief column's tents
       { at:[28,61], rows:["^.^.^",".....","^...^","..o.."] },                               // ruins in Sallow Wood (working)
     ],
-    seeds:[ [46,10], [30,63], [56,42] ],
+    seeds:[ [46,10], [30,63], [55,45], [62,40] ],
     areas:[
       { rect:[52,46,92,66], name:"Brindle Ford", music:"brindle-ford", safe:true, label:true },
-      { rect:[52,38,61,45], name:"The Millrace", music:"brindle-ford", label:true },
+      { rect:[52,34,61,45], name:"Calder Mill", music:"brindle-ford", safe:true, label:true },
+      { rect:[62,34,69,45], name:"The river meadow", music:"brindle-ford", safe:true, label:true },
       { rect:[44,21,92,45], name:"The Millrace Road", music:"hearthvale-roads", label:true },
       { rect:[44,2,100,20], name:"The Brindle Hills", music:"wild-hills", label:true },
       { rect:[54,86,72,96], name:"Pruett's Farm", music:"brindle-ford", label:true },
@@ -93,80 +121,42 @@ const RPG_REGIONS = {
       { rect:[44,95,135,107], name:"The Lowfen", music:"wild-moor", label:true },
       { rect:[136,2,157,107], name:"The River Ash", music:"hearthvale-roads" },
     ],
-    heal:{ map:"house", x:4, y:4 }, lost:"pro_lost",
+    heal:{ map:"house", x:4, y:6 }, lost:"b1_lost",
     // Roaming monsters by biome and rank (design/world.md): Tin near the walls and on the roads, Copper off-road and
     // in the wilder country, higher in the deep wood and the hills.
     wilds:[
       { area:[44,67,93,94], roster:"fields", rank:"tin", count:9, elites:0.08 },
       { area:[44,21,92,45], roster:"forest", rank:"tin", count:8 },
-      { area:[53,39,60,44], roster:"fen", rank:"tin", count:2, elites:0 },
       { area:[44,2,100,20], roster:"hills", rank:"copper", count:8 },
       { area:[94,20,135,94], roster:"moor", rank:"tin", count:14, elites:0.35 },
       { area:[44,95,135,107], roster:"fen", rank:"copper", count:10 },
       { area:[2,2,42,107], roster:"forest", rank:"copper", count:16 },
       { area:[136,2,157,107], roster:"fields", rank:"copper", count:5 },
     ],
+    // Doors that open (the rest are locked; RPG_FORD_DOORS says why). Story NPCs, scenes and gates come from rpg/book1.js.
     warps:[
-      { x:58, y:49, to:"house", tx:4, ty:6, dir:"up" },
-      { x:62, y:53, to:"hall_ford", tx:5, ty:7, dir:"up" },
+      { x:54, y:43, to:"house", tx:4, ty:7, dir:"up" },
+      { x:60, y:50, to:"hall_ford", tx:6, ty:8, dir:"up" },
+      { x:76, y:54, to:"inn_ford", tx:4, ty:7, dir:"up" },
+      { x:55, y:60, to:"tanner_house", tx:3, ty:6, dir:"up", when:"b1_jessa_follow" },
       { x:46, y:9, to:"barrow1", dir:"down" },
     ],
     npcs:[
-      // Brindle Ford
-      { id:"tilly", x:81, y:54, dir:"left", look:{ shirt:"#d9a03c", hair:"#4a2c1a" }, talk:[ { when:"pro_rank_copper", text:"pro_tilly_after" }, { text:"pro_tilly_morning" } ] },
-      { id:"hesk", x:88, y:57, dir:"down", look:{ shirt:"#7a6aa8", hair:"#d9d6cf" },
-        talk:[ { when:"pro_licensed", unless:"gd_hesk_asked", text:"pro_hesk_mice", sets:"gd_hesk_asked" }, { text:"pro_hesk_morning" } ] },
-      { id:"mice", x:89, y:61, dir:"left", sprite:"blob", look:{ shirt:"#e0663a", hair:"#ffd27a" }, when:"gd_hesk_asked", unless:"pro_mice_beaten",
-        talk:"pro_mice", trainer:"pro_mice", flag:"pro_mice_beaten", win:"pro_mice_win" },
-      { id:"thatch", x:57, y:56, dir:"down", sprite:"bird", look:{ shirt:"#e0663a", hair:"#ffd27a" }, when:"pro_assess", unless:"gd_thatch",
-        talk:"pro_thatch", trainer:"pro_thatch", flag:"gd_thatch", win:"pro_thatch_win" },
-      { id:"brann_witness", x:55, y:50, dir:"up", look:{ shirt:"#9a6b3a", hair:"#3a3a3a" }, when:"pro_assess", unless:"pro_beat_gullet",
-        talk:"pro_brann_witness", sets:"gd_witness" },
-      { id:"brann_idle", x:80, y:57, dir:"down", look:{ shirt:"#9a6b3a", hair:"#3a3a3a" }, when:"pro_q3_done", unless:["pro_assess"], talk:"pro_brann_idle" },
-      { id:"dove_idle", x:82, y:56, dir:"left", look:{ shirt:"#5b7fb0", hair:"#e0c27a" }, when:"pro_q3_done", talk:"pro_dove_idle" },
-      { id:"pell", x:67, y:61, dir:"left", look:{ shirt:"#c0392b", hair:"#f1c40f" }, when:"pro_rank_copper", talk:"pro_pell_arrives" },
-      // The Millrace (the assessment)
-      { id:"gullet", x:57, y:40, dir:"down", sprite:"beast", look:{ shirt:"#3f6f6a", hair:"#9fd6c9" }, when:"gd_witness", unless:"pro_beat_gullet",
-        talk:"pro_gullet", trainer:"a1_gullet", flag:"pro_beat_gullet", win:"pro_gullet_win",
-        barks:{ crown:"pro_gullet_crown", breaks:["pro_gullet_break1"] } },
-      // The Millrace Road (the tail)
-      { id:"brann_gate", x:63, y:44, dir:"down", look:{ shirt:"#9a6b3a", hair:"#3a3a3a" }, when:"gd_crew", unless:"gd_briefed", talk:"pro_dove_brief", sets:"gd_briefed" },
-      { id:"dove_gate", x:63, y:45, dir:"down", look:{ shirt:"#5b7fb0", hair:"#e0c27a" }, when:"gd_crew", unless:"gd_briefed", talk:"pro_dove_brief", sets:"gd_briefed" },
-      { id:"hound1", x:65, y:36, dir:"left", sprite:"beast", look:{ shirt:"#5fc7a9", hair:"#e8fff6" }, when:"gd_briefed", unless:"gd_hound1",
-        talk:"pro_hound_1", trainer:"pro_hound", flag:"gd_hound1", win:"pro_hound_win" },
-      { id:"hound2", x:59, y:31, dir:"right", sprite:"beast", look:{ shirt:"#5fc7a9", hair:"#e8fff6" }, when:"gd_briefed", unless:"gd_hound2",
-        talk:"pro_hound_2", trainer:"pro_hound", flag:"gd_hound2", win:"pro_hound_win" },
-      { id:"brann_hut", x:57, y:27, dir:"right", look:{ shirt:"#9a6b3a", hair:"#3a3a3a" }, when:"gd_briefed", unless:"pro_pack_done", talk:"pro_dove_brief" },
-      { id:"dove_hut", x:59, y:27, dir:"left", look:{ shirt:"#5b7fb0", hair:"#e0c27a" }, when:"gd_briefed", unless:"pro_pack_done", talk:"pro_dove_brief" },
-      { id:"straggler", x:62, y:23, dir:"down", sprite:"beast", look:{ shirt:"#3f9f86", hair:"#e8fff6" }, when:"scene_pack_leader", unless:"pro_pack_done",
-        talk:"pro_straggler", trainer:"pro_straggler", flag:"pro_pack_done", win:"pro_straggler_win" },
-      // Pruett's Farm
-      { id:"nan", x:59, y:92, dir:"down", look:{ shirt:"#8a6a9a", hair:"#e8e2d8" }, talk:[ { when:"pro_sprite_beaten", text:"pro_nan_after" }, { text:"pro_nan" } ] },
-      { id:"abel", x:62, y:93, dir:"left", look:{ shirt:"#5a8a5a", hair:"#c08a3a" }, talk:"pro_abel" },
-      { id:"sprite", x:66, y:91, dir:"up", sprite:"blob", look:{ shirt:"#3f8fd6", hair:"#d8f2ff" }, when:"gd_well", unless:"pro_sprite_beaten",
-        talk:"pro_sprite", trainer:"pro_sprite", flag:"pro_sprite_beaten", win:"pro_sprite_win" },
-      { id:"ewe", x:47, y:74, dir:"right", sprite:"beast", look:{ shirt:"#d8d0c0", hair:"#3a3a3a" }, when:"pro_assess", unless:"gd_ewe",
-        talk:"pro_ewe", trainer:"pro_ewe", flag:"gd_ewe", win:"pro_ewe_win" },
-      // Ketter's Crossing
-      { id:"orla", x:139, y:53, dir:"down", look:{ shirt:"#3a5a7a", hair:"#6a4a2a" }, talk:[ { when:"gd_letters", unless:"gd_orla_reply", text:"pro_orla", sets:"gd_orla_reply" }, { text:"pro_orla" } ] },
-      { id:"davor", x:137, y:61, dir:"right", look:{ shirt:"#7b1f1f", hair:"#2b2b2b" }, talk:{ text:"pro_davor", stinger:"sting-pyrrhen" } },
-      { id:"soldier", x:144, y:57, dir:"right", look:{ shirt:"#9b2f2f", hair:"#2b2b2b" }, still:true, talk:"pro_soldier" },
+      // Pruett's Farm and Ketter's Crossing: folk with no part in Book 1 yet
+      { id:"nan", x:59, y:92, dir:"down", look:{ shirt:"#8a6a9a", hair:"#e8e2d8" }, talk:"b1_nan" },
+      { id:"abel", x:62, y:93, dir:"left", look:{ shirt:"#5a8a5a", hair:"#c08a3a" }, talk:"b1_abel" },
+      { id:"orla", x:139, y:53, dir:"down", look:{ shirt:"#3a5a7a", hair:"#6a4a2a" }, talk:"b1_orla" },
     ],
     signs:[
-      { x:62, y:46, text:"pro_sign_north_closed", unless:"gd_crew" },
-      { x:64, y:66, text:"gd_gate_south", unless:"gd_well" },
-      { x:92, y:56, text:"gd_gate_east", unless:"gd_letters" },
-      { x:54, y:46, text:"gd_gate_millrace", unless:"gd_witness" },
-      { x:43, y:76, text:"pro_sign_waymark", unless:"pro_rank_copper" },
+      { x:43, y:76, text:"pro_sign_waymark", unless:"b1_done" },
       { x:45, y:77, text:"pro_sign_waymark" },
-      { x:63, y:54, text:"pro_sign_hall" },
       { x:66, y:14, text:"pro_sign_vault" },
       { x:98, y:55, text:"pro_sign_heath" },
       { x:68, y:106, text:"gd_road_south" },
       { x:47, y:11, text:"hv_sign_barrow" },
     ],
     chests:[
-      { id:"pro_chained", x:66, y:29, card:"water_tidecaller_shaman", text:"pro_chest_chained" },
+      { id:"pro_chained", x:66, y:29, card:"water_tidecaller_shaman", text:"pro_chest_chained", when:"b1_done" },
       { id:"mc_hills1", x:86, y:9, minor:{ roster:"hills", rank:"copper" } },
       { id:"mc_heath1", x:111, y:44, minor:{ roster:"moor", rank:"tin" } },
       { id:"mc_heath2", x:124, y:84, minor:{ roster:"moor", rank:"copper" } },
@@ -176,11 +166,6 @@ const RPG_REGIONS = {
       { id:"mc_ash1", x:152, y:20, minor:{ roster:"fields", rank:"copper" } },
     ],
     scenes:[
-      { id:"pruett", area:[54,86,72,96], when:"gd_well" },
-      { id:"pack_leader", area:[53,21,67,29], when:"gd_briefed", text:"pro_pack_leader" },
-      { id:"skiff", area:[112,50,118,60], when:"gd_letters", text:"pro_skiff", stinger:"sting-exalted" },
-      { id:"crossing", area:[133,44,152,68], when:"gd_letters" },
-      { id:"pell_arrives", area:[64,57,69,63], when:"pro_rank_copper", text:"pro_pell_arrives" },
       { id:"met_barrow", area:[44,8,50,13], text:"hv_sign_barrow" },
     ],
   },
@@ -189,12 +174,12 @@ const RPG_REGIONS = {
 /* Dungeons. Floors join stairs to stairs: a floor's first stairs lead back up, its last stairs lead on down. */
 const RPG_DUNGEONS = {
   barrow1: { name:"The Hill Barrow (working name)", w:40, h:28, seed:4242, rooms:8, wall:"^", floor:"a", music:"vault",
-    heal:{ map:"house", x:4, y:4 }, lost:"pro_lost", parent:"hearthvale",
+    heal:{ map:"house", x:4, y:6 }, lost:"b1_lost", parent:"hearthvale",
     up:{ map:"hearthvale", x:46, y:9 }, down:"barrow2",
     wilds:[ { roster:"hills", rank:"copper", count:6, elites:0.2 } ],
     chests:[ { id:"barrow_c1", room:3, minor:{ roster:"hills", rank:"iron" } } ] },
   barrow2: { name:"The Hill Barrow, lower (working name)", w:36, h:26, seed:5151, rooms:7, wall:"^", floor:"a", exit:false, music:"vault",
-    heal:{ map:"house", x:4, y:4 }, lost:"pro_lost", parent:"hearthvale",
+    heal:{ map:"house", x:4, y:6 }, lost:"b1_lost", parent:"hearthvale",
     up:"barrow1",
     wilds:[ { roster:"hills", rank:"iron", count:6, elites:0.1 } ],
     chests:[ { id:"barrow_c2", room:-1, minor:{ roster:"hills", rank:"iron" }, sets:"barrow_c2_found" }, { id:"barrow_c3", room:4, minor:{ roster:"hills", rank:"iron", seedEl:"fire" } } ] },

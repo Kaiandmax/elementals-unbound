@@ -75,8 +75,13 @@ function rpgChoices(e){ return e && Array.isArray(e.choose) ? e.choose.filter(rp
 // Skip or expand conditional inserts until the current entry is a line or a choice (or the end).
 function rpgDlgSettle(d){
   for (let guard = 0; guard < 200 && d.i < d.lines.length; guard++){
-    const e = d.lines[d.i];
+    let e = d.lines[d.i];
     if (typeof e === "string" || (e && e.choose && rpgChoices(e).length)) return;
+    if (rpgIsAct(e)){   // scene steps (rpg/actors.js): flags and facing happen at once, the rest hold the dialogue while they run
+      if (e.sets != null && !e.move && !e.wait && !e.fx && !e.chapter && !e.warp){ d.lines.splice(d.i, 1); rpgList(e.sets).forEach(rpgSetFlag); continue; }
+      if (e.face && !e.move){ d.lines.splice(d.i, 1); const n = e.face === "wren" ? null : rpgNpcById(rpgMap(), e.face); if (n) n.dir = e.dir; else if (e.face === "wren" && RPG.save) RPG.save.dir = e.dir; continue; }
+      if (d.act !== e) e = d.lines[d.i] = Object.assign({}, e);   // a fresh copy: the step keeps its progress on it
+      rpgActStart(d, e); return; }
     d.lines.splice(d.i, 1);
     if (e && e.text != null && !e.choose && rpgOk(e)){ rpgList(e.sets).forEach(rpgSetFlag); d.lines.splice(d.i, 0, ...rpgThenLines(e.text)); }
   }
