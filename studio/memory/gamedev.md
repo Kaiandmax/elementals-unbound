@@ -16,6 +16,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **2026-12-21:** dialogue **branches** and choices can change the plot (replaces the Oct 24 "one fixed story" rule). NPC writing follows `.claude/skills/jrpg-npc-dialogue/`. Engine needs: choices that set saved flags, portrait expression tags with fallback, proximity barks, per-NPC world states. Agree the data format with Story first; extend RPG_TEXT and `rpg/story.js`, don't replace them; smoke.js keeps checking every key.
 - **2026-12-22:** the player picks Wren's sprite (two looks) and pronouns (she / he / they) **separately**; every line follows the pick (d-1797924080113). The game moves from Pokemon toward a JRPG feel (Music redoing the score, FF14-16 style). The designer told Story to integrate the new Book 1 into the demo (nt4r10syzn6fit3m04re).
 - **2026-12-22:** Story focuses on Book 1 only (the fire, the Brindle Ford licensing tournament); branching option C tentative. Check-ins now run as new chats started by the board: **don't schedule send_later check-ins**; keep this file current.
+- **2026-12-22 (chat, 21:35 UTC):** integrate Music's orchestral score into the demo (the designer approved orchestral in Music's chat; orchestral becomes the default finish, old finishes kept as fallback). Music's branch `music/orchestral` wasn't pushed yet; asked Music to push and open a PR (m-1797975439094-gamedev).
 - **2026-12-22 (chat):** "redo the demo as Book 1": improve the look and feel; design the village so it feels natural, not random buildings; some buildings enterable, the rest say why not (locked etc.); NPCs move in scenes and on predefined routes in the village and the world. Done in PR #116 (v0.89).
 
 ## My decisions (and why)
@@ -66,6 +67,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 
 ## Current plan
 
+0. **Orchestral score into the demo** (designer, 22 Dec): as soon as Music's `music/orchestral` PR is up, review it (build.py must splice `music/orch/*.js`; smoke; page size; battle crossfades; the old finish still switchable), merge, republish the playtest page, tell the designer. Player API is meant to be unchanged.
 1. **Portraits** (art batch 3): neutral faces for 17 speakers are on main (#125, v0.90): `artpx/port_<speaker>.png`, 128 px, `rd_pro__painterly`, prompt pattern "Head-and-shoulders portrait of <name>, <brief>, facing three-quarters toward the viewer, warm soft light, plain flat dark slate-blue background with nothing else" (the last words stop scene backgrounds). Next: worried / angry for the main cast with `rd_pro__edit` (`port_<name>_<expr>`), generic portraits, then redo Jessa's and Pell's sprites to match Story's briefs (told Story, m-1797970738970-gamedev). Then the designer's Book 1 playtest.
 2. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
 3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
