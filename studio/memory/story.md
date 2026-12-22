@@ -70,6 +70,12 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Pell's academy deck (`fire_academy`) is called **Academy Issue**: the academy handed it to him, and he sells it.
   - Mads's nine are the picked element's 4 Starter Manifests plus 5 Starter basics; the other 5 basics are Wren's own.
   - The Cloudfall Vault card is **Sky Sovereign Zephyra** under its own name. Zephyra takes over the Windlord's Roc's legend (the great sky wild that carried the first island up); the name "Windlord's Roc" is retired. Repo files change with the other renames.
+- **2026-12-22, from the scene sheets:**
+  - Wren is seven at the fire (chapter plan).
+  - The bracket: Wren v Jessa, Coll v Sim Pruett, Pell v Nell Ashby, Ada v Robin Carse; semis Wren v Coll, Pell v Ada. This fixes the demo's `b1_coll_draw` ("I've got Ada").
+  - Order on day three: badges at dusk, then Pell sells the deck at the counter that night (wearing the Tin badge), then Mads at the mill.
+  - Sowerby's locked glass case (Chapter 2) gets the academy deck in Chapter 8/9 and keeps it.
+  - Hattie mentions Wren's mother Bryn once, at the pinning (`b1_hattie_pin`). `characters/mads.md` still has the old plan (age 54, branch master); the current Mads is early 30s.
 - **Pronoun tokens** proposed to Game Dev: `{they} {them} {their} {theirs} {themself}`, `{is|are}` pairs, `{son|daughter|child}` in he/she/they order. Write lines that need as few as possible.
 
 ## Current plan
@@ -78,7 +84,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
    - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive. Landed on main in #120 (handoff deleted).
-   - **Scene sheets:** the Prologue (#132) and Chapters 1-3 (#133, from a live chat with the designer) are on main; the Prologue's was sent to Game Dev (`m-1797977153556-story`). Chapters 4-9 next, drafted from the chapter plan and the demo before the prose, since Game Dev builds from them.
+   - **Scene sheets: all done** for the Prologue and Chapters 1-9 (`story/book1/scenes/`, #132, #133, #135, #136), drafted from the plan and the demo ahead of the prose. Sent to Game Dev (`m-1797982775132-story`); TCG asked about day-one wilds, the hall deck and teaching triggers (`m-1797982775133-story`). Next: rewrite `story/data/book1.js` chapter by chapter as Game Dev restages; the prose follows the sheets.
 3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
