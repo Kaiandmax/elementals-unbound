@@ -559,6 +559,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="ciSetup"&&mcp){ciSetup();return;}
   if(t.id==="ciPause"&&mcp){ciPause();return;}
   if(t.id==="ciDiag"&&mcp){ciDiag();return;}
+  if(t.id==="ciRepair"&&mcp){ciRepair();return;}
   if(t.dataset.copy){const txt=t.dataset.copy,old=t.textContent;try{await navigator.clipboard.writeText(txt);t.textContent="Copied";}catch(_){t.textContent=txt;}setTimeout(()=>{t.textContent=old},1500);return;}
   if(t.id==="pokeAll"&&mcp){t.disabled=true;await pokeAll();t.disabled=false;return;}
   if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
@@ -714,7 +715,7 @@ async function freshCheckin(r){
 5. End with a short note to the designer: what was waiting and what you did.`;
   try{
     const env=envFrom(await mcp.callTool(CCR,"list_environments",{},{cache:false}));
-    await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${role} agent (from the board)`,prompt,run_once_at:new Date(Date.now()+60000).toISOString(),initiation:"human_request",create_new_session_on_fire:true,...(env?{environment_id:env}:{})},{cache:false});
+    await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${role} agent (from the board)`,prompt,run_once_at:new Date(Date.now()+60000).toISOString(),initiation:"human_request",create_new_session_on_fire:true,connectors:CI_CONNECTORS,...(env?{environment_id:env}:{})},{cache:false});
     const at=Date.now(); state.pokes[r]={at,via:"new chat"}; state.pokeUI[r]={};
     if(db){try{await db.doc("pokes/"+r).set({at,via:"new chat"})}catch(_){}}
     renderCrew();
@@ -827,6 +828,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 });
 // ---------- Board-run check-ins: one recurring scheduled check-in per agent, each run a new chat ----------
 const CI_MIN={tcg:7,balance:19,story:31,music:43,gamedev:55};
+// Claude Code Remote gives each check-in chat add_repo, so it can attach the game repo with push access.
+const CI_CONNECTORS=["Claude Code Remote"];
 function ciPrompt(r){const role=rn(r);return `Board check-in for the ${role} agent of the Elementals Unbound studio. This is a new chat started by the Studio Board; you carry nothing from earlier chats except what's written down.
 1. Take the role with the elementals-studio skill (role: ${r}). If the skill isn't available: attach Kaiandmax/elementals-unbound with add_repo (access "push"), clone it as that tool's result says, call register_repo_root, and read CLAUDE.md, studio/STUDIO.md and studio/roles/${r}.md.
 2. Read studio/memory/${r}.md first. It holds the designer's standing decisions and your own; never re-ask what it or the board's decisions already answer.
@@ -838,7 +841,7 @@ function renderCheckins(){
   const c=state.checkins, n=c&&c.roles?Object.keys(c.roles).length:0;
   const msg=state.ciMsg?`<span class="pokemsg">${esc(state.ciMsg)}</span>`:"";
   if(!n){el.innerHTML=`<div class="panel" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"><div><b>Run check-ins from the board</b><div class="note">Creates one check-in per agent, about every 2 hours from 7 am to 11 pm Pacific. Each run is a new chat that reads the agent's memory file, so decisions carry over. Check in now can then start one any time.</div></div><div class="pokerow"><button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up check-ins</button>${msg}</div></div>`;return;}
-  el.innerHTML=`<div class="pokerow"><span>Check-ins run from the board for ${n} agent${n===1?"":"s"}${c.paused?" · <b>paused</b>":""}.</span><button class="mini" id="ciDiag" ${state.ciBusy?"disabled":""}>Check repo access</button><button class="mini" id="ciPause" ${state.ciBusy?"disabled":""}>${c.paused?"Resume check-ins":"Pause check-ins"}</button>${n<AGENTS.length?`<button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up the rest</button>`:""}${msg}</div>`;
+  el.innerHTML=`<div class="pokerow"><span>Check-ins run from the board for ${n} agent${n===1?"":"s"}${c.paused?" · <b>paused</b>":""}.</span>${c.v===2?"":`<button class="mini" id="ciRepair" ${state.ciBusy?"disabled":""}>Give check-ins repo access</button>`}<button class="mini" id="ciPause" ${state.ciBusy?"disabled":""}>${c.paused?"Resume check-ins":"Pause check-ins"}</button>${n<AGENTS.length?`<button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up the rest</button>`:""}${msg}</div>`;
 }
 async function ciSetup(){
   state.ciBusy=true;state.ciMsg="Setting up…";renderCheckins();
@@ -847,14 +850,14 @@ async function ciSetup(){
     const env=envFrom(await mcp.callTool(CCR,"list_environments",{},{cache:false}));
     for(const r of AGENTS){ if(roles[r])continue;
       try{
-        const res=await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${rn(r)} check-in (board)`,prompt:ciPrompt(r),cron_expression:`CRON_TZ=America/Los_Angeles ${CI_MIN[r]} 7-23/2 * * *`,initiation:"human_request",create_new_session_on_fire:true,...(env?{environment_id:env}:{})},{cache:false});
+        const res=await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${rn(r)} check-in (board)`,prompt:ciPrompt(r),cron_expression:`CRON_TZ=America/Los_Angeles ${CI_MIN[r]} 7-23/2 * * *`,initiation:"human_request",create_new_session_on_fire:true,connectors:CI_CONNECTORS,...(env?{environment_id:env}:{})},{cache:false});
         const pl=listFrom(res).list[0]; let id=pl&&tid(pl);
         if(!id){const cands=[res&&res.structuredContent,parseLoose(res&&res.payload),...(((res&&res.content)||[]).filter(b=>b&&b.type==="text").map(b=>parseLoose(b.text)))];
           for(const c of cands){const t=c&&(c.trigger||c);if(t&&typeof tid(t)==="string"&&/^trig_/.test(tid(t))){id=tid(t);break;}}}
         if(id)roles[r]={id,cron:CI_MIN[r]}; else failed.push(rn(r));
       }catch(e){failed.push(rn(r)+" ("+(e&&e.code||"error")+")");if(db){try{await db.doc("pokes/_debug").set({result:"ci_setup_error",role:r,at:Date.now(),code:e&&e.code||"",message:String(e&&e.message||"").slice(0,300)})}catch(_){}}}
     }
-    if(db)await db.doc("meta/checkins").set({roles,paused:false,set_at:Date.now()});
+    if(db)await db.doc("meta/checkins").set({roles,paused:false,set_at:Date.now(),v:2});
     state.ciMsg=failed.length?`Couldn't set up: ${failed.join(", ")}.`:"Check-ins set up. Each agent's next one starts within 2 hours; Check in now starts one immediately.";
   }catch(e){state.ciMsg=mcpErrText(e);}
   state.ciBusy=false;renderCheckins();renderCrew();
@@ -870,6 +873,30 @@ async function ciDiag(){
     out.count=list.length; out.sample=JSON.stringify(list.find(t=>ids.includes(tid(t)))||list[0]||null).slice(0,30000);}
   catch(e){out.listErr=(e&&e.code||"")+" "+String(e&&e.message||"").slice(0,300);}
   try{if(db)await db.doc("meta/ccr_schema").set(out);state.ciMsg="Checked. Tell Claude in the studio chat that the repo check is done.";}catch(e){state.ciMsg="Couldn't save the check.";}
+  state.ciBusy=false;renderCheckins();
+}
+// Re-creates each agent's check-in with the Claude Code Remote connector, then turns the old one off.
+async function ciRepair(){
+  const c=state.checkins; if(!c||!c.roles)return;
+  state.ciBusy=true;state.ciMsg="Re-creating check-ins with repo access…";renderCheckins();
+  const roles={}, failed=[];
+  try{
+    const env=envFrom(await mcp.callTool(CCR,"list_environments",{},{cache:false}));
+    for(const r of AGENTS){
+      try{
+        const res=await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${rn(r)} check-in (board)`,prompt:ciPrompt(r),cron_expression:`CRON_TZ=America/Los_Angeles ${CI_MIN[r]} 7-23/2 * * *`,initiation:"human_request",create_new_session_on_fire:true,connectors:CI_CONNECTORS,...(env?{environment_id:env}:{})},{cache:false});
+        let id=null;const cands=[res&&res.structuredContent,parseLoose(res&&res.payload),...(((res&&res.content)||[]).filter(b=>b&&b.type==="text").map(b=>parseLoose(b.text)))];
+        for(const x of cands){const t=x&&(x.trigger||x);if(t&&typeof tid(t)==="string"&&/^trig_/.test(tid(t))){id=tid(t);break;}}
+        if(!id){failed.push(rn(r));if(c.roles[r])roles[r]=c.roles[r];continue;}
+        if(c.paused){try{await mcp.callTool(CCR,"update_trigger",{trigger_id:id,enabled:false},{cache:false});}catch(_){}}
+        roles[r]={id,cron:CI_MIN[r]};
+        if(c.roles[r]&&c.roles[r].id){try{await mcp.callTool(CCR,"update_trigger",{trigger_id:c.roles[r].id,enabled:false},{cache:false});}catch(_){}}
+      }catch(e){failed.push(rn(r)+" ("+(e&&e.code||"error")+")");if(c.roles[r])roles[r]=c.roles[r];
+        if(db){try{await db.doc("pokes/_debug").set({result:"ci_repair_error",role:r,at:Date.now(),code:e&&e.code||"",message:String(e&&e.message||"").slice(0,300)})}catch(_){}}}
+    }
+    if(db)await db.doc("meta/checkins").set({roles,paused:!!c.paused,set_at:Date.now(),v:failed.length?1:2,old:c.roles});
+    state.ciMsg=failed.length?`Couldn't redo: ${failed.join(", ")}.`:"Done. Every check-in chat can now attach the repo and push. The old check-ins are turned off.";
+  }catch(e){state.ciMsg=mcpErrText(e);}
   state.ciBusy=false;renderCheckins();
 }
 async function ciPause(){
