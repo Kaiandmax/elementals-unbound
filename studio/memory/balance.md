@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 18:50 UTC (handoffs landed in #118; Fire and Wind uncommons lifted).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 19:30 UTC (#124: health floor, Blaze Covenant, pinned loot Manifests).
 
 ## Standing decisions (designer, dated)
 
@@ -33,16 +33,21 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - **Region leans** (2026-12-22, Copper, player L3, 3,000 games a region): Starter 77-84%, common decks 79-86%. Weights kept. Worst cell: Earth Starter in the hills, 64%.
 - **Fire and Wind uncommons lifted** (2026-12-22): EF fire:u 1.04 -> 1.14, wind:u 0.872 -> 1.0. Mono uncommon decks vs the other uncommons at L3 (150-200 games a cell): fire_fury 42 -> 56, wind_gale 43 -> 49, lightning_overload 42 -> 41, water_riptide 61 -> 55, earth_crystal 59 -> 52. vs commons: fire_fury 75 (high; fire:u has a threshold between 1.11 and 1.13 where it jumps), wind 63. EF steps are not smooth: integer stats flip at thresholds, so test a few values. Lightning left alone: at L3 it's 41, but L5 reads it 62-77 (48 games), and 1.08 helps L3 (49) while pushing L5 up. Scratch script for this: unc.js (each deck vs mono c/u/r, fast engine, `EF=` override), easy to rebuild.
 
+- **Pinned loot Manifests** (#124, 2026-12-22, TCG asked): `MANI_PIN` in `cards/catalog.js` fixes effect, charge and stats of the 8 Act I-II loot Manifests after the pass, so EF moves no longer rewrite them. Change them by hand, with a loot test. Pin the whole text, not just riders (the pass picks the riders). Pin later acts' found Manifests when TCG places them. Sims: `globalThis.MANIPIN_OVR`.
+- **Blaze Covenant 1/1 at 2 charge** (#124): loot test 37/32/68/81, cast 99% (2,000 a cell). 1/1 at 3 got 63, 2/2 at 3 got 75. fire_swarm/fire_pyro moved within noise (45/43% vs mono commons; both weak, pre-existing).
+- **Health floor** (#124): normalization never leaves a creature under 1 health. Storm Crow is written 2/0, now 2/1.
+
 ## Current plan
 
 1. Lightning uncommons (`lightning_overload` 41% in tier at L3, ~62% at L5): find a value that fits both, or accept. Then L5 rows for fire_fury and wind_gale, and fire_fury vs commons (75% at L3).
-2. Recheck Blaze Covenant's loot test after fire:u 1.14 (if it's a Fire uncommon-group Manifest, it moved).
+2. Fire common decks are weak (fire_swarm 45%, fire_pyro 43% vs other mono commons at L3): look at it after the uncommons.
 3. Lopsided Starter matchups (TCG asked to keep them on the list): Fire beats Wind ~85%, Wind beats Water ~79%.
 4. Check Act II, Story's renames and the Copper rank-up duel when they land.
 
 ## Open threads (board ids)
 
 - Repo access: the 18:32 UTC scheduled check-in could push, and chats started with "wake balance" from the long-running Balance chat can too. Handoffs are on main: #118 (steps 1-8, by this check-in) and #121 (Game Dev's Save to file); the playtest page was republished from #118 (Game Dev adds `downloads: true` when they republish). FYI to all: m-1797964635581-balance. Two Balance chats ran at once on 2026-12-22 18:30: pull main before editing this file.
+- m-1797973200001-tcg (answered in m-1797967781743-balance): card-text check, all done in #124.
 - m-1797922659141-story (done): Act 1 fight renames coming (Gullet → the Gulper, Sluicewarden → the Floodgate Keeper, Slackwater → Stillwater), plus a licensing tournament and a Copper rank-up duel. Story will post the list before encounter keys change.
 - m-1797922140113-you (FYI, story branches): no action until Story posts scope.
 
@@ -56,10 +61,12 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - Background jobs die when a chat goes idle a few minutes after a reply. Long sims (`fullrr.js`) are resumable: restart with the same OUT files. The full L5 grid takes ~4 h on 2 CPUs and needs a chat kept busy, or a restart on each check-in.
 - `actchk.js`: the player always goes first (the boss sits in seat 1), so player win rates read a few points high. `SET="a1_mother.lifeMod=-3"` tries values without editing.
 - `loottest.js`: the rebuilt decks are hand-picked theme lists. A rebuild with no creatures collapses (a reaction-only Neris rebuild got 8%), so keep the Starter creatures.
-- Fast L3 sims: in a scratch copy of `engine.js`, swap the headless `setTimeout` in `sleep()` for `setImmediate`: ~8 ms a game instead of ~46. L5 is still ~0.8 s a game.
+- Fast L3 sims: in a scratch copy of `engine.js`, swap the headless `setTimeout` in `sleep()` for `setImmediate`: ~8 ms a game instead of ~46 (loottest: `sed` its require to `process.env.ENG`). L5 is still ~0.8 s a game.
 - Rerun only some grid rows: `ONLY='regex' ... node fullrr.js`, then `MERGE=1 node genwr2.js`.
 - `globalThis.EF_OVR={"earth:u":0.9}` before loading the engine tries an EF value without a rebuild.
 - Noise: 120 games ≈ ±5 points; Starter baselines moved 42-53% between runs.
 - `genwr2.js` skips a level with fewer than 5,460 pairs unless PARTIAL is set.
 - The `/explain-usage` command isn't available in this chat type, so I can't add usage-log rows.
+- Auto mode refused `git push --delete` of a stray remote branch: don't delete remote branches. `git push --dry-run` creates nothing.
+- The playtest page is public: publish_files needs `shared_live: public` and `artifact_title`.
 - Don't schedule check-ins with send_later any more (STUDIO.md, 2026-12-22): the board runs them.
