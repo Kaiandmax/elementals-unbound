@@ -72,7 +72,7 @@ const RPG_TRAINERS = {
   b1_hedge:  { name:"Hedge wild", deck:"earth_starter", level:1, lifeMod:-5, music:"battle-wild" },
   b1_jessa3: { name:"Jessa", deck:"earth_wall", level:3, lifeMod:-5, music:"battle-tournament" },
   b1_coll:   { name:"Coll", deck:"wind_flock", level:3, lifeMod:-5, music:"battle-tournament" },
-  b1_pell:   { name:"Pell", deck:"fire_swarm", level:5, lifeMod:0, lossOk:true, music:"battle-rival" },
+  b1_pell:   { name:"Pell", deck:"fire_academy", level:5, lifeMod:-6, lossOk:true, music:"battle-rival" },
   // The Prologue (story/demo/prologue.md): Tin wild duels, Story's proposals pending Balance.
   pro_mice:      { name:"Ember mice", deck:"fire_starter", level:1, lifeMod:-5 },
   pro_sprite:    { name:"Well-sprite", deck:"water_starter", level:1, lifeMod:-5 },
