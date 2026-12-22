@@ -15,6 +15,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **2026-12-19:** **Reactions can answer a Manifest** before it resolves; basic counters can't stop one; only a Manifest could counter a Manifest (none exist). Engine: PR #92.
 - **2026-12-19:** collection = **essence + Card Shop** (supersedes rule sets A/B/C). Manifests are treasure, never sold. **Confluence Manifests:** each confluence's first boss or contract gives a **set of 4**; its others go in chests and quests. **Forge retired.** **Tokens made by a Manifest are basic.** All in `design/progression.md` (PR #100) and on the board.
 - **2026-12-21:** dialogue **branches** and choices can change the plot. If a branch changes which loot cards or bosses a player meets, Story or Game Dev flags it to TCG.
+- **2026-12-22:** card art and the card-game screens will be redone in **Retro Diffusion** to match the demo's pixel art. It's a later task (board `t-gamedev-card-art`, Game Dev owns `art.js`). When it starts, TCG Design sends the priority order: Starter sets, then loot Manifests, then bosses' Manifests, then catalogs.
 - **2026-12-22:** Story focuses on **Book 1 only** (the fire, the licensing tournament). Later acts are parked. Branching option C is tentative.
 
 ## My decisions (and why)
@@ -37,9 +38,10 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 ## Current plan
 
+- **Blocking Game Dev:** each confluence's **set of 4 Manifests** (board task `t-gamedev-deck-followups` is blocked on TCG). Do this first.
+
 All of the designer's TCG tasks are drafted. Next, when Story posts them:
 - Act 1 / Book 1 fights: the licensing tournament bracket on hall decks, and Hattie Brask's Copper deck. Decide each fight's deck identity and what it teaches.
-- Each confluence's **set of 4 Manifests** for Game Dev (pick from its prebuilt decks' Manifests), before confluences appear (Act III or later).
 - Respond to Balance's loot-test results by swapping any pick that fails.
 
 ## Open threads
