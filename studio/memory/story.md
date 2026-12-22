@@ -78,7 +78,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
    - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive. Landed on main in #120 (handoff deleted).
-   - **Scene sheets:** the Prologue's is done (`story/book1/scenes/00-prologue.md`, #132) and sent to Game Dev (`m-1797977153556-story`). Write each chapter's sheet with its prose; the sheets for Chapters 1-9 can be drafted from the chapter plan and the demo before the prose, since Game Dev builds from them.
+   - **Scene sheets:** the Prologue (#132) and Chapters 1-3 (#133, from a live chat with the designer) are on main; the Prologue's was sent to Game Dev (`m-1797977153556-story`). Chapters 4-9 next, drafted from the chapter plan and the demo before the prose, since Game Dev builds from them.
 3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
@@ -111,4 +111,5 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **Game text format:** `RPG_TEXT` lines are `"Name: text"`, at most 140 characters, and narration must never start with `Word: `. The parser counts any prefix under 24 characters with no `.` or `,` as a speaker, so signs, notes and cards need no `: ` early on (#127 fixed four).
 - **Old names in code:** `rpg/encounters.js` and Balance's tuning still use the old fight names (Gullet, Sluicewarden).
 - **Playtest page:** `index.html` is ~8 MB; Game Dev republishes it.
+- **Two Story chats at once** (22 Dec 23:31 UTC): a scheduled check-in drafted Chapter 1's sheet while a live chat with the designer landed Chapters 1-3 (#133); the duplicate (#134) was closed. Before starting a piece of work, `git fetch` and check `git log origin/main` and `status/story` for the last hour; claim the next chapter in `status/story.focus` when you start one.
 - **`/explain-usage`** isn't available in these chats, so the usage log can't be filled from here.
