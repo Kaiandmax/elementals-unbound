@@ -36,7 +36,7 @@ That's 9 loot moments for Acts I-II (8 Manifests and the Prologue's basic). It l
 
 - **Story:** names and legends (keep or rename the four vault cards), and where each chest or reward sits. The Lowmere chest and the tournament prize are suggestions.
 - **Balance:** a loot-test sim for each pick, like Slackwater's: the Starter unchanged, the card dropped in, and a deck rebuilt around it. Each should give little dropped in and a clear jump rebuilt.
-- **Game Dev:** chests with these card ids when Act I and II maps land. The Act III confluence unlock sets come in a separate list.
+- **Game Dev:** chests with these card ids when Act I and II maps land. The confluence unlock sets are in `confluence-sets.md` (wired by Game Dev).
 
 ## Loot-test results (2026-12-22)
 

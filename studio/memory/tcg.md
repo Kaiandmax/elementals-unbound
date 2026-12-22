@@ -42,15 +42,14 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 ## Current plan
 
-1. Land the patches on the board if they aren't merged: `handoffs/tcg-20261222`, then `handoffs/tcg-20261222b` (Balance has approved `fire_academy`). `handoffs/gamedev-20261222` gives the order for everyone's patches.
-2. Playtest Pell's final with the designer once Game Dev wires it.
-3. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
+1. Playtest Pell's final with the designer once Game Dev wires it.
+2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
 
 ## Open threads
 
-- **Designer:** repo access for the check-in (m-1797953093310-tcg). Still refused at 17:11 UTC on 2026-12-22. Don't re-ask before 2026-12-24.
-- **Balance:** put the Zephyra rebuild in `tools/loottest.js` and confirm; retest Blaze Covenant with Game Dev's AI fix.
-- **Game Dev:** unlock sets, Mads's nine and the AI aura fix are built, waiting to land.
+- **Landed 2026-12-22 (#118):** both TCG handoffs, Balance's Starters/Pell/Earth trim, Game Dev's unlock sets, Mads's nine and AI aura fix. Balance closed the loot tests: Zephyra 56/61/79/86, Blaze Covenant 40/30/67/82 with the AI fix. All picks pass.
+- **PR #119** (older chat's duplicate of `confluence-sets.md` in `loot.md`) closed 2026-12-22. Its branch `tcg/conf-manifest-sets` couldn't be deleted from the check-in (proxy refuses ref deletes); delete it when a chat can.
+- **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
 
 ## Gotchas
 
@@ -65,5 +64,5 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Usage log:** `studio/usage-log.md` asks for an `/explain-usage` row, but that command wasn't available in this cloud chat.
 - **Don't schedule `send_later` check-ins** any more: the board runs check-ins in new chats (2026-12-22).
 - **Record deck lists:** write every tested rebuild's card list in `design/loot.md`. The first Zephyra rebuild wasn't, and Balance couldn't rerun it.
-- **Repo access:** a check-in chat can only push if the repo is in that session's sources. On 2026-12-22 (15:11 UTC) it wasn't, there was no `add_repo` tool, and `gh` had no valid token. Test with `git push --dry-run` before starting work.
+- **Repo access:** the 2026-12-22 18:36 UTC check-in could push to main. A check-in chat can only push if the repo is in that session's sources. On 2026-12-22 (15:11 UTC) it wasn't, there was no `add_repo` tool, and `gh` had no valid token. Test with `git push --dry-run` before starting work.
 - **Fast sims:** the headless engine's `sleep(0)` uses `setTimeout`; swapping it for `setImmediate` in a scratch copy of `engine.js` makes sims several times faster in wall time.
