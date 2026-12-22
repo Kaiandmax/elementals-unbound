@@ -1,0 +1,111 @@
+# Book 1, Chapter 3: Practice (scene sheet)
+
+*Story, 2026-12-22. For Game Dev. Drafted from the chapter plan and the demo (v0.90), ahead of the prose. Format: `README.md`. Shared needs: `00-prologue.md`.*
+
+The next morning, in the river meadow below the mill. Jessa brings two of the hall's practice decks. Duel 1 teaches Energy, creatures and attacking; Jessa wins and enjoys it (or loses and is annoyed). Duel 2 teaches charge and a Manifest: Wren builds around Mads's nine cards, and Jessa plays her father's old Earth deck. A grass sprite, a real wild, small and angry, bursts out of the reeds; they drive it off together, and neither can bind it yet, because that's what the trials are for. Two hopefuls come down the north road: Coll Barrow and Ada Quill.
+
+**Today in the demo:** Jessa stands in the meadow; talking to her starts Duel 1, then Duel 2, then the sprite appears with a shake, then Coll and Ada walk in. It all works. **What's missing:** the meadow is empty around them; the teaching is left to the battle screen with no lead-in; the box of Hob's deck, the most important prop in the chapter, is only a line; and the arrival of the hopefuls is two walk-ons. This sheet stages the morning as a friendship (the two of them easy together, the way they'll never quite be again after Chapter 7).
+
+## Cast in this chapter
+
+| Who | Where | Notes |
+|---|---|---|
+| Jessa | the meadow (66,39), sitting on a fence rail when Wren arrives | a bag with two hall decks, and a second, older box she doesn't take out at first |
+| Bea | the mill window (seen from the yard) | `b1_bea_ch3`: she's been watching Jessa since first light |
+| Grass sprite | the reeds at the meadow's edge (63,42) | small, green, kettle-hiss voice; `mon_wind1` |
+| Coll Barrow | the north road (65,35), arriving | wagon driver's son; big, cheerful, mud to the knee; a pack too heavy for him |
+| Ada Quill | beside Coll, arriving | merchant's daughter from Hollin's Cross; neat, tired, a good coat ruined by the road |
+
+## The places
+
+- **The mill yard** (53-60 x 35-45) and **the gap in the mill hedge** (61,40) onto **the river meadow** (62-69 x 34-45): long grass, a fence along the north side with a rail to sit on, the reeds along the race at the south edge (y 42-44), the Brindle on the east (70-72). The north road passes the meadow's top edge (65,38 to 65,33).
+
+---
+
+### P1. The meadow (cutscene, on stepping through the hedge gap)
+
+**Where:** the river meadow, early morning (`tod: dawn` turning to day). Mist on the grass.
+**Sound:** birdsong; the river; the wheel faint behind. Brindle Ford theme, morning, light.
+**On stage:** Jessa sitting on the fence rail (66,38), facing the hedge gap, swinging her heels. Her bag beside her.
+**Beats:**
+1. SEE: Wren comes through the gap. Jessa hops off the rail.
+2. Jessa: "You came." (Opening of `b1_jessa_m1`.)
+3. SEE: she pulls two decks out of the bag and throws one to Wren (a small card-box sprite arcing between them; Wren catches it, a catch pose).
+4. Jessa: "Here. Hall deck. It's terrible. So's mine, so it's fair."
+5. SEE: she walks out a duelling distance into the open grass (three tiles), turns, and squares up, feet apart, the way Ilse stood in the Prologue (the same stance, so the player sees it again).
+6. Jessa: "Energy, creatures, attack. That's all today. Nothing clever."
+7. Battle: `b1_jessa1` (the first duel; see Teaching below).
+**Must have:** the thrown deck; the duelling stance (echoing the Prologue).
+**Needs:** an object thrown between actors (or a quick "hand over" pose); a "squared up" stance for duellists, reused in every duel in the book.
+**Point:** this is how kids in the Ford grow up: practising for the trials in a field.
+
+### Teaching (in the two duels)
+
+*For Game Dev and TCG Design.* The plan says Duel 1 teaches Energy, creatures and attacking, and Duel 2 teaches charge and a Manifest. Jessa should do the teaching in her own voice, in short lines that appear in the battle at the moment they're needed, not as a rules screen before. Story will write these lines once the battle screen has a hook for them (a line shown on a trigger: first turn, first creature played, first attack, first charge gained, first Manifest castable). Draft for Duel 1:
+- First turn: "Three Energy a turn. Spend it or bank it. Spend it."
+- First creature: "Good. Now it sits there and looks at me."
+- First attack: "Hit me, then. That's the idea."
+Draft for Duel 2:
+- First charge: "That's charge. Your basics make it. Save it up."
+- Manifest castable: "That's enough for the big one. Go on. Show me what Mads sent you."
+**Needs:** in-battle lines on triggers (the hook; TCG Design should agree the triggers).
+
+### P2. Between duels (cutscene)
+
+**Where:** the meadow.
+**Beats** (`b1_jessa1_win` / `b1_jessa1_lose`, then `b1_jessa_m2`, staged):
+1. The win or lose line, as now.
+2. SEE: Jessa sits down cross-legged in the grass and opens her bag again. Slowly, she takes out the second box: old, mended at one corner with string. She puts it on her knee and doesn't open it at first.
+3. Jessa: "Your nine, then. Build round them."
+4. SEE: Wren takes the tin from their pack and sits opposite her; the deck-build happens here (if the player builds a deck around the nine for Duel 2, this is where the deck screen opens; otherwise skip). The tin shown open between them (close-up: nine cards and the spent one).
+5. SEE: Jessa looks at the tin for a long beat. She doesn't touch it.
+6. Jessa: "My dad's. Earth." She unties the string. "And if you go easy on me because of it, I'll know."
+7. SEE: they both stand and square up again. Battle `b1_jessa2`.
+**Must have:** the string on the box; the two of them sitting across from each other with the tin and the box (the image the book will come back to in Chapter 7).
+**Needs:** sit pose (cross-legged, or the same sit as the Prologue's reeds); a close-up of the tin.
+**Point:** the nine cards and Hob's deck, side by side. Both are inheritances. Only one of them was given to the living.
+
+### P3. The grass sprite (cutscene into battle)
+
+**Where:** the reeds at the meadow's south edge (63,42).
+**Beats** (`b1_jessa2_end`, staged):
+1. Jessa: "Not bad. You got your Manifest out at the right time, anyway."
+2. SEE: the reeds at 63,42 shake (a rustle animation on the reed tiles). Both turn to look.
+3. SEE: the sprite bursts out: small, green, very angry, and makes straight for the race (toward the mill stream).
+4. Jessa: "Grass sprite! Don't let it get in the mill stream, your dad'll kill us!"
+5. SEE: Wren steps between it and the race (the Prologue's move: standing between the danger and the thing to protect, played lightly here).
+6. Battle `b1_sprite`. (Jessa fights alongside in the story; in the battle it's Wren alone.)
+**Must have:** Wren stepping in front of the mill stream.
+**Needs:** reeds that rustle; the sprite running a short path.
+**Point:** a real wild, small enough to be funny; the first time the player fights something that isn't a person.
+
+### P4. What the trials are for (cutscene)
+
+**Where:** the meadow.
+**Beats** (`b1_sprite_win`, staged):
+1. SEE: the sprite shoots back into the reeds; the reeds shake and are still.
+2. Jessa: "We could've bound something off that. If we were licensed."
+3. SEE: Jessa looks at her own empty hand, closes it. Jessa: "Which is what the trials are for, I suppose."
+4. SEE: voices from the north road. Camera turns north. Coll and Ada come down the road, packs on their backs, mud to the knee (current move, slower; Coll's pack makes him lean).
+5. Coll and Ada's lines as now. SEE: Coll puts out a hand to shake, realises it's muddy, wipes it on his trousers, and holds it out again. Ada sits down on her pack the moment she stops walking.
+6. Jessa: "Three towns, and four places. Brilliant."
+7. SEE: Jessa picks up her bag and Hob's box and walks off toward the Ford without looking back (to the hedge gap, out). Wren is left with the two strangers for a beat.
+8. Fade. Chapter card "Chapter 4 / The Examiner". Warp to the Ford at evening (as now).
+**Must have:** Jessa's closed hand; Coll's handshake; Ada sitting down on her pack; Jessa walking off (the first crack, very small).
+**Needs:** a handshake or wipe-hands motion; a sit-on-pack pose (or plain sit).
+**Point:** the competition just arrived, and they're likeable, which makes it worse.
+
+---
+
+## Lines to add to `story/data/book1.js`
+
+The in-battle teaching lines (when the hook exists), and no new talk keys otherwise. Coll's and Ada's walk-on lines stay.
+
+## Needs (new in this chapter)
+
+| Need | Used in | What the player should see |
+|---|---|---|
+| Duellists' "squared up" stance | P1, P2 (and every duel after) | two people facing off, feet apart, before every duel |
+| A thrown or handed object | P1 | Jessa tossing Wren a deck |
+| In-battle lines on triggers | Duels 1 and 2 | Jessa teaching as you play |
+| Reeds that rustle | P3 | something's in there |

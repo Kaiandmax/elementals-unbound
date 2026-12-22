@@ -1,0 +1,137 @@
+# Book 1, Chapter 2: The Notice Board (scene sheet)
+
+*Story, 2026-12-22. For Game Dev. Drafted from the chapter plan and the demo (v0.90), ahead of the prose. Format: `README.md`. Shared needs: `00-prologue.md`.*
+
+The same morning. Wren walks into Brindle Ford with the town waking around them: the timber wall, the square rebuilt where the fire was (new wood beside old stone), Hesk's chalk tally of wild sightings on the hall wall, thirty-one since the thaw. Hattie Brask is shouting across the market about the east gate. In the hall, Teo signs Wren up and mentions while writing that he's failed twice. Old Sowerby offers a price for the nine cards, says it's too low, and doesn't raise it. The notice: four Tin places; the examiner will be a Gold, name to follow. Jessa Tanner is already signed up; they agree to practise tomorrow. Supper at the mill.
+
+**Today in the demo:** the town has its people and their lines, the hall has Teo, Sowerby, Jessa and the notice, and supper is a short scene. The pieces are right. **What's missing:** the town doesn't show its history (it's a tidy town, not one rebuilt after a fire); Hattie is a walker with a bark, not a presence; the hall is a room with three people in it, not a place with a queue and a stove; and Jessa's first meeting has no staging. This sheet is mostly about **set dressing and blocking**, so the town tells the player what happened ten years ago without anyone saying it.
+
+## Cast in this chapter
+
+| Who | Where | Notes |
+|---|---|---|
+| Hattie Brask | on her loop through the square, then at the hall door | branch master, retired Steel; loud, quick, misses nothing. Wears an old hunter's coat with the Steel stitching unpicked |
+| Hesk | by the tally on the hall wall (58,51) | keeps the count; chalk on his fingers, always |
+| Teo | the hall desk (3,2 in the hall) | the clerk; has failed the trials twice; neat hand, worried pen |
+| Old Sowerby | his counter in the hall (10,2) | card trader; a jeweller's loupe in one eye |
+| Jessa Tanner | by the hall stove (6,5) | Hob's daughter; ginger, cropped (portrait brief); leans on things |
+| Hopefuls | a queue at Teo's desk | three or four, nervous, all ages; two are from farms out of town |
+| Townsfolk | as now | carter, washer, walker, smith, baker, gatekeeper, watch, fisher |
+
+## The places
+
+- **Brindle Ford** (53-91 x 47-65): the palisade (timber, new); the square in front of the hall (55-69, 51-55); the hall (door 60,50); the main street east over the bridge (70-72) to the east gate (92,56); the river landing below the bridge (63,57 sign); the back lanes.
+- **The branch hall** (`hall_ford`, 14x10): shelves at both ends of the back wall (2,1 and 11,1), the notice on the back wall (7,1), Teo's desk (left), Sowerby's counter (right). *Ask:* a stove (about 6,4) that Jessa can lean on, and a bench along the bottom wall where the queue waits.
+
+---
+
+### P1. The town (player control, set dressing)
+
+**Where:** Brindle Ford, mid-morning (`tod: day`).
+**Sound:** Brindle Ford theme, market arrangement; market chatter; a hammer from the smithy.
+**Set dressing** (the point of this scene; the player should read the fire's history off the buildings):
+- **New wood beside old stone.** The houses round the square are new timber on old, blackened stone footings. The hall itself is rebuilt: new timber above, old scorched stone at the base. *Ask:* a scorched-footing tile or decoration for the houses on the square; the houses east of the river (which didn't burn) are older and weathered all the way up.
+- **The burnt house** that was never rebuilt: boarded up, scorch marks on the stone (`b1_door_burnt` exists; give it the scorched art and put it on the square's edge, where it's seen on the way to the hall). Nobody says whose it was.
+- **The well** where Mads sat (64,53): still there, a new bucket and an old stone rim. Poke (new key `b1_well`): "The well. Scratched into the rim, years ago: an H with a short row of marks under it, and an I with a much longer row." (Hob's and Ilse's bets, from the Prologue. Nobody explains it.)
+- **The palisade** is new, taller than in the Prologue, with a walkway along the top. The watch stands at the east gate (exists).
+**Player:** free to walk. The pull is the hall. Townsfolk lines as now. Hattie's bark (`b1_bark_hattie`) plays as she passes.
+**Must have:** the scorched footings, the burnt house, the well. Without them the player can't tell this is the same square.
+**Needs:** scorched-footing art; a weathered vs new timber variant; the well as a pokeable object.
+**Point:** the fire is everywhere in the town, and nobody talks about it.
+
+### P2. Hattie and the east gate (cutscene, first time Wren enters the square)
+
+**Where:** the square. Hattie on the hall steps (60,51).
+**Beats:**
+1. SEE: Hattie stands on the hall steps, hands cupped round her mouth, and shouts down the main street toward the east gate: "WHO left the east gate open?" (Camera holds on Hattie.)
+2. SEE: the whole square goes still for a second. Everyone looks somewhere else. Even the carter stops his cart.
+3. SEE: down the street, a goat wanders through the open gate (a goat sprite, `deco_goat`, crossing the bridge). Hattie: "Was it the goat? If it was the goat, I'll know." (Folds in `b1_hattie_ch1`.)
+4. SEE: the watch at the east gate runs to shut it. The square starts up again.
+5. Hattie sees Wren: "Calder. Notice is up. Don't block my door." She goes inside.
+**Must have:** Hattie owning the square from the steps.
+**Needs:** a goat (or any animal sprite on a short route); the crowd's "freeze" (everyone stops on their routes for a beat).
+**Point:** Hattie runs this town, and everybody knows it.
+
+### P3. Hesk's tally (poke, on the way in)
+
+**Where:** the hall wall beside the door (59,51).
+**Beats:** `b1_sign_tally` (exists). SEE: Hesk is there with chalk, adding a stroke as Wren arrives (a short "write" animation). Then he talks (`b1_hesk_ch2`).
+*Change:* show the tally as art on the wall when poked: rows of chalk gates (strokes of five), thirty-one, with last year's count (nine) smaller and rubbed out above it.
+**Needs:** the tally as a close-up image (could be one of the card-reveal frames with chalk art).
+**Point:** the wilds are getting closer, shown as a number on a wall that grows every chapter (Hesk's count goes up in Chapters 5 and 7).
+
+### P4. The hall (player control)
+
+**Where:** the branch hall. Inside light, a stove that smokes when the wind's in the east.
+**Sound:** the branch-hall theme; a kettle on the stove; a pen scratching.
+**On stage:** Teo at his desk, writing. Three hopefuls queued in front of him (4,3 / 4,4 / 4,5), facing up. Sowerby at his counter, loupe in, not looking up. Jessa leaning on the stove (6,5), arms folded.
+**Beats:**
+1. On entering (`b1_hall_first`, exists): "The branch hall. Ink, wet coats and a stove that smokes when the wind's in the east. There's a queue at Teo's desk. You join the end of it."
+2. SEE: Wren walks to the end of the queue (scripted move to 4,6).
+3. SEE: the queue moves up: the first hopeful signs, turns, and leaves; each step forward happens while the player watches (three short moves). While waiting, the player can't leave the queue for a few seconds; then control returns standing first in line.
+   - Optional: talk to the hopeful in front while queuing (new key `b1_queue_hopeful`): "Do you think they'll take farm kids? My mum says they'll take anyone who can hold a card. My mum's never held a card."
+4. Teo (`b1_teo_sign`, exists). SEE: Teo writes Wren's name slowly; the pen-scratch sound plays for each letter.
+**Must have:** the queue (Wren is one hopeful among many); Teo writing slowly.
+**Needs:** NPCs that step forward in a queue (a short scripted move each).
+**Point:** this is a real institution with a line out the door, and Wren is just one name in it.
+
+### P5. The notice (poke)
+
+**Where:** the back wall (7,1).
+**Beats:** `b1_notice` (exists, fixed in #127). *Change:* show the notice as a close-up: a printed sheet with the hall's stamp and Hattie's handwriting at the bottom ("Name to follow. H. Brask"). Then a narration line (new key `b1_notice_after`): "Four places. You count the queue behind you without meaning to."
+**Point:** four places, and everyone in the room can count.
+
+### P6. Sowerby (player control, optional)
+
+**Where:** his counter (10,2).
+**Beats:** `b1_sowerby` (exists). SEE: he doesn't take the loupe out of his eye while he talks; at "It's too low," he looks up for the first time. At "He doesn't raise it," he goes back to the loupe.
+*Plant:* behind Sowerby, on his shelf (11,1), a locked glass case with three cards in it. Poke (new key `b1_sowerby_case`): "A glass case, locked. Three cards in it, each with a price on a string. None of the prices is under two hundred." (Shows what cards are worth; sets up Chapter 8, when Pell's deck ends up here.)
+**Point:** cards are money, and Mads's gifts are worth something.
+
+### P7. Jessa (cutscene, on talking to her)
+
+**Where:** by the stove (6,5).
+**On stage:** Jessa leaning; she doesn't move off the stove until beat 4.
+**Beats** (`b1_jessa_hall`, staged):
+1. Narration as now: "Jessa Tanner's already signed. She's leaning by the stove like she pays the rent on it."
+2. Jessa: "Thought you'd be in yesterday. Thought you'd have slept on the step."
+3. SEE: she pushes off the stove and comes over, close enough to look at Wren's hands (no tin with Wren; it's at the mill).
+4. Jessa: "Practice tomorrow? The meadow under your mill. I'll bring two hall decks. Hattie owes me."
+5. SEE: she walks to the door, stops with her hand on it, doesn't turn round. Jessa: "Bring the tin."
+6. SEE: she goes out. (Jessa leaves the hall; her `jessa_hall` NPC moves to the door and vanishes; she's at the well in the square afterwards, with `b1_jessa_hall_again`.)
+**Must have:** "Bring the tin" said with her back turned (the tin, Mads's cards, is the sore point for the whole book).
+**Point:** friends, easy with each other, and one small thing already between them.
+
+### P8. Supper (cutscene, on returning to the mill after signing and meeting Jessa)
+
+**Where:** Calder Mill. Evening, lamplit.
+**Sound:** the wheel; quiet supper (no music, or the mill theme very low).
+**On stage:** Dad at the head of the table (4,3), Bea opposite (5,4), Wren's place set (4,4). Stew pot on the hearth.
+**Beats** (`b1_home2`, staged):
+1. SEE: on entering, Wren walks to their place and sits (scripted move, sit pose).
+2. Narration: "Supper at the mill. Dad asks what the notice said, and you tell him."
+3. Dad: "Four places."
+4. SEE: Dad goes back to his stew (a single "eat" motion and then still).
+5. Bea: "He means good luck." Dad: "I know what I mean."
+6. SEE: Bea looks at Wren across the table and rolls her eyes, very slightly (an emote or a head turn).
+7. Fade. Chapter card "Chapter 3 / Practice". Fade in on morning.
+**Must have:** the three at the table; the silence after "Four places".
+**Needs:** sit pose; a supper table with three places.
+**Point:** the family in one exchange: Dad's few words, Bea translating, the warmth under it.
+
+---
+
+## Lines to add to `story/data/book1.js`
+
+`b1_well`, `b1_queue_hopeful`, `b1_notice_after`, `b1_sowerby_case`, Hattie's "Calder. Notice is up. Don't block my door." (into a new `b1_hattie_steps` scene key). Draft wording above.
+
+## Needs (new in this chapter)
+
+| Need | Used in | What the player should see |
+|---|---|---|
+| Scorched stone footings under new timber; weathered timber east of the river | P1 | which half of the town burned |
+| An animal on a short route (the goat) | P2 | the open east gate, as a joke |
+| Crowd freeze for a beat | P2 | everyone stops when Hattie shouts |
+| Close-up images: the tally, the notice | P3, P5 | the numbers in chalk; the notice as a document |
+| Queue NPCs stepping forward | P4 | Wren waiting in line |
+| A stove and a bench in the hall | P4, P7 | somewhere for Jessa to lean, somewhere to wait |
