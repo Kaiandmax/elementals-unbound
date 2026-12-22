@@ -227,7 +227,7 @@ function rpgAddEssence(s, e){ if (!e) return; s.essence = s.essence || {}; s.ess
 // Called once when a duel launched from the overworld ends in a win: rolls the drop and banks it right away.
 function rpgSettle(){
   const b = RPG.battle; if (!b || b.settled || !g || !g.over) return; b.settled = true;
-  rpgSting(g.over==="you" ? "sting-victory" : "sting-defeat");
+  rpgSting(b.survive ? "sting-exalted" : g.over==="you" ? "sting-victory" : "sting-defeat");   // a duel you only have to last ends in a rescue, not a win
   if (g.over!=="you" || g.survived) return;
   const s = RPG.save, edk = DECK_BY_ID[b.deck];
   if (edk){ s.beat = s.beat || {}; for (const e of (CONFLUENCE[edk.el] || [edk.el])) s.beat[e] = true; } b.loot = rpgRollDrops(b.deck, b.kind, { elite:b.elite, boss:!!b.boss });

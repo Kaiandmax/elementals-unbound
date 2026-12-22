@@ -39,9 +39,12 @@
   ];
   HV.musicBy = [
     { when:"b1_bell", unless:"b1_hid", music:"battle-crowned" },
+    { when:"b1_sera", unless:"b1_pro_done", music:"seraphine" },
     { when:"b1_hid", unless:"b1_pro_done", music:"cold-open" },
+    { when:"b1_ch8_done", unless:"b1_done", music:"homecoming", rect:[52,46,92,66] },
     { when:"b1_ch7", unless:"b1_final", music:"battle-tournament", rect:[52,46,92,66] },
   ];
+  M.house.musicBy = [ { when:"b1_badges", unless:"b1_done", music:"homecoming" } ];
   const lamplit = list => list.map(([when, unless]) => ({ when, unless, mode:"lamplit" }));
   M.house.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_drawn", "b1_ch7"], ["b1_ch7_done", "b1_ch8"], ["b1_badges", "b1_done"]]);
   M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
