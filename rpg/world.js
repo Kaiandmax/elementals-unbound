@@ -184,8 +184,8 @@ function rpgAction(){
     const n = th.o, back = { up:"down", down:"up", left:"right", right:"left" };
     if (!n.still) n.dir = back[s.dir];
     // world states: `states` (first whose `when`/`unless` hold), then `again` (talking to them twice in a row), then talk / after
-    const met = "met_" + n.id, again = RPG.lastTalk === n.id && rpgFlags()[met];
-    RPG.lastTalk = n.id; const mark = () => rpgSetFlag(met);
+    const met = "met_" + n.id, nf = Object.keys(rpgFlags()).length, again = RPG.lastTalk === n.id && RPG.lastTalkFlags === nf && rpgFlags()[met];
+    RPG.lastTalk = n.id; const mark = () => { rpgSetFlag(met); RPG.lastTalkFlags = Object.keys(rpgFlags()).length; };   // "again" ends when any flag changes
     const st = (n.states || []).find(rpgOk);
     if (st) return rpgPlay(rpgPickLine(st.talk) || null, mark), mark();
     if (n.trainer && !(n.flag && s.flags[n.flag])) return rpgPlay(rpgPickLine(again && n.again ? n.again : n.talk) || {}, ()=>{ mark(); rpgTrainer(n); });
@@ -285,7 +285,7 @@ function rpgOnKey(e, down){
   if (RPG.panel) return;
   if (RPG.dlg && rpgChoices(RPG.dlg.lines[RPG.dlg.i]).length){
     const opts = rpgChoices(RPG.dlg.lines[RPG.dlg.i]), d = RPG_KEYS[e.key];
-    if (down && (d === "up" || d === "down")){ e.preventDefault(); RPG.dlg.sel = ((RPG.dlg.sel || 0) + (d === "down" ? 1 : -1) + opts.length) % opts.length; rpgUI(); return; }
+    if (down && (d === "up" || d === "down")){ e.preventDefault(); rpgChoiceMove(d); return; }
     if (down && /^[1-9]$/.test(e.key) && +e.key <= opts.length){ e.preventDefault(); rpgChoose(+e.key - 1); return; }
   }
   const dir = RPG_KEYS[e.key];
@@ -295,6 +295,8 @@ function rpgOnKey(e, down){
     e.preventDefault(); rpgAction();
   }
 }
+// Move the highlighted reply up or down (keys, touch d-pad, gamepad).
+function rpgChoiceMove(d){ const n = rpgChoices(RPG.dlg && RPG.dlg.lines[RPG.dlg.i]).length; if (!n) return; RPG.dlg.sel = ((RPG.dlg.sel || 0) + (d === "down" ? 1 : -1) + n) % n; rpgUI(); }
 function rpgPadDir(){ return RPG.pad.dir || null; }
 function rpgPollPad(){
   const pads = navigator.getGamepads ? navigator.getGamepads() : []; let gp = null;
@@ -304,6 +306,7 @@ function rpgPollPad(){
   let dir = b(12) ? "up" : b(13) ? "down" : b(14) ? "left" : b(15) ? "right" : null;
   if (!dir && Math.max(Math.abs(ax),Math.abs(ay)) > 0.5) dir = Math.abs(ax) > Math.abs(ay) ? (ax<0?"left":"right") : (ay<0?"up":"down");
   const mag = Math.hypot(ax, ay), analog = mag > 0.25 && !(b(12)||b(13)||b(14)||b(15));
+  if ((dir === "up" || dir === "down") && dir !== RPG.pad.dir && RPG.dlg && rpgChoices(RPG.dlg.lines[RPG.dlg.i]).length) rpgChoiceMove(dir);
   if (dir || RPG.pad.src==="gp") RPG.pad = dir ? { dir, src:"gp", a:RPG.pad.a, vx: analog ? ax : null, vy: analog ? ay : null } : { a:RPG.pad.a };
   const a = b(0); if (a && !RPG.pad.a) rpgAction(); RPG.pad.a = a;
 }
@@ -551,7 +554,7 @@ function rpgInit(){
   document.addEventListener("input", e=>{ if (e.target.id === "rpgdeckname" && RPG.edit) RPG.edit.name = e.target.value; });
   document.addEventListener("change", e=>{ if (e.target.matches && e.target.matches("[data-rpgimport]") && e.target.files[0]) rpgImport(e.target.files[0]); });
   const padDown = e=>{ const b = e.target.closest && e.target.closest("[data-pad]"); if (!b || !RPG.active) return; e.preventDefault(); const k = b.dataset.pad;
-    if (k==="a") rpgAction(); else if (k==="j") rpgPanel("journal"); else if (k==="m") rpgPanel("map"); else if (k==="b") rpgDecksOpen(); else RPG.pad = { dir:k, src:"touch" }; };
+    if (RPG.dlg && rpgChoices(RPG.dlg.lines[RPG.dlg.i]).length && (k === "up" || k === "down")) rpgChoiceMove(k); else if (k==="a") rpgAction(); else if (k==="j") rpgPanel("journal"); else if (k==="m") rpgPanel("map"); else if (k==="b") rpgDecksOpen(); else RPG.pad = { dir:k, src:"touch" }; };
   const padUp = ()=>{ if (RPG.pad.src==="touch") RPG.pad = {}; };
   document.addEventListener("pointerdown", padDown); document.addEventListener("pointerup", padUp); document.addEventListener("pointercancel", padUp);
   // Browsers only start audio after a user gesture.

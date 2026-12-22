@@ -133,6 +133,9 @@ for (const [id, list] of Object.entries(S.PX_PLACE)){ const m = S.RPG_MAPS[id]; 
     if (ch === "D" || (m.rows[ty-1] && m.rows[ty-1][tx] === "D") || hit) { console.error("decor: blocks a door or thing", id, k, x, y); bad++; } } }
 // Dialogue: every key a choice or conditional insert points at exists; tokens and portrait tags resolve.
 { for (const [k, list] of Object.entries(S.RPG_TEXT)) for (const key of S.rpgEntryKeys(list)) if (!S.RPG_TEXT[key]) { console.error(`text ${k}: choice or insert points at missing key '${key}'`); bad++; }
+  const known = /^\{(they|them|their|theirs|themself|They|Them|Their|Theirs|Themself|[^{}|]+\|[^{}]+)\}$/;
+  const lineOf = e => typeof e === "string" ? [e] : e && e.choose ? e.choose.flatMap(o => [o.label || "", ...[].concat(o.then || []).flatMap(lineOf)]) : e && e.text ? [].concat(e.text).flatMap(lineOf) : [];
+  for (const [k, list] of Object.entries(S.RPG_TEXT)) for (const l of [].concat(list).flatMap(lineOf)) for (const tok of l.match(/\{[^{}]*\}/g) || []) if (!known.test(tok)) { console.error(`text ${k}: unknown token ${tok}`); bad++; }
   S.RPG.save = { flags:{}, wren:{ look:"a", pron:"she" } };
   const t = S.rpgSubst("{they} said {their} piece. {They} {is|are} ready, {son|daughter|child}."), sp = S.rpgSpeaker("[PORTRAIT: Grin] Mads: Hello.");
   if (t !== "She said her piece. She is ready, daughter.") { console.error("pronoun tokens:", t); bad++; }
