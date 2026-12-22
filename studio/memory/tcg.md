@@ -51,6 +51,8 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **PR #119** (older chat's duplicate of `confluence-sets.md` in `loot.md`) closed 2026-12-22. Its branch `tcg/conf-manifest-sets` couldn't be deleted from the check-in (proxy refuses ref deletes); delete it when a chat can.
 - **Closed 2026-12-22 (EF card-text check):** Balance's #124 answered all of m-1797973200001-tcg. `MANI_PIN` in `cards/catalog.js` pins the eight Act I-II loot Manifests (effect, charge, stats); Blaze Covenant is 1 dmg / 1 life per spell at 2 charge (loot test 37/32/68/81, noted in `design/loot.md`); no creature ends under 1 health (Storm Crow 2/1). Non-loot Manifests still change riders with EF (Sunfire Lance, Tempest Call): accepted.
 - **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
+- **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
+- **Check-in 2026-12-22 23:10 UTC:** quiet; nothing waiting for TCG.
 
 ## Gotchas
 
