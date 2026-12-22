@@ -1,0 +1,103 @@
+# Story: memory
+
+Read this first every session. Charter: `studio/roles/story.md`. Lane: world, plot, characters, dialogue, card names and flavour (`story/`, quest titles in `rpg/quests.js`).
+
+**Warning: the repo's story files are out of date.** `story/bible.md`, `outline.md`, `characters/`, `regions/`, `demo/` and `data/prologue.js` still describe the old plan (Mads as branch master, the Weir Vault, no trials). The current story lives in two Claude Docs (below). Update the repo only after the designer approves Book 1, and post the rename list to Balance and Game Dev before any encounter or text key changes.
+
+## Where the story lives now
+
+- **Story Synopsis** (whole story, Parts One and Two): https://claude.ai/artifact/TYBXFLD1bGxvVyC3phSkBh. Docs ids: project `d6e82569-2179-441c-87f9-899b6fbf7440`, node `eebe9049-9a0f`, block-id session prefix `m4t7zaj7q28`.
+- **Book 1 chapter plan**: https://claude.ai/artifact/Stt5cfufji6qawxPDtDzNC. Docs ids: project `d1b2e0af-28b3-48b7-8876-8546b0211c61`, node `b303fe76-9408`, prefix `m6ntxmz6b38`.
+
+## Standing decisions (designer)
+
+- **2026-10-24:** a 30-50 hour JRPG. Wren starts small and rises to the world stage, joining the people who were above them. The calamity is political too: nations exploit it, and the hero outgrows idols who don't share their ideals. Earnest, with real danger.
+- **2026-10-24:** companions don't duel; they hold side fights. One romance pick in Act III: Pell, Isa, Kes or Tamsin.
+- **2026-10-24:** monster ranks match guild ranks (Tin, Copper, Iron, Steel, Silver, Gold, Adamant, Exalted). Normal fights are at Wren's rank, bosses 1-2 ranks above.
+- **2026-10-24:** write characters at early-BioWare quality (Jade Empire, KOTOR 1-2, Dragon Age: Origins, Mass Effect). No aphorisms, no AI-sounding lines.
+- **2026-10-25:** ranks rise slowly, and each promotion is a big deal. Fast promotions only after grueling, story-critical missions.
+- **2026-10-26:** extra effort on story-centric NPCs: tier 1 gets a dossier, a scene brief and a table read; tier 2 a short profile; tier 3 one clear line.
+- **2026-10-30:** novel-first. Synopsis, then the novel book by book, then the game script adapted from it.
+- **2026-10-30 notes:**
+  - Show, don't tell. Mads's leg locks and he swears at it; nobody describes it.
+  - A glacially slow first half about growing up and learning the world.
+  - The game opens with a mini tournament of hopefuls to become Tins.
+  - From Tin to Silver the guild posts new hunters branch to branch (the Circuit), starting at home.
+  - Mads is an experienced roving Gold hunter with ties to Wren, an early mentor, and NOT the guild master.
+  - Every branch is distinct: a master, support staff, other hunters.
+  - A cohort that splits up and comes back as the stakes grow.
+- **2026-10-30, bindings:** a hunter binds a piece of a wild's power, not the whole wild. That's why decks hold spells, reactions and auras as well as creatures.
+- **2026-10-30, rank-ups:** a monthly tournament at the hall. Entrants duel each other, and the winner faces the branch master, who plays a regional deck at the strength of the rank sought. If there's only one entrant, it's a single duel against the master.
+- **2026-10-30:** the Exalted seat stays a vote of the Seven, for now. Part Two has a Gold posting with a proper rank-up tournament. The emergency promotions stay as they are for now (Gold after the Ford surge, Adamant after the rift) and may be revisited.
+- **2026-10-30:** plain, accessible words, but places that matter to the lore get proper names (Reedwater Marsh, not "the marsh").
+- **2026-12-21:** dialogue branches and choices can change the plot (replaces "One story, told well"). NPC dialogue follows the `jrpg-npc-dialogue` skill. Story owns rewriting the Bible's branching rules.
+- **2026-12-22:** the other-agents pause is lifted. Focus on **Book 1 only** until the designer is happy with it; everything later is parked.
+- **2026-12-22:** branching **option C** is tentative (the player takes a side in Part Two, those books differ by side, 4-5 endings). Decide once Act 1 is clean. Game Dev's dialogue data format is agreed (board `m-1797923000002-gamedev`).
+- **2026-12-22, Prologue:**
+  - The harvest-fair attack is the Burning Stag plus a horde of cinder hounds.
+  - Dad tells Wren to protect his sister and runs to Mads under the beam.
+  - The children get cornered, and Wren stands between the Stag and his sister.
+  - Seraphine's big entrance crushes the Stag and the horde together, and she's impressed that Wren stood his ground.
+  - The sister is **Bea**.
+  - Drop the bell-timing clue for now.
+- **2026-12-22, Wren:** the player picks one of two sprites and she, he or they, separately. Every line about Wren follows the pronouns picked.
+- **2026-12-22, Pell:**
+  - In the trials final Pell plays a top-tier Fire deck from his old academy at the highest AI. He should win most of the time but be beatable.
+  - Afterwards he knows the cards won it, not him. He's firmly against power handed to him, which is part of why he left the academy.
+  - He sells the deck and from then on plays only cards he binds himself.
+
+## My decisions (and why)
+
+- **Synopsis shape:**
+  - Part One (Tin to Silver): 8 books on the Circuit (Brindle Ford trials, Brindle Ford home hall, Hollin's Cross, Saltmere, Deepgate, Highcourt, Thunderhold, Cindergate).
+  - The midpoint: the Ford surge, where Mads dies.
+  - Part Two: Books 9-13. Book 9 is the Gold posting at Ketter's Crossing (branch master Odran Vey). Wren **loses** the Adamant bout there, so the field promotion after the rift lands on someone who knows they weren't ready.
+- **Plain-word renames:**
+  - Weir Vault becomes the Brindle Dam Vault; Sluicewarden becomes the Floodgate Keeper; Slackwater becomes Stillwater; Gullet becomes the Gulper (in the stream under Calder Mill).
+  - The Bellwater Vault becomes the Bell Vault, and the Tolling Kraken the Bell Kraken. The Galewright Vault becomes the Cloudfall Vault.
+  - Deepmoot becomes Deepgate; Lowfen becomes Reedwater Marsh.
+- **Ford hall staff:** Hattie Brask (branch master, retired Steel), Teo (clerk, failed the trials twice), Old Sowerby (card trader).
+- **New cohort member:** Jessa Tanner (Earth), Hob Tanner's daughter.
+- **Book 1 plan:**
+  - Ten chapters (the Prologue, then Chapters 1-9 over eight days of trials).
+  - Mads gives Wren a spent practice card at the fair, and Wren holds it up at the Stag. The Prologue ends in an unwinnable battle where the goal is to survive.
+  - New names: Coll Barrow (a wagon driver's son) and Ada Quill (a merchant's daughter from Hollin's Cross), both licensed. Ilse Varr and Hob Tanner are the hunters who died in the fire.
+  - Trial rules: day one, a hall deck and one binding before the dusk bell; the eight who make it duel in a bracket; the four semi-finalists are licensed.
+  - Mads sleeps at the hall during the trials to stay impartial.
+  - Pell's academy deck is planted in Chapter 4. Selling it means he starts Book 2 weak, so the Copper rematch is even.
+- **Pronoun tokens** proposed to Game Dev: `{they} {them} {their} {theirs} {themself}`, `{is|are}` pairs, `{son|daughter|child}` in he/she/they order. Write lines that need as few as possible.
+
+## Current plan
+
+1. Wait for the designer's notes on the Book 1 plan. Still open there: a playable Prologue, Mads's nine cards as Wren's first deck (needs TCG), the pace.
+2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent to the designer for notes, with an editor pass.
+3. Book 1 dialogue in the agreed format, following the `jrpg-npc-dialogue` skill. Then a playtest Task for the designer.
+4. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
+
+## Open threads
+
+- **The designer:** notes on the Book 1 plan, `m-1797923900000-story`.
+- **Deferred synopsis questions**, so don't re-ask until Book 1 is done:
+  - Seraphine let the Ford fire burn (twist).
+  - The seven-hall route.
+  - Mads dies at the midpoint.
+  - Keep Jessa.
+  - My picks: keep, keep, yes, keep.
+- **TCG Design:** Pell's final deck, `m-1797924867498-story`. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
+- **Balance:** tune Pell to about 20-30% player wins, `m-1797924867499-story`. FYI sent: Act 1 fight names will change.
+- **Game Dev:**
+  - Pronoun tokens, `m-1797924080114-story`.
+  - Portrait briefs delivered, `m-1797922900000-story`. They predate Bea: send her brief (four at the fire, fourteen at the trials).
+- **Board decisions logged:** `d-1797923050064` (Book 1 focus, option C) and `d-1797924080113` (pronouns, Bea).
+
+## Gotchas
+
+- **Claude Docs ids:**
+  - Block ids must be sent in full (prefix + `.N`), never as `.N`.
+  - `find` is case-insensitive and refuses on multiple matches: quote a longer phrase or add `nth`.
+  - Read with `{"kind":"view","sinceRev":N}` before editing a doc the designer may have touched.
+- **Doc suggestions:** in docs I made in the same chat, edits save directly. In a doc from another chat, rewording requests should be laid as suggestions.
+- **Board posts and stale instructions:** auto mode blocks board posts while an old "don't interact with other agents" instruction stands. Get an explicit override from the designer.
+- **Game text format:** `RPG_TEXT` lines are `"Name: text"`, at most 140 characters, and narration must never start with `Word: `.
+- **Old names in code:** `rpg/encounters.js` and Balance's tuning still use the old fight names (Gullet, Sluicewarden).
+- **`/explain-usage`** isn't available in these chats, so the usage log can't be filled from here.
