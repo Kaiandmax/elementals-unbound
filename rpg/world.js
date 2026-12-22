@@ -195,7 +195,7 @@ function rpgAction(){
     RPG.lastTalk = n.id; const mark = () => { rpgSetFlag(met); RPG.lastTalkFlags = Object.keys(rpgFlags()).length; };   // "again" ends when any flag changes
     const st = (n.states || []).find(rpgOk);
     if (st) return rpgPlay(rpgPickLine(st.talk) || null, mark), mark();
-    if (n.trainer && !(n.flag && s.flags[n.flag])) return rpgPlay(rpgPickLine(again && n.again ? n.again : n.talk) || {}, ()=>{ mark(); rpgTrainer(n); });
+    if (n.trainer && !(n.flag && s.flags[n.flag])) return rpgMusicPrep(RPG_TRAINERS[n.trainer]), rpgPlay(rpgPickLine(again && n.again ? n.again : n.talk) || {}, ()=>{ mark(); rpgTrainer(n); });
     const x = rpgPickLine(again && n.again ? n.again : n.trainer && n.after ? n.after : n.talk);
     mark(); return rpgPlay(x && n.sets && !x.sets ? { ...x, sets:n.sets } : x);
   }
