@@ -220,4 +220,71 @@
          { lvl: 2, role: "crash", inst: "cym", vel: .75 },
          { lvl: 2, role: "roll", inst: "snare", beats: 2, vel: .6 },
          { lvl: 2, role: "swell", inst: "cym", beats: 2, vel: .5 } ] } };
+  // ---- Book 1 stingers (2026-12-22): one-shots, so no rolls or swells (they land on the last bar's tail) ----
+
+  // Victory: a bright fanfare. Trumpets and violins on the tune, horns a third below, running strings and a harp
+  // glissando under it, timpani on every downbeat.
+  H["sting-victory"] = { dyn: .95, sections: {
+    A: [ { role: "crash", inst: "cym", vel: .7 },
+         { role: "mel", inst: "trumpets", oct: 0, vel: .88 },
+         { role: "mel", inst: "violins", oct: 0, vel: .62 },
+         { role: "harm", inst: "horns", int: -2, oct: -1, vel: .55 },
+         { role: "ost", inst: "spicc", pat: "16", shape: "arp", lo: "D4", hi: "D5", vel: .28 },
+         { role: "arp", inst: "harp", div: 16, lo: "D3", span: 3, vel: .4 },
+         { role: "pad", inst: "choir", lo: "F#3", hi: "D4", n: 3, vel: .4 },
+         { role: "bass", inst: "lowbrass", pat: "whole", lo: "D2", vel: .58 },
+         { role: "bass", inst: "basses", pat: "whole", lo: "D1", vel: .5 },
+         { role: "perc", inst: "timp", pat: "x.......", vel: .55 },
+         { role: "perc", inst: "snare", pat: "x.x.x...", vel: .25 } ] } };
+
+  // Defeat: quiet, not crushing. A lone oboe with a cello a sixth below, a slow harp, an "oo" choir, one soft timpani.
+  H["sting-defeat"] = { dyn: .85, sections: {
+    A: [ { role: "mel", inst: "oboe", oct: 0, vel: .72 },
+         { role: "harm", inst: "celli", int: -5, oct: -1, vel: .38 },
+         { role: "arp", inst: "harp", div: 4, lo: "D2", span: 2, vel: .3 },
+         { role: "pad", inst: "violas", lo: "D3", hi: "A3", n: 3, vel: .34 },
+         { role: "pad", inst: "choiroo", lo: "F3", hi: "D4", n: 3, vel: .3 },
+         { role: "bass", inst: "basses", pat: "whole", lo: "D1", vel: .45 },
+         { role: "perc", inst: "timp", pat: "x.......", vel: .28 } ] } };
+
+  // Card found: a treasure chime. Celesta and glockenspiel on the run, a three-octave harp sweep, shimmering high
+  // strings and an "oo" choir left ringing.
+  H["sting-card"] = { dyn: .9, sections: {
+    A: [ { role: "crash", inst: "cym", vel: .35 },
+         { role: "mel", inst: "celesta", oct: 0, vel: .7 },
+         { role: "mel", inst: "glock", oct: 0, vel: .32 },
+         { role: "mel", inst: "flute", oct: 0, vel: .45 },
+         { role: "arp", inst: "harp", div: 16, lo: "D3", span: 3, vel: .45 },
+         { role: "pad", inst: "trem", lo: "A4", hi: "F#5", n: 3, vel: .3 },
+         { role: "pad", inst: "choiroo", lo: "F#3", hi: "D4", n: 3, vel: .4 },
+         { role: "bass", inst: "celli", pat: "whole", lo: "D2", vel: .38 } ] } };
+
+  // Promotion: a ceremonial fanfare. Violins over trumpets an octave down, horns in thirds, a military snare, choir
+  // and glockenspiel sparkle on the final octave.
+  H["sting-rankup"] = { dyn: .95, sections: {
+    A: [ { role: "crash", inst: "cym", vel: .7 },
+         { role: "mel", inst: "violins", oct: 0, vel: .85 },
+         { role: "mel", inst: "trumpets", oct: -1, vel: .75 },
+         { role: "mel", inst: "glock", oct: 0, vel: .18 },
+         { role: "harm", inst: "horns", int: -2, oct: -1, vel: .55 },
+         { role: "arp", inst: "harp", div: 16, lo: "D3", span: 3, vel: .35 },
+         { role: "pad", inst: "choir", lo: "F#3", hi: "D4", n: 3, vel: .45 },
+         { role: "bass", inst: "lowbrass", pat: "half", lo: "D2", vel: .58 },
+         { role: "bass", inst: "basses", pat: "whole", lo: "D1", vel: .5 },
+         { role: "perc", inst: "snare", pat: "x.xxx.x.", vel: .35 },
+         { role: "perc", inst: "timp", pat: "x...x...", vel: .5 } ] } };
+
+  // An Exalted arrives: Wind's Lydian run in triplets, flute and violins to the top, harp triplets, airy high
+  // tremolo, horns answering below.
+  H["sting-exalted"] = { dyn: .9, sections: {
+    A: [ { role: "crash", inst: "cym", vel: .55 },
+         { role: "mel", inst: "flute", oct: 0, vel: .82 },
+         { role: "mel", inst: "violins", oct: 0, vel: .6 },
+         { role: "mel", inst: "celesta", oct: 0, vel: .2 },
+         { role: "arp", inst: "harp", div: 12, lo: "Bb2", span: 3, vel: .42 },
+         { role: "pad", inst: "trem", lo: "F4", hi: "D5", n: 3, vel: .3 },
+         { role: "pad", inst: "choiroo", lo: "D3", hi: "Bb3", n: 3, vel: .38 },
+         { role: "counter", inst: "horns", lo: "D3", hi: "Bb3", every: 2, vel: .42 },
+         { role: "bass", inst: "basses", pat: "whole", lo: "Bb1", vel: .48 },
+         { role: "perc", inst: "timp", pat: "x.......", vel: .45 } ] } };
 })(typeof window !== "undefined" ? window : globalThis);
