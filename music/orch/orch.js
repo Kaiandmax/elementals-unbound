@@ -74,7 +74,7 @@
       bar.layers.forEach((Lr, li) => {
         const key = bar.sec + li, vel = (Lr.vel == null ? .8 : Lr.vel) * bar.dyn, inst = Lr.inst, oct = 12 * (Lr.oct || 0);
         const lo = Lr.lo != null ? midiOf(Lr.lo) : null, hi = Lr.hi != null ? midiOf(Lr.hi) : null;
-        const N = (m, t, dur, v, extra) => push(Object.assign({ inst, m, t, dur, vel: v == null ? vel : v * bar.dyn, pan: Lr.pan }, extra));
+        const N = (m, t, dur, v, extra) => push(Object.assign({ inst, m, t, dur, vel: v == null ? vel : v * bar.dyn, lvl: Lr.lvl || 0 }, extra));
         switch (Lr.role) {
           case "mel": inBar.forEach((n, k) => { const nx = lead[lead.indexOf(n) + 1];
               const legato = nx && Math.abs(nx.t - (n.t + n.len)) < 1e-6;
@@ -132,10 +132,16 @@
     ev.forEach((x) => { const bi = Math.min(bars.length - 1, Math.floor(x.t / meter + 1e-6)); byBar[bi].push(x); });
     const loopBeats = bars.length * meter;
     return { id: T.id, name: T.name, T, meter, bpm: T.bpm, spb: 60 / T.bpm, nBars: bars.length, loopBeats, byBar, bars,
-      lead: lead.map((n) => ({ m: n.m, t: n.t, len: n.len })), once: !!T.once, seconds: loopBeats * 60 / T.bpm, events: ev.length };
+      lead: lead.map((n) => ({ m: n.m, t: n.t, len: n.len })), once: !!T.once, layered: !!T.layered, seconds: loopBeats * 60 / T.bpm, events: ev.length };
   }
 
   /* ================= instruments ================= */
+  // Every filter and oscillator param runs at control rate (once per 128 samples). Vibrato, filter sweeps and envelopes
+  // don't need more, and audio-rate automation of a filter recomputes its coefficients every sample, which is what
+  // made the first version of this engine too heavy to play live.
+  const krate = (...ps) => { for (const p of ps) try { p.automationRate = "k-rate"; } catch (e) {} };
+  const bq = (ctx) => { const f = ctx.createBiquadFilter(); krate(f.frequency, f.Q, f.gain, f.detune); return f; };
+  const osc = (ctx) => { const o = ctx.createOscillator(); krate(o.frequency, o.detune); return o; };
   const cache = new WeakMap(), store = (ctx) => { let c = cache.get(ctx); if (!c) cache.set(ctx, (c = {})); return c; };
   function noiseBuf(ctx) { const c = store(ctx); if (c.n) return c.n;
     const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0);
@@ -169,36 +175,33 @@
     if (curve === "exp") { p.linearRampToValueAtTime(peak, t + atk); } else p.linearRampToValueAtTime(peak, t + atk);
     p.setValueAtTime(peak, Math.max(t + atk, end - .001)); p.setTargetAtTime(0, Math.max(t + atk, end), rel); }
   function vibrato(ctx, oscs, t, stop, rate, cents, delay) {
-    const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = rate;
+    const l = osc(ctx), lg = ctx.createGain(); l.frequency.value = rate;
     lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(0, t + delay); lg.gain.linearRampToValueAtTime(cents, t + delay + .4);
     l.connect(lg); oscs.forEach((o) => lg.connect(o.detune)); l.start(t); l.stop(stop); }
 
-  // bowed strings: an ensemble of detuned voices with their own vibrato, a bow-noise onset and body resonances
+  // bowed strings: an ensemble of detuned voices sharing one vibrato, a bow-noise onset on short notes. The body and air
+  // resonances are static per section, so they sit on the section's bus (createMix), not on every note.
   function strings(ctx, out, ev, o) {
     const t = ev.t, end = t + ev.dur, short = o.style === "spicc", trem = o.style === "trem";
-    const atk = short ? .012 : o.atk || (ev.legato ? .14 : .22), rel = short ? .09 : .32, stop = end + rel * 5;
+    const atk = short ? .012 : o.atk || (ev.legato ? .14 : .22), rel = short ? .09 : .32, stop = end + (short ? .5 : rel * 5);
     const voices = o.voices || 3, f = hz(ev.m), amp = ctx.createGain(); amp.gain.value = 0;
-    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = .6;
+    const lp = bq(ctx); lp.type = "lowpass"; lp.Q.value = .6;
     const cut = Math.min(o.bright || 5200, f * (short ? 7 : 9)) * (.6 + .5 * ev.vel); lp.frequency.setValueAtTime(cut * .55, t); lp.frequency.linearRampToValueAtTime(cut, t + atk * 1.5);
-    const body = ctx.createBiquadFilter(); body.type = "peaking"; body.frequency.value = o.body || 450; body.Q.value = 1.1; body.gain.value = 3;
-    const air = ctx.createBiquadFilter(); air.type = "peaking"; air.frequency.value = 2800; air.Q.value = 1.4; air.gain.value = 2.5;
-    lp.connect(body); body.connect(air); air.connect(amp); amp.connect(out);
-    const oscs = [];
-    for (let v = 0; v < voices; v++) { const os = ctx.createOscillator(); os.setPeriodicWave(periodic(ctx, "bow", WAVE.bow)); os.frequency.value = f;
-      os.detune.value = (v - (voices - 1) / 2) * (o.spread || 9) + (rnd() - .5) * 4;
-      const pn = ctx.createStereoPanner(); pn.pan.value = voices > 1 ? (v / (voices - 1) - .5) * .5 : 0; const vg = ctx.createGain(); vg.gain.value = 1 / Math.sqrt(voices);
-      os.connect(vg); vg.connect(pn); pn.connect(lp); oscs.push(os);
-      if (!short) vibrato(ctx, [os], t, stop, 4.6 + rnd() * 1.4, 7 + rnd() * 5, .15 + rnd() * .15); }
+    lp.connect(amp); amp.connect(out);
+    const oscs = [], sum = ctx.createGain(); sum.gain.value = 1 / Math.sqrt(voices); sum.connect(lp);
+    for (let v = 0; v < voices; v++) { const os = osc(ctx); os.setPeriodicWave(periodic(ctx, "bow", WAVE.bow)); os.frequency.value = f;
+      os.detune.value = (v - (voices - 1) / 2) * (o.spread || 9) + (rnd() - .5) * 4; os.connect(sum); oscs.push(os); }
+    if (!short && ev.dur > .35) vibrato(ctx, oscs, t, stop, 4.6 + rnd() * 1.4, 8 + rnd() * 4, .15 + rnd() * .15);
     const peak = (o.gain || .11) * ev.vel;
-    if (trem) { const l = ctx.createOscillator(), lg = ctx.createGain(), base = ctx.createGain(); l.frequency.value = 11; lg.gain.value = .45;
+    if (trem) { const l = osc(ctx), lg = ctx.createGain(), base = ctx.createGain(); l.frequency.value = 11; lg.gain.value = .45;
       base.gain.value = 0; amp.disconnect(); amp.connect(base); base.connect(out); l.connect(lg); lg.connect(base.gain); l.start(t); l.stop(stop);
       env(base.gain, t, atk, .55, end, rel); amp.gain.value = peak; }
     else if (short) { amp.gain.setValueAtTime(0, t); amp.gain.linearRampToValueAtTime(peak * 1.3, t + atk); amp.gain.setTargetAtTime(peak * .25, t + atk, .05); amp.gain.setTargetAtTime(0, Math.min(end, t + .18), rel); }
     else env(amp.gain, t, atk, peak, end, rel);
-    // bow noise at the start of the note
-    const nz = ctx.createBufferSource(); nz.buffer = noiseBuf(ctx); const nf = ctx.createBiquadFilter(); nf.type = "bandpass"; nf.frequency.value = Math.min(6000, f * 4); nf.Q.value = 1.5;
-    const ng = ctx.createGain(); ng.gain.setValueAtTime(peak * (short ? .35 : .18), t); ng.gain.setTargetAtTime(0, t + .01, short ? .03 : .08);
-    nz.connect(nf); nf.connect(ng); ng.connect(out); nz.start(t, rnd()); nz.stop(t + .4);
+    // bow noise: the scratch at the start of a short stroke (on long notes it's masked by the attack anyway)
+    if (short || !ev.legato && ev.vel > .7) { const nz = ctx.createBufferSource(); nz.buffer = noiseBuf(ctx); const nf = bq(ctx); nf.type = "bandpass"; nf.frequency.value = Math.min(6000, f * 4); nf.Q.value = 1.5;
+      const ng = ctx.createGain(); ng.gain.setValueAtTime(peak * (short ? .35 : .18), t); ng.gain.setTargetAtTime(0, t + .01, short ? .03 : .08);
+      nz.connect(nf); nf.connect(ng); ng.connect(out); nz.start(t, rnd()); nz.stop(t + .25); }
     oscs.forEach((os) => { os.start(t); os.stop(stop); });
   }
 
@@ -206,11 +209,11 @@
   function brass(ctx, out, ev, o) {
     const t = ev.t, end = t + ev.dur, short = ev.short, f = hz(ev.m);
     const atk = short ? .03 : (o.atk || .07), rel = short ? .08 : .2, stop = end + rel * 5, amp = ctx.createGain(); amp.gain.value = 0;
-    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 1.2;
+    const lp = bq(ctx); lp.type = "lowpass"; lp.Q.value = 1.2;
     const open = Math.min(o.bright || 2600, f * (o.harm || 6)) * (.45 + .7 * ev.vel);
     lp.frequency.setValueAtTime(f * 1.2, t); lp.frequency.linearRampToValueAtTime(open * 1.25, t + atk * 1.3); lp.frequency.setTargetAtTime(open, t + atk * 1.3, .2);
     lp.connect(amp); amp.connect(out); const oscs = [];
-    (o.voices || [-5, 5]).forEach((det, i, a) => { const os = ctx.createOscillator(); os.setPeriodicWave(periodic(ctx, "brass", WAVE.brass)); os.frequency.value = f;
+    (o.voices || [-5, 5]).forEach((det, i, a) => { const os = osc(ctx); os.setPeriodicWave(periodic(ctx, "brass", WAVE.brass)); os.frequency.value = f;
       os.detune.setValueAtTime(det - (o.scoop == null ? 25 : o.scoop), t); os.detune.linearRampToValueAtTime(det, t + .06);
       const vg = ctx.createGain(); vg.gain.value = 1 / Math.sqrt(a.length); os.connect(vg); vg.connect(lp); oscs.push(os); });
     if (!short && ev.dur > .6) vibrato(ctx, oscs, t, stop, 5, 6, .35);
@@ -223,37 +226,34 @@
   // woodwinds: flute (near-sine with breath), oboe (nasal), clarinet (hollow)
   function wind(ctx, out, ev, o) {
     const t = ev.t, end = t + ev.dur, f = hz(ev.m), atk = o.atk || (ev.legato ? .05 : .08), rel = .12, stop = end + .8;
-    const amp = ctx.createGain(); amp.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = o.cut || 4500; lp.Q.value = .5;
+    const amp = ctx.createGain(); amp.gain.value = 0; const lp = bq(ctx); lp.type = "lowpass"; lp.frequency.value = o.cut || 4500; lp.Q.value = .5;
     lp.connect(amp); amp.connect(out);
-    const os = ctx.createOscillator(); os.setPeriodicWave(periodic(ctx, o.wave, WAVE[o.wave])); os.frequency.value = f; os.connect(lp);
-    if (o.wave === "oboe") { const bp = ctx.createBiquadFilter(); bp.type = "peaking"; bp.frequency.value = 1300; bp.Q.value = 1.2; bp.gain.value = 5; lp.disconnect(); lp.connect(bp); bp.connect(amp); }
+    const os = osc(ctx); os.setPeriodicWave(periodic(ctx, o.wave, WAVE[o.wave])); os.frequency.value = f; os.connect(lp);
+    if (o.wave === "oboe") { const bp = bq(ctx); bp.type = "peaking"; bp.frequency.value = 1300; bp.Q.value = 1.2; bp.gain.value = 5; lp.disconnect(); lp.connect(bp); bp.connect(amp); }
     vibrato(ctx, [os], t, stop, o.vibRate || 5.2, o.vib || 10, .22);
     const peak = (o.gain || .1) * ev.vel; env(amp.gain, t, atk, peak, end, rel);
-    if (o.breath) { const nz = ctx.createBufferSource(); nz.buffer = noiseBuf(ctx); nz.loop = true; const nf = ctx.createBiquadFilter(); nf.type = "bandpass"; nf.frequency.value = Math.min(8000, f * 2); nf.Q.value = 2;
+    if (o.breath) { const nz = ctx.createBufferSource(); nz.buffer = noiseBuf(ctx); nz.loop = true; const nf = bq(ctx); nf.type = "bandpass"; nf.frequency.value = Math.min(8000, f * 2); nf.Q.value = 2;
       const ng = ctx.createGain(); env(ng.gain, t, atk * .7, peak * o.breath, end, rel); ng.gain.setTargetAtTime(peak * o.breath * .4, t + atk, .1);
       nz.connect(nf); nf.connect(ng); ng.connect(out); nz.start(t, rnd()); nz.stop(stop); }
     os.start(t); os.stop(stop);
   }
 
-  // choir "aah": an ensemble through three vowel formants
+  // choir "aah" / "oo": an ensemble of three voices; the vowel formants are static, so they sit on the bus (createMix)
+  const VOWEL = { aa: [[750, 1, 7], [1150, .55, 8], [2700, .18, 10]], oo: [[350, 1, 6], [600, .35, 8], [2400, .08, 10]] };
   function choir(ctx, out, ev, o) {
     const t = ev.t, end = t + ev.dur, f = hz(ev.m), atk = o.atk || .35, rel = .45, stop = end + 2.5;
-    const amp = ctx.createGain(); amp.gain.value = 0; amp.connect(out); const sum = ctx.createGain(); sum.gain.value = 1;
-    const vowel = o.vowel === "oo" ? [[350, 1, 6], [600, .35, 8], [2400, .08, 10]] : [[750, 1, 7], [1150, .55, 8], [2700, .18, 10]];
-    vowel.forEach(([fr, g0, q]) => { const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = fr; bp.Q.value = q;
-      const gg = ctx.createGain(); gg.gain.value = g0 * 3; sum.connect(bp); bp.connect(gg); gg.connect(amp); });
-    const low = ctx.createBiquadFilter(); low.type = "lowpass"; low.frequency.value = 900; const lg = ctx.createGain(); lg.gain.value = .5; sum.connect(low); low.connect(lg); lg.connect(amp);
-    const oscs = []; for (let v = 0; v < 4; v++) { const os = ctx.createOscillator(); os.setPeriodicWave(periodic(ctx, "choir", WAVE.choir)); os.frequency.value = f;
-      os.detune.value = (v - 1.5) * 8 + (rnd() - .5) * 5; const pn = ctx.createStereoPanner(); pn.pan.value = (v / 3 - .5) * .7;
-      os.connect(pn); pn.connect(sum); oscs.push(os); vibrato(ctx, [os], t, stop, 4.8 + rnd(), 10 + rnd() * 6, .3); }
-    env(amp.gain, t, atk, (o.gain || .05) * ev.vel, end, rel); oscs.forEach((os) => { os.start(t); os.stop(stop); });
+    const amp = ctx.createGain(); amp.gain.value = 0; amp.connect(out);
+    const oscs = []; for (let v = 0; v < 3; v++) { const os = osc(ctx); os.setPeriodicWave(periodic(ctx, "choir", WAVE.choir)); os.frequency.value = f;
+      os.detune.value = (v - 1) * 9 + (rnd() - .5) * 5; os.connect(amp); oscs.push(os); }
+    vibrato(ctx, oscs, t, stop, 4.8 + rnd(), 12, .3);
+    env(amp.gain, t, atk, (o.gain || .05) * ev.vel * .66, end, rel); oscs.forEach((os) => { os.start(t); os.stop(stop); });
   }
 
   // plucked and struck: harp, celesta, glockenspiel, piano-ish (additive partials, each with its own decay)
   function struck(ctx, out, ev, o) {
     const t = ev.t, f = hz(ev.m), parts = o.partials, ring = o.ring || 2, amp = ctx.createGain(); amp.gain.value = (o.gain || .1) * ev.vel; amp.connect(out);
-    const lpf = ctx.createBiquadFilter(); lpf.type = "lowpass"; lpf.frequency.setValueAtTime(Math.min(12000, f * 10), t); lpf.frequency.setTargetAtTime(Math.min(9000, f * 3), t, .15); lpf.connect(amp);
-    parts.forEach(([mult, a, dec]) => { const os = ctx.createOscillator(); os.type = "sine"; os.frequency.value = f * mult;
+    const lpf = bq(ctx); lpf.type = "lowpass"; lpf.frequency.setValueAtTime(Math.min(12000, f * 10), t); lpf.frequency.setTargetAtTime(Math.min(9000, f * 3), t, .15); lpf.connect(amp);
+    parts.forEach(([mult, a, dec]) => { const os = osc(ctx); os.type = "sine"; os.frequency.value = f * mult;
       const g2 = ctx.createGain(); g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(a, t + .003); g2.gain.setTargetAtTime(0, t + .003, ring * dec / 3);
       os.connect(g2); g2.connect(lpf); os.start(t); os.stop(t + ring * dec * 1.8 + .1); });
   }
@@ -261,17 +261,17 @@
   // percussion
   function perc(ctx, out, ev, o) {
     const t = ev.t, v = ev.vel, kind = o.kind;
-    const tone = (f1, f2, gn, dec, type) => { const os = ctx.createOscillator(); os.type = type || "sine"; os.frequency.setValueAtTime(f1, t); os.frequency.exponentialRampToValueAtTime(f2, t + dec * .6);
+    const tone = (f1, f2, gn, dec, type) => { const os = osc(ctx); os.type = type || "sine"; os.frequency.setValueAtTime(f1, t); os.frequency.exponentialRampToValueAtTime(f2, t + dec * .6);
       const a = ctx.createGain(); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(gn * v, t + .004); a.gain.setTargetAtTime(0, t + .004, dec / 3.5); os.connect(a); a.connect(out); os.start(t); os.stop(t + dec * 2 + .1); };
     const noise = (type, f, q, gn, dec, atk) => { const src = ctx.createBufferSource(); src.buffer = noiseBuf(ctx); src.loop = true;
-      const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const a = ctx.createGain();
+      const fl = bq(ctx); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const a = ctx.createGain();
       a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(gn * v, t + (atk || .003)); a.gain.setTargetAtTime(0, t + (atk || .003), dec / 3.5);
       src.connect(fl); fl.connect(a); a.connect(out); src.start(t, rnd()); src.stop(t + (atk || 0) + dec * 2 + .1); };
     if (kind === "timp") { const f = hz(ev.m); tone(f * 1.03, f, .33, 1.3); tone(f * 1.5, f * 1.49, .14, .7); tone(f * 1.99, f * 1.98, .07, .5); noise("lowpass", 420, .7, .25, .09); }
     if (kind === "taiko") { tone(95, 48, .5, .5); tone(180, 90, .16, .18); noise("lowpass", 900, .8, .3, .12); }
     if (kind === "bassdrum") { tone(62, 40, .45, 1.3); noise("lowpass", 300, .6, .25, .3); }
     if (kind === "snare") { noise("bandpass", 2200, .8, .28, .16); noise("highpass", 5000, .5, .1, .1); tone(210, 170, .1, .08, "triangle"); }
-    if (kind === "cym") { if (ev.swell) { const src = ctx.createBufferSource(); src.buffer = noiseBuf(ctx); src.loop = true; const fl = ctx.createBiquadFilter(); fl.type = "highpass"; fl.frequency.value = 3500;
+    if (kind === "cym") { if (ev.swell) { const src = ctx.createBufferSource(); src.buffer = noiseBuf(ctx); src.loop = true; const fl = bq(ctx); fl.type = "highpass"; fl.frequency.value = 3500;
         const a = ctx.createGain(), end = t + ev.dur; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(.001, t + .05); a.gain.exponentialRampToValueAtTime(.16 * v, end); a.gain.setTargetAtTime(0, end, .05);
         src.connect(fl); fl.connect(a); a.connect(out); src.start(t, rnd()); src.stop(end + .4); }
       else { noise("highpass", 4200, .4, .22, 2.6); noise("bandpass", 9000, .8, .1, 1.4); } }
@@ -310,29 +310,61 @@
     const mix = { ctx };
     const out = ctx.createGain(); out.gain.value = 1; out.connect(dest); mix.out = out;
     const master = ctx.createGain(); master.gain.value = opts.gain || .9; mix.master = master;
-    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 28;
+    const hp = bq(ctx); hp.type = "highpass"; hp.frequency.value = 28;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 2.5; comp.knee.value = 10; comp.attack.value = .02; comp.release.value = .3;
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.ratio.value = 20; lim.knee.value = 0; lim.attack.value = .002; lim.release.value = .1;
-    master.connect(hp); hp.connect(comp); comp.connect(lim); lim.connect(out);
+    if (opts.dry) master.connect(out); // rendered stems: the player compresses the sum live
+    else { master.connect(hp); hp.connect(comp); comp.connect(lim); lim.connect(out); }
     const verb = ctx.createConvolver(); verb.buffer = hallIR(ctx); const wet = ctx.createGain(); wet.gain.value = .55; verb.connect(wet); wet.connect(master);
     const buses = {};
     mix.bus = (name) => { if (buses[name]) return buses[name]; const I = INST[name]; if (!I) throw new Error("unknown instrument " + name);
       const b = ctx.createGain(), pn = ctx.createStereoPanner(), sd = ctx.createGain(); pn.pan.value = I.pan || 0; sd.gain.value = I.send || .3;
-      b.connect(pn); pn.connect(master); b.connect(sd); sd.connect(verb); return (buses[name] = b); };
+      let head = b;
+      if (I.fn === strings) { // the section's body and air resonances, shared by every note
+        const body = bq(ctx); body.type = "peaking"; body.frequency.value = I.body || 450; body.Q.value = 1.1; body.gain.value = 3;
+        const air = bq(ctx); air.type = "peaking"; air.frequency.value = 2800; air.Q.value = 1.4; air.gain.value = 2.5;
+        b.connect(body); body.connect(air); head = air; }
+      if (I.fn === choir) { // vowel formants plus a little of the plain tone underneath
+        head = ctx.createGain();
+        VOWEL[I.vowel === "oo" ? "oo" : "aa"].forEach(([fr, g0, q]) => { const bp = bq(ctx); bp.type = "bandpass"; bp.frequency.value = fr; bp.Q.value = q;
+          const gg = ctx.createGain(); gg.gain.value = g0 * 3; b.connect(bp); bp.connect(gg); gg.connect(head); });
+        const low = bq(ctx); low.type = "lowpass"; low.frequency.value = 900; const lg = ctx.createGain(); lg.gain.value = .5; b.connect(low); low.connect(lg); lg.connect(head); }
+      head.connect(pn); pn.connect(master); head.connect(sd); sd.connect(verb); return (buses[name] = b); };
     mix.play = (ev) => { const I = INST[ev.inst]; I.fn(ctx, mix.bus(ev.inst), ev, I); };
     mix.setTrack = () => {};
     return mix;
   }
-  function scheduleBar(mix, C, bi, when) {
-    const b0 = bi * C.meter;
-    C.byBar[bi].forEach((x) => mix.play(Object.assign({}, x, { t: when + (x.t - b0) * C.spb, dur: x.dur * C.spb })));
+  // Which layers play: `lvls` (a list) when rendering stems; otherwise layered tracks follow mix.intensity like EUSynth
+  // (below 1/3 layer 0, below 2/3 adds layer 1, above adds layer 2).
+  const levelFor = (mix, C) => { if (!C.layered) return 2; const i = mix.intensity == null ? 1 : mix.intensity; return i < 1 / 3 ? 0 : i < 2 / 3 ? 1 : 2; };
+  function scheduleBar(mix, C, bi, when, lvls) {
+    const b0 = bi * C.meter, top = lvls ? null : levelFor(mix, C);
+    C.byBar[bi].forEach((x) => { if (lvls ? !lvls.includes(x.lvl || 0) : (x.lvl || 0) > top) return;
+      mix.play(Object.assign({}, x, { t: when + (x.t - b0) * C.spb, dur: x.dur * C.spb })); });
   }
+  const trimOf = (C) => Math.pow(10, ((C.T.trim || 0) + ((g.EU_ORCH_LEVELS || {})[C.id] || 0)) / 20);
   function render(ctx, dest, track, t0 = 0, opts = {}) {
-    const C = track.byBar ? track : compile(track); seed = 1; const mix = createMix(ctx, dest, Object.assign({ gain: .9 * Math.pow(10, (C.T.trim || 0) / 20) }, opts)), loops = C.once ? 1 : (opts.loops || 1);
-    for (let l = 0; l < loops; l++) for (let bi = 0; bi < C.nBars; bi++) scheduleBar(mix, C, bi, t0 + (l * C.nBars + bi) * C.meter * C.spb);
+    const C = track.byBar ? track : compile(track); seed = 1; const mix = createMix(ctx, dest, Object.assign({ gain: .9 * trimOf(C) }, opts)), loops = C.once ? 1 : (opts.loops || 1);
+    for (let l = 0; l < loops; l++) for (let bi = 0; bi < C.nBars; bi++) scheduleBar(mix, C, bi, t0 + (l * C.nBars + bi) * C.meter * C.spb, opts.lvls);
     return loops * C.seconds;
   }
+  /* Renders a track (or some of its layers) to an AudioBuffer for the player. Notes are built a few bars at a time so the
+     page doesn't freeze, then the hall's tail past the loop end is folded back onto the start, so the buffer loops with no
+     seam (exactly what the next pass would hear). A one-shot keeps its tail instead. Dry: the player compresses live. */
+  async function renderBuffer(track, o = {}) {
+    const C = track.byBar ? track : compile(track), sr = o.sr || 32000, tail = 3.2, OAC = g.OfflineAudioContext || g.webkitOfflineAudioContext;
+    const n = Math.round(C.seconds * sr), ctx = new OAC(2, n + Math.round(tail * sr), sr);
+    seed = 1 + (o.seed || 0); const mix = createMix(ctx, ctx.destination, { gain: .9 * trimOf(C), dry: o.dry !== false });
+    const pause = o.yield || (() => new Promise((r) => setTimeout(r, 0)));
+    for (let bi = 0; bi < C.nBars; bi++) { scheduleBar(mix, C, bi, bi * C.meter * C.spb, o.lvls || null); if (bi % 2 === 1) await pause(); }
+    const buf = await ctx.startRendering();
+    if (C.once) return buf;
+    const out = ctx.createBuffer(2, n, sr);
+    for (let ch = 0; ch < 2; ch++) { const src = buf.getChannelData(ch), dst = out.getChannelData(ch); dst.set(src.subarray(0, n));
+      for (let i = n; i < src.length; i++) dst[(i - n) % n] += src[i]; }
+    return out;
+  }
 
-  g.EUOrch = { compile, createMix, scheduleBar, render, INST, midiOf, hz };
+  g.EUOrch = { compile, createMix, scheduleBar, render, renderBuffer, INST, midiOf, hz };
   g.EU_ORCH_TRACKS = g.EU_ORCH_TRACKS || [];
 })(typeof window !== "undefined" ? window : globalThis);

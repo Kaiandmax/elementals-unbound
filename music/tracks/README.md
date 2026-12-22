@@ -53,15 +53,18 @@ T.push({
 
 ## Using it in the game (Game Dev)
 
-Load `palette.js`, `synth.js`, the files in `order.json` after those two, `levels.js` and `player.js`, then:
+Load `palette.js`, `synth.js`, the files in `order.json` after those two (they include the orchestral score in `../orch/`), `levels.js` and `player.js`, then:
 
 ```js
 Music.unlock();                    // on the first click / key / touch
 Music.play("brindle-ford");        // loops, crossfades from the last track
 Music.play("battle-wild"); Music.setIntensity(0.3);   // raise toward 1 as life drops
 Music.stinger("sting-victory");    // one-shot over the music, ducks it
-Music.setVolume(0.7); Music.setFinish("chip");
+Music.setVolume(0.7); Music.setFinish("chip");   // "orchestral" (default), "enhanced", "chip"
+Music.prepare(["battle-vexis"]);   // render an orchestral track ahead of time (before a boss scene, say)
 ```
+
+The scores here are the melodies for both sounds: the orchestral versions (`../orch/`) play these same tunes, so a track's id is the same in every finish.
 
 Suggested uses: zone tracks on entering a map; `battle-wild` for grass duels and `battle-contract` for trainers and contract targets (or the enemy element's theme with `setIntensity` for a per-element battle); the named battles for those story fights; element and confluence themes in the deck builder, the Forge and card reveals.
 

@@ -92,13 +92,14 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
 <div class="wrap">
   <header>
     <div>
-      <span class="tag" id="tag">Soundtrack v0.8</span>
+      <span class="tag" id="tag">Soundtrack v0.9 · orchestral</span>
       <h1>Sound Room</h1>
-      <p class="sub">Every piece of Elementals Unbound's music so far: themes for all 25 elements, a backing track for each zone, the important battles, story scenes and the short stingers, including everything the Act I demo needs. Retro handheld-RPG writing, played fuller. Pick anything to hear it; tracks loop until you stop them.</p>
+      <p class="sub">Every piece of Elementals Unbound's music so far: themes for all 25 elements, a backing track for each zone, the important battles, story scenes and the short stingers, including everything the Book 1 demo needs. Now scored for a synthesized orchestra in a modern Final Fantasy style (the older Enhanced and chip versions are a click away). Pick anything to hear it; tracks loop until you stop them. The first time you pick a track the orchestra takes a few seconds to render, and the Enhanced version plays until it's ready.</p>
     </div>
     <div class="controls">
       <div class="seg" role="radiogroup" aria-label="Sound">
-        <input type="radio" name="finish" id="fin-enhanced" value="enhanced" checked><label for="fin-enhanced">Enhanced</label>
+        <input type="radio" name="finish" id="fin-orchestral" value="orchestral" checked><label for="fin-orchestral">Orchestral</label>
+        <input type="radio" name="finish" id="fin-enhanced" value="enhanced"><label for="fin-enhanced">Enhanced</label>
         <input type="radio" name="finish" id="fin-chip" value="chip"><label for="fin-chip">Classic chip</label>
       </div>
       <label for="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"></label>
@@ -163,6 +164,11 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
 <script src="tracks/act1.js"></script>
 <script src="tracks/story.js"></script>
 <script src="tracks/wilds.js"></script>
+<script src="orch/orch.js"></script>
+<script src="orch/themes.js"></script>
+<script src="orch/book1.js"></script>
+<script src="orch/arrange.js"></script>
+<script src="orch/levels.js"></script>
 <script src="levels.js"></script>
 <script src="player.js"></script>
 <script>
@@ -208,7 +214,7 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
     sel = id; const C = Music.info(id), t = EU_TRACKS.find((x) => x.id === id);
     document.getElementById("deck").style.setProperty("--c", rows[id].style.getPropertyValue("--c"));
     document.getElementById("np-name").textContent = t.name;
-    document.getElementById("np-meta").textContent = `${keyOf(C)} · ${C.bpm} BPM · ${C.nBars} bars · ${C.seconds.toFixed(0)} s ${C.once ? "(plays once)" : "loop"}`;
+    document.getElementById("np-meta").textContent = `${keyOf(C)} · ${C.bpm} BPM · ${C.nBars} bars · ${C.seconds.toFixed(0)} s ${C.once ? "(plays once)" : "loop"}`; lastStatus = "";
     document.getElementById("np-desc").textContent = t.desc;
     document.getElementById("inten").hidden = !C.layered;
     draw();
@@ -237,10 +243,15 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
     if (!playing) { draw(); return; }
     let beat = null;
     if (sting) { const e = (performance.now() - sting.t0) / 1000 - .05; if (e > sting.len) { draw(); return; } beat = Math.max(0, e) / sting.C.spb; }
-    else { const c = Music.current(); if (c && c.id === sel) beat = c.beat; }
+    else { const c = Music.current(); if (c && c.id === sel) beat = c.beat; status(); }
     draw(beat); requestAnimationFrame(tick);
   }
 
+  // whether the orchestra is still rendering this track (the Enhanced version plays meanwhile)
+  let lastStatus = "";
+  function status() { const el = document.getElementById("np-meta"); if (!el) return;
+    const wait = Music.getFinish() === "orchestral" && !Music.ready(sel) ? " · rendering the orchestra…" : "";
+    if (wait !== lastStatus) { lastStatus = wait; el.textContent = el.textContent.replace(/ · rendering the orchestra….*$/, "") + wait; } }
   function draw(beat) {
     const cv = document.getElementById("roll"), C = Music.info(sel), dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
     if (!w) return;
@@ -268,9 +279,9 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
   Music.setVolume(+volEl.value);
   volEl.addEventListener("input", () => { Music.setVolume(+volEl.value); try { localStorage.setItem("sr-vol", volEl.value); } catch (e) {} });
   document.querySelectorAll("input[name=finish]").forEach((r) => r.addEventListener("change", () => {
-    const f = document.querySelector("input[name=finish]:checked").value; Music.setFinish(f);
+    const f = document.querySelector("input[name=finish]:checked").value; Music.setFinish(f); select(sel);
     try { localStorage.setItem("sr-finish", f); } catch (e) {} }));
-  document.getElementById("tag").textContent = `Soundtrack v0.8 · ${EU_TRACKS.length} pieces · ${Music.sfxList().length} sound effects`;
+  document.getElementById("tag").textContent = `Soundtrack v0.9 · orchestral · ${EU_TRACKS.length} pieces · ${Music.sfxList().length} sound effects`;
   // ---- sound effects ----
   const SFXG = { ui: "Interface and deck builder", card: "Cards", combat: "Combat", turn: "Turns" };
   const sfxRoot = document.getElementById("sfx-groups"), list = Music.sfxList();

@@ -1,6 +1,24 @@
-# Sound palette and soundtrack (v0.8)
+# Sound palette and soundtrack (v0.9)
 
-Status: **direction set, details still open.** On 2026-10-23 the designer chose *retro, in the style of the classic handheld monster-collecting RPGs (Pokemon)*, then asked for it *"a little less retro… similar vibe but less sounds like it's coming out of a gameboy."* Every tune here is original; only the style is borrowed.
+Status: **orchestral, approved.** On 2026-12-22 the designer moved the game from the Pokemon style toward a JRPG and asked for the music in a **modern orchestral, Final Fantasy style** (FF14-16 era). After hearing a demo of the title and the five element themes they approved it for the whole soundtrack and the game: *"I liked the orchestral versions, let's expand that to the rest and integrate it into the game demo."* The melodies stay as they are. Every tune here is original; only the style is borrowed.
+
+## The orchestral score (v0.9, the default)
+
+Every track is played by a synthesized orchestra (`orch/`, details in `orch/README.md`): string sections (legato, spiccato, tremolo), horns, trumpets, low brass, flute, oboe, clarinet, harp, celesta, glockenspiel, piano, a choir, timpani, taiko, bass drum, snare and cymbals, in a stereo hall. Three levels of care:
+
+| | Tracks | How |
+|---|---|---|
+| Full arrangements | `main`, `fire`, `water`, `earth`, `wind`, `lightning` | Their own intros and forms: intro, the tune stated softly, the element's own tune, the full orchestra (`orch/themes.js`) |
+| Hand orchestrations | The ten tracks the Book 1 demo plays | Instrument by instrument over the existing score (`orch/book1.js`) |
+| Arranged by rule | The other 66 | `orch/arrange.js`, by kind and element colour (below) |
+
+**Element colours in the orchestra.** Fire: trumpets and horns over driving low spiccato and taiko, a full choir. Water: flute over harp, violas, an "oo" choir, timpani. Earth: horns and celli low, low spiccato, taiko, a full choir. Wind: flute and violins over harp and celesta, a light snare. Lightning: trumpets over running spiccato and tremolo strings, glockenspiel, snare. Main (the title and neutral places): violins and horns, harp, violas.
+
+**By kind.** Battles: low spiccato ostinato, taiko and timpani, brass stabs, the tune on violins or brass, running high strings; layered by intensity (0: rhythm, bass and pad; 1: stabs, harmony and runs; 2: the tune, snare and cymbals). Element and confluence themes: the element's colour, layered the same way. Zones: a woodwind over harp and soft strings, the violins and a horn counter-line in the second section; brisk zones add spiccato, the wilds add timpani. Scenes: piano or flute, soft strings, an "oo" choir. Stingers: a fanfare (victory, card, promotion), a dark brass hit with choir and taiko (Manifest, phase, crown) or a soft oboe over strings (defeat).
+
+**In the game.** The orchestra is rendered to audio in the background the first time a track is needed and cached; the enhanced version plays until it's ready, then the player crossfades to the orchestra on the same beat. Battle music and the common stingers render right after the first click. Same player API as before (`Music.play`, `stinger`, `setIntensity`, `sfx`), plus `Music.prepare` and `Music.ready`.
+
+The rest of this document describes the synth score (v0.8): still how the melodies are written, and still what plays in the "enhanced" and "chip" finishes.
 
 ## Two finishes, one arrangement
 
@@ -8,7 +26,7 @@ The music is still **written** like a handheld RPG score: four parts (lead, harm
 
 | Finish | What it sounds like | Status |
 |---|---|---|
-| **Enhanced** (default) | Same writing, fuller sound: smooth envelopes instead of stepped volume, two slightly detuned pulse waves per part, filtered so they're not buzzy, the thinnest pulse widened a little, a soft chord pad under four of the elements, synthesized kick, snare and hats, stereo width and a short reverb | What the game uses |
+| **Enhanced** | Same writing, fuller sound: smooth envelopes instead of stepped volume, two slightly detuned pulse waves per part, filtered so they're not buzzy, the thinnest pulse widened a little, a soft chord pad under four of the elements, synthesized kick, snare and hats, stereo width and a short reverb | The fallback while the orchestra renders; a setting |
 | **Classic chip** | The strict four-channel 8-bit handheld chip described below | Kept for comparison and for a possible "retro" option |
 
 Measured on the renders, Enhanced has about a tenth of the chip's energy above 5 kHz (where the buzz lives) and real stereo width (side/mid about 0.2, the chip is mono).
