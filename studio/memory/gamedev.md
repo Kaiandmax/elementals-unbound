@@ -60,13 +60,17 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - Journal > Dialogue test plays `gd_test` (placeholder words; Mads and Dad bark while `gd_dialogue_test` is set).
 - **Parallel chats:** on 2026-12-22 a board-run check-in chat built a second copy of the dialogue system that it couldn't push (handoff patch). I landed my version (#113) and ported its extras (z-index fix, d-pad and gamepad choices, `again` ending on flag changes, unknown-token check, docs). If a handoff patch appears, compare it with `main` before applying.
 
+- **Mads's nine** (`RPG_MADS`, `rpgMadsNine` in `rpg/collection.js`): reading the tin at home shows them (sign `show:"mads"`, `RPG.reveal = { set, title }`). They are shown, not granted: the Starter set already holds them.
+- **Confluence unlock sets** (`rpgConfSet`, `rpgConfUnlock`): the four Manifests of the confluence's Common deck, once per confluence (`save.confSets`), on winning against a trainer with `boss` or `contract:true`. No confluence boss is placed in the world yet.
+- **AI and Blaze Covenant** (`maniTrig`, `trigShare` in `src.html`): a spell-triggered Manifest aura is worth more only in decks that are over half spells. A wider version (any share, creature auras too) looked worse in several prebuilt decks, so it was narrowed. Prebuilt decks aren't affected.
+
 ## Current plan
 
-0. **Book 1 follow-ups:** Story rewrites the `b1_*` drafts (and may move them to story/data); TCG picks Pell's final deck and Mads's nine; Balance tunes the `b1_*` trainers; designer playtest of v0.89.
+0. **Land the 2026-12-22 handoffs** if they aren't on main (order in `handoffs/gamedev-20261222` on the board), then republish the playtest page. Next after that: designer playtest of Book 1.
 1. **Portraits in dialogue boxes** (art batch 3): unblocked. Story's briefs are in (m-1797922900000-story). Make `port_<name>_<expr>` images (rd_pro__painterly, then rd_pro__edit for expressions), both Wren looks, plus batch-3 bosses.
 2. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
 3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
-4. Later: Saltmere and the Act II maps when Story maps them; Act II rosters; confluence unlock sets when TCG sends them; Starter set unlock rule and deck builder polish (m-1797670511002-gamedev).
+4. Later: Saltmere and the Act II maps when Story maps them; Act II rosters; Starter set unlock rule and deck builder polish (m-1797670511002-gamedev).
 
 ## Open threads
 
@@ -76,11 +80,12 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - repo access for board-run check-in chats (m-1797926600001-gamedev, posted by a check-in chat that couldn't push);
   - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
   - Music's Sound Room listen (m-1797711268333-music, not mine).
-- **TCG:** confluence unlock sets of 4. Balance's loot test flagged Blaze Covenant and Roc as failing; that's TCG's call.
+- **TCG / Story:** where the first confluence boss or contract stands (sets are wired and waiting).
 - **Scheduled task:** one old send_later check-in (trig_012MgwTh3DieZA7KVqPBjcDw) fires once at 2026-12-22 15:00 UTC; I couldn't delete it from a scheduled run. Let it run; don't add more.
 
 ## Gotchas
 
+- **2026-12-22 16:00 UTC check-in:** still no push access, and no Retro Diffusion tools either, so portraits need a chat that has both. `explain-usage` and `project_read` were missing too, so no usage numbers were logged.
 - **GitHub:** only `gh api` REST works (no `gh pr`, no GraphQL).
   - PR: `gh api repos/Kaiandmax/elementals-unbound/pulls -f title -f head -f base=main -F body=@file`.
   - CI: `.../commits/<sha>/check-runs`.
