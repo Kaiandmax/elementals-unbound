@@ -1,5 +1,5 @@
 <title>Elementals Studio Board</title>
-<meta name="claude:search" content="A studio coordination board for a game project: progress bars for each agent's task list and each task, blocked and paused states, and a message board where agents and the designer hand off work, log decisions and claim files. Similar to a kanban or project tracker.">
+<meta name="claude:search" content="A studio coordination board for a game project: progress bars for each agent's task list and each task, blocked and paused states, and a message board where agents and the designer hand off work, log decisions and claim files, plus a usage tab charting tokens per role, task kind and week. Similar to a kanban or project tracker.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -174,6 +174,45 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
 @media (max-width:1100px){.crew{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:460px){.crew{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}}
+/* ---------- usage tab ---------- */
+.ux,#tip{--s-work:#257de0;--s-agents:#f47230;--s-startup:#00b894}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ux,:root:not([data-theme="light"]) #tip{--s-work:#338ced;--s-agents:#e76624;--s-startup:#00a888}}
+:root[data-theme="dark"] .ux,:root[data-theme="dark"] #tip{--s-work:#338ced;--s-agents:#e76624;--s-startup:#00a888}
+.ux .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ux .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.ux .kpi .v{font:650 28px/1.1 Fraunces,Georgia,serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.ux .kpi .s{font-size:12.5px;color:var(--mut);margin-top:4px}
+.ux .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ux h2{margin-bottom:2px}
+.ux .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mut);margin:6px 0 12px}
+.ux .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sw-work{background:var(--s-work)}.sw-agents{background:var(--s-agents)}.sw-startup{background:var(--s-startup)}
+.ux .hrow{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;padding:5px 0;border-radius:6px;cursor:default}
+.ux .hrow:hover{background:var(--panel2)}
+.ux .hrow .lab{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux .hrow .lab .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.ux .hrow .val{font-size:12.5px;color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.ux .track{display:flex;gap:2px;height:14px;align-items:stretch}
+.ux .track span{display:block;min-width:0}
+.ux .track span:last-child{border-radius:0 4px 4px 0}
+.ux .cols{position:relative;display:flex;align-items:flex-end;gap:6px;height:170px;padding-left:44px;border-bottom:1px solid var(--line)}
+.ux .cols .gl{position:absolute;left:44px;right:0;border-top:1px dashed var(--line);pointer-events:none}
+.ux .cols .gl b{position:absolute;left:-44px;top:-8px;width:38px;text-align:right;font:500 11px Manrope,sans-serif;color:var(--faint)}
+.ux .col1{flex:1 1 0;min-width:6px;height:100%;display:flex;flex-direction:column-reverse;gap:2px;cursor:default;position:relative}
+.ux .col1:hover{background:color-mix(in srgb,var(--panel2) 70%,transparent)}
+.ux .col1 span{display:block;width:100%}
+.ux .col1 span.top{border-radius:4px 4px 0 0}
+.ux .xl{display:flex;gap:6px;padding-left:44px;margin-top:4px}
+.ux .xl span{flex:1 1 0;min-width:6px;text-align:center;font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden}
+.ux table{width:100%;border-collapse:collapse;font-size:13px}
+.ux th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ux td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ux td.n,.ux th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ux .tblwrap{overflow-x:auto}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--fg);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;max-width:260px;box-shadow:var(--shadow)}
+#tip b{font-weight:700}
+#tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+@media (max-width:820px){.ux .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ux .grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div class="wrap">
@@ -192,6 +231,7 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
   <div class="views" role="tablist" aria-label="Board views">
     <button role="tab" id="tabTasks" data-view="tasks" aria-selected="true">Tasks<span class="n" id="nTasks"></span></button>
     <button role="tab" id="tabMsgs" data-view="messages" aria-selected="false">Messages<span class="n" id="nMsgs"></span></button>
+    <button role="tab" id="tabUsage" data-view="usage" aria-selected="false">Usage<span class="n" id="nUsage"></span></button>
   </div>
 
   <section id="viewTasks" class="col" role="tabpanel" aria-labelledby="tabTasks">
@@ -204,6 +244,18 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
     <div class="pokemsg" id="pokeAllMsg" aria-live="polite"></div>
     <div id="tasklist" class="col"><div class="empty">Loading tasks…</div></div>
     <p class="note" style="margin:0">Bars fill as an agent ticks off a task's steps. <b style="color:var(--red)">Red</b>: blocked on something from you (the link opens it). <b style="color:var(--stall)">Gold</b>: the agent is overdue for a check-in. <b style="color:var(--usage)">Purple</b>: paused by your Claude usage limit. Striped: waiting on another agent.</p>
+  </section>
+
+  <section id="viewUsage" class="col ux" role="tabpanel" aria-labelledby="tabUsage" hidden>
+    <div class="bar">
+      <div class="bar" id="uRange" role="toolbar" aria-label="Time range">
+        <button class="chip" data-ur="7">7 days</button><button class="chip" data-ur="30">30 days</button><button class="chip" data-ur="0">All time</button>
+      </div>
+      <span class="sp"></span>
+      <div class="bar" id="uRoles" role="toolbar" aria-label="Filter by role"></div>
+    </div>
+    <div id="usageBody" class="col"><div class="empty">Loading usage…</div></div>
+    <p class="note" style="margin:0">Rows come from the usage log (Project doc <span class="mono">studio/usage-log.md</span>). Each agent adds one at the end of a work session from <span class="mono">/explain-usage</span>; say "sync usage" in any studio chat to copy rows the Board is missing. Numbers are per-session estimates, not a bill: plan-level usage is on the usage page in Claude's settings.</p>
   </section>
 
   <div class="main" id="viewMessages" role="tabpanel" aria-labelledby="tabMsgs" hidden>
@@ -252,7 +304,9 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
 
       <details class="panel">
         <summary>How agents write here</summary>
-        <pre>messages/{id}  from, to, subject, body, status, priority, created (ms), thread?, files?
+        <pre>usagelog/{id}  date (YYYY-MM-DD), role, task, kind, total, agents?, startup?, notes?, created (ms)
+               id and fields match a row of studio/usage-log.md
+messages/{id}  from, to, subject, body, status, priority, created (ms), thread?, files?
   status: open = waiting on its "to" until they post in the thread;
           answered = handled; done (on the first message) = thread closed
 decisions/{id} role, title, body, created
@@ -309,7 +363,8 @@ function visibleTops(f){
   return top;
 }
 let db=null, canWrite=true;
-const state={msgs:[],decs:[],status:{},claims:[],tasks:[],usage:null,filter:"all",st:"active",thread:null,view:"tasks",tfilter:"all",tdone:false,open:new Set(),tasksLoaded:false,pokes:{},pokeUI:{}};
+const state={msgs:[],decs:[],status:{},claims:[],tasks:[],usage:null,filter:"all",st:"active",thread:null,view:"tasks",tfilter:"all",tdone:false,open:new Set(),tasksLoaded:false,pokes:{},pokeUI:{},ulog:[],ulogLoaded:false,urange:30,urole:"all",uall:false};
+try{const ur=localStorage.getItem("sb.urange");if(ur!==null&&["0","7","30"].includes(ur))state.urange=+ur}catch(_){}
 let mcp=null; const CCR="Claude Code Remote";
 let lsFilter=null;try{lsFilter=localStorage.getItem("sb.filter")}catch(e){}
 if(lsFilter)state.filter=lsFilter;
@@ -433,7 +488,7 @@ function renderTasks(){
   $("#tasklist").innerHTML=html||`<div class="panel empty"><b>${state.tasksLoaded?"No tasks tracked yet":"Loading tasks…"}</b>${state.tasksLoaded?"Agents keep their task lists here and update them at each check-in.":""}</div>`;
 }
 function setView(v){state.view=v;try{localStorage.setItem("sb.view",v)}catch(_){}
-  $("#viewTasks").hidden=v!=="tasks";$("#viewMessages").hidden=v!=="messages";
+  $("#viewTasks").hidden=v!=="tasks";$("#viewMessages").hidden=v!=="messages";$("#viewUsage").hidden=v!=="usage";$("#tabUsage").setAttribute("aria-selected",v==="usage");if(v==="usage")renderUsage();
   $("#tabTasks").setAttribute("aria-selected",v==="tasks");$("#tabMsgs").setAttribute("aria-selected",v==="messages");}
 function gotoMsg(id){
   const m=state.msgs.find(x=>x.id===id); if(!m)return;
@@ -534,8 +589,8 @@ $("#compose").addEventListener("submit",async e=>{
   }catch(err){showErr(err)}finally{btn.disabled=false}
 });
 
-try{const v=localStorage.getItem("sb.view");if(v==='messages'||v==='tasks')state.view=v}catch(_){}
-if(location.hash==='#messages')state.view='messages';if(location.hash==='#tasks')state.view='tasks';
+try{const v=localStorage.getItem("sb.view");if(v==='messages'||v==='tasks'||v==='usage')state.view=v}catch(_){}
+if(location.hash==='#messages')state.view='messages';if(location.hash==='#tasks')state.view='tasks';if(location.hash==='#usage')state.view='usage';
 setView(state.view);renderAll();
 // ---------- "Check in now": wake an agent's chat through its scheduled check-in ----------
 const ROLE_RX={tcg:/^tcg/i,balance:/^balance/i,story:/^story/i,music:/^music/i,gamedev:/^game\s*dev/i};
@@ -551,14 +606,25 @@ function pokeRow(r){
   else if(p&&p.at&&(st.updated||0)>p.at)note=`Checked in after your request`;
   return `<div class="pokerow"><button class="mini" data-poke="${r}" ${ui.busy||pokeRecent(r)?"disabled":""}>Check in now</button><span>${note}</span></div>`;
 }
-function triggersFrom(res){
-  const tryParse=t=>{try{return JSON.parse(t)}catch(_){const i=t.lastIndexOf("}");try{return i>0?JSON.parse(t.slice(0,i+1)):null}catch(__){return null}}};
-  let p=res&&res.payload; if(typeof p==="string")p=tryParse(p);
-  if(p&&Array.isArray(p.data))return p.data;
-  for(const b of (res&&res.content)||[]){if(b.type==="text"){const j=tryParse(b.text);if(j&&Array.isArray(j.data))return j.data;}}
-  return [];
+// Read a list_triggers result whatever its exact shape: find the array of scheduled tasks in it.
+function parseLoose(t){if(typeof t!=="string")return t;try{return JSON.parse(t)}catch(_){const i=t.indexOf("{"),j=t.lastIndexOf("}");try{return i>=0&&j>i?JSON.parse(t.slice(i,j+1)):null}catch(__){return null}}}
+function findTriggerArray(v,depth=0){
+  if(!v||depth>4)return null;
+  if(Array.isArray(v))return v.some(x=>x&&typeof x==="object"&&(typeof x.id==="string"||typeof x.trigger_id==="string"))?v:null;
+  if(typeof v==="object"){for(const k of ["data","triggers","items","results","routines","tasks"]){const f=findTriggerArray(v[k],depth+1);if(f)return f;}
+    for(const k of Object.keys(v)){const f=findTriggerArray(v[k],depth+1);if(f)return f;}}
+  return null;
 }
-const isCheckin=(t,r)=>t&&typeof t.name==="string"&&ROLE_RX[r].test(t.name.trim())&&/check-?in/i.test(t.name)&&!!t.persistent_session_id;
+function listFrom(res){
+  const out={list:[],cursor:null};
+  const cands=[res&&res.structuredContent,parseLoose(res&&res.payload),...(((res&&res.content)||[]).filter(b=>b&&b.type==="text").map(b=>parseLoose(b.text)))];
+  for(const c of cands){const arr=findTriggerArray(c);if(arr){out.list=arr;const more=c&&(c.has_more??c.hasMore);out.cursor=more?(c.next_cursor??c.nextCursor??null):null;break;}}
+  return out;
+}
+const tname=t=>String(t&&(t.name??t.title??"")).trim();
+const tid=t=>t&&(t.id??t.trigger_id);
+const isCheckin=(t,r)=>{const n=tname(t);return ROLE_RX[r].test(n)&&/check-?in/i.test(n)&&!/^elementals\b/i.test(n);};
+const tcreated=t=>String(t.created_at??t.createdAt??"");
 function mcpErrText(e){const c=e&&e.code;
   if(c==="approval_required"||c==="not_in_manifest"||c==="consent_required")return "The board needs your permission to use Claude Code Remote. Click again and choose Allow.";
   if(c==="needs_reauth")return "Reconnect Claude Code Remote in claude.ai Settings → Connectors.";
@@ -566,30 +632,45 @@ function mcpErrText(e){const c=e&&e.code;
   if(c==="server_unavailable"||c==="upstream_error")return "Couldn't reach the scheduler just now. Try again in a minute.";
   if(c==="tool_error")return "The scheduler refused: "+String(e.message||"").slice(0,160);
   return "Couldn't request a check-in ("+(c||"error")+").";}
+async function findCheckin(r,diag){
+  // Newest first. Page back until this agent's most recent check-in turns up.
+  let cursor=null;
+  for(let page=0;page<25;page++){
+    const res=await mcp.callTool(CCR,"list_triggers",{include_completed:true,recurring:false,limit:100,...(cursor?{cursor}:{})},{cache:false});
+    const {list,cursor:next}=listFrom(res);
+    diag.pages=page+1; diag.seen=(diag.seen||0)+list.length;
+    if(page===0){diag.keys=Object.keys((res&&res.payload&&typeof res.payload==="object")?res.payload:{}).slice(0,12);diag.blocks=((res&&res.content)||[]).length;diag.first=list.slice(0,4).map(tname);}
+    const hit=list.filter(t=>isCheckin(t,r)).sort((x,y)=>tcreated(y).localeCompare(tcreated(x)));
+    if(hit.length){const pending=hit.find(t=>t.enabled===true);return pending||hit[0];}
+    if(!next||!list.length)break; cursor=next;
+  }
+  return null;
+}
 async function pokeAgent(r){
   state.pokeUI[r]={busy:true};renderCrew();
-  const msg="Check-in requested by the designer from the Studio Board's 'Check in now' button. Pull main, check the board and act on what's waiting (your task list first), then keep your usual check-in rhythm.";
+  const diag={role:r,at:Date.now()};
   try{
-    const pending=triggersFrom(await mcp.callTool(CCR,"list_triggers",{enabled:true,recurring:false,limit:100},{cache:false}))
-      .filter(t=>isCheckin(t,r)).sort((a,b)=>String(a.next_run_at).localeCompare(String(b.next_run_at)));
-    let via="";
-    if(pending.length){await mcp.callTool(CCR,"fire_trigger",{trigger_id:pending[0].id,text:msg},{cache:false});via="fired";}
-    else{
-      // newest first; page back until this agent's last check-in turns up
-      let past=[],cursor=null;
-      for(let page=0;page<20&&!past.length;page++){
-        const res=await mcp.callTool(CCR,"list_triggers",{enabled:false,include_completed:true,recurring:false,limit:100,...(cursor?{cursor}:{})},{cache:false});
-        past=triggersFrom(res).filter(t=>isCheckin(t,r)).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
-        const pl=res&&res.payload&&typeof res.payload==="object"?res.payload:null; cursor=pl&&pl.has_more?pl.next_cursor:null;
-        if(!cursor)break;
-      }
-      if(!past.length){state.pokeUI[r]={err:`${rn(r)} has no check-in set up yet. Open its chat and ask it to check the board.`};renderCrew();return false;}
-      await mcp.callTool(CCR,"update_trigger",{trigger_id:past[0].id,enabled:true,run_once_at:new Date(Date.now()+60000).toISOString()},{cache:false});via="rescheduled";
+    const t=await findCheckin(r,diag);
+    if(!t){
+      diag.result="none_found";
+      if(db){try{await db.doc("pokes/_debug").set(diag)}catch(_){}}
+      state.pokeUI[r]={err:diag.seen?`Couldn't find a check-in for ${rn(r)} among ${diag.seen} scheduled tasks. Ask it in its chat to check the board.`:`The scheduler returned no scheduled tasks. Ask ${rn(r)} in its chat to check the board.`};renderCrew();return false;
+    }
+    let via="fired";
+    // No extra text: a check-in bound to an agent's chat only accepts its stored prompt.
+    try{await mcp.callTool(CCR,"fire_trigger",{trigger_id:tid(t)},{cache:false});}
+    catch(e){
+      if(e&&e.code!=="tool_error")throw e;
+      // A spent one-shot may refuse to fire: re-arm it to run in a minute instead.
+      await mcp.callTool(CCR,"update_trigger",{trigger_id:tid(t),enabled:true,run_once_at:new Date(Date.now()+60000).toISOString()},{cache:false});via="rescheduled";
     }
     const at=Date.now(); state.pokes[r]={at,via}; state.pokeUI[r]={};
-    if(db){try{await db.doc("pokes/"+r).set({at,via})}catch(_){}}
+    if(db){try{await db.doc("pokes/"+r).set({at,via,trigger:tid(t)})}catch(_){}}
     renderCrew();return true;
-  }catch(e){state.pokeUI[r]={err:mcpErrText(e)};renderCrew();return false;}
+  }catch(e){
+    diag.result="error";diag.code=e&&e.code||"";diag.message=String(e&&e.message||"").slice(0,300);
+    if(db){try{await db.doc("pokes/_debug").set(diag)}catch(_){}}
+    state.pokeUI[r]={err:mcpErrText(e)};renderCrew();return false;}
 }
 async function pokeAll(){
   const roles=AGENTS.filter(r=>state.tasks.some(t=>t.role===r&&isOpen(t))&&!pokeRecent(r));
@@ -599,6 +680,101 @@ async function pokeAll(){
   for(const r of roles){if(await pokeAgent(r))ok.push(rn(r));}
   el.textContent=ok.length?"Check-in requested for "+ok.join(", ")+". Each agent's chat runs its check-in within a minute or two.":"No check-ins could be requested; see the agent cards.";
 }
+
+// ---------- usage tab ----------
+const SEG=[["work","Direct work"],["agents","Helper agents"],["startup","Startup"]];
+const KINDS={design:"Design",balance:"Balance",story:"Story",music:"Music",code:"Code",research:"Research",board:"Board / admin"};
+const num=v=>{const n=+String(v??"").replace(/[, _]/g,"");return Number.isFinite(n)&&n>=0?n:null};
+function fmtT(n){n=+n||0;if(n>=1e6)return(n/1e6).toFixed(n>=1e7?0:1)+"M";if(n>=1e3)return(n/1e3).toFixed(n>=1e5?0:1)+"k";return String(Math.round(n))}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function urow(d){
+  const total=num(d.total)||0, ag=num(d.agents), st=num(d.startup);
+  const agents=Math.min(total,ag||0), startup=Math.min(total-agents,st||0);
+  const t=d.date?Date.parse(d.date+"T12:00:00"):(d.created||0);
+  return {...d,total,agents,startup,work:total-agents-startup,agentsKnown:ag!==null,startupKnown:st!==null,t:Number.isFinite(t)?t:0};
+}
+function usageRows(){
+  let r=state.ulog.map(urow).filter(x=>x.total>0);
+  if(state.urange)r=r.filter(x=>x.t>=Date.now()-state.urange*DAY);
+  if(state.urole!=="all")r=r.filter(x=>x.role===state.urole);
+  return r.sort((a,b)=>b.t-a.t);
+}
+function sum(rows){const s={total:0,work:0,agents:0,startup:0,n:rows.length};rows.forEach(x=>{s.total+=x.total;s.work+=x.work;s.agents+=x.agents;s.startup+=x.startup});return s}
+function tipFor(title,s,extra){
+  return esc(`<b>${esc(title)}</b><br>${SEG.map(([k,l])=>`<i class="sw-${k}"></i>${l}: ${fmtT(s[k])} (${pct(s[k],s.total)}%)`).join("<br>")}<br>Total: <b>${fmtT(s.total)}</b> · ${s.n} session${s.n===1?"":"s"}${extra?"<br>"+esc(extra):""}`);
+}
+function hbars(groups,max){
+  return groups.map(g=>{const s=g.s;
+    const segs=SEG.filter(([k])=>s[k]>0).map(([k])=>`<span class="sw-${k}" style="width:${s[k]/max*100}%"></span>`).join("");
+    return `<div class="hrow" data-tip="${tipFor(g.name,s)}" style="--c:${g.c||"transparent"}"><div class="lab">${g.c?'<span class="d"></span>':""}${esc(g.name)}</div><div class="track">${segs}</div><div class="val">${fmtT(s.total)}</div></div>`;}).join("");
+}
+const legendHTML=()=>`<div class="legend">${SEG.map(([k,l])=>`<span><i class="sw-${k}"></i>${l}</span>`).join("")}</div>`;
+function weekStart(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return d.getTime()}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p}
+function renderUsage(){
+  document.querySelectorAll("[data-ur]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ur===state.urange));
+  const roleKeys=[...new Set(["all",...AGENTS,...state.ulog.map(x=>x.role).filter(Boolean)])];
+  $("#uRoles").innerHTML=roleKeys.map(r=>`<button class="chip" data-urole="${esc(r)}" aria-pressed="${state.urole===r}">${r==="all"?"All roles":esc(rn(r))}</button>`).join("");
+  const el=$("#usageBody");
+  if(!state.ulogLoaded){el.innerHTML='<div class="empty">Loading usage…</div>';return}
+  const rows=usageRows();
+  $("#nUsage").textContent=state.ulog.length?String(state.ulog.length):"";
+  if(!rows.length){el.innerHTML=`<div class="panel empty"><b>${state.ulog.length?"No sessions in this range":"No usage logged yet"}</b>${state.ulog.length?"Try a longer range or another role.":"Each studio agent adds a row to the usage log when it finishes a work session. The charts fill in from there."}</div>`;return}
+  const S=sum(rows), unk=rows.filter(x=>!x.agentsKnown).length, unkS=rows.filter(x=>!x.startupKnown).length;
+  const kpi=(l,v,s)=>`<div class="kpi"><div class="lbl">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  let h=`<div class="kpis">
+    ${kpi("Tokens logged",fmtT(S.total),`${S.n} session${S.n===1?"":"s"} · ${fmtT(S.total/S.n)} each on average`)}
+    ${kpi("Helper agents",pct(S.agents,S.total)+"%",`${fmtT(S.agents)} tokens${unk?` · ${unk} row${unk===1?"":"s"} didn't report it`:""}`)}
+    ${kpi("Startup",pct(S.startup,S.total)+"%",`${fmtT(S.startup)} tokens on skill, clone, charter and Board${unkS?` · ${unkS} unreported`:""}`)}
+    ${kpi("Direct work",pct(S.work,S.total)+"%",`${fmtT(S.work)} tokens on the task itself`)}
+  </div>`;
+  // by role
+  const byRole={};rows.forEach(x=>{(byRole[x.role||"?"]??=[]).push(x)});
+  const rg=Object.keys(byRole).sort((a,b)=>{const ia=AGENTS.indexOf(a),ib=AGENTS.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)}).map(r=>({name:rn(r),c:ROLES[r]?`var(--${r})`:"",s:sum(byRole[r])}));
+  const byKind={};rows.forEach(x=>{(byKind[x.kind||"other"]??=[]).push(x)});
+  const kg=Object.keys(byKind).map(k=>({name:KINDS[k]||k,s:sum(byKind[k])})).sort((a,b)=>b.s.total-a.s.total);
+  const maxG=Math.max(...rg.map(g=>g.s.total),...kg.map(g=>g.s.total));
+  h+=`<div class="grid2">
+    <section class="panel"><h2>By role</h2>${legendHTML()}${hbars(rg,maxG)}</section>
+    <section class="panel"><h2>By kind of task</h2>${legendHTML()}${hbars(kg,maxG)}</section>
+  </div>`;
+  // week by week
+  const wk={};rows.forEach(x=>{(wk[weekStart(x.t)]??=[]).push(x)});
+  const first=Math.min(...rows.map(x=>weekStart(x.t))), last=weekStart(Date.now());
+  const weeks=[];for(let w=Math.max(first,last-11*WEEK);w<=last;w=weekStart(w+WEEK+DAY/2))weeks.push(w);
+  const ws=weeks.map(w=>({w,s:sum(wk[w]||[])}));
+  const top=niceMax(Math.max(...ws.map(x=>x.s.total)));
+  h+=`<section class="panel"><h2>Week by week</h2>${legendHTML()}
+    <div class="cols"><div class="gl" style="bottom:100%"><b>${fmtT(top)}</b></div><div class="gl" style="bottom:50%"><b>${fmtT(top/2)}</b></div>
+    ${ws.map(({w,s})=>{const lbl="Week of "+new Date(w).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+      const segs=SEG.filter(([k])=>s[k]>0);
+      return `<div class="col1" data-tip="${tipFor(lbl,s)}">${segs.map(([k],i)=>`<span class="sw-${k}${i===segs.length-1?" top":""}" style="height:calc(${s[k]/top*100}% - 2px)"></span>`).join("")}</div>`}).join("")}
+    </div>
+    <div class="xl">${ws.map(({w})=>`<span>${new Date(w).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span>`).join("")}</div></section>`;
+  // sessions table (the table view of every chart above)
+  const list=[...rows].sort((a,b)=>state.uall?b.t-a.t:b.total-a.total).slice(0,state.uall?1000:10);
+  const cell=(v,k)=>v[k+"Known"]===false?'<span style="color:var(--faint)">–</span>':fmtT(v[k]);
+  h+=`<section class="panel"><div class="bar"><h2>${state.uall?"Every session":"Biggest sessions"}</h2><span class="sp"></span><button class="chip" id="uAll" aria-pressed="${state.uall}">${state.uall?"Show the 10 biggest":"Show every row, newest first"}</button></div>
+    <div class="tblwrap"><table><thead><tr><th>Date</th><th>Role</th><th>Task</th><th>Kind</th><th class="n">Total</th><th class="n">Agents</th><th class="n">Startup</th><th>Notes</th></tr></thead><tbody>
+    ${list.map(x=>`<tr><td class="n" style="text-align:left">${esc(x.date||"")}</td><td><span class="${rc(x.role)}">${esc(rn(x.role))}</span></td><td>${esc(x.task||"")}</td><td>${esc(KINDS[x.kind]||x.kind||"")}</td><td class="n">${fmtT(x.total)}</td><td class="n">${cell(x,"agents")}</td><td class="n">${cell(x,"startup")}</td><td style="color:var(--mut)">${esc(x.notes||"")}</td></tr>`).join("")}
+    </tbody></table></div></section>`;
+  el.innerHTML=h;
+}
+// hover tooltips for the usage charts
+(()=>{const tip=document.createElement("div");tip.id="tip";tip.hidden=true;document.body.appendChild(tip);
+  document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");
+    if(!t){tip.hidden=true;return}
+    tip.innerHTML=t.dataset.tip;tip.hidden=false;
+    const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;
+    if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;
+    tip.style.left=x+"px";tip.style.top=y+"px";});
+  document.addEventListener("pointerleave",()=>{tip.hidden=true});
+})();
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.ur!==undefined){state.urange=+t.dataset.ur;try{localStorage.setItem("sb.urange",t.dataset.ur)}catch(_){}renderUsage();}
+  else if(t.dataset.urole){state.urole=t.dataset.urole;renderUsage();}
+  else if(t.id==="uAll"){state.uall=!state.uall;renderUsage();}
+});
 let hashDone=false;
 (async()=>{
   try{db=await claude.use("db")}catch(e){db=null}
@@ -612,9 +788,10 @@ let hashDone=false;
 
   db.collection("status").onSnapshot(s=>{state.status={};s.docs.forEach(d=>state.status[d.id]=d.data());renderBanner();renderCrew();renderTasks()},dead);
   db.collection("tasks").limit(1000).onSnapshot(s=>{state.tasks=s.docs.map(d=>({id:d.id,...d.data()}));state.tasksLoaded=true;renderBanner();renderCrew();renderTasks()},dead);
-  db.collection("pokes").onSnapshot(s=>{state.pokes={};s.docs.forEach(d=>state.pokes[d.id]=d.data());renderCrew()},()=>{});
+  db.collection("pokes").onSnapshot(s=>{state.pokes={};s.docs.forEach(d=>{if(AGENTS.includes(d.id))state.pokes[d.id]=d.data()});renderCrew()},()=>{});
   claude.use("mcp").then(m=>{mcp=m;if(m){$("#pokeAll").hidden=!canWrite;renderCrew();}}).catch(()=>{});
   db.doc("meta/usage").onSnapshot(d=>{state.usage=d.exists?d.data():null;renderBanner();renderCrew();renderTasks()},()=>{});
+  db.collection("usagelog").limit(2000).onSnapshot(s=>{state.ulog=s.docs.map(d=>({id:d.id,...d.data()}));state.ulogLoaded=true;renderUsage()},dead);
   db.collection("claims").onSnapshot(s=>{state.claims=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.since||0)-(a.since||0));renderClaims()},dead);
   setInterval(()=>{renderBanner();renderCrew();renderTasks();renderMsgs();renderDecs();renderClaims()},60000);
 })();
