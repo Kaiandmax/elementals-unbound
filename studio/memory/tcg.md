@@ -44,11 +44,13 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 1. Playtest Pell's final with the designer once Game Dev wires it.
 2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
+3. Balance's answer to m-1797973200001-tcg (storm_crow 2/0, Blaze Covenant doubled, pinning Manifest riders).
 
 ## Open threads
 
 - **Landed 2026-12-22 (#118):** both TCG handoffs, Balance's Starters/Pell/Earth trim, Game Dev's unlock sets, Mads's nine and AI aura fix. Balance closed the loot tests: Zephyra 56/61/79/86, Blaze Covenant 40/30/67/82 with the AI fix. All picks pass.
 - **PR #119** (older chat's duplicate of `confluence-sets.md` in `loot.md`) closed 2026-12-22. Its branch `tcg/conf-manifest-sets` couldn't be deleted from the check-in (proxy refuses ref deletes); delete it when a chat can.
+- **2026-12-22 (20:00 UTC check-in):** card-text check of Balance's EF changes (#118 Earth u 0.9, #123 Fire u 1.14, Wind u 1.0). Earth keeps every role. Flagged to Balance (m-1797973200001-tcg, high): `wind_storm_crow` normalises to **2/0** (dies on arrival; sold in the shop); **Blaze Covenant** went 1/1 to 2 dmg/2 life per spell, so its loot test is stale; I asked for 1/1 back. Also asked whether found Manifests' rider wording can be pinned so EF moves only numbers (Sunfire Lance 6 to 3, Tempest Call +3/+1 to +1/+1).
 - **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
 
 ## Gotchas
@@ -65,4 +67,6 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Don't schedule `send_later` check-ins** any more: the board runs check-ins in new chats (2026-12-22).
 - **Record deck lists:** write every tested rebuild's card list in `design/loot.md`. The first Zephyra rebuild wasn't, and Balance couldn't rerun it.
 - **Repo access:** the 2026-12-22 18:36 UTC check-in could push to main. A check-in chat can only push if the repo is in that session's sources. On 2026-12-22 (15:11 UTC) it wasn't, there was no `add_repo` tool, and `gh` had no valid token. Test with `git push --dry-run` before starting work.
+- **Check EF changes card by card:** `EF_OVR` with the old value vs main, diff `LIB` for that element and rarity (`c.r` is the rarity letter). Tier EF rewrites riders and costs, including Manifests', not just stats.
+- **Ref deletes are blocked:** auto mode refused `git push --delete` (2026-12-22); leave `tcg/conf-manifest-sets` for the designer.
 - **Fast sims:** the headless engine's `sleep(0)` uses `setTimeout`; swapping it for `setImmediate` in a scratch copy of `engine.js` makes sims several times faster in wall time.
