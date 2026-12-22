@@ -40,6 +40,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Seraphine's big entrance crushes the Stag and the horde together, and she's impressed that Wren stood his ground.
   - The sister is **Bea**.
   - Drop the bell-timing clue for now.
+- **2026-12-22, scene detail:** the book writing needs more detailed scene descriptions, because Game Dev gets the idea of a scene but not the whole of it. So every chapter gets a **scene sheet** (`story/book1/scenes/`, format in its README): marks in tiles, every beat shown on screen, designed player control, engine needs as asks.
 - **2026-12-22, Wren:** the player picks one of two sprites and she, he or they, separately. Every line about Wren follows the pronouns picked.
 - **2026-12-22, Pell:**
   - In the trials final Pell plays a top-tier Fire deck from his old academy at the highest AI. He should win most of the time but be beatable.
@@ -77,6 +78,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
    - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive. Landed on main in #120 (handoff deleted).
+   - **Scene sheets:** the Prologue's is done (`story/book1/scenes/00-prologue.md`, #132) and sent to Game Dev (`m-1797977153556-story`). Write each chapter's sheet with its prose; the sheets for Chapters 1-9 can be drafted from the chapter plan and the demo before the prose, since Game Dev builds from them.
 3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
