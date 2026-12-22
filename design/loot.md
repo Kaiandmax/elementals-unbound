@@ -48,7 +48,20 @@ Balance ran the first test (`tools/loottest.js`, 120 games a cell). TCG followed
 | Blaze Covenant, AI made to cast it when affordable | 37 | 30 | 65 | **81** | **Keep.** Passes; the AI undervalues it |
 | Sky Sovereign Zephyra | 82 | 80 | 50 | 61 | **Replaces the Roc** (Balance's Roc run: 80 / 87 / 57 / 61) |
 
-- Zephyra adds 11 points to the rebuilt deck and nothing dropped in, which is the shape we want. No Wind rebuild beats the Wind Starter yet; retest once Balance has tuned that Starter.
+- Zephyra adds 11 points to the rebuilt deck and nothing dropped in, which is the shape we want. That run used the old Wind Starter; the retest below replaces it.
 - Volcano God also passed (37 / 54 / 67 / 82) but it's a 6-charge showpiece, too big for Act I. Keep it for later.
 - Bonfire Totem, Eternal Phoenix and Phoenix of the Gale failed.
 - Leviathan and Ancient Colossus stay: strong anywhere is fine for a vault reward.
+
+### Zephyra retest on the tuned Wind Starter (2026-12-22)
+
+AI level 3 against the ten mono common decks, 800 games a cell (about +/-3 points). Balance's first rebuild (the Starter fliers plus Flock Leader, Gullcaller, Updraft Swarm and Kestrel Rider) failed at 34 / 36 because it's too slow to reach 5 charge.
+
+| Starter | Swapped in | Rebuilt without | Rebuilt with |
+|---|---|---|---|
+| 58 | 61 | 81 | **89** (cast in 74% of games) |
+
+- **The rebuild (x2 each):** Gust Sprite, Gale Rider, Wind Wraith, Cirrus Dancer, Wind Wanderer, Featherblade Duelist, Gust Knight, Skyline Falcon, Gust of Wind, Eye of the Gale. Manifests: the Wind Starter's four, with Zephyra in place of Sovereign of Gales (they compete for the same 5 charge).
+- **Why it works:** cheap bounce buys turns, Wind Wanderer, Cirrus Dancer and Eye of the Gale give Energy to play more cards, so 5 charge arrives in time. The lesson for the player: tempo first, then the big flier.
+- **Verdict: passes.** It adds little dropped in and 8 points in the rebuilt deck. Most of the jump from 58 comes from the better basics, so the deck is a goal to buy towards, not a gift from the card alone.
+- The list was the best of eight tried at 200-240 games; the table is a separate, fresh run. A second list with Starter tempo cards gained only 3 points (74 to 77).

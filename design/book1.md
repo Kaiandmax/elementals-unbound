@@ -2,7 +2,7 @@
 
 Owner: TCG Design. Status: **Proposal** (2026-12-22). Numbers are Balance's; names are Story's.
 
-## Pell's final deck: `fire_academy` (working name Academy Drakes)
+## Pell's final deck: `fire_academy` (Academy Issue)
 
 In `cards/decks.js`, tier `story`, so it stays out of roaming rosters and the archetype rebuild in `catalog.js`. Existing cards only.
 
@@ -21,9 +21,9 @@ Pell at AI level 5 against the five unchanged Starters (played at level 4 unless
 | fire_academy | -7 | 200 | 64% | 35% |
 | fire_swarm (placeholder) | 0 | 400 | 73% | 10% |
 
-The 200-game rows are about +/-6 points overall, and +/-15 for one Starter. **Proposed: life change -5**, about 75% for Pell (read between the -4 and -7 rows, not simmed). The AI stands in for a player here, so a playtest decides. The spread between Starters (Wind easiest, Water hardest) is the known Starter balance problem.
+The 200-game rows are about +/-6 points overall, and +/-15 for one Starter. **Set by Balance: life change -6.** With the retuned Starters, players at AI level 3 win about 29% (510 games). The AI stands in for a player here, so a playtest decides. The spread between Starters (Wind easiest, Water hardest) is the known Starter balance problem.
 
-## Mads's nine
+## Mads's nine (confirmed by Story, 2026-12-22)
 
 One set per element, matching the element picked at the start: **the 4 Starter Manifests plus 5 basics**. With the 5 remaining Starter basics (the cards Wren saved and traded for) they make the normal Starter deck, so Book 1's balance doesn't move. Mads's nine are the deck's plan; the rest is what Wren built round them.
 

@@ -39,7 +39,7 @@ deck("fire_inferno","fire","Inferno Dragons","rare","Dragons and phoenixes that 
   ["Flamewing Dragon","Ashborn Phoenix","Inferno Champion","Dragonfire","Hellfire Berserker","Chain of Flame","Solar Flare Drake","Pyroclasm Reflex","Embercloak Assassin","Scorchborn Duelist"],
   ["Infernal Dragon King", "Eternal Phoenix", "Legion of Embers", "Crimson Inferno"]);
 // Story deck (TCG Design): Pell's academy deck, Book 1 final. Tier "story" keeps it out of the roaming rosters and the archetype rebuild in catalog.js.
-deck("fire_academy","fire","Academy Drakes","story","Hasty Fire elites and drakes that hit the turn they land, and burn whatever is left.",
+deck("fire_academy","fire","Academy Issue","story","Hasty Fire elites and drakes that hit the turn they land, and burn whatever is left.",
   ["Ember Whelp","Scorchborn Duelist","Embercloak Assassin","Ashborn Phoenix","Hellfire Berserker","Flamewing Dragon","Solar Flare Drake","Inferno Champion","Chain of Flame","Blaze of Insight"],
   ["Volcano God", "Eternal Phoenix", "phoenix", "combustion_burst"]);
 
