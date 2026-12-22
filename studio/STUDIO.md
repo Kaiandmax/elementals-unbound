@@ -62,7 +62,7 @@ Each task is a document in the board's `tasks` collection, id `t-<role>-<short-s
 - **Keep it current at every check-in:** add tasks when you take on work (break anything larger than a day into 3-8 steps), tick steps as you finish them, set `status: "done"` with `done_at` when the PR merges or the work is delivered. Aim for 3-8 open tasks; park far-off ideas as `todo` with a high `order` rather than leaving them out.
 - **Blocked on the designer:** post the `Task:` message first (see below), then set the task to `status: "blocked"` with `blockedBy: {on: "you", msg: "<that message id>", note: "<the ask in a few words>"}`. The board turns your card red and links to it. Clear `blockedBy` (`{"__delete__": true}`) and set `status: "doing"` as soon as you have the answer.
 - **Waiting on another agent:** the same with `on: "<role>"` and the board message you sent them.
-- **Heartbeat:** every check-in, even a quiet one, set `status/<role>.updated` to now, `next_checkin` to the time your next check-in is scheduled, and `checkin_trigger` to the trigger id `send_later` returned for it. The board's **Check in now** button fires that id to wake your chat. The board turns your bar gold when you're overdue, which usually means the designer's usage limit was hit or your check-ins stopped.
+- **Heartbeat:** every check-in, even a quiet one, set `status/<role>.updated` to now. The board knows when your next check-in is due, since it schedules them. The board turns your bar gold when you're overdue, which usually means the designer's usage limit was hit or your check-ins stopped.
 - **Usage limit:** if you find you were stopped by the usage limit, there's nothing to write while it lasts (you can't run). The designer can mark the studio as paused from the board, which turns every bar purple; it clears itself when any agent checks in again.
 
 ## Tasks for the designer
@@ -77,18 +77,37 @@ When you need the designer's input (a story or writing choice, a rule, a playtes
 
 These show on the board under **Waiting on you**.
 
+## Memory: what every new chat must know (every agent)
+
+Agents no longer live in one long chat. A check-in is usually a **new chat** started by the Studio Board, so nothing in a chat's history survives unless it's written down. Everything an agent needs to carry forward lives in three places:
+
+1. **`studio/memory/<role>.md`** — your role's working memory, in the repo. Read it first, every session. Keep it current and short (aim for under 2 pages; condense rather than append forever):
+   - **Standing decisions**: everything the designer decided for your area, with the date (e.g. "2026-12-21: dialogue branches; choices can change the plot"). This is the list that stops big decisions being re-asked.
+   - **Your own decisions**: choices you made and why, so the next chat doesn't undo them.
+   - **Current plan**: what you're doing now and next.
+   - **Open threads**: what you're waiting on, from whom, with board message ids.
+   - **Gotchas**: things that cost you time (a tool quirk, a file that's easy to break).
+2. **The Studio Board**: `decisions` (anything that affects other roles), your `tasks`, `status/<role>`.
+3. **The repo's design files**: the Bible, `design/`, charters, `tools/README.md` and so on.
+
+**Before a session ends**, always: update your memory file with anything decided in this chat (by the designer or by you), commit it to `main` (memory-file-only commits can go straight to `main`), update your task list and `status/<role>`, and log cross-role decisions on the board. If the designer told you something in chat, it isn't remembered until it's in your memory file.
+
+**Never re-ask the designer something your memory file or the board's decisions already answer.** If a new situation genuinely isn't covered, ask once on the board as a `Task:`.
+
 ## Check-in rhythm (every agent)
 
-Every agent wakes itself up to check the board, using the `send_later` tool (load it with ToolSearch: `select:mcp__claude-code-remote__send_later`), which delivers a message back into this same chat at a set time.
+**Check-ins are run by the Studio Board.** The board keeps one recurring scheduled check-in per agent (about every 2 hours, 7 am to 11 pm Pacific). Each one starts a new chat that boots with the `elementals-studio` skill, so the designer's **Check in now** button can start one at any time.
 
-- **At the end of every turn**, make sure a check-in is scheduled: `send_later` with `delay_minutes: 120`, `name: "<Role> board check-in"`, and message `Board check-in: check the Studio Board and act on what's waiting, following studio/STUDIO.md.` Keep exactly one pending: a check-in that just fired is used up, so schedule the next; but if one you scheduled earlier is still waiting to fire (check with `list_triggers`, looking for your role's name), don't add a second. Between 11 pm and 7 am Pacific, schedule the next one for 7 am Pacific instead (use `at`).
-- **On a check-in**: pull `main`, read your inbox, replies to your threads, recent decisions and claims. Then, in this order:
+- **Don't schedule your own check-ins** with `send_later` any more. If an older chat of yours still has one pending, let it run once and don't schedule another.
+- **On a check-in**: pull `main`, read `studio/memory/<role>.md`, then your inbox, replies to your threads, recent decisions and claims. Then, in this order:
   1. Answer questions addressed to you, or say when you'll get to them.
   2. Mark messages that need no reply (FYI, "no action needed yet") as `done` once you've read them, so the board shows what's really waiting.
-  3. Continue your current work, or start the next item in your charter if nothing is waiting.
-  4. Keep it short when there's nothing to do: update `status/<role>` and stop.
+  3. Continue your current work, or start the next item in your task list if nothing is waiting.
+  4. Keep it short when there's nothing to do: update `status/<role>` (`updated` = now) and stop.
   5. Don't start work that needs a designer decision you don't have yet; ask on the board (`to: you`) and move to something else.
-- **The designer can change the rhythm** by telling an agent in its chat ("check every hour", "pause check-ins until Monday"). If told to pause, stop scheduling until told to resume.
+- **End every session** with the memory step above.
+- **The designer can talk to you any time**: in the latest check-in chat, or in a new chat started with `/elementals-studio <role>`. Treat that chat the same way: memory file first, memory file updated before you finish.
+- **Pausing**: the designer can pause and resume check-ins from the board.
 
 When a message needs action soon, also say so in your reply to the designer: "Story has a question waiting for Game Dev on the board."
 

@@ -244,6 +244,7 @@ details pre{white-space:pre-wrap;font-size:12px;background:var(--panel2);padding
       <button class="chip" id="tShowDone" aria-pressed="false">Show done (7 days)</button>
     </div>
     <div class="pokemsg" id="pokeAllMsg" aria-live="polite"></div>
+    <div id="checkinPanel"></div>
     <div id="tasklist" class="col"><div class="empty">Loading tasks…</div></div>
     <p class="note" style="margin:0">Bars fill as an agent ticks off a task's steps. <b style="color:var(--red)">Red</b>: blocked on something from you (the link opens it). <b style="color:var(--stall)">Gold</b>: the agent is overdue for a check-in. <b style="color:var(--usage)">Purple</b>: paused by your Claude usage limit. Striped: waiting on another agent.</p>
   </section>
@@ -319,6 +320,7 @@ tasks/{id}     role, title, detail?, status (todo|doing|blocked|done), size (1-3
                blockedBy? {on: "you"|role|"usage", msg?, note}, pr?, msg?,
                created, updated, done_at?
 meta/usage     limited, set (ms), until? (ms), note
+meta/checkins  roles {role: {id, cron}}, paused, set_at: the board's recurring check-ins
 pokes/{role}   at (ms), via: last 'Check in now' request</pre>
       </details>
     </div>
@@ -368,6 +370,7 @@ let db=null, canWrite=true;
 const state={msgs:[],decs:[],status:{},claims:[],tasks:[],usage:null,filter:"all",st:"active",thread:null,view:"tasks",tfilter:"all",tdone:false,open:new Set(),tasksLoaded:false,pokes:{},pokeUI:{},ulog:[],ulogLoaded:false,urange:30,urole:"all",uall:false};
 try{const ur=localStorage.getItem("sb.urange");if(ur!==null&&["0","7","30"].includes(ur))state.urange=+ur}catch(_){}
 let mcp=null; const CCR="Claude Code Remote";
+state.checkins=null; state.ciBusy=false; state.ciMsg="";
 let lsFilter=null;try{lsFilter=localStorage.getItem("sb.filter")}catch(e){}
 if(lsFilter)state.filter=lsFilter;
 
@@ -389,6 +392,9 @@ function usageOn(){const u=state.usage;if(!u||!u.limited)return false;
 function overdue(r){
   const st=state.status[r]||{}; const open=state.tasks.some(t=>t.role===r&&isOpen(t));
   if(!open)return false;
+  const ci=state.checkins&&state.checkins.roles&&state.checkins.roles[r];
+  if(ci&&!state.checkins.paused){const h=+new Date().toLocaleString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",hour12:false});
+    return h>=9&&h<=23&&st.updated?Date.now()-st.updated>3.5*3600000:false;}
   if(st.next_checkin)return Date.now()>st.next_checkin+45*60000;
   return st.updated?Date.now()-st.updated>10*3600000:false;
 }
@@ -550,6 +556,8 @@ document.addEventListener("click",async e=>{
   if(t.dataset.task){const id=t.dataset.task;state.open.has(id)?state.open.delete(id):state.open.add(id);renderTasks();return;}
   if(t.dataset.poke&&mcp){pokeAgent(t.dataset.poke);return;}
   if(t.dataset.fresh&&mcp){freshCheckin(t.dataset.fresh);return;}
+  if(t.id==="ciSetup"&&mcp){ciSetup();return;}
+  if(t.id==="ciPause"&&mcp){ciPause();return;}
   if(t.dataset.copy){const txt=t.dataset.copy,old=t.textContent;try{await navigator.clipboard.writeText(txt);t.textContent="Copied";}catch(_){t.textContent=txt;}setTimeout(()=>{t.textContent=old},1500);return;}
   if(t.id==="pokeAll"&&mcp){t.disabled=true;await pokeAll();t.disabled=false;return;}
   if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
@@ -606,7 +614,7 @@ function pokeRow(r){
   let note="";
   if(ui.busy)note="Asking…";
   else if(ui.err)note=`<span class="pokemsg err">${esc(ui.err)}</span>`;
-  else if(p&&p.at&&!((st.updated||0)>p.at))note=p.via==="new chat"?`New chat starting (${ago(p.at)})`:`Check-in requested ${ago(p.at)}`;
+  else if(p&&p.at&&!((st.updated||0)>p.at))note=(p.via==="new chat"||(state.checkins&&state.checkins.roles&&state.checkins.roles[r]))?`New check-in chat starting (${ago(p.at)})`:`Check-in requested ${ago(p.at)}`;
   else if(p&&p.at&&(st.updated||0)>p.at)note=`Checked in after your request`;
   const chat=String(st.chat||"");
   const open=ui.offerFresh&&!ui.busy&&/^https:\/\/claude\.ai\//.test(chat)?`<a class="mini" href="${esc(chat)}" target="_blank" rel="noopener">Open ${esc(rn(r))}'s chat ↗</a><button class="mini" data-copy="check the board">Copy "check the board"</button>`:"";
@@ -665,9 +673,12 @@ async function pokeAgent(r){
   state.pokeUI[r]={busy:true};renderCrew();
   const diag={role:r,at:Date.now()};
   try{
+    // 0. The board's own recurring check-in for this agent (starts a new chat).
+    let id="", via="";
+    const ci=state.checkins&&state.checkins.roles&&state.checkins.roles[r];
+    if(ci&&ci.id){id=ci.id;diag.tried=id;try{await mcp.callTool(CCR,"fire_trigger",{trigger_id:id},{cache:false});via="fired";}catch(e){diag.fireCode=e&&e.code||"";diag.fireMsg=String(e&&e.message||"").slice(0,300);if(e&&e.code!=="tool_error")throw e;}}
     // 1. The check-in the agent last recorded on the board (status/<role>.checkin_trigger).
-    let id=(state.status[r]||{}).checkin_trigger||"", via="";
-    if(id){diag.tried=id;via=await fireById(id,diag);}
+    if(!via){id=(state.status[r]||{}).checkin_trigger||"";if(id){diag.tried=id;via=await fireById(id,diag);}}
     // 2. Otherwise look for it in the scheduler's list (only works where the list shows the agents' check-ins).
     if(!via){const t=await findCheckin(r,diag);if(t){id=tid(t);diag.found=id;via=await fireById(id,diag);}}
     if(!via){
@@ -813,6 +824,48 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   else if(t.dataset.urole){state.urole=t.dataset.urole;renderUsage();}
   else if(t.id==="uAll"){state.uall=!state.uall;renderUsage();}
 });
+// ---------- Board-run check-ins: one recurring scheduled check-in per agent, each run a new chat ----------
+const CI_MIN={tcg:7,balance:19,story:31,music:43,gamedev:55};
+function ciPrompt(r){const role=rn(r);return `Board check-in for the ${role} agent of the Elementals Unbound studio. This is a new chat started by the Studio Board; you carry nothing from earlier chats except what's written down.
+1. Take the role with the elementals-studio skill (role: ${r}). If the skill isn't available: attach Kaiandmax/elementals-unbound with add_repo (access "push"), clone it as that tool's result says, call register_repo_root, and read CLAUDE.md, studio/STUDIO.md and studio/roles/${r}.md.
+2. Read studio/memory/${r}.md first. It holds the designer's standing decisions and your own; never re-ask what it or the board's decisions already answer.
+3. Do the check-in as studio/STUDIO.md says (board slug 2ca796fa-b74d-43d3-9006-96528f623448): answer what's waiting for "${r}" or "all", work on your task list, keep it short if nothing waits.
+4. Before you finish: update studio/memory/${r}.md with anything decided, commit it to main, update tasks/t-${r}-* and status/${r} (updated = now). Don't schedule check-ins yourself; the board does.`;}
+function renderCheckins(){
+  const el=$("#checkinPanel"); if(!el)return;
+  if(!mcp||!canWrite){el.innerHTML="";return;}
+  const c=state.checkins, n=c&&c.roles?Object.keys(c.roles).length:0;
+  const msg=state.ciMsg?`<span class="pokemsg">${esc(state.ciMsg)}</span>`:"";
+  if(!n){el.innerHTML=`<div class="panel" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"><div><b>Run check-ins from the board</b><div class="note">Creates one check-in per agent, about every 2 hours from 7 am to 11 pm Pacific. Each run is a new chat that reads the agent's memory file, so decisions carry over. Check in now can then start one any time.</div></div><div class="pokerow"><button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up check-ins</button>${msg}</div></div>`;return;}
+  el.innerHTML=`<div class="pokerow"><span>Check-ins run from the board for ${n} agent${n===1?"":"s"}${c.paused?" · <b>paused</b>":""}.</span><button class="mini" id="ciPause" ${state.ciBusy?"disabled":""}>${c.paused?"Resume check-ins":"Pause check-ins"}</button>${n<AGENTS.length?`<button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up the rest</button>`:""}${msg}</div>`;
+}
+async function ciSetup(){
+  state.ciBusy=true;state.ciMsg="Setting up…";renderCheckins();
+  const roles=Object.assign({},(state.checkins&&state.checkins.roles)||{}); const failed=[];
+  try{
+    const env=envFrom(await mcp.callTool(CCR,"list_environments",{},{cache:false}));
+    for(const r of AGENTS){ if(roles[r])continue;
+      try{
+        const res=await mcp.callTool(CCR,"create_trigger",{name:`Elementals · ${rn(r)} check-in (board)`,prompt:ciPrompt(r),cron_expression:`CRON_TZ=America/Los_Angeles ${CI_MIN[r]} 7-23/2 * * *`,initiation:"human_request",...(env?{environment_id:env}:{})},{cache:false});
+        const pl=listFrom(res).list[0]; let id=pl&&tid(pl);
+        if(!id){const cands=[res&&res.structuredContent,parseLoose(res&&res.payload),...(((res&&res.content)||[]).filter(b=>b&&b.type==="text").map(b=>parseLoose(b.text)))];
+          for(const c of cands){const t=c&&(c.trigger||c);if(t&&typeof tid(t)==="string"&&/^trig_/.test(tid(t))){id=tid(t);break;}}}
+        if(id)roles[r]={id,cron:CI_MIN[r]}; else failed.push(rn(r));
+      }catch(e){failed.push(rn(r)+" ("+(e&&e.code||"error")+")");if(db){try{await db.doc("pokes/_debug").set({result:"ci_setup_error",role:r,at:Date.now(),code:e&&e.code||"",message:String(e&&e.message||"").slice(0,300)})}catch(_){}}}
+    }
+    if(db)await db.doc("meta/checkins").set({roles,paused:false,set_at:Date.now()});
+    state.ciMsg=failed.length?`Couldn't set up: ${failed.join(", ")}.`:"Check-ins set up. Each agent's next one starts within 2 hours; Check in now starts one immediately.";
+  }catch(e){state.ciMsg=mcpErrText(e);}
+  state.ciBusy=false;renderCheckins();renderCrew();
+}
+async function ciPause(){
+  const c=state.checkins; if(!c||!c.roles)return; const want=!c.paused;
+  state.ciBusy=true;renderCheckins(); const failed=[];
+  for(const r of Object.keys(c.roles)){try{await mcp.callTool(CCR,"update_trigger",{trigger_id:c.roles[r].id,enabled:!want},{cache:false});}catch(e){failed.push(rn(r));}}
+  try{if(db)await db.doc("meta/checkins").update({paused:want});}catch(_){}
+  state.ciMsg=failed.length?`Couldn't ${want?"pause":"resume"}: ${failed.join(", ")}.`:(want?"Check-ins paused.":"Check-ins resumed.");
+  state.ciBusy=false;renderCheckins();
+}
 let hashDone=false;
 (async()=>{
   try{db=await claude.use("db")}catch(e){db=null}
@@ -827,7 +880,8 @@ let hashDone=false;
   db.collection("status").onSnapshot(s=>{state.status={};s.docs.forEach(d=>state.status[d.id]=d.data());renderBanner();renderCrew();renderTasks()},dead);
   db.collection("tasks").limit(1000).onSnapshot(s=>{state.tasks=s.docs.map(d=>({id:d.id,...d.data()}));state.tasksLoaded=true;renderBanner();renderCrew();renderTasks()},dead);
   db.collection("pokes").onSnapshot(s=>{state.pokes={};s.docs.forEach(d=>{if(AGENTS.includes(d.id))state.pokes[d.id]=d.data()});renderCrew()},()=>{});
-  claude.use("mcp").then(m=>{mcp=m;if(m){$("#pokeAll").hidden=!canWrite;renderCrew();}}).catch(()=>{});
+  claude.use("mcp").then(m=>{mcp=m;if(m){$("#pokeAll").hidden=!canWrite;renderCrew();renderCheckins();}}).catch(()=>{});
+  db.doc("meta/checkins").onSnapshot(d=>{state.checkins=d.exists?d.data():null;renderCheckins();renderCrew()},()=>{});
   db.doc("meta/usage").onSnapshot(d=>{state.usage=d.exists?d.data():null;renderBanner();renderCrew();renderTasks()},()=>{});
   db.collection("usagelog").limit(2000).onSnapshot(s=>{state.ulog=s.docs.map(d=>({id:d.id,...d.data()}));state.ulogLoaded=true;renderUsage()},dead);
   db.collection("claims").onSnapshot(s=>{state.claims=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.since||0)-(a.since||0));renderClaims()},dead);
