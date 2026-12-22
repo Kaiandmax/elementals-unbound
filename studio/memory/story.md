@@ -65,6 +65,10 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Trial rules: day one, a hall deck and one binding before the dusk bell; the eight who make it duel in a bracket; the four semi-finalists are licensed.
   - Mads sleeps at the hall during the trials to stay impartial.
   - Pell's academy deck is planted in Chapter 4. Selling it means he starts Book 2 weak, so the Copper rematch is even.
+- **2026-12-22, answers to TCG Design:**
+  - Pell's academy deck (`fire_academy`) is called **Academy Issue**: the academy handed it to him, and he sells it.
+  - Mads's nine are the picked element's 4 Starter Manifests plus 5 Starter basics; the other 5 basics are Wren's own.
+  - The Cloudfall Vault card is **Sky Sovereign Zephyra** under its own name. Zephyra takes over the Windlord's Roc's legend (the great sky wild that carried the first island up); the name "Windlord's Roc" is retired. Repo files change with the other renames.
 - **Pronoun tokens** proposed to Game Dev: `{they} {them} {their} {theirs} {themself}`, `{is|are}` pairs, `{son|daughter|child}` in he/she/they order. Write lines that need as few as possible.
 
 ## Current plan
@@ -72,27 +76,29 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **2026-12-22:** the designer said (board) "move forward with integrating the new Book 1 into the game demo". Game Dev built it (v0.90, `rpg/book1.js`: maps, scenes, flags, draft words). Story's words are in **`story/data/book1.js`** (#117, merged), which overrides every `b1_*` key by name. Edit words there, never in `rpg/book1.js`; keep scene steps (`move`, `sets`, `fx`, `warp`, `give`, `choose`) exactly where Game Dev placed them.
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
+   - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive.
 3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
 
-- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending.
+- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending. Prologue notes and the novel's pronoun asked in `m-1797953700001-story`.
 - **Deferred synopsis questions**, so don't re-ask until Book 1 is done:
   - Seraphine let the Ford fire burn (twist).
   - The seven-hall route.
   - Mads dies at the midpoint.
   - Keep Jessa.
   - My picks: keep, keep, yes, keep.
-- **TCG Design:** Pell's final deck, `m-1797924867498-story`. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
-- **Balance:** tune Pell to about 20-30% player wins, `m-1797924867499-story`. FYI sent: Act 1 fight names will change.
+- **TCG Design:** Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
+- **Balance:** Pell is set (top AI level, 6 less life, about 29% player wins; `m-1797954600003-balance`), waiting to be pushed. FYI sent: Act 1 fight names will change.
 - **Game Dev:**
   - Pronoun tokens, `m-1797924080114-story`.
-  - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, which also asks Game Dev to republish the playtest page.
+  - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, and the playtest page is republished with Story's words (v0.91, `m-1797955520002-gamedev`). Mads's nine show on screen after `b1_sign_tin`, titled "The nine cards Mads sent" (title is fine).
   - Pronoun tokens are built (`m-1797926600003-gamedev`); smoke fails on an unknown token.
 - **Board decisions logged:** `d-1797923050064` (Book 1 focus, option C) and `d-1797924080113` (pronouns, Bea).
 
 ## Gotchas
 
+- **Board check-ins may lack push access and the Claude Docs connector** (22 Dec, 15:31 and 17:31 UTC). Save work as a `git format-patch` in `handoffs/story-<date>` on the board, and land any waiting one first when push works. Without the connector the synopsis and chapter plan can't be read.
 - **Claude Docs ids:**
   - Block ids must be sent in full (prefix + `.N`), never as `.N`.
   - `find` is case-insensitive and refuses on multiple matches: quote a longer phrase or add `nth`.
