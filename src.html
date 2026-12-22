@@ -264,6 +264,18 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 #rpgc{position:relative;z-index:1}.rpg-stage canvas#rpg3d{position:absolute;inset:0;image-rendering:auto}.rpg-stage canvas#rpgpx{position:absolute;inset:0}
 .rpg-dlg{position:absolute;left:3%;right:3%;bottom:4%;background:rgba(16,19,24,.94);border:2px solid var(--brass);border-radius:8px;padding:12px 16px 14px;display:grid;gap:4px;font-size:clamp(14px,2.2vw,19px);cursor:pointer}
 .rpg-dlg b{font-family:var(--f-display);color:var(--brass)}
+.rpg-dlg .dl-body{display:grid;gap:4px;min-width:0}
+.rpg-dlg.has-port{grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:14px}
+.rpg-dlg .dl-port{width:clamp(64px,12vw,112px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated;border:2px solid var(--brass);border-radius:6px;background:#1c2028}
+.rpg-choices{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.rpg-choices button{width:100%;text-align:left;font:inherit;color:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:6px 10px;cursor:pointer}
+.rpg-choices button.on,.rpg-choices button:hover,.rpg-choices button:focus-visible{border-color:var(--brass);background:rgba(205,165,77,.16)}
+.rpg-choices button.on::before{content:"▸ ";color:var(--brass)}
+.wren-pick{display:grid;gap:10px;margin:6px 0 14px}
+.wren-pick .row{gap:8px;flex-wrap:wrap}
+.wren-pick .look{display:grid;justify-items:center;gap:4px;padding:8px 14px}
+.wren-pick .look img{height:72px;image-rendering:pixelated}
+.wren-pick [aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
 .rpg-dlg i{position:absolute;right:12px;bottom:6px;font-style:normal;font-size:12px;color:var(--brass);animation:rpgnudge 1s infinite}
 @keyframes rpgnudge{50%{transform:translateY(3px)}}
 .rpg-reveal{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,7,10,.78);cursor:pointer;overflow:hidden}
@@ -2329,7 +2341,7 @@ function render(){
 }
 
 function onClick(e){
-  const el = e.target.closest("[data-logcard],[data-forge],[data-forgef],[data-recipe],[data-btn],[data-hand],[data-man],[data-cr],[data-pl],[data-tab],[data-pickel],[data-pickdeck],[data-lib],[data-life],[data-level],[data-aura],[data-emani],[data-wr],[data-rpgstart],[data-rpgnext],[data-hist],[data-track],[data-deckpick],[data-deckuse],[data-deckedit],[data-deckcopy],[data-deckdel],[data-decknew],[data-build],[data-shopel],[data-buy]");
+  const el = e.target.closest("[data-logcard],[data-forge],[data-forgef],[data-recipe],[data-btn],[data-hand],[data-man],[data-cr],[data-pl],[data-tab],[data-pickel],[data-pickdeck],[data-lib],[data-life],[data-level],[data-aura],[data-emani],[data-wr],[data-rpgstart],[data-rpgnext],[data-choice],[data-wren],[data-hist],[data-track],[data-deckpick],[data-deckuse],[data-deckedit],[data-deckcopy],[data-deckdel],[data-decknew],[data-build],[data-shopel],[data-buy]");
   if (!el) return;
   if (rpgClick(el)) return;
   inspectFrom(el);

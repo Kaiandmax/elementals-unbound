@@ -217,6 +217,8 @@ function rpgBuildWorld(){
       else { const back = (b.warps || []).find(w => w.to === id); d.warps.push({ x:d.exitAt.x, y:d.exitAt.y, to:spec.down, tx:b.start ? b.start.x : 7, ty:b.start ? b.start.y : 8, dir:"up" }); if (back){ back.tx = d.exitLand.x; back.ty = d.exitLand.y; } }
     }
   }
+  // Story's per-NPC dialogue table (RPG_NPC_TEXT, rpg/story.js; Story's data files add to it): talk / again / states / ambient by NPC id.
+  for (const m of Object.values(RPG_MAPS)) for (const n of m.npcs || []){ const t = RPG_NPC_TEXT[n.id]; if (t) Object.assign(n, t); }
   for (const q of typeof RPG_QUESTS === "undefined" ? [] : RPG_QUESTS) for (const st of q.steps) if (st.at && st.at.chest){
     for (const [mid, m] of Object.entries(RPG_MAPS)){ const c = (m.chests || []).find(c => c.id === st.at.chest); if (c){ st.at = { map:mid, x:c.x, y:c.y }; break; } } }
 }

@@ -44,6 +44,36 @@ const RPG_MOB_HIT = { hw:0.3, up:0.2, dn:0.1 }, RPG_MOB_WANDER = 1.5, RPG_MOB_CH
 function rpgMobWalk(m, x, y){ const t = rpgTile(m, x, y); return !!RPG_TILE[t] && !"=+b".includes(t) && !rpgSafeAt(m, x, y) && !rpgThingAt(m, x, y) && !(m.warps||[]).some(w => w.x===x && w.y===y); }
 // Draw position (top-left of a tile-sized box), shared by every renderer.
 function rpgMobXY(o){ return o.px == null ? [o.x, o.y] : [o.px - 0.5, o.py - 0.9]; }
+/* ---- Barks: npc.ambient is a text spec (a key whose lines are short). Walk within 3 tiles and one line floats over them,
+   at most every 8 s per person and 2.5 s overall. Drawn by the map renderer (rpgDrawBarks). ---- */
+function rpgBarksUpdate(now){
+  const m = rpgMap(), p = rpgPos(); RPG.barks = (RPG.barks || []).filter(b => now - b.t < 3200 && b.map === RPG.save.map);
+  if (rpgBusy() || now < (RPG.barkNext || 0)) return;
+  RPG.barkAt = RPG.barkAt || {};
+  for (const n of m.npcs || []){
+    if (!n.ambient || !rpgOk(n) || now < (RPG.barkAt[n.id] || 0)) continue;
+    if (Math.hypot(n.x + 0.5 - p.x, n.y + 0.6 - p.y) > 3) continue;
+    const x = rpgPickLine(n.ambient); if (!x || !x.text) continue;
+    const lines = rpgThenLines(x.text).filter(l => typeof l === "string"); if (!lines.length) continue;
+    const line = lines[Math.floor(Math.random() * lines.length)], [, txt] = rpgSpeaker(line);
+    RPG.barks = RPG.barks.filter(b => b.id !== n.id); RPG.barks.push({ map: RPG.save.map, id: n.id, x: n.x, y: n.y, text: txt, t: now });
+    RPG.barkAt[n.id] = now + 8000; RPG.barkNext = now + 2500; return;
+  }
+}
+// Draw floating barks: T = tile size in canvas pixels, cam = [x, y] in tiles. Fades in and out; wraps at about 26 characters.
+function rpgDrawBarks(c, T, cam, now){
+  for (const b of RPG.barks || []){
+    const age = now - b.t, a = Math.min(1, age / 200, (3200 - age) / 400); if (a <= 0) continue;
+    const words = b.text.split(" "), rows = [""]; for (const w of words){ if ((rows[rows.length-1] + " " + w).trim().length > 26) rows.push(w); else rows[rows.length-1] = (rows[rows.length-1] + " " + w).trim(); }
+    const fs = Math.max(9, Math.round(T * 0.36)); c.save(); c.globalAlpha = a; c.font = `600 ${fs}px Manrope, system-ui, sans-serif`; c.textAlign = "center";
+    const w = Math.max(...rows.map(r => c.measureText(r).width)) + fs, h = rows.length * (fs + 3) + fs * 0.6;
+    const cx = Math.round((b.x + 0.5 - cam[0]) * T), top = Math.round((b.y - 0.75 - cam[1]) * T - h - (age < 200 ? (200 - age) / 25 : 0));
+    c.fillStyle = "rgba(250,246,236,.96)"; c.strokeStyle = "#3a2a1a"; c.lineWidth = 2;
+    c.beginPath(); if (c.roundRect) c.roundRect(cx - w/2, top, w, h, 6); else c.rect(cx - w/2, top, w, h); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(cx - 5, top + h - 1); c.lineTo(cx + 5, top + h - 1); c.lineTo(cx, top + h + 6); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "#2a1d12"; rows.forEach((r, i) => c.fillText(r, cx, top + fs * 0.3 + (i + 1) * (fs + 3) - 3)); c.restore();
+  }
+}
 function rpgMobsUpdate(dt, now){
   const s = RPG.save, m = rpgMap(), p = rpgPos();
   for (const o of RPG.mobs){
@@ -154,7 +184,8 @@ function rpgJournalHTML(){
     <ol>${x.q.steps.slice(0, x.done ? x.q.steps.length : x.n + 1).map((st, i) => `<li class="${i < (x.done ? 99 : x.n) ? "done" : ""}">${esc(st.text)}${i === x.n && st.at ? ` <span class="muted">· ${esc(RPG_MAPS[st.at.map] ? (rpgAreaAt(RPG_MAPS[st.at.map], st.at.x, st.at.y) || RPG_MAPS[st.at.map]).name : "")}</span>` : ""}</li>`).join("")}</ol></li>`;
   return `<div class="rpg-panel" role="dialog" aria-label="Journal"><div class="rp-head"><h2>Journal</h2><button class="btn" data-btn="rpg-close">Close (J)</button></div>
     <div class="rp-body"><h3 class="lbl">Active</h3><ul class="jlist">${act.map(item).join("") || "<li class='muted'>Nothing on your list.</li>"}</ul>
-    ${fin.length ? `<h3 class="lbl">Done</h3><ul class="jlist done">${fin.map(item).join("")}</ul>` : ""}<p class="muted">Pick a quest to follow it; the pointer at the top of the map leads the way.</p></div></div>`;
+    ${fin.length ? `<h3 class="lbl">Done</h3><ul class="jlist done">${fin.map(item).join("")}</ul>` : ""}<p class="muted">Pick a quest to follow it; the pointer at the top of the map leads the way.</p>
+    <p><button class="btn" data-btn="rpg-dlgtest">Dialogue test (Game Dev)</button> <span class="muted">Tries choices, portraits, pronouns and barks.</span></p></div></div>`;
 }
 
 /* ---- The region map (M): the whole region with fog, landmarks, you, and your objective ---- */
