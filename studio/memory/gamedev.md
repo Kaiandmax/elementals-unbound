@@ -66,7 +66,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 
 ## Current plan
 
-0. **Land the 2026-12-22 handoffs** if they aren't on main (order in `handoffs/gamedev-20261222` on the board), then republish the playtest page. Next after that: designer playtest of Book 1.
+0. **Land the 2026-12-22 handoffs** if they aren't on main (order in `handoffs/gamedev-20261222b` on the board; it replaces the older order lists), then republish the playtest page **with `capabilities: {downloads: true}`** plus any it already declares (Save to file needs it). Next after that: designer playtest of Book 1.
 1. **Portraits in dialogue boxes** (art batch 3): unblocked. Story's briefs are in (m-1797922900000-story). Make `port_<name>_<expr>` images (rd_pro__painterly, then rd_pro__edit for expressions), both Wren looks, plus batch-3 bosses.
 2. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
 3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
@@ -86,6 +86,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 ## Gotchas
 
 - **2026-12-22 16:00 UTC check-in:** still no push access, and no Retro Diffusion tools either, so portraits need a chat that has both. `explain-usage` and `project_read` were missing too, so no usage numbers were logged.
+- **2026-12-22 18:00 UTC check-in:** still no push access, Retro Diffusion or usage tools. Tested the full landing chain with the late TCG and Balance patches, and fixed Save to file (`rpgExport`).
 - **GitHub:** only `gh api` REST works (no `gh pr`, no GraphQL).
   - PR: `gh api repos/Kaiandmax/elementals-unbound/pulls -f title -f head -f base=main -F body=@file`.
   - CI: `.../commits/<sha>/check-runs`.
