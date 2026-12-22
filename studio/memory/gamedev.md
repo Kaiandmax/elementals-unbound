@@ -1,0 +1,88 @@
+# Game Dev: memory
+
+Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.html` (engine, rules, AI, battle UI), `art.js`, `rpg/`, `artpx/`, `art3d/`, `build.py`, `.github/`, `cards/dsl.js`. Card numbers are Balance's, card design is TCG's, words are Story's, music files are Music's.
+
+## Standing decisions (designer)
+
+- **2026-10-23:** monsters ranked like hunters (Tin to Exalted); normal fights at the player's rank, bosses 1-2 ranks up. Companions don't duel (they hold a second monster). Player picks Wren's gender (portrait, sprite, pronouns): **not built yet**; the current hero art reads male.
+- **2026-10-24:** every deck has 4 Manifests. Normal battles under 4 turns a side; bosses 6-7 through phases (`design/bosses.md`).
+- **2026-10-25/26:** a large, untamed world, exploration first. No grass or water encounter patches: wild duels come only from visible roaming monsters. Ranks rise slowly; the demo is Tin.
+- **2026-10-26:** damage stays on creatures until healed.
+- **2026-11-06:** show a version number that rises with every card-game or RPG change, plus a last-updated date (`build.py`).
+- **2026-12-18:** priorities: make the core moment playable (find a loot card, rebuild the deck around it). Card pool frozen.
+- **2026-12-19:** stay on the single-page web game (no Godot). Collection = **essence + Card Shop**; Manifests are treasure, never sold; the **Forge is retired**; confluence Manifests come as a set of 4 from each confluence's first boss or contract. Reactions can answer a Manifest; tokens made by a Manifest are basic.
+- **2026-12-20:** art: **Retro Diffusion pixel art, Suikoden look** (decisions d-1797734439148, d-1797734439149). Blender/three.js 3D is parked behind the Art switch. The designer pays for RD's **Creator plan, $25/month**. Budget rule: keep the demo within $20-30, prefer the subscription, **never add pay-as-you-go balance**.
+- **2026-12-20:** movement is **freeform**, not grid-based. The demo must feel like a polished proof of concept: "a lot more effort into the look and feel".
+- **2026-12-21:** dialogue **branches** and choices can change the plot (replaces the Oct 24 "one fixed story" rule). NPC writing follows `.claude/skills/jrpg-npc-dialogue/`. Engine needs: choices that set saved flags, portrait expression tags with fallback, proximity barks, per-NPC world states. Agree the data format with Story first; extend RPG_TEXT and `rpg/story.js`, don't replace them; smoke.js keeps checking every key.
+- **2026-12-22:** Story focuses on Book 1 only (the fire, the Brindle Ford licensing tournament); branching option C tentative. Check-ins now run as new chats started by the board: **don't schedule send_later check-ins**; keep this file current.
+
+## My decisions (and why)
+
+- **Pixel view** (`rpg/worldpx.js`), the default (`localStorage eu.view` = px / 2d / 3d; the header Art button cycles them):
+  - 32 px tiles.
+  - The ground is baked per 16x16-tile chunk (LRU cache of 48). Natural ground is sampled through a noise warp, giving ragged borders. Higher ground shades lower ground. Water is procedural with depth and foam. Texture repeats are hidden by mirrored patches and colour noise. Tufts and flowers are scattered, and shadows are baked in.
+  - Outdoor cliffs (`^`) are raised grass with a rock face. Indoor `W` and cave `^` draw as wall faces and tops.
+- **Collision** in the px view is a fine 8 px grid (`an.coll`, built by `rpgPxCollide`):
+  - Sprites block only where their silhouette lies inside their `band`.
+  - Fences block at the posts and rails. Banks follow the warped water edge. Doors and warps are carved open.
+  - `rpgBoxFree` in `world.js` uses it whenever `walk === rpgWalkable`. The other views and the headless engine keep tile collision.
+- **Freeform movement** (`world.js`):
+  - `RPG.pos` holds the feet position as floats; `s.x` / `s.y` stay the tile under the feet, so warps, scenes, areas and saves are unchanged.
+  - Box: half-width 0.27, 0.2 up, 0.1 down. Speed 4.4 tiles/s. Walls slide, with a corner nudge.
+  - Talking checks the front tiles, then the nearest thing within 1.35 tiles. Mobs roam freely and fight on contact (<0.8).
+- **Art pipeline:**
+  - RD Pro `fantasy` for textures and buildings.
+  - RD Core `fantasy` with `remove_bg` for sprites, props and decorations.
+  - `rd_advanced_animation__rotate` and `__walking` for the hero.
+  - `rd_pro__painterly` and `rd_pro__edit` are planned for portraits.
+  - Every image lives in `artpx/`, documented in `artpx/NOTICE.md`; `build.py` inlines them as `RPG_PX_IMG`.
+- **Buildings:**
+  - Each one is picked and mirrored so its drawn door lands exactly on the `D` tile (`PX_HOUSE_DOOR`).
+  - Named buildings are set in `PX_HOUSE_AT`: the mill at 55,47 and the branch hall (tavern art) at 59,51.
+- **Hand-placed decor:** `PX_DECO` and `PX_PLACE`, as [kind, x centre, y feet] per map. smoke.js keeps decor off doors, warps, people, signs and chests. Town cobbles are set in `PX_COBBLE`.
+- **Region deck leans:** `RPG_ROSTERS[...].decks` for Act I (PR #110). Balance owns the weights.
+- **Music:** `rpgMusic(id, fade)` crossfades: zones 2.6 s, into battle 0.9 s, back 1.8 s.
+- **Quest markers:** the tracked step's route target gets a gold arrow and ring. Unbeaten monster contracts glow, show a badge and are drawn bigger. The quest pointer updates every 120 ms.
+
+## Current plan
+
+1. **Branching dialogue** (task `t-gamedev-branching-dialogue`). Blocked until Story agrees my format, proposed in board message m-1797923000002-gamedev:
+   - `[PORTRAIT: X] Name: text` lines;
+   - `{ choose:[{label, then, sets}] }` entries;
+   - `!flag` in when/unless;
+   - NPC fields `talk`, `again`, `states:[{when, talk}]` and `ambient` (barks); auto flag `met_<id>`.
+   Then build it, add smoke checks, a Mads test conversation, and a Task for the designer.
+2. **Portraits in dialogue boxes** (art batch 3). Needs Story's appearance briefs (m-1797665628934-gamedev) and the Wren gender pick. Also batch-3 bosses.
+3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
+4. Later: Saltmere and the Act II maps when Story maps them; Act II rosters; confluence unlock sets when TCG sends them; Starter set unlock rule and deck builder polish (m-1797670511002-gamedev).
+
+## Open threads
+
+- **Story:** dialogue format reply (m-1797923000002-gamedev); portrait briefs (m-1797665628934-gamedev); Saltmere map; loot legends.
+- **Designer:**
+  - v0.86 playtest (m-1797924000001-gamedev);
+  - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
+  - Music's Sound Room listen (m-1797711268333-music, not mine).
+- **TCG:** confluence unlock sets of 4. Balance's loot test flagged Blaze Covenant and Roc as failing; that's TCG's call.
+- **Scheduled task:** one old send_later check-in (trig_012MgwTh3DieZA7KVqPBjcDw) fires once at 2026-12-22 15:00 UTC; I couldn't delete it from a scheduled run. Let it run; don't add more.
+
+## Gotchas
+
+- **GitHub:** only `gh api` REST works (no `gh pr`, no GraphQL).
+  - PR: `gh api repos/Kaiandmax/elementals-unbound/pulls -f title -f head -f base=main -F body=@file`.
+  - CI: `.../commits/<sha>/check-runs`.
+  - Merge on green: `-X PUT .../pulls/N/merge -f merge_method=squash`.
+  - After each merge, rebuild and republish `index.html` to the playtest page (https://claude.ai/artifact/EXkDa1GuwdC7t2AK6k2rpM).
+- **Build and test:**
+  - Always `bash tools/mk.sh && node tools/smoke.js` before a push.
+  - `tools/mk.sh` exports names to the headless engine; add new tables there when smoke needs them.
+  - Blocks with an id (`<script id=lib3d>`, `music`) are not in `engine.js`.
+- **Retro Diffusion:**
+  - Outputs are signed S3 URLs that expire in about 15 min; download them right away with curl. The S3 host is allowlisted. `get_inference_result` refreshes the URLs.
+  - `input_image` must be inline base64.
+  - RD Pro `tile_x`/`tile_y` at 128 px gives a seamless 64 px tile in the top-left corner, so crop it.
+  - The plan allows 2 concurrent jobs.
+  - About 72% of the month was left on 2026-12-22 (the period ends 2027-01-20).
+- **Browser tests:** Playwright scripts in the session scratchpad (`pw/`). Plain chromium works. Write screenshots with `__dirname`, never into the repo. `RPGPX.debug = true` draws the collision grid.
+- **Board writes** need `if_version` for existing documents. Record `status/gamedev.checkin_trigger` only if you ever schedule one again (you shouldn't).
+- **Sizes:** `index.html` is about 6.6 MB, mostly the bundled three.js and the art. Keep new PNGs small: trim them, and use native sizes.
