@@ -558,6 +558,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.fresh&&mcp){freshCheckin(t.dataset.fresh);return;}
   if(t.id==="ciSetup"&&mcp){ciSetup();return;}
   if(t.id==="ciPause"&&mcp){ciPause();return;}
+  if(t.id==="ciDiag"&&mcp){ciDiag();return;}
   if(t.dataset.copy){const txt=t.dataset.copy,old=t.textContent;try{await navigator.clipboard.writeText(txt);t.textContent="Copied";}catch(_){t.textContent=txt;}setTimeout(()=>{t.textContent=old},1500);return;}
   if(t.id==="pokeAll"&&mcp){t.disabled=true;await pokeAll();t.disabled=false;return;}
   if(t.id==="usageBtn"){state.showUsage=!state.showUsage;renderBanner();return;}
@@ -837,7 +838,7 @@ function renderCheckins(){
   const c=state.checkins, n=c&&c.roles?Object.keys(c.roles).length:0;
   const msg=state.ciMsg?`<span class="pokemsg">${esc(state.ciMsg)}</span>`:"";
   if(!n){el.innerHTML=`<div class="panel" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"><div><b>Run check-ins from the board</b><div class="note">Creates one check-in per agent, about every 2 hours from 7 am to 11 pm Pacific. Each run is a new chat that reads the agent's memory file, so decisions carry over. Check in now can then start one any time.</div></div><div class="pokerow"><button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up check-ins</button>${msg}</div></div>`;return;}
-  el.innerHTML=`<div class="pokerow"><span>Check-ins run from the board for ${n} agent${n===1?"":"s"}${c.paused?" · <b>paused</b>":""}.</span><button class="mini" id="ciPause" ${state.ciBusy?"disabled":""}>${c.paused?"Resume check-ins":"Pause check-ins"}</button>${n<AGENTS.length?`<button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up the rest</button>`:""}${msg}</div>`;
+  el.innerHTML=`<div class="pokerow"><span>Check-ins run from the board for ${n} agent${n===1?"":"s"}${c.paused?" · <b>paused</b>":""}.</span><button class="mini" id="ciDiag" ${state.ciBusy?"disabled":""}>Check repo access</button><button class="mini" id="ciPause" ${state.ciBusy?"disabled":""}>${c.paused?"Resume check-ins":"Pause check-ins"}</button>${n<AGENTS.length?`<button class="mini" id="ciSetup" ${state.ciBusy?"disabled":""}>Set up the rest</button>`:""}${msg}</div>`;
 }
 async function ciSetup(){
   state.ciBusy=true;state.ciMsg="Setting up…";renderCheckins();
@@ -857,6 +858,19 @@ async function ciSetup(){
     state.ciMsg=failed.length?`Couldn't set up: ${failed.join(", ")}.`:"Check-ins set up. Each agent's next one starts within 2 hours; Check in now starts one immediately.";
   }catch(e){state.ciMsg=mcpErrText(e);}
   state.ciBusy=false;renderCheckins();renderCrew();
+}
+// Reads what the scheduler lets the board set on a check-in, so repo access can be fixed from here.
+async function ciDiag(){
+  state.ciBusy=true;state.ciMsg="Checking…";renderCheckins();
+  const out={at:Date.now()};
+  const desc=async t=>{try{const d=await mcp.describeTool(CCR,t);return JSON.stringify(d&&d.inputSchema||d).slice(0,60000);}catch(e){return "error: "+(e&&e.code||"")+" "+String(e&&e.message||"").slice(0,300);}};
+  out.create=await desc("create_trigger"); out.update=await desc("update_trigger");
+  try{const ids=Object.values((state.checkins&&state.checkins.roles)||{}).map(x=>x.id);
+    const res=await mcp.callTool(CCR,"list_triggers",{limit:50},{cache:false}); const list=listFrom(res).list;
+    out.count=list.length; out.sample=JSON.stringify(list.find(t=>ids.includes(tid(t)))||list[0]||null).slice(0,30000);}
+  catch(e){out.listErr=(e&&e.code||"")+" "+String(e&&e.message||"").slice(0,300);}
+  try{if(db)await db.doc("meta/ccr_schema").set(out);state.ciMsg="Checked. Tell Claude in the studio chat that the repo check is done.";}catch(e){state.ciMsg="Couldn't save the check.";}
+  state.ciBusy=false;renderCheckins();
 }
 async function ciPause(){
   const c=state.checkins; if(!c||!c.roles)return; const want=!c.paused;
