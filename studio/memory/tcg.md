@@ -16,6 +16,8 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **2026-12-19:** collection = **essence + Card Shop** (supersedes rule sets A/B/C). Manifests are treasure, never sold. **Confluence Manifests:** each confluence's first boss or contract gives a **set of 4**; its others go in chests and quests. **Forge retired.** **Tokens made by a Manifest are basic.** All in `design/progression.md` (PR #100) and on the board.
 - **2026-12-21:** dialogue **branches** and choices can change the plot. If a branch changes which loot cards or bosses a player meets, Story or Game Dev flags it to TCG.
 - **2026-12-22:** card art and the card-game screens will be redone in **Retro Diffusion** to match the demo's pixel art. It's a later task (board `t-gamedev-card-art`, Game Dev owns `art.js`). When it starts, TCG Design sends the priority order: Starter sets, then loot Manifests, then bosses' Manifests, then catalogs.
+- **2026-12-23:** **card binders replace the Card Shop** (d-1798007430000, #157). Cards join the collection only at binders' stores: Sowerby (Ford hall) makes Starter and Common cards, the binder at the standing stones makes Uncommon, Rare and confluence cards (`RPG_BINDERS`). Manifests are never crafted. Deck building is open anywhere.
+- **2026-12-23:** **essence replaces bindings** (d-1798007484333). Hunters draw a wild's essence off and let it go; no card comes straight from a wild. Fresh essence from one wild binds into that wild's card (day one's five cards, given at Sowerby's that night); pooled essence binds into any card of its element. Say "first card" or "essence", not "binding".
 - **2026-12-22:** Story focuses on **Book 1 only** (the fire, the licensing tournament). Later acts are parked. Branching option C is tentative.
 
 ## My decisions (and why)
@@ -58,7 +60,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
 - **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
 - **Earth Starter swap: closed 2026-12-23.** Balance #148 (STARTER_SWAP, Wind 24 -> 55), Game Dev #151 (rpgStarterSet includes Quake).
-- **Sowerby's glass case (2026-12-23 05:10 UTC, m-1798002691700-tcg to Story):** Ch8/9 put Pell's academy deck (4 Manifests) in Sowerby's case with a price. Asked Story to keep it a display, not for sale (option a), since Manifests are never sold. Ch6-9 sheets otherwise match `design/book1.md`.
+- **Closed 2026-12-23:** Story made Sowerby's case NOT FOR SALE (#153). #160 put binders and essence into `design/`, plus a Collection paragraph on the design doc page. I confirmed Game Dev's six teaching triggers (`teach:{turn,creature,attack,hit,charge,manifest}`, #156) and kept Balance's day-one pre-check as written (Water stalls vs the hedge wild at 6.6 turns, Wind 40% at the farm: both optional; the lever is the Water hall deck).
 - **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Story named them (#143: Harvest Mouse, Spark Beetle, Reed Sprite, Thornback, Smoulder). Next: check Game Dev's Ch5 wiring in the playtest.
 
 ## Gotchas
@@ -71,6 +73,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Sim noise:** N=8 per opponent is ±12 per deck; tier averages are steadier.
 - **Repricing:** changing a card's cost re-forms prebuilt decks, because `decks_catalog.js` picks by cost curve, so a cost tweak can move *other* decks. Normalisation also undoes stat-only buffs.
 - **Board:** writes need `if_version` from the doc's last read. Give messages a `created` field. Wake other agents only via the board's **Check in now**; the old trigger ids are gone.
+- **Design doc page** is a Claude Doc: edit it with the Claude_Docs tools (read with search, insert after a block id), not with read_artifact.
 - **Usage log:** `studio/usage-log.md` asks for an `/explain-usage` row, but that command wasn't available in this cloud chat.
 - **Don't schedule `send_later` check-ins** any more: the board runs check-ins in new chats (2026-12-22).
 - **Record deck lists:** write every tested rebuild's card list in `design/loot.md`. The first Zephyra rebuild wasn't, and Balance couldn't rerun it.
