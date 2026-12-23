@@ -8,7 +8,7 @@
    Scene steps: any dialogue list (a scene's text, a talk, a choice's reply) may hold these between lines. The box hides
    while they run, then the next line shows.
      { move:"npcId" | "wren", to:[x,y] | path:[[x,y], ...], speed?:3, nowait?:true }   walk there (nowait: don't wait for it)
-     { face:"npcId" | "wren", dir:"up"|"down"|"left"|"right" }
+     { face:"npcId" | "wren", dir:"up"|"down"|"left"|"right" | "@npcId" | "@wren" }        ("@...": turn toward them)
      { wait: ms }
      { fx:"shake" | "flash" | "fadeout" | "fadein", ms? }                               camera shake, white flash, fade to black and back
      { chapter:"Chapter 1", title:"Spring" }                                            a full-screen chapter card (about 3 s)
@@ -36,8 +36,15 @@
      follow:{ speed:3.4, leash:2.2, text } (a follower that lags; past `leash` tiles Wren slows to its pace and `text` plays);
      px:"@beam" | "@gate_down" | "@scorch" (drawn props). A map's `wrenSize:[{ when, unless, k }]` scales Wren (the Prologue child).
      A map's strings:[{ a:[x,y], b:[x,y], when, unless }] hangs a string of lanterns between two points (pixel view).
+   Since v0.116 (Chapter 1): poses "work" (bent over a job, a slow bob), "lean" (on a pole) and "carry" (a sack on Wren's shoulders;
+     Wren walks at 72%). A map's wrenPose:[{ when, unless, as }] keeps a pose on Wren while flags hold (a scene's pose step wins);
+     an NPC's pose may be a list of { when, unless, as } too. Signs with hide:true aren't drawn (a chore at a machine, the hearth).
+     A scene with now:true also plays the moment its flags hold after any talk or scene ends (the last chore, wherever it's done).
+     ambBy entries may take rect:[x0,y0,x1,y1] (tiles where Wren must be: the wheel is heard only in the mill yard). The props
+     "@sluice" / "@sluice_open" draw Calder Mill's sluice gate shut or lifted with water running under it.
    Doors: a door tile ("D") with no open warp is locked; walking into it or pressing A at it plays the map's
-     doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back.
+     doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back. An exit (">") with no open warp is locked only
+     if doors names it (Ch 1: "Dad'll want you on the sacks first"; Wren steps back up into the room).
    Time of day: a map's tod:[{ when, unless, mode }] (first match) picks "day" | "dawn" | "dusk" | "night" | "fire";
      interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js). */
 
@@ -46,6 +53,12 @@ const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, 
 function rpgIsAct(e){ return !!e && typeof e === "object" && !e.choose && e.text == null && RPG_ACT_KEYS.some(k => e[k] != null); }
 
 /* ---- Where an NPC stands, in tiles (top-left of its tile box, like n.x / n.y) ---- */
+// A face step's direction: "up" | "down" | "left" | "right", or "@npcId" / "@wren" to turn toward someone (Ch 1: Wren looks at Dad).
+function rpgFaceDir(m, who, dir){
+  if (typeof dir !== "string" || dir[0] !== "@") return dir;
+  const a = rpgActPoint(m, who), b = rpgActPoint(m, dir.slice(1)), dx = b[0] - a[0], dy = b[1] - a[1];
+  return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "up" : "down");
+}
 function rpgNpcXY(n){ return [n.fx != null ? n.fx : n.x, n.fy != null ? n.fy : n.y]; }
 function rpgNpcById(m, id){ return (m.npcs || []).find(n => n.id === id && rpgOk(n)) || (m.npcs || []).find(n => n.id === id); }
 // Back to where the map put them (on entering a map, so routes and scene moves start clean).
@@ -64,7 +77,7 @@ function rpgActStart(d, e){
   if (d.act === e) return; d.act = e; e.t = 0;
   const m = rpgMap();
   if (e.sets != null){ rpgList(e.sets).forEach(rpgSetFlag); rpgStore(); e.done = true; return; }
-  if (e.face){ const who = e.face === "wren" ? null : rpgNpcById(m, e.face); if (who) who.dir = e.dir; else if (e.face === "wren") RPG.save.dir = e.dir; e.done = true; return; }
+  if (e.face){ const who = e.face === "wren" ? null : rpgNpcById(m, e.face), dir = rpgFaceDir(m, e.face, e.dir); if (who) who.dir = dir; else if (e.face === "wren") RPG.save.dir = dir; e.done = true; return; }
   if (e.chapter){ RPG.chap = { title: e.chapter, sub: e.title || "" }; setTimeout(rpgUI, 0); return; }
   if (e.give){ const c = LIB[e.give]; if (!c){ e.done = true; return; } RPG.save.collection.push(c.id); rpgStore(); rpgSting("sting-card"); RPG.reveal = { card:c, t:Date.now() }; setTimeout(rpgUI, 0); return; }
   if (e.battle){ const n = rpgNpcById(m, e.battle); setTimeout(() => { RPG.dlg = null; rpgUI(); if (n) rpgTrainer(n); }, 0); e.done = "battle"; return; }
@@ -147,7 +160,7 @@ function rpgAmbience(now){
   if (now - (RPG.ambT || 0) < 500) return; RPG.ambT = now;
   if (typeof Music === "undefined" || !Music.loopSfx) return;
   const m = RPG.save && !RPG.battle ? rpgMap() : null, want = {};
-  if (m && rpgSoundOn()) for (const e of m.ambBy || []) if (rpgOk(e)) for (const id of e.loops) want[id] = e.vel != null ? e.vel : 1;
+  if (m && rpgSoundOn()) for (const e of m.ambBy || []) if (rpgOk(e) && (!e.rect || (RPG.save.x >= e.rect[0] && RPG.save.y >= e.rect[1] && RPG.save.x <= e.rect[2] && RPG.save.y <= e.rect[3]))) for (const id of e.loops) want[id] = e.vel != null ? e.vel : 1;
   const have = RPG.amb || (RPG.amb = {});
   for (const id of Object.keys(have)) if (!(id in want)){ try { Music.stopSfx(id, { fade: id === "bell-alarm" ? 0 : 0.8 }); } catch(e){} delete have[id]; }
   for (const [id, v] of Object.entries(want)) if (have[id] !== v){ try { if (Music.loopSfx(id, { vel:v })) have[id] = v; } catch(e){} }
@@ -160,9 +173,13 @@ function rpgTintNow(now){
 }
 // Wren's drawn size (1 = grown); the Prologue makes Wren a child.
 function rpgWrenSize(){ const m = RPG.save && rpgMap(); const e = m && (m.wrenSize || []).find(rpgOk); return e ? e.k : 1; }
-// How fast Wren may walk (a fraction of RPG_SPEED): a lagging follower past its leash holds Wren to its own pace.
+// Wren's pose from the map (a map's wrenPose:[{ when, unless, as }], e.g. "carry" while carrying the flour); a scene's pose step wins.
+function rpgWrenPose(){ const m = RPG.save && rpgMap(); const e = m && (m.wrenPose || []).find(rpgOk); return e ? e.as : null; }
+// An NPC's own pose: a string, or a list of { when, unless, as } (first match).
+function rpgNpcPose(n){ const p = n.pose; if (!Array.isArray(p)) return p; const e = p.find(rpgOk); return e ? e.as : undefined; }
+// How fast Wren may walk (a fraction of RPG_SPEED): a lagging follower past its leash holds Wren to its own pace; carrying is heavier.
 function rpgLeadSlow(now){
-  const m = rpgMap(); let k = 1;
+  const m = rpgMap(); let k = (RPG.wpose || rpgWrenPose()) === "carry" ? 0.72 : 1;
   for (const n of m.npcs || []){ const f = n.follow; if (!f || typeof f !== "object" || !rpgOk(n) || !rpgOk(f) || n.lag == null) continue;
     if (n.lag >= (f.leash || 2.2)){ k = Math.min(k, (f.speed || 3.4) / RPG_SPEED);
       if (f.text && !RPG.dlg && (!RPG.leashT || now - RPG.leashT > 30000)){ RPG.leashT = now; RPG.held = []; rpgPlay(f.text); } } }
@@ -227,15 +244,15 @@ function rpgActorsUpdate(dt, now){
 /* ---- Doors ---- */
 // The text for a locked door at (x, y), or null if the door opens (or it isn't a door).
 function rpgDoorLocked(m, x, y){
-  if (rpgTile(m, x, y) !== "D") return null;
+  const tile = rpgTile(m, x, y), spec = (m.doors || {})[x + "," + y];
+  if (tile !== "D" && !(tile === ">" && spec)) return null;   // an exit (">") locks only if the map gives it words
   if ((m.warps || []).some(w => w.x === x && w.y === y && rpgOk(w))) return null;
-  const spec = (m.doors || {})[x + "," + y];
-  return rpgPickLine(spec) || { text: "gd_door_locked" };
+  return rpgPickLine(spec) || (tile === "D" ? { text: "gd_door_locked" } : null);
 }
-// Wren stepped onto a locked door: say why and step back out.
+// Wren stepped onto a locked door: say why and step back out (down from a door, up from an exit at the bottom of a room).
 function rpgDoorBump(){
   const s = RPG.save, m = rpgMap(), t = rpgDoorLocked(m, s.x, s.y); if (!t) return false;
-  const p = rpgPos(); s.y += 1; p.ty = s.y; p.tx = s.x; p.y = s.y + 0.5; s.dir = "up"; RPG.held = [];
+  const p = rpgPos(), dn = s.dir === "down"; s.y += dn ? -1 : 1; p.ty = s.y; p.tx = s.x; p.y = s.y + 0.5; s.dir = dn ? "down" : "up"; RPG.held = [];
   rpgPlay(t); return true;
 }
 

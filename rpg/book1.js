@@ -8,7 +8,9 @@
    Flags, in story order:
      Prologue  b1_card (Mads gives the card) · b1_bell · b1_stag_in · b1_hob_down · b1_mads_down · b1_dad_gone · b1_hid (reeds;
                dawn) · b1_sera · b1_stag_gone · b1_dad_back · b1_pro_done
-     Ch 1      b1_tin · b1_dad_talk1 · b1_tilly_in · b1_tilly_done · b1_flour
+     Ch 1      b1_tin · b1_dad_talk1 · chores in any order: b1_grain (a sack on Wren's shoulders) → b1_job_hopper, b1_job_sacks,
+               b1_job_sluice (b1_dad_out → b1_dad_oiling) · b1_dad_in · b1_tilly_in · b1_tilly_done · b1_flour_up · b1_ate (remembered) ·
+               b1_eat_ok · b1_flour
      Ch 2      b1_signed · b1_read_notice · b1_sowerby · b1_jessa_met · b1_ch3 (set at home)
      Ch 3      b1_duel1 · b1_duel2 · b1_sprite_out · b1_sprite_gone · b1_hopefuls · b1_ch3_done · b1_ch4
      Ch 4      b1_barge_in · b1_landed · b1_inn · b1_ch5 (home)
@@ -85,6 +87,8 @@
     { when:"b1_alarm", unless:"scene_b1_out", loops:["bell-alarm"] },
     { when:"b1_bell", unless:"b1_hid", loops:["fire-crackle"] },
     { when:"b1_reeds", unless:"b1_pro_done", loops:["mill-wheel"] },
+    { when:"b1_pro_done", unless:"b1_job_sluice", loops:["mill-wheel"], vel:0.7, rect:[50,33,62,46] },   // Ch 1: the wheel, heard in the yard;
+    { when:"b1_job_sluice", loops:["mill-wheel-fast"], vel:0.7, rect:[50,33,62,46] },                     // faster once the sluice is freed
   ];
   HV.young = [ { unless:"b1_pro_done", who:["wren", "bea"] } ];   // no grown-up faces for the children (port_<name>_young when drawn)
   HV.strings = [ { a:[60,50], b:[76,54], unless:"b1_stag_in" }, { a:[76,54], b:[63,54], unless:"b1_stag_in" }, { a:[56,51], b:[60,50], unless:"b1_stag_in" } ];
@@ -151,11 +155,12 @@
          route:{ pts:[[60,52],[64,52],[64,55],[60,55]], loop:true, wait:300, speed:2.2 }, ambient:{ text:"b1_bark_tilly" }, talk:days([["b1_ch3", D("tilly_ch3")]], D("tilly_ch2")) });
   town({ id:"hesk", x:58, y:51, dir:"down", when:"b1_pro_done", talk:days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]], D("hesk_ch2")) });
   town({ id:"carter", x:74, y:56, dir:"right", when:"b1_pro_done", route:{ pts:[[74,56],[90,56]], wait:2200, speed:1.1 },
-         talk:days([["b1_ch8", D("carter_ch8")], ["b1_ch5", D("carter_ch5")], ["b1_ch4", D("carter_ch4")]], D("carter_ch1")) });
-  town({ id:"washer", x:54, y:61, dir:"right", when:"b1_pro_done", route:{ pts:[[54,61],[63,61]], wait:2600, speed:0.9 }, talk:days([["b1_ch6", D("washer_ch6")]], D("washer_ch1")) });
+         talk:[ { when:"b1_flour_up", unless:"b1_flour", text:"b1_carter_flour" }, ...days([["b1_ch8", D("carter_ch8")], ["b1_ch5", D("carter_ch5")], ["b1_ch4", D("carter_ch4")]], D("carter_ch1")) ] });
+  const flourFirst = key => ({ when:"b1_flour_up", unless:"b1_flour", text:key });   // Ch 1 P5: a word about the flour on Wren's shoulders
+  town({ id:"washer", x:54, y:61, dir:"right", when:"b1_pro_done", route:{ pts:[[54,61],[63,61]], wait:2600, speed:0.9 }, talk:[ flourFirst("b1_washer_flour"), ...days([["b1_ch6", D("washer_ch6")]], D("washer_ch1")) ] });
   town({ id:"walker_e", x:73, y:61, dir:"right", when:"b1_pro_done", route:{ pts:[[73,61],[90,61]], wait:1800, speed:1 }, talk:days([["b1_ch5", D("walker_ch5")]], D("walker_ch1")) });
   town({ id:"smith", x:83, y:55, dir:"down", when:"b1_pro_done", talk:days([["b1_ch5", D("smith_ch5")]], D("smith_ch1")) });
-  town({ id:"baker", x:88, y:55, dir:"down", when:"b1_pro_done", talk:[ { when:"b1_flour", text:"b1_baker_after" }, { when:"b1_dad_talk1", text:"b1_baker_flour", sets:"b1_flour" }, { text:"b1_baker_early" } ] });
+  town({ id:"baker", x:88, y:55, dir:"down", when:"b1_pro_done", talk:[ { when:"b1_flour", text:"b1_baker_after" }, { when:"b1_flour_up", text:"b1_ch1_baker" }, { text:"b1_baker_early" } ] });
   town({ id:"fisher", x:67, y:62, dir:"right", when:"b1_pro_done", unless:"b1_ch4", talk:"b1_fisher" });
   town({ id:"gatekeeper", x:66, y:50, dir:"down", when:"b1_pro_done", talk:days([["b1_done", D("gate_done")]], D("gate_ch1")) });
   town({ id:"watch", x:90, y:57, dir:"left", when:"b1_pro_done", talk:"b1_watch" });
@@ -224,18 +229,50 @@
   town({ id:"jessa_after", x:56, y:61, dir:"down", when:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_after_warm" }, { text:"b1_jessa_after" } ] });
   town({ id:"pell_after", x:76, y:55, dir:"down", when:"b1_done", talk:"b1_pell_after" });
 
-  /* ---- Calder Mill ---- */
+  /* ---- Calder Mill. Chapter 1 restaged from Story's scene sheet (story/book1/scenes/01-spring.md, v0.116): P1 waking, a look at the
+     tin (b1_ch1_wake) · P2 the morning's work with Dad (b1_ch1_work), three chores in any order: a grain sack from the stack (8,6)
+     into the hopper (9,4), the full sacks tied off at the chute (10,4), the sluice gate freed outside (59,38; Dad follows with the
+     oil can) · P3 Tilly (b1_ch1_tilly), the moment the last chore is done, or on coming back in · P4 eat first: the hearth, and Dad
+     stops you once at the door · P5 the flour on Wren's shoulders through the town to the baker (b1_ch1_baker). ---- */
   const H = M.house.npcs;
-  npc(H, { id:"dad", x:8, y:2, dir:"down", when:"b1_pro_done", talk:[
-    { unless:"b1_dad_talk1", text:"b1_ch1_dad", sets:"b1_dad_talk1" },
+  M.house.ambBy = [ { when:"b1_pro_done", unless:"b1_job_sluice", loops:["mill-wheel"], vel:0.45 }, { when:"b1_job_sluice", loops:["mill-wheel-fast"], vel:0.45 } ];
+  const carry = [ { when:"b1_grain", unless:"b1_job_hopper", as:"carry" }, { when:"b1_flour_up", unless:"b1_flour", as:"carry" } ];
+  M.house.wrenPose = carry; HV.wrenPose = carry.slice(1);
+  // The way out: shut until Dad's set the morning's work; after Tilly, take the flour and eat (Dad says so once).
+  const exitWords = [ { unless:"b1_dad_talk1", text:"b1_door_mill_early" }, { when:"b1_tilly_done", unless:"b1_flour_up", text:"b1_door_mill_flour" },
+                      { when:"b1_flour_up", unless:"b1_eat_ok", text:"b1_dad_eat", sets:"b1_eat_ok" } ];
+  M.house.doors = { "4,8": exitWords, "5,8": exitWords };
+  M.house.warps = [4, 5].flatMap(x => [ { when:"b1_dad_talk1", unless:"b1_tilly_done" }, { when:["b1_flour_up", "b1_eat_ok"] }, { when:"b1_flour" } ]
+    .map(o => ({ x, y:8, to:"hearthvale", tx:54, ty:44, dir:"down", ...o })));
+  M.house.signs[0].text = "b1_ch1_tin";
+  M.house.signs.push(
+    { x:2, y:1, hide:true, unless:"b1_flour", text:[ { when:"b1_ate", text:"b1_hearth_after" }, { when:"b1_tilly_done", text:"b1_hearth_eat", sets:["b1_ate", "b1_eat_ok"] }, { text:"b1_hearth" } ] },
+    { x:9, y:1, hide:true, text:"b1_cabinet" },
+    { x:8, y:6, hide:true, text:[ { unless:"b1_dad_talk1", text:"b1_grain_early" }, { when:"b1_job_hopper", text:"b1_grain_done" }, { when:"b1_grain", text:"b1_grain_held" }, { text:"b1_work_grain", sets:"b1_grain" } ] },
+    { x:9, y:4, hide:true, text:[ { unless:"b1_dad_talk1", text:"b1_stones_early" }, { when:"b1_job_hopper", text:"b1_hopper_done" }, { when:"b1_grain", text:"b1_work_hopper", sets:"b1_job_hopper" }, { text:"b1_hopper_empty" } ] },
+    { x:10, y:4, hide:true, text:[ { unless:"b1_dad_talk1", text:"b1_stones_early" }, { when:"b1_tilly_done", unless:"b1_flour_up", text:"b1_take_flour", sets:"b1_flour_up" },
+                                   { when:"b1_job_sacks", text:"b1_chute_done" }, { text:"b1_work_sacks", sets:"b1_job_sacks" } ] },
+  );
+  const working = [ { when:"b1_dad_talk1", as:"work" } ];
+  npc(H, { id:"dad_work", x:8, y:4, dir:"right", px:"char_dad", when:"b1_pro_done", unless:["b1_job_sluice", "b1_tilly_done"], pose:working,
+           talk:[ { unless:"b1_dad_talk1", text:"b1_ch1_work", sets:"b1_dad_talk1" }, { text:"b1_ch1_dad_nod" } ] });
+  npc(H, { id:"dad_walk", x:4, y:8, dir:"up", px:"char_dad", when:"b1_dad_in", unless:"b1_tilly_done", talk:"b1_ch1_dad_nod" });
+  npc(H, { id:"dad", x:8, y:4, dir:"right", when:"b1_tilly_done", talk:[
     { unless:"b1_flour", text:"b1_dad_flour" }, { unless:"b1_ch3", text:"b1_dad_ch2" }, { unless:"b1_ch4", text:"b1_dad_ch3" },
     { unless:"b1_ch5", text:"b1_dad_ch4" }, { unless:"b1_ch7", text:"b1_dad_ch5" }, { unless:"b1_final", text:"b1_dad_ch7" },
     { unless:"b1_done", text:"b1_dad_ch8" }, { text:"b1_dad_after" } ] });
-  npc(H, { id:"bea", x:6, y:4, dir:"left", when:"b1_pro_done", talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
-  npc(H, { id:"tilly_run", x:4, y:7, dir:"up", size:32, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
+  npc(H, { id:"bea", x:6, y:4, dir:"left", when:"b1_pro_done", pose:[ { unless:"b1_tilly_done", as:"work" } ], talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
+  npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:32, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
   npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:32, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
+  // outside: the sluice gate, and Dad with the oil can once it's freed
+  town({ id:"sluice", x:59, y:38, px:"@sluice", still:true, when:"b1_pro_done", unless:"b1_job_sluice", talk:[ { unless:"b1_dad_talk1", text:"b1_sluice_early" }, { text:"b1_ch1_sluice" } ] });
+  town({ id:"sluice_open", x:59, y:38, px:"@sluice_open", still:true, when:"b1_job_sluice", talk:"b1_sluice_done" });
+  town({ id:"dad_out", x:54, y:44, dir:"down", px:"char_dad", when:"b1_dad_out", unless:"b1_dad_oiling", talk:"b1_ch1_dad_nod" });
+  town({ id:"dad_yard", x:58, y:39, dir:"right", px:"char_dad", pose:"kneel", when:"b1_dad_oiling", unless:"b1_dad_in", talk:"b1_dad_oil" });
   npc(H, { id:"mads_home", x:7, y:3, dir:"left", when:"b1_badges", unless:"b1_done", talk:"b1_mads_home" });
   M.house.scenes.push(
+    { id:"b1_ch1_wake", now:true, when:"b1_pro_done", unless:"b1_dad_talk1", text:"b1_ch1_wake" },
+    { id:"b1_ch1_tilly", now:true, when:["b1_job_hopper", "b1_job_sacks", "b1_job_sluice"], unless:"b1_tilly_in", text:"b1_ch1_tilly" },
     { id:"b1_home2", when:["b1_signed", "b1_jessa_met"], unless:"b1_ch3", text:"b1_home2" },
     { id:"b1_home4", when:"b1_landed", unless:"b1_ch5", text:"b1_home4" },
     { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_home6" },
@@ -588,17 +625,62 @@ Object.assign(RPG_TEXT, {
   ],
   b1_bea_ch1: ["Bea is doing the mill's accounts at the kitchen table.", "Bea: Dad's sums are wrong again. Don't tell him. I'll fix them."],
   b1_bea_ch1b: ["Bea doesn't look up from the accounts, which is how you know she's listening."],
-  b1_ch1_dad: [
-    "Dad: Sluice is sticking. I'll see to it after.",
-    "You work the morning through without talking much. You don't need to.",
-    { sets:"b1_tilly_in" },
-    { move:"tilly_run", path:[[4,6],[5,5]], speed:4 },
-    { sets:"b1_tilly_done" },
-    "Tilly: The notice is up! At the hall! The trials notice!",
-    "Dad keeps working.",
-    "Dad: Eat first.",
-    "Dad: Then take the morning's flour to the bakery on your way. They'll want it before noon."
+  // Chapter 1 restaged (v0.116, story/book1/scenes/01-spring.md). Lines marked // sheet are Story's draft wording from the sheet;
+  // the rest are Game Dev drafts. Story's b1_ch1_dad is no longer used (its beats are spread over the keys below).
+  b1_ch1_wake: [   // P1: Wren by the shelf, looking up at the tin
+    { move:"wren", path:[[7,6],[7,2],[6,2]], speed:2.6 }, { face:"wren", dir:"up" },
+    { cam:[6,1], speed:4 }, { wait:1400 }, { cam:"wren", speed:4 },
+    "The tin's where it always is. Dad's at the stones. Bea's at the accounts."
   ],
+  b1_ch1_tin: [ { text:"b1_sign_tin" }, { card:"spent", title:"The tenth card" } ],   // Story's tin lines, then the spent card itself
+  b1_hearth: ["Porridge in the pot, gone solid. Dad made it at five and forgot it at five past."],                   // sheet
+  b1_cabinet: ["Dad's good shirt, ironed, folded, never worn. And Mum's shawl, which nobody takes out."],           // sheet
+  b1_door_mill_early: ["Dad'll want you on the sacks first."],                                                        // sheet
+  b1_ch1_work: ["Dad: Sluice is sticking again. Hand me the pole."],                                                 // sheet
+  b1_ch1_dad_nod: ["Dad nods at the work still waiting, and goes on with his."],
+  b1_stones_early: ["The stones are turning over empty. Dad'll say what wants doing."],
+  b1_grain_early: ["Grain for the hopper. Dad'll say when."],
+  b1_work_grain: ["You get a sack of grain up onto your shoulder."],
+  b1_grain_held: ["One sack at a time. Dad's rule."],
+  b1_grain_done: ["Enough grain up for the morning."],
+  b1_hopper_empty: ["The hopper's nearly empty. The grain sacks are stacked by the wall."],
+  b1_work_hopper: [ { fx:"puff", at:[9,3] }, "Grain into the hopper. It goes down with a hiss like rain." ],          // sheet
+  b1_hopper_done: ["The hopper's full. The stones grind on."],
+  b1_work_sacks: [ { pose:"wren", as:"work" }, { wait:700 }, { pose:"wren", as:"" },
+    "Three full sacks. You tie them off the way Dad taught you: two turns and a hitch." ],                            // sheet
+  b1_chute_done: ["The sacks are tied. Flour settles on everything anyway."],
+  b1_sluice_early: ["The sluice gate, stuck halfway again. Dad'll want it done."],
+  b1_ch1_sluice: [   // P2: Wren leans on the pole; the gate lifts, the race runs faster, the wheel picks up; Dad follows with the oil can
+    { face:"wren", dir:"@sluice" }, { pose:"wren", as:"lean" }, { fx:"shake", ms:350 }, { wait:600 },
+    { sets:"b1_job_sluice" }, { pose:"wren", as:"" }, { fx:"puff", at:[59,38] },
+    "The gate sticks, then gives. The wheel picks up.",                                                              // sheet (b1_work_sluice)
+    { sets:"b1_dad_out" }, { move:"dad_out", path:[[55,44],[58,44],[58,39]], speed:1.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
+  ],
+  b1_sluice_done: ["The race is running fast and clear under the gate."],
+  b1_dad_oil: ["Dad's working oil into the gate's hinge, a drop at a time, the way he always does. He doesn't look up."],
+  b1_dad_work_done: ["Dad: That's it."],                                                                             // sheet
+  b1_ch1_tilly: [   // P3: Dad comes back in; the door bangs; Tilly; the held silence; Bea's pen stops; "Eat first."
+    { sets:"b1_dad_in" }, { move:"dad_walk", path:[[5,7],[7,7],[7,5],[8,5],[8,4]], speed:2.2 }, { face:"dad_walk", dir:"right" },
+    { text:"b1_dad_work_done" }, { pose:"dad_walk", as:"work" }, { wait:900 },
+    { sfx:"door-bang" }, { sets:"b1_tilly_in" }, { move:"tilly_run", path:[[4,7],[4,6],[5,5]], speed:5.5 }, { fx:"puff", at:[5,5] }, { face:"tilly_run", dir:"@wren" },
+    "Tilly: It's up! The notice! At the hall! The trials!",                                                          // sheet
+    { face:"wren", dir:"@dad_walk" }, { wait:1800 }, { pose:"dad_walk", as:"" }, { wait:900 },
+    { pose:"bea", as:"" }, { wait:500 }, { text:"b1_bea_ch1b" },
+    "Dad: Eat first.",                                                                                               // sheet
+    "Dad: Then the baker's flour on your way in. She'll want it before noon.",                                       // sheet
+    { fx:"puff", at:"tilly_run" }, { text:"b1_tilly_house" },
+    { sets:"b1_tilly_done" }
+  ],
+  b1_hearth_eat: ["You eat the porridge standing up. Dad watches you do it and doesn't say sit down."],               // sheet
+  b1_hearth_after: ["The pot's scraped clean. Nobody's mentioned it."],
+  b1_dad_eat: ["Dad: Eat."],                                                                                         // sheet
+  b1_door_mill_flour: ["The baker's flour is tied off by the chute. It won't walk there on its own."],
+  b1_take_flour: ["The baker's two sacks, tied off and waiting. You get them up on your shoulders."],
+  b1_washer_flour: ["Calder flour, is it? Mind you don't drop it in my rinse."],                                     // sheet
+  b1_carter_flour: ["Carter: Mind the wheel, I'll not stop for flour."],                                             // sheet
+  b1_ch1_baker: [ { sets:"b1_flour" }, { text:"b1_baker_flour" }, { when:"b1_ate", text:"b1_baker_ate" }, { unless:"b1_ate", text:"b1_baker_noeat" } ],
+  b1_baker_ate: ["Baker: You've had breakfast, at least? Your father would've made you."],                           // sheet
+  b1_baker_noeat: ["Baker: You look like you've not eaten. Your father will hear about that."],                     // sheet
   b1_tilly_house: ["Tilly: Four places this year! Teo said! Are you going? You're going. Everyone knows you're going."],
   b1_dad_flour: ["Dad: Flour won't carry itself."],
   b1_baker_early: ["Baker: No flour yet? Then there's no bread yet. Tell your father."],

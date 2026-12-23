@@ -144,7 +144,7 @@ function rpgIsSeen(id, x, y){ const m = RPG_MAPS[id], W = m.rows[0].length, a = 
 /* ---- Quests: RPG_QUESTS = [{ id, title, kind:"main"|"side", start?:flag, steps:[{ done:flag, text, at:{map,x,y} }] }] ---- */
 function rpgQuestState(q){
   const f = rpgFlags(); if (q.start && !f[q.start]) return null;
-  const step = q.steps.find(st => !f[st.done]);
+  const step = q.steps.find(st => !f[st.done] && rpgOk(st));   // a step may hold when / unless (Ch 1: carrying the grain or not)
   return { q, step, done: !step, n: q.steps.indexOf(step) };
 }
 function rpgQuests(){ return (typeof RPG_QUESTS === "undefined" ? [] : RPG_QUESTS).map(rpgQuestState).filter(Boolean); }

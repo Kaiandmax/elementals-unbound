@@ -139,7 +139,7 @@ let bad = 0;
       for (const o of S.rpgList(e.choose)) walkSteps(o.then, where); } };
   for (const [k, list] of Object.entries(S.RPG_TEXT)) walkSteps(list, "text " + k);
   for (const [id, m] of Object.entries(M)) for (const [xy, spec] of Object.entries(m.doors || {})){ const [x, y] = xy.split(",").map(Number);
-    if ((m.rows[y] || "")[x] !== "D") E(`${id}: door words at ${xy}, which isn't a door`);
+    if (!"D>".includes((m.rows[y] || "")[x] || "?")) E(`${id}: door words at ${xy}, which isn't a door or an exit`);
     for (const k of S.rpgSpecKeys(spec)) if (!S.RPG_TEXT[k]) E(`${id}: door ${xy} text '${k}' missing`); }
   for (const [id, m] of Object.entries(M)) for (const t of m.tod || []) if (!["day", "dawn", "dusk", "night", "fire", "lamplit"].includes(t.mode)) E(`${id}: unknown time of day ${t.mode}`);
 }
@@ -161,7 +161,7 @@ for (const [id, list] of Object.entries(S.PX_PLACE)){ const m = S.RPG_MAPS[id]; 
     if (!d) { console.error("decor: unknown kind", k, "on", id); bad++; continue; }
     if (tx < 0 || ty < 0 || ty >= m.rows.length || tx >= m.rows[0].length) { console.error("decor: off the map", id, k, x, y); bad++; continue; }
     if (d.flat || d.hang) continue;
-    const ch = m.rows[ty][tx], hit = [...(m.npcs||[]), ...(m.signs||[]), ...(m.chests||[]), ...(m.warps||[])].find(o => o.x === tx && o.y === ty);
+    const ch = m.rows[ty][tx], hit = [...(m.npcs||[]), ...(m.signs||[]).filter(sg => !sg.hide), ...(m.chests||[]), ...(m.warps||[])].find(o => o.x === tx && o.y === ty);   // hidden signs belong on their decor
     if (ch === "D" || (m.rows[ty-1] && m.rows[ty-1][tx] === "D") || hit) { console.error("decor: blocks a door or thing", id, k, x, y); bad++; } } }
 // Dialogue: every key a choice or conditional insert points at exists; tokens and portrait tags resolve.
 { for (const [k, list] of Object.entries(S.RPG_TEXT)) for (const key of S.rpgEntryKeys(list)) if (!S.RPG_TEXT[key]) { console.error(`text ${k}: choice or insert points at missing key '${key}'`); bad++; }
