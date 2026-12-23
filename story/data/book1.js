@@ -118,7 +118,7 @@ Object.assign(RPG_TEXT, {
   // P5: the way home
   b1_pro_wait: ["Bea can't keep up. You go back for her."],
   b1_pro_alley: ["The thatch has caught on both sides. Bits of it are coming down in the road."],
-  b1_pro_road: ["The gatehouse roof has come down across the road. It's burning."],
+  b1_pro_road: ["A roof has come down across the road. It's burning."],
   b1_pro_knock: ["You knock. Someone's crying on the other side.", "The crying stops. Nobody comes."],
   b1_hound_yard: ["A cinder hound at the end of the yard. It's smaller than they looked from the square.", "It turns round and shows you its teeth. You back out the way you came."],
   b1_pro_gate_down: ["The east gate, flat on the road. Something walked in over it."],
@@ -418,6 +418,35 @@ Object.assign(RPG_TEXT, {
     { sfx:"door-bang", o:{ vel:0.4 } }, { sets:"b1_jessa_met" }
   ],
   b1_jessa_hall_again: ["Jessa: Tomorrow. Meadow. First light. If you're late I'm playing your sister instead."],
+  // P7b: overheard at the tally (staged by Game Dev, #165; steps are his, words are Story's)
+  b1_ch2_overheard: [
+    { freeze:true }, { face:"wren", dir:"left" }, { face:"hesk", dir:"up" }, { face:"washer_tally", dir:"right" }, { face:"carter_tally", dir:"left" },
+    { cam:[60,57], speed:7 }, { wait:500 },
+    "Carter: That one this morning's, Hesk?",
+    "Hesk: Pruett's top field, first light. Sim saw it from the rick.",
+    { sfx:"chalk" }, { wait:500 },
+    "Washer: Thirty-one. My mother never saw ten in a year, and she's seventy.",
+    "Carter: Your mother never saw a lot of things.",
+    "Washer: She saw the fire.",
+    { wait:900 }, { face:"carter_tally", dir:"down" }, { wait:1500 }, { face:"carter_tally", dir:"left" }, { wait:500 },
+    "Carter: Who goes out for them, then? Hattie can't be out in the fields and in that hall both.",
+    { face:"hesk", dir:"down" },
+    "Hesk: Hollin's Cross sends a hunter when they've one to spare. Last one came in the snow. Gone before the thaw.",
+    "Washer: So it's us and the wall.",
+    "Hesk: Four Tins by the end of the week. Four's not nothing.",
+    "Carter: Four children with a card each.",
+    { face:"washer_tally", dir:"up" }, { wait:350 }, { face:"washer_tally", dir:"@wren" }, { wait:400 },
+    "Washer: One of them's right behind you.",
+    { face:"carter_tally", dir:"@wren" }, { face:"hesk", dir:"@wren" }, { wait:1000 },
+    { face:"carter_tally", dir:"down" }, { wait:300 },
+    { move:"carter_tally", path:[[61,58], [69,58], [69,56], [79,56]], speed:3.6, nowait:true }, { wait:550 },
+    { move:"cart_tally", path:[[62,58], [68,58], [69,57], [78,56]], speed:3.6, nowait:true }, { wait:700 },
+    { face:"washer_tally", dir:"@wren" },
+    "Washer: Good luck, love. We mean it.",
+    { face:"hesk", dir:"up" },
+    { move:"washer_tally", path:[[57,60], [55,60], [54,60]], speed:2.2 }, { wait:1400 },
+    { cam:"wren", speed:9 }, { sets:"b1_ch2_heard" }
+  ],
   // P8: supper
   b1_ch2_supper: [
     { fx:"fadeout", ms:10 }, { music:"none" },
@@ -452,6 +481,28 @@ Object.assign(RPG_TEXT, {
   ],
   // Chapter 3 restaged by Game Dev from the scene sheet (#156); steps are his, words are Story's. Retired: b1_jessa2_end,
   // b1_sprite_win. b1_jessa_m1/m2 stay as talk fallbacks. In-battle teaching lines show once each, as barks.
+  // P0: Pruett at the mill gate (staged by Game Dev, #165; steps are his, words are Story's)
+  b1_ch3_pruett: [
+    { freeze:true }, { face:"wren", dir:"right" }, { cam:[56,44], speed:7 }, { wait:600 },
+    "Pruett: Four hens Tuesday. Four. Left the feathers on my step like it was paying me for them.",
+    "Dad: The fox.",
+    "Pruett: The fox. Had my hens since before the fire, that fox. Now it smokes. Sim says its tail smokes.",
+    { pose:"dad_pruett", as:"" }, { wait:500 }, { face:"dad_pruett", dir:"down" }, { wait:700 }, { face:"dad_pruett", dir:"right" },
+    "Pruett: I wrote to Hollin's Cross for a hunter. They wrote back. Lovely letter. Good paper.",
+    "Dad: Hattie's doing what she can.",
+    "Pruett: Hattie's one woman with a bad knee and a bell.",
+    { face:"pruett", dir:"@wren" }, { wait:700 }, { face:"pruett", dir:"@dad_pruett" }, { wait:300 },
+    "Pruett: That's yours sitting the trials? Sim's sitting too. Somebody had better get through.",
+    { pose:"dad_pruett", as:"work" }, { wait:1100 }, { pose:"dad_pruett", as:"" }, { wait:500 },
+    { move:"pruett", path:[[57,46], [57,53]], speed:2.4, nowait:true }, { wait:500 },
+    { move:"cart_pruett", path:[[57,46], [57,52]], speed:2.4, nowait:true }, { wait:900 },
+    { face:"dad_pruett", dir:"@wren" }, { wait:400 },
+    "Dad: Meadow's wet. Mind your boots.",
+    { move:"wren", to:[53,44], speed:2 }, { face:"wren", dir:"right" },
+    { move:"dad_pruett", path:[[54,44], [54,43]], speed:1.8 }, { wait:1200 },
+    { cam:"wren", speed:9 }, { sets:"b1_pruett_gone" }
+  ],
+  b1_pruett_cart: ["Pruett: Seed for the top field. If that fox leaves me a top field."],
   b1_ch3_meadow: [
     { tint:"#e6edf2", a:0.18, ms:0, nowait:true },
     { face:"wren", dir:"@jessa_m1" }, { wait:500 },
