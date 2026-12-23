@@ -151,7 +151,7 @@
   for (const [id, when, unless] of [["hattie_town", "b1_pro_done", ["b1_flour", "b1_ch5"]], ["hattie_town2", "b1_signed", "b1_ch5"]])   // Ch 2: on the hall steps, then inside
     town({ id, x:56, y:56, dir:"right", when, unless, px:"char_hattie",
            route:{ pts:[[56,56],[68,56],[68,57],[74,57],[74,56],[56,56]], loop:true, wait:1400, speed:1.2 },
-           ambient:{ text:"b1_bark_hattie" }, talk:days([["b1_ch4", D("hattie_ch4")], ["b1_ch3", D("hattie_ch3")]], D("hattie_ch1")) });
+           ambient:{ text:"b1_bark_hattie" }, talk:days([["b1_ch4", D("hattie_ch4")], ["b1_ch3", D("hattie_ch3")]], D(id === "hattie_town2" ? "hattie_ch2" : "hattie_ch1")) });   // Story #153: signed-up Hattie has her own line until Ch 3
   town({ id:"hattie_late", x:62, y:57, dir:"down", when:"b1_ch5_done", unless:"b1_ch8_done", talk:days([["b1_ch8", D("hattie_ch8")], ["b1_ch7", D("hattie_ch7")]], D("hattie_ch6")) });
   town({ id:"tilly_town", x:60, y:52, dir:"right", when:"b1_flour", unless:"b1_ch5",
          route:{ pts:[[60,52],[64,52],[64,55],[60,55]], loop:true, wait:300, speed:2.2 }, ambient:{ text:"b1_bark_tilly" }, talk:days([["b1_ch3", D("tilly_ch3")]], D("tilly_ch2")) });
