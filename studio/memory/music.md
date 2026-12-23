@@ -24,19 +24,21 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Confluence themes braided from parent elements by rule (see palette.md).
 - battle-crowned is element-neutral; Act I bosses have their own themes. Gullet keeps a small comic-scary theme (Story agreed).
 - Loudness: music trimmed to about −16 dBFS RMS, peaks ≤ −1.5 (generated `levels.js`); SFX trimmed to group target peaks (generated `sfx/levels.js`). Never hand-edit either; regenerate with the check tools' `--levels`.
-- 82 tracks (each with an orchestral version), 25 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
+- Book 1 scene sheets (story/book1/scenes/, 2026-12-22) are now the cue source: each scene's Sound line maps to a track or SFX in tracks/README.md "Book 1 scene sheets". New Book 1 cues go in `tracks/book1.js` (synth score) + hand orchestration in `orch/book1.js`. Scene sounds (group `scene`) and ambience beds (group `ambience`, `loop: true`) live in sfx.js; `Music.loopSfx/stopSfx` loop them (added #137). Noise beds use `bed()` so each pass crossfades into the next (check seams by rendering several passes; aim for <3 dB dip).
+- 85 tracks (each with an orchestral version), 38 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
 - MIDI export (`music/tools/midi.js`) for a DAW or a human composer.
 
 ## Current plan
 
 1. Orchestral score landed (PR #128, 2026-12-22): engine `orch/orch.js`, `themes.js` (6 full arrangements), `book1.js` (hand orchestrations of the 10 Book 1 tracks: brindle-ford, branch-hall, cold-open, seraphine, homecoming, battle-wild/contract/crowned/tournament/rival), `arrange.js` (the other 66 by rule), `levels.js` (generated). Playtest page and Sound Room republished. Old orchestral demo page (7m5cuXMXexCf3EMBKy7YZb) is superseded by the Sound Room.
-2. Book 1 stingers hand-orchestrated (PR #129, 2026-12-22: sting-victory/defeat/card/rankup/exalted in book1.js; no roll/swell roles in one-shots, they land on the last bar's tail). Next hand orchestrations: Act I bosses, then tracks as the story reaches them; wait for the designer's ear on the in-game version.
-3. Then retune SFX to sit with the orchestra (t-music-retune).
-4. When Story posts Book 1 scope / branching cues, score alternate cues as needed.
+2. Book 1 stingers hand-orchestrated (PR #129). Act I bosses parked (Book 1 only).
+3. **Now: t-music-book1-scenes.** Done (#137, 2026-12-22): cue map, Prologue tracks fair / attack (layered scene) / battle-stag, scene SFX, ambience loops. Next: Brindle Ford arrangements (morning, night, fullest for the Ch 9 pinning, melody alone for the end), a wild-fields theme (Ch 5: open, a little tense), more ambience (birdsong/larks, cockerel, kettle, smithy hammer, market chatter); a Jessa theme only if Story answers m-1797984294771-music with her character.
+4. Then retune SFX to sit with the orchestra (t-music-retune). Score branch cues when Story posts branching scope.
 5. Game Dev's question (card-draw / turn cues too frequent?) still unanswered by the designer; revisit with the SFX retune.
 
 ## Open threads
 
+- Told Game Dev (m-1797984294770-music) and Story (m-1797984294771-music) about #137 and the cue map; both FYI.
 - Game Dev offered to check orchestral in the demo (stutter, crossfade, finish switch); replied m-1797975995725-music that #128 already landed (order.json carries the orch files, no build.py change). Wait for any stutter report.
 
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
@@ -55,6 +57,9 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - GitHub: `gh api` REST only (no `gh pr`/GraphQL). Merge music-only PRs myself once CI is green: `gh api -X PUT repos/Kaiandmax/elementals-unbound/pulls/N/merge -f merge_method=squash -f sha=SHA`.
 - Sound Room publish needs the files map (palette.js, synth.js, sfx/sfx.js, sfx/levels.js, tracks/*.js, levels.js, player.js); a new tracks file must be added to the map and to soundroom.html's script list.
 - Orchestral checks: `NODE_PATH=$(npm root -g) node music/tools/orch-render.js [--only ids] [--group g] [--levels] [--mp3 DIR]` (renders the player's way; full run ~20 min on 2 cores; levels need 2-3 passes to converge because of the compressor). A new hand orchestration needs a `--levels --only <id>` pass.
+- arrange.js only renders 3 stems for battles/themes, or a hand-orchestrated track with `layered: true` (fixed #137 for `attack`).
+- A `roll` role on the last bar of a looping orchestral track can cause a seam click (attack: seam 45 -> 12 when swapped for a cym swell). Peaks around -1 dBFS on hand orchestrations are normal here (cold-open -0.9).
+- sfx.js decay uses Math.max(.005, (dur-atk)/4); a `hold` field keeps a tone/noise at full level before it decays.
 - Orchestral engine: a constant-looking line in a spectrogram is just sustained pitched content, not a bug (checked 2026-12-22). Instrument gains live in `INST` in orch.js; per-track loudness via `trim` (dB) in themes.js.
 - Artifact files: the demo page publishes MP3s through the `files` map (orch/*.mp3, current/*.mp3); render them with orch-render.js `--mp3`.
 - `/explain-usage` is not available in these chats, so the usage-log row can't be filled from here.
