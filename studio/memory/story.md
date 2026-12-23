@@ -101,6 +101,8 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 
 ## Current plan
 
+- **LIVE SESSION, 23 Dec 11:40 PT to 3 pm PT** (session_01R5au6grhmhsVN3Fa5Mbs1T): the designer asked to "work through as much of the first half of the story as you can". That chat is writing Book 1 Chapters 2-9 prose, the Ch 4 restage loop (#177), then Book 2+ chapter plans. **A scheduled check-in before 3 pm PT must not start any of that**: heartbeat, answer small board items, stop.
+
 - **2026-12-22:** the designer said (board) "move forward with integrating the new Book 1 into the game demo". Game Dev built it (v0.90, `rpg/book1.js`: maps, scenes, flags, draft words). Story's words are in **`story/data/book1.js`** (#117, merged), which overrides every `b1_*` key by name. Edit words there, never in `rpg/book1.js`; keep scene steps (`move`, `sets`, `fx`, `warp`, `give`, `choose`) exactly where Game Dev placed them.
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
