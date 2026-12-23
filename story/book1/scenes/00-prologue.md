@@ -77,7 +77,7 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 6. Hob comes off the ladder: "Crowned! Ilse! Mads! On me!" The three run to their marks facing the Stag (Hob 64,54; Ilse 65,53; Mads 63,54).
 7. Mads to Wren, over his shoulder: "Find your dad." (He doesn't say anything else.)
 8. SEE: the three hunters stand with their feet apart, cards up. Three lights go up together (three flashes above their heads).
-9. SEE: a big grey earth wild rises out of the cobbles in front of Hob (Hob's binding) and puts its shoulder down. The Stag stops. The townspeople who are left cheer. One beat of hope.
+9. SEE: a big grey earth wild rises out of the cobbles in front of Hob (Hob's card) and puts its shoulder down. The Stag stops. The townspeople who are left cheer. One beat of hope.
 10. SEE: the Stag lowers its head. Flash, shake, a push of heat. The grey wild is gone. Hob is on his back by the cider table, hat still on.
 11. SEE: Ilse steps in front of Hob, shouting back at him: "Hob! Hob, get up!" (twice). He doesn't move. The Stag swings its head. Flash. Ilse is down beside him.
 12. SEE: Mads backs away toward the hall with a card in each hand, drawing the Stag off to the empty side of the square. He nearly makes it. The hall porch collapses: a burning beam comes down across his legs. Mads yells (one sharp line of sound, no words, or "Agh!").
@@ -163,14 +163,14 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 1. "It breathes out. The hair on your arms goes. You're still here. It lifts one foot."
 2. SEE: the light changes. The screen goes green, then gold comes into it, coming down over the whole town at once, silently, like a curtain being let down (a slow tint and a soft vertical shimmer, not a white flash).
 3. SEE: a woman walks up the lane under it (from the south, 57,50, to 58,45), not running. Long pale coat, filthy hem. She has a card between two fingers. She turns it over.
-4. SEE: the Stag goes out: a Stag-shaped piece of smoke, which comes apart. The three hounds go the same way, one, two, three (a beat between each).
+4. SEE: the Stag goes out: the fire comes off it as a Stag-shaped piece of smoke, which comes apart, and under it is an ordinary red deer, singed and shaking, which bolts out through the hedge gap. The three hounds go the same way, one, two, three (a beat between each), and come out of their smoke as thin brown dogs that run after it. *Essence lore, 2026-12-23:* Seraphine draws the surge off; she doesn't kill (killing a wild is taboo in the guild). Narration after "It's very quiet": "Down past the burnt hedge, a stag is running for the trees. Just a stag, singed and shaking." / "Three thin dogs go after it. None of them looks back." *Ask (Game Dev):* if a sprite swap is cheap, a plain deer and three dogs running off through the gap after the smoke; the narration covers it if not.
 5. SEE: camera lifts or pans over the town: the red goes out of the streets, all over the Ford (the fire tiles go out together).
 6. Silence. The wheel still turning.
 7. SEE: she kneels in front of Wren, in the mud. She looks at the card, then round Wren at Bea.
 8. Seraphine: "Did you stand in front of her the whole time?" SEE: Wren nods. Seraphine: "Good. You can put your arms down now. It's over."
 9. SEE: Wren's arms don't move. She takes Wren's wrists and brings them down, one and then the other, and holds on until they stop shaking.
 10. Seraphine: "I've seen grown hunters run from less than that. What's your name?" Wren: "Wren. Calder. That's Bea. She's lost her shoe." Seraphine: "Wren Calder. Hello, Bea." Bea, from behind Wren: "Are you a real one?" SEE: Seraphine laughs, surprised by it.
-**Must have:** the light coming down over everything (not just a flash); one card, one turn; the Stag going out as smoke; the kneel and the wrists; her name for Wren.
+**Must have:** the light coming down over everything (not just a flash); one card, one turn; the fire going out of the Stag, and an animal left that runs; the kneel and the wrists; her name for Wren.
 **Needs:** a slow coloured tint with a shimmer; a "dissolve to smoke" effect for monsters; fire tiles going out on a flag; a kneel pose; "arms up" to "arms down" for Wren.
 **Point:** the most powerful person in the world just noticed Wren, for the right reason.
 

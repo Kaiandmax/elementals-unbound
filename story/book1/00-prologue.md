@@ -142,7 +142,7 @@ He thought he'd fainted. The mud had gone green, and his hands, and then there w
 
 The stag went out.
 
-There wasn't any more to it than that. It was there, and there was a stag-shaped piece of smoke, and that came apart. The three hounds went the same way, one, two, three. Across the river, all over the Ford, Wren saw the red go out of the streets.
+There wasn't any more to it than that. The fire came off it the way a coat comes off, a stag-shaped piece of smoke that hung there and came apart, and under it was a stag. Just a red deer, singed along the back, with its legs shaking. It looked at Wren as if it had never seen him before. Then it turned and went through the gap in the hedge, and the three hounds went after it, one, two, three, thin brown dogs with their tails down. Across the river, all over the Ford, Wren saw the red go out of the streets.
 
 It was very quiet. The wheel was still turning.
 
