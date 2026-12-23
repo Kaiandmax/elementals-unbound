@@ -48,10 +48,14 @@
     { when:"b1_sera", unless:"b1_pro_done", music:"seraphine" },
     { when:"b1_stag_gap", unless:"b1_pro_done", music:"battle-stag" },
     { when:"b1_reeds", unless:"b1_pro_done", music:"none" },
+    // Chapters 1-3 (Music's #154 arrangements, music/tracks/README.md): the mill and meadow in the morning, the square on market day
+    { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning", rect:[52,33,61,46] },
+    { when:"b1_ch3", unless:"b1_ch3_done", music:"brindle-morning", rect:[52,33,72,46] },
+    { when:"b1_flour", unless:"b1_ch3", music:"brindle-market", rect:[52,46,92,66] },
     { when:"b1_ch8_done", unless:"b1_done", music:"homecoming", rect:[52,46,92,66] },
     { when:"b1_ch7", unless:"b1_final", music:"battle-tournament", rect:[52,46,92,66] },
   ];
-  M.house.musicBy = [ { when:"b1_badges", unless:"b1_done", music:"homecoming" } ];
+  M.house.musicBy = [ { when:"b1_badges", unless:"b1_done", music:"homecoming" }, { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning" } ];
   const lamplit = list => list.map(([when, unless]) => ({ when, unless, mode:"lamplit" }));
   M.house.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_drawn", "b1_ch7"], ["b1_ch7_done", "b1_ch8"], ["b1_badges", "b1_done"]]);
   M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
