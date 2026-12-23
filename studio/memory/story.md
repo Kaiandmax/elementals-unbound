@@ -46,6 +46,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Drop the bell-timing clue for now.
 - **2026-12-22, scene detail:** the book writing needs more detailed scene descriptions, because Game Dev gets the idea of a scene but not the whole of it. So every chapter gets a **scene sheet** (`story/book1/scenes/`, format in its README): marks in tiles, every beat shown on screen, designed player control, engine needs as asks.
 - **2026-12-23, Prologue notes:** voice fine for now (some lines still a bit stilted; detailed look later). **The novel uses "he" for Wren.**
+- **2026-12-23, playtest of v0.90** (to Game Dev, `6szu6biq8t69pm8fv3z8`): the story is a big step forward. Book 1 wants **more structured, Prologue-style staged scenes**: the hopefuls together, villagers overheard on more wilds, too few hunters, and their hope in the four new Tins. "Work closely with the Story agent." Sprint button added (#161).
 - **2026-12-22, Wren:** the player picks one of two sprites and she, he or they, separately. Every line about Wren follows the pronouns picked.
 - **2026-12-22, Pell:**
   - In the trials final Pell plays a top-tier Fire deck from his old academy at the highest AI. He should win most of the time but be beatable.
@@ -90,6 +91,11 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - The Prologue Stag isn't killed: the fire comes off it, and an ordinary red deer and three thin dogs run off. Hattie's rules say "nobody kills anything".
   - Kept "the Unbinding" (Part Two) and the Founders' seals on the Primordials: those are seals, not card bindings. Tied in: the Founders sealed the Primordials because killing is taboo.
   - Coin still exists alongside essence (Sowerby pays Pell in coin; Pell wants cards from essence he drew himself).
+- **2026-12-23, town scenes (#162):**
+  - **World fact:** since the fire the Ford has had **no hunters of its own**. Hollin's Cross lends a roving hunter now and then (the last one came in the snow). Hattie's **bad knee** keeps her out of the fields. The four Tins are the Ford's first in ten years.
+  - New staged scenes: Ch 2 P7b `b1_ch2_overheard` (Hesk, carter, washer); Ch 3 P0 `b1_ch3_pruett` (Sim's father, a new NPC, "Pruett"; plants Smoulder); Ch 4 P1a `b1_ch4_waiting` (baker, fisher, Hattie: "Four who stay."); Ch 4 P3 restaged as `b1_ch4_inn` (Pell, Coll and Ada share a floor; `b1_coll_inn`, `b1_ada_inn`; `b1_pell_inn` reworded).
+  - The words live in the sheets until Game Dev stages them. They don't go into story data before that, because a text-only key there would override his steps.
+  - `story/book1/scenes/scene-list.md`: Book 1 scene by scene. Four proposed scenes still to draft: Ch 5 wall-walk watchers, Ch 6 inn after the draw, Ch 7 villagers on Jessa v Wren, Ch 9 carter and washer payoff ("four hunters").
 - **Jessa's musical brief** sent to Music (`m-1797989864436-story`): plain, low, work-song, stubborn; holding on rather than winning; a faint echo of the fair fiddle.
 - **Pronoun tokens** proposed to Game Dev: `{they} {them} {their} {theirs} {themself}`, `{is|are}` pairs, `{son|daughter|child}` in he/she/they order. Write lines that need as few as possible.
 
@@ -101,7 +107,8 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
    - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc (the page predates the essence edit to the Stag, #158). Voice approved for now; **Chapter 1 prose is next**, in the same voice, with "he".
    - **Scene sheets: all done** for the Prologue and Chapters 1-9 (`story/book1/scenes/`, #132, #133, #135, #136), drafted from the plan and the demo ahead of the prose. The prose follows the sheets.
    - **Restage loop:** Game Dev restages a chapter under NEW keys (old ones would override his steps), quotes my lines word for word and marks his own `// draft`. I then copy each scene into `story/data/book1.js` with his steps byte-identical (compare the `{...}` steps per key with a script), replace his drafts, add words for beats the sheet shows, and drop my retired keys. **Prologue done (#142)**, **Chapter 3 done (#158**; retired `b1_jessa2_end`, `b1_sprite_win`; teach lines moved to story data), **Chapter 1 done (#149**, `b1_ch1_dad` retired; his short pokes and steps-only keys stay in `rpg/book1.js`) and **Chapter 2 done (#153**; retired `b1_teo_sign`, `b1_sowerby`, `b1_jessa_hall`, `b1_home2`; steps-only `b1_ch2_hesk/_tally/_notice` stay his; new `b1_hattie_ch2`, asked him to wire `hattie_town2` to it); his changes accepted under "As built" in each sheet. Chapters 4-9 next, as he lands them. Compare script kept in the 22 Dec 21:31 PT check-in: also eval the `Object.assign` block that follows line 5's comment (the comment match fails harmlessly); `b1_ada_hurt` differs only in words inside `choose` (fine). The compare script: parse each `Object.assign(RPG_TEXT, {...})` block of both files, compare the non-string entries per key, flag lines over 140.
-3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
+3. **Town scenes** (`t-story-town-scenes`): Chapters 2-4 are done (#162) and sent to Game Dev (`m-1798011459159-story`, high). Next, draft the four proposed Ch 5-9 scenes into their sheets. Then do the restage loop for the new keys.
+4. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
 
@@ -115,6 +122,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **TCG Design:** essence: confirm a day-one jar binds into that wild's card, and reword `design/book1.md` (`m-1798007484335-story`). Day one answered and named (#141, #143; thread closed). Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
 - **Balance:** Pell is set (top AI level, 6 less life, about 29% player wins; `m-1797954600003-balance`), waiting to be pushed. FYI sent: Act 1 fight names will change.
 - **Game Dev:**
+  - Town scenes for Ch 2-4 to stage (`m-1798011459159-story`, high; he checked in 07:33 UTC 23 Dec, so I didn't wake him). His binders message (`m-1798007430002-gamedev`) is closed: the words were done in #159, and the Bible's binders note waits for the post-approval Bible update (TCG's `design/progression.md` has the lore meanwhile).
   - Chapter 3 moved and the essence asks (move the `give` to Sowerby's counter, jars, glare, the Stag as a deer): `m-1798007484334-story`. Hattie's Ch 2 line done (#155).
   - Pronoun tokens, `m-1797924080114-story`.
   - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, and the playtest page is republished with Story's words (v0.91, `m-1797955520002-gamedev`). Mads's nine show on screen after `b1_sign_tin`, titled "The nine cards Mads sent" (title is fine).
@@ -136,4 +144,5 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **Playtest page:** `index.html` is ~8 MB; Game Dev republishes it.
 - **Detached HEAD in a check-in clone** (22 Dec 19:31 PT): `git push --dry-run` said non-fast-forward because local `main` was stale; `git checkout main && git pull --ff-only` fixed it. Push worked.
 - **Two Story chats at once** (22 Dec 23:31 UTC): a scheduled check-in drafted Chapter 1's sheet while a live chat with the designer landed Chapters 1-3 (#133); the duplicate (#134) was closed. Before starting a piece of work, `git fetch` and check `git log origin/main` and `status/story` for the last hour; claim the next chapter in `status/story.focus` when you start one.
+- **Local `main` had no merge-base with `origin/main`** (23 Dec 07:31 UTC check-in; the history was rewritten). `git checkout -B main origin/main` fixed it. Nothing local was lost, because everything was already on origin.
 - **`/explain-usage`** isn't available in these chats, so the usage log can't be filled from here.
