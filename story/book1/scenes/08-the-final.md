@@ -93,12 +93,12 @@ Day three. Semi-finals: Wren beats Coll; Pell beats Ada. The final against Pell 
 3. SEE: Sowerby counts coins onto the counter in small stacks (coin props; a counting loop). "Sowerby: Forty-eight. Fifty. That's the lot."
 4. SEE: Pell slides the cards across to Sowerby with one hand, all at once, the way you push away a plate.
 5. Pell's two lines about the academy and binding as now.
-6. SEE: Sowerby puts the deck in the glass case and locks it (the case now holds the academy deck, with a price on a string; it stays there for the rest of the game).
+6. SEE: Sowerby puts the deck in the glass case and locks it. He takes the price strings off the three cards already in there and props a card against the glass instead. The case now holds the academy deck and stays that way for the rest of the game. **It is scenery, never a shop:** Academy Issue holds four Manifests, and Manifests are never sold (`design/progression.md`, 2026-12-19; TCG, `m-1798002691700-tcg`). From here the case poke is `b1_sowerby_case_after`: "The glass case. Pell's deck is in it now, every card face up. The price strings are gone. A card propped against the glass says NOT FOR SALE." Talking to Sowerby about it (optional line in `b1_sowerby_after` territory): "Sowerby: Not for sale. Not to you. Not to anybody. Don't ask me again."
 7. Pell: "Your Reactions are sloppy, by the way. You held Energy back and never used it. Just saying."
 8. SEE: Pell picks up the coins, nods to Wren at the door, and goes out. His jacket, as he passes: the torn threads where the badges were (close on Pell as he passes).
 9. Narration (keep): "That was advice. It's the nearest Pell gets to thank you."
 10. Fade. Chapter card "Chapter 9 / Four Tins". "Dusk. The whole town is in the square for the badges." *Note on order:* the plan lists this scene in Chapter 8 as "that night", but puts the badges at dusk the same day in Chapter 9, so as written the counter comes after the badges. The demo plays the counter first. Story suggests following the clock: **badges at dusk (Chapter 9, P1), then the counter at night, then the mill.** Pell then sells the deck with the Tin badge already on his jacket, under the torn threads, which says it all. If Game Dev agrees, this scene moves into Chapter 9 between the badges and Mads at the mill (see `09-four-tins.md`).
-**Must have:** the deck pushed across; the case locked on it; the advice.
+**Must have:** the deck pushed across; the case locked on it, with no price on it; the advice.
 **Needs:** coin props and a counting loop; the glass case's contents changing on a flag.
 **Point:** Pell gives up the best deck in the Hearthvale because it isn't his.
 
@@ -117,4 +117,4 @@ Day three. Semi-finals: Wren beats Coll; Pell beats Ada. The final against Pell 
 | Crowd freeze, then crowd celebration | P5a | the silence, then the noise |
 | A flashback (tint plus two frames, or the battle's last turns replayed) | P5b | why Pell knows |
 | Coin props, a counting loop | P6 | the deck sold |
-| The glass case changing contents | P6 | Pell's deck behind glass, for good |
+| The glass case changing contents | P6 | Pell's deck behind glass, for good, marked NOT FOR SALE (no shop, no price) |

@@ -314,16 +314,59 @@ Object.assign(RPG_TEXT, {
   b1_baker_after: ["Baker: Bread at noon. Go and get your name down before Teo runs out of ink."],
 
   /* ---- Chapter 2: The Notice Board ---- */
+  // Chapter 2 restaged by Game Dev from the scene sheet (#152); steps are his, words are Story's. The steps-only keys
+  // b1_ch2_hesk, b1_ch2_tally and b1_ch2_notice stay in rpg/book1.js; they insert b1_hesk_ch2, b1_sign_tally and
+  // b1_notice/b1_notice_after from here. Retired: b1_teo_sign, b1_sowerby, b1_jessa_hall, b1_home2.
+  // P1: the town
+  b1_well: ["The well. Scratched into the rim, years ago: an H with a short row of marks under it, and an I with a much longer row."],
+  b1_sign_landing: ["The river landing. The barge from Hollin's Cross ties up here, when it bothers to come."],
+  // P2: Hattie and the east gate
+  b1_ch2_hattie: [
+    { cam:"hattie_steps", speed:7 }, { face:"hattie_steps", dir:"right" },
+    "Hattie: WHO left the east gate open?",
+    { freeze:true }, { wait:1100 },
+    { sets:"b1_goat" }, { cam:[72,56], speed:9 }, { move:"goat_ch2", to:[69,56], speed:1.3 }, { wait:400 },
+    { cam:"hattie_steps", speed:9 },
+    "Hattie: Was it the goat? If it was the goat, I'll know.",
+    { cam:[87,56], speed:14 }, { move:"watch", to:[91,56], speed:4.5 }, { face:"watch", dir:"right" }, { sfx:"door-bang" }, { wait:500 },
+    { freeze:false }, { cam:"wren", speed:14 },
+    { face:"hattie_steps", dir:"@wren" },
+    "Hattie: Calder. Notice is up. Don't block my door.",
+    { move:"hattie_steps", to:[60,50], speed:2.6 }, { sets:"b1_hattie_in" }
+  ],
+  b1_goat: ["The goat looks at you as if it knows exactly who left the gate open."],
+  // P3: Hesk's tally (the count follows the chapter: 31, 34 at Ch 5, 36 at Ch 7; see b1_hesk_ch5/ch7)
   b1_sign_tally: [
     "Chalked on the hall wall in Hesk's square hand: wild sightings inside a mile of the wall, since the thaw.",
     "Thirty-one. Last year, by this time, it was nine."
   ],
-  b1_sign_landing: ["The river landing. The barge from Hollin's Cross ties up here, when it bothers to come."],
+  // P4: the hall, the queue, Teo
   b1_hall_first: ["The branch hall. Ink, wet coats and a stove that smokes when the wind's in the east.", "There's a queue at Teo's desk. You join the end of it."],
-  b1_teo_sign: [
+  b1_ch2_hall: [
+    { text:"b1_hall_first" },
+    { move:"wren", path:[[5,7], [3,7]], speed:2.6 }, { face:"wren", dir:"up" },
+    { pose:"teo", as:"work" }, { sfx:"pen-scratch" }, { wait:500 }, { sfx:"pen-scratch" }, { wait:500 }, { pose:"teo", as:"" },
+    { move:"hope_q1", path:[[5,4], [5,8], [6,8]], speed:2.4, nowait:true }, { wait:900 },
+    { move:"hope_q2", to:[3,4], speed:2, nowait:true }, { move:"hope_q3", to:[3,5], speed:2, nowait:true }, { move:"wren", to:[3,6], speed:2 }, { sets:"b1_q1" },
+    { face:"hope_q3", dir:"down" },
+    "Hopeful: Do you think they'll take farm kids? My mum says they'll take anyone who can hold a card. My mum's never held a card.",
+    { face:"hope_q3", dir:"up" },
+    { pose:"teo", as:"work" }, { sfx:"pen-scratch" }, { wait:450 }, { sfx:"pen-scratch" }, { wait:450 }, { pose:"teo", as:"" },
+    { move:"hope_q2", path:[[5,4], [5,8], [6,8]], speed:2.4, nowait:true }, { wait:900 },
+    { move:"hope_q3", to:[3,4], speed:2, nowait:true }, { move:"wren", to:[3,5], speed:2 }, { sets:"b1_q2" },
+    { pose:"teo", as:"work" }, { sfx:"pen-scratch" }, { wait:450 }, { sfx:"pen-scratch" }, { wait:450 }, { pose:"teo", as:"" },
+    { move:"hope_q3", path:[[5,4], [5,8], [6,8]], speed:2.6, nowait:true }, { wait:700 },
+    { move:"wren", to:[3,4], speed:2 }, { face:"wren", dir:"up" }, { sets:"b1_q3" }
+  ],
+  b1_queue_hopeful: ["Hopeful: Do you think they'll take farm kids? My mum says they'll take anyone who can hold a card. My mum's never held a card."],
+  b1_ch2_teo: [
     "Teo: Name?",
     "Teo: Wren Calder. I know. I have to ask. It's the rules.",
+    { pose:"teo", as:"work" },
+    { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:500 },
+    { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:300 },
     "He writes it slowly, the way people write when they're worried about getting it wrong.",
+    { pose:"teo", as:"" },
     "Teo: I've sat the trials twice. Third time lucky, they say. Somebody says it. I'm sure somebody does.",
     "Teo: Day one's out past the wall. It's on the notice. Hattie'll shout it all again anyway."
   ],
@@ -331,35 +374,55 @@ Object.assign(RPG_TEXT, {
   b1_teo_ch5: ["Teo: Eight back with a binding. I wasn't one of them. There's always next year. Is there? There is."],
   b1_teo_ch7: ["Teo: I'm keeping the bracket. Somebody has to, and Hattie says I've got the neatest hand in the hall."],
   b1_teo_after: ["Teo: Tin. I wrote you into the ledger myself. I did your capital W very carefully."],
+  // P5: the notice (printed as a sheet; the bracketed last line becomes Hattie's signature)
   b1_notice: [
     "BRINDLE FORD LICENSING TRIALS",
     "Four Tin places this spring.",
     "Day one is the bound-wild test. Days two and three are the bracket, in the market square.",
     "The examiner is a Gold hunter, name to follow. (H. Brask, Branch Master)"
   ],
-  b1_sowerby: [
+  b1_notice_after: ["Four places. You count the queue behind you without meaning to."],
+  // P6: Sowerby and the glass case (scenery only: never for sale; TCG, m-1798002691700-tcg)
+  b1_ch2_sowerby: [
+    { pose:"sowerby", as:"work" },
     "Sowerby: Calder's child. I hear you've a tin of Orrin's cards up at the mill.",
-    "Sowerby: Forty for the nine. It's too low.",
+    "Sowerby: Forty for the nine.",
+    { pose:"sowerby", as:"" }, { face:"sowerby", dir:"@wren" },
+    "Sowerby: It's too low.",
+    { pose:"sowerby", as:"work" },
     "He doesn't raise it. He goes back to his loupe."
   ],
   b1_sowerby_again: ["Sowerby: Forty. Still too low. Still my offer."],
   b1_sowerby_after: ["Sowerby: Bought a whole deck tonight. Academy cards, every one. Don't ask me who from, because I won't say."],
-  b1_jessa_hall: [
+  b1_sowerby_case: ["A glass case, locked. Three cards in it, each with a price on a string. None of the prices is under two hundred."],
+  // P7: Jessa
+  b1_ch2_jessa: [
     "Jessa Tanner's already signed. She's leaning by the stove like she pays the rent on it.",
     "Jessa: Thought you'd be in yesterday. Thought you'd have slept on the step.",
+    { pose:"jessa_hall", as:"" }, { move:"jessa_hall", to:"@wren", speed:2.2 }, { face:"jessa_hall", dir:"@wren" }, { face:"wren", dir:"@jessa_hall" }, { wait:400 },
+    "She looks at your hands. Nothing in them.",
     "Jessa: Practice tomorrow? The meadow under your mill. I'll bring two hall decks. Hattie owes me.",
-    "Jessa: Bring the tin."
+    { move:"jessa_hall", path:[[6,7], [6,8]], speed:2.6 }, { face:"jessa_hall", dir:"down" }, { wait:600 },
+    "Jessa: Bring the tin.",
+    { sfx:"door-bang", o:{ vel:0.4 } }, { sets:"b1_jessa_met" }
   ],
   b1_jessa_hall_again: ["Jessa: Tomorrow. Meadow. First light. If you're late I'm playing your sister instead."],
-  b1_home2: [
+  // P8: supper
+  b1_ch2_supper: [
+    { fx:"fadeout", ms:10 }, { music:"none" },
+    { move:"dad", to:[3.5,3.7], speed:60 }, { move:"bea", to:[6.2,3.7], speed:60 }, { face:"dad", dir:"right" }, { face:"bea", dir:"left" }, { pose:["dad", "bea"], as:"sit" },
+    { fx:"fadein", ms:700 },
+    { move:"wren", path:[[4.8,6], [4.8,4.9]], speed:2.4 }, { face:"wren", dir:"up" }, { pose:"wren", as:"sit" }, { wait:500 },
     "Supper at the mill. Dad asks what the notice said, and you tell him.",
     "Dad: Four places.",
-    "He goes back to his stew. That's all he says about it.",
+    { pose:"dad", as:"work" }, { wait:900 }, { pose:"dad", as:"sit" }, { wait:1400 },
     "Bea: He means good luck.",
     "Dad: I know what I mean.",
+    { face:"bea", dir:"@wren" }, { wait:700 }, { face:"bea", dir:"up" }, { wait:350 }, { face:"bea", dir:"@wren" }, { wait:500 },
     { fx:"fadeout", ms:1200 },
+    { pose:["wren", "dad", "bea"], as:"" }, { move:"dad", to:[8,4], speed:60 }, { move:"bea", to:[6,4], speed:60 }, { move:"wren", to:[5,6], speed:60 },
     { chapter:"Chapter 3", title:"Practice" },
-    { sets:"b1_ch3" },
+    { sets:"b1_ch3" }, { music:"map" },
     { fx:"fadein", ms:1200 },
     "Morning. Jessa will already be down in the river meadow, below the mill."
   ],
@@ -676,7 +739,8 @@ Object.assign(RPG_TEXT, {
   /* ---- Folk in the town, by chapter ---- */
   b1_bark_hattie: ["WHO left the east gate open?", "Teo! Ink!", "Mind that cart!"],
   b1_bark_tilly: ["Wren's going to win!", "Tag! You're it!", "I'm a Gold!"],
-  b1_hattie_ch1: ["Hattie: Who left the east gate open? Was it you? Was it the goat? If it was the goat, I'll know."],
+  b1_hattie_ch1: ["Hattie: Yes, it's up. Yes, you can sign.", "Hattie: Finish whatever your father's got you on first, or he'll come down here and look at me. I hate it when he looks at me."],
+  b1_hattie_ch2: ["Hattie: Signed? Good. Day one's out past the wall. It's on the notice, and no, I won't read it to you."],
   b1_hattie_ch3: ["Hattie: Practising? Good. Half the hopefuls walking in can't tell a Manifest from a mushroom."],
   b1_hattie_ch4: ["Hattie: Barge is due. Clear the landing. It's a landing, not a fair."],
   b1_hattie_ch6: ["Hattie: Draw's done. Bed. All of you. Now."],
