@@ -10,13 +10,24 @@ Day three. Semi-finals: Wren beats Coll; Pell beats Ada. The final against Pell 
 
 | Who | Where | Notes |
 |---|---|---|
-| Coll | Wren's semi-final opponent (61,54) | a proper go; good loser |
+| Coll | Wren's semi-final opponent | a proper go; good loser |
 | Pell | the duelling ground | academy deck, every card new, the crest on every back |
 | Ada | Pell's semi-final opponent | ankle strapped (more so if Wren didn't help her) |
 | Hattie, Teo, Mads, Dad and Tilly, the crowd | as in Chapter 7 | the crowd bigger: half the Toll Road has come in (`b1_carter_ch8`) |
-| Jessa | not in the square. *Optional:* glimpsed once, at the very back, during the final (a figure at 54,57 who isn't there afterwards) | |
+| Jessa | not in the square. *Optional:* glimpsed once, at the very back, during the final (a figure who isn't there afterwards) | |
 | Sowerby | his counter in the hall, at night | the locked glass case from Chapter 2 |
 | Bea | the mill, morning (`b1_bea_ch8`) | has done the sums on Pell |
+
+
+## Marks on the big Ford (#169)
+
+The duelling ground, the judge, Teo's table, Mads on the porch, the benches and the crowd are as in Chapter 7 (`07-jessa.md`, marks table). Names: `ford-map.md`.
+
+- **P1** the semi-final: Wren on the west mark (69,64), Coll on the east (79,64).
+- **P2** Pell (west mark) and Ada (east mark); Wren watches from the benches (72,67).
+- **P3** before the final: free on the square. Coll on the benches (71,67); Ada (as built, 74,61); Pell alone at the east end by the landing (88,62), looking at the river.
+- **P4** the final: Wren on the west mark, Pell on the east. The crowd at its biggest: fill the landing end too (x 84-90).
+- **Jessa's glimpse** in P4: at the very back, in the mouth of the west lane (62,66), there for one camera pass and gone after.
 
 ---
 

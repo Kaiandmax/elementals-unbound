@@ -11,7 +11,7 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 | Who | Where | Notes |
 |---|---|---|
 | Hattie Brask | on her loop through the square, then at the hall door | branch master, retired Steel; loud, quick, misses nothing. Wears an old hunter's coat with the Steel stitching unpicked |
-| Hesk | by the tally on the hall wall (58,51) | keeps the count; chalk on his fingers, always |
+| Hesk | by his tally post near the hall (67,61) | keeps the count; chalk on his fingers, always |
 | Teo | the hall desk (3,2 in the hall) | the clerk; has failed the trials twice; neat hand, worried pen |
 | Old Sowerby | his counter in the hall (10,2) | card trader; a jeweller's loupe in one eye |
 | Jessa Tanner | by the hall stove (6,5) | Hob's daughter; ginger, cropped (portrait brief); leans on things |
@@ -20,8 +20,18 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 
 ## The places
 
-- **Brindle Ford** (53-91 x 47-65): the palisade (timber, new); the square in front of the hall (55-69, 51-55); the hall (door 60,50); the main street east over the bridge (70-72) to the east gate (92,56); the river landing below the bridge (63,57 sign); the back lanes.
+- **Brindle Ford**, the big town (#169; names and tiles in `ford-map.md`): the palisade (timber, new); the square in front of the hall (x 64-90, rows 59-70); the hall (door 71,58); the landing at the square's river edge; the ford over the Brindle to the east bank; the canal bridge and the east quarter beyond it, with the east gate (124,47) at the end of the lane; the west lanes; the south lane to the south gate.
 - **The branch hall** (`hall_ford`, 14x10): shelves at both ends of the back wall (2,1 and 11,1), the notice on the back wall (7,1), Teo's desk (left), Sowerby's counter (right). *Ask:* a stove (about 6,4) that Jessa can lean on, and a bench along the bottom wall where the queue waits.
+
+
+## Marks on the big Ford (#169)
+
+These replace every older tile number in this sheet.
+
+- **P1** the town: free to walk all four quarters. Where the fire shows: blackened footings west of the river, weathered timber east of it (as built). The well (70,61) with `b1_well`. The burnt house is by the south gate road now (84,81): not on the way to the hall, so the player finds it if they wander south, and passes it on the way out on day one (Chapter 5, P1b). The watch at the east gate (as built, 124,48).
+- **P2** Hattie on the hall steps (71,59). Her shout goes east across the river: camera from Hattie over the ford, along the east bank and over the canal to the east gate, then back (as built: the cut to the ford). The goat comes back over the ford and up the square (as built). The watch shuts the east gate (a bang off screen is enough, as built).
+- **P3** Hesk at his tally post (67,61), chalking a stroke. It's a post now, not the hall wall: `b1_sign_tally` says "Chalked on the hall wall"; Story will change it to "Chalked on the post by the hall" with the next words pass.
+- **P7b** as built (Hesk 66,59; the washer 65,60; the carter 68,60, his cart 69,60; Wren on the step 71,59). Two changes for the big town: the carter drives off **across the square and over the ford** (no row-56 bridge now), and the washer goes in at **her own door on the west lane (cat house, 56,62)**, not 55,74, which is the Tanners' (Jessa's house in Chapter 7).
 
 ---
 
@@ -31,8 +41,8 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 **Sound:** Brindle Ford theme, market arrangement; market chatter; a hammer from the smithy.
 **Set dressing** (the point of this scene; the player should read the fire's history off the buildings):
 - **New wood beside old stone.** The houses round the square are new timber on old, blackened stone footings. The hall itself is rebuilt: new timber above, old scorched stone at the base. *Ask:* a scorched-footing tile or decoration for the houses on the square; the houses east of the river (which didn't burn) are older and weathered all the way up.
-- **The burnt house** that was never rebuilt: boarded up, scorch marks on the stone (`b1_door_burnt` exists; give it the scorched art and put it on the square's edge, where it's seen on the way to the hall). Nobody says whose it was.
-- **The well** where Mads sat (64,53): still there, a new bucket and an old stone rim. Poke (new key `b1_well`): "The well. Scratched into the rim, years ago: an H with a short row of marks under it, and an I with a much longer row." (Hob's and Ilse's bets, from the Prologue. Nobody explains it.)
+- **The burnt house** that was never rebuilt: boarded up, scorch marks on the stone (`b1_door_burnt` exists; give it the scorched art; it's by the south gate road). Nobody says whose it was.
+- **The well** where Mads sat: still there, a new bucket and an old stone rim. Poke (new key `b1_well`): "The well. Scratched into the rim, years ago: an H with a short row of marks under it, and an I with a much longer row." (Hob's and Ilse's bets, from the Prologue. Nobody explains it.)
 - **The palisade** is new, taller than in the Prologue, with a walkway along the top. The watch stands at the east gate (exists).
 **Player:** free to walk. The pull is the hall. Townsfolk lines as now. Hattie's bark (`b1_bark_hattie`) plays as she passes.
 **Must have:** the scorched footings, the burnt house, the well. Without them the player can't tell this is the same square.
@@ -41,11 +51,11 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 
 ### P2. Hattie and the east gate (cutscene, first time Wren enters the square)
 
-**Where:** the square. Hattie on the hall steps (60,51).
+**Where:** the square. Hattie on the hall steps.
 **Beats:**
-1. SEE: Hattie stands on the hall steps, hands cupped round her mouth, and shouts down the main street toward the east gate: "WHO left the east gate open?" (Camera holds on Hattie.)
+1. SEE: Hattie stands on the hall steps, hands cupped round her mouth, and shouts east across the river toward the east gate: "WHO left the east gate open?" (Camera holds on Hattie.)
 2. SEE: the whole square goes still for a second. Everyone looks somewhere else. Even the carter stops his cart.
-3. SEE: down the street, a goat wanders through the open gate (a goat sprite, `deco_goat`, crossing the bridge). Hattie: "Was it the goat? If it was the goat, I'll know." (Folds in `b1_hattie_ch1`.)
+3. SEE: down the street, a goat wanders in over the ford (a goat sprite, `deco_goat`). Hattie: "Was it the goat? If it was the goat, I'll know." (Folds in `b1_hattie_ch1`.)
 4. SEE: the watch at the east gate runs to shut it. The square starts up again.
 5. Hattie sees Wren: "Calder. Notice is up. Don't block my door." She goes inside.
 **Must have:** Hattie owning the square from the steps.
@@ -54,7 +64,7 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 
 ### P3. Hesk's tally (poke, on the way in)
 
-**Where:** the hall wall beside the door (59,51).
+**Where:** Hesk's tally post by the hall.
 **Beats:** `b1_sign_tally` (exists). SEE: Hesk is there with chalk, adding a stroke as Wren arrives (a short "write" animation). Then he talks (`b1_hesk_ch2`).
 *Change:* show the tally as art on the wall when poked: rows of chalk gates (strokes of five), thirty-one, with last year's count (nine) smaller and rubbed out above it.
 **Needs:** the tally as a close-up image (could be one of the card-reveal frames with chalk art).
@@ -108,7 +118,7 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 
 **Where:** the square, just outside the hall door. Late morning, `tod: day`.
 **Sound:** market arrangement, lower; the carter's horse shifting; chalk on stone.
-**On stage:** Hesk at the tally (58,51), facing the wall, chalk in hand. The carter has pulled up his cart beside him (57,52), reins slack, facing Hesk. The washer stands with a basket on her hip (59,52), facing them both. Wren comes out of the hall door (60,50) behind them. None of them sees Wren yet.
+**On stage:** Hesk at the tally, facing the wall, chalk in hand. The carter has pulled up his cart beside him, reins slack, facing Hesk. The washer stands with a basket on her hip, facing them both. Wren comes out of the hall door behind them. None of them sees Wren yet.
 **Beats** (new key `b1_ch2_overheard`):
 1. SEE: Wren steps out and stops on the step (control is taken; Wren faces the three). Camera settles on the group, with the tally in shot behind them.
 2. Carter: "That one this morning's, Hesk?"
@@ -124,8 +134,8 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 12. Carter: "Four children with a card each."
 13. SEE: the washer catches sight of Wren on the step and nods toward the hall door. All three turn round together.
 14. Washer: "One of them's right behind you."
-15. SEE: the carter clears his throat, flicks the reins, and the cart moves off toward the bridge (a short route, then he's on his usual loop).
-16. Washer: "Good luck, love. We mean it." SEE: she goes back to her line.
+15. SEE: the carter clears his throat, flicks the reins, and the cart moves off across the square toward the ford (a short route, then he's on his usual loop).
+16. Washer: "Good luck, love. We mean it." SEE: she goes in at her door.
 17. SEE: Hesk turns back to the wall and draws nothing. He just looks at the count. Control returns.
 **Must have:** the pause after "She saw the fire"; Hesk's line about Hollin's Cross (the town has had no hunters of its own since the fire); all three turning to look at Wren.
 **Needs:** nothing new. It uses the Chapter 2 town cast, `freeze`-style holds and scripted moves.
@@ -173,7 +183,7 @@ Original list: `b1_well`, `b1_queue_hopeful`, `b1_notice_after`, `b1_sowerby_cas
 
 Story accepts these changes; the words are on Game Dev's keys in `story/data/book1.js`, and the prose follows the game.
 
-- The burnt house stays at 74,58, east of the river; it doesn't move to the square's edge. West of the river the houses have blackened footings and soot streaks; east of it they are greyed and weathered.
+- The burnt house stays away from the square (by the south gate road in the big Ford). West of the river the houses have blackened footings and soot streaks; east of it they are greyed and weathered.
 - Hattie's scene is `b1_ch2_hattie` (replaces the planned `b1_hattie_steps`). The watch shutting the east gate is a camera pan and a bang. Hattie waits on the steps, then inside, until Wren has signed.
 - The queue is `b1_ch2_hall`; Teo is `b1_ch2_teo`; the notice close-up prints `b1_notice` and then `b1_notice_after`. Sowerby (`b1_ch2_sowerby`) has "Forty for the nine." and "It's too low." as two lines, so he can look up for the second.
 - Jessa (`b1_ch2_jessa`) gets one added narration line after she comes over: "She looks at your hands. Nothing in them." Afterwards she's at the well with `b1_jessa_hall_again`.
@@ -182,4 +192,4 @@ Story accepts these changes; the words are on Game Dev's keys in `story/data/boo
 - **Hattie's talk lines:** `b1_hattie_ch1` no longer uses the goat joke (the cutscene has it): "Yes, it's up. Yes, you can sign." / "Finish whatever your father's got you on first, or he'll come down here and look at me. I hate it when he looks at me." New `b1_hattie_ch2` for her walker after Wren signs (Ch 2 only): "Signed? Good. Day one's out past the wall. It's on the notice, and no, I won't read it to you." *Ask (Game Dev):* `hattie_town2` uses `b1_hattie_ch2` until Chapter 3.
 - **The glass case is scenery, never a shop** (TCG, `m-1798002691700-tcg`): the three cards keep their prices for flavour, but nothing lets the player buy them, and from Chapter 9 it holds Pell's deck marked NOT FOR SALE (see `08-the-final.md` P6).
 
-**P7b, as built (Game Dev, #165):** staged word for word under `b1_ch2_overheard`; the words are now in story data. Marks are for the painted town (#164): Hesk at the tally (58,56), the washer 57,57, the carter 60,57 with his cart at 61,57, Wren on the hall step (63,56). The carter's pause is a turn away (no soot footings in the painted town). The cart leaves over the row-56 bridge; the washer goes in at her door (54,60) rather than back to her line. Accepted.
+**P7b, as built (Game Dev, #165):** staged word for word under `b1_ch2_overheard`; the words are now in story data. The carter's pause is a turn away. Accepted; big-Ford marks above.

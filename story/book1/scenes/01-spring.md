@@ -14,12 +14,21 @@ Ten years after the fire. Wren is 17, Bea is 14. A spring morning at Calder Mill
 | Dad | the mill floor, then the yard | sleeves rolled up for work (down only for fairs and funerals, as in the Prologue). Moves carefully; his hands are scarred from the beam, and nobody mentions it |
 | Bea, 14 | kitchen table (6,4) | ink to the elbow; ledger open |
 | Tilly, 8 | runs in from the yard | a village kid who wants to be Wren the way Wren wanted to be Seraphine (Bible) |
-| The baker | her shop (88,55) | waiting on the flour |
+| The baker | the bakery over the ford (door 108,65) | waiting on the flour |
 
 ## The places
 
 - **Calder Mill, inside** (`house`, 12x9): the hearth (2,1), the shelf with the tin (5,1-6,1), the cabinet (9,1), the kitchen table (4-5, 3-4). The door is at the bottom (4-5,8). *Ask:* the mill's machinery belongs inside: the millstones and the flour chute along the right wall (around 9-10, 3-6), where Dad works. If the room can't hold them, put the work outside at the wheel (P2 says how).
-- **The mill yard** (outside, 53-60 x 35-45): the mill (door 54,43), the wheel on the race (59,40), the sluice gate where the race leaves the pond (about 59,38), the millpond (54-59, 35-37), the reeds round its edge, the mill alley down to the Ford (57,45 to 57,50).
+- **The mill yard** (outside the north wall, x 75-82, rows 35-45; `ford-map.md`): the mill (door 76,43), the wheel on the race (81,41), the sluice gate where the race leaves the pond (81,38), the millpond (76-80, 35-37), the reeds round its edge. The yard opens south onto the strip outside the wall (rows 46-47), which runs west to the north gate (62,48).
+
+## Marks on the big Ford (#169)
+
+These replace every older tile number in this sheet.
+
+- **P2** the sluice: Wren at 80,38 with the pole, Dad following with the oil can to 80,39.
+- **P5** the flour, the whole route (it now crosses half the town and the river): out of the yard (78,45), west along the strip to the north gate (62,48), down the lane past the hall (x 62), across the square, over the ford (rows 66-67), along the east bank lane (row 66) to the bakery (door 108,65). About 80 tiles with the sacks: long enough to feel the weight, short enough not to drag. Who's on the way: the washer by the west lane, Hesk at his tally (67,61), Hattie on the hall steps, the carter on the east bank lane, the walker and the smith by the bakery (as built: 98-106,70 and 108,66).
+- **P5** the end: Tilly waits at the hall door (71,58), waving, as Wren comes back over the ford. Chapter 2 starts on stepping into the square from the ford (`b1_flour`).
+
 
 ---
 
@@ -52,7 +61,7 @@ Ten years after the fire. Wren is 17, Bea is 14. A spring morning at Calder Mill
 2. **The work.** Three small jobs the player does in any order, each a single interaction with a short line and a one-step animation or prop change. Dad does his share alongside without comment:
    - Fill the hopper: carry a grain sack from the stack (8,6) to the hopper (9,3). Wren is shown carrying it (a "carry" pose or a sack sprite over Wren's head). `b1_work_hopper`: "Grain into the hopper. It goes down with a hiss like rain."
    - Tie off the full flour sacks at the chute (10,5). `b1_work_sacks`: "Three full sacks. You tie them off the way Dad taught you: two turns and a hitch."
-   - Outside: free the sluice gate (59,38) with the pole. SEE: Wren leans on the pole; the gate shudders and lifts; the race runs faster and the wheel picks up speed (the wheel sound quickens). `b1_work_sluice`: "The gate sticks, then gives. The wheel picks up." SEE: Dad follows Wren out with the oil can and works the hinge, slowly, the way he always does. (Wren's mother Bryn rebuilt this gate the year before she died, and Dad still oils it the way she showed him: `story/characters/dad.md`. Nobody says so. It's there for the novel and for players who come back.)
+   - Outside: free the sluice gate with the pole. SEE: Wren leans on the pole; the gate shudders and lifts; the race runs faster and the wheel picks up speed (the wheel sound quickens). `b1_work_sluice`: "The gate sticks, then gives. The wheel picks up." SEE: Dad follows Wren out with the oil can and works the hinge, slowly, the way he always does. (Wren's mother Bryn rebuilt this gate the year before she died, and Dad still oils it the way she showed him: `story/characters/dad.md`. Nobody says so. It's there for the novel and for players who come back.)
 3. After each job, Dad says nothing; he nods, or hands Wren the next thing. One line, after the sluice, if the player comes back in: "Dad: That's it." (new key `b1_dad_work_done`).
 4. When all three are done, P3 plays wherever Wren is.
 **Must have:** the player does the work with their hands; Dad doesn't praise or talk; the sluice makes the wheel run faster (sound).
@@ -62,7 +71,7 @@ Ten years after the fire. Wren is 17, Bea is 14. A spring morning at Calder Mill
 
 ### P3. Tilly (cutscene)
 
-**Where:** inside the mill, at the door (if Wren is in the yard, Tilly runs past Wren on the alley and Wren follows her in; simpler: P3 starts when Wren next enters the mill).
+**Where:** inside the mill, at the door (if Wren is in the yard, Tilly runs past Wren into the yard and Wren follows her in; simpler: P3 starts when Wren next enters the mill).
 **On stage:** Dad at the stones, Bea at the table, Wren in the room.
 **Beats:**
 1. SEE: the door bangs open. Tilly runs in, out of breath, skids to a stop by the table (current move path, then a skid).
@@ -84,12 +93,12 @@ Ten years after the fire. Wren is 17, Bea is 14. A spring morning at Calder Mill
 
 ### P5. The flour (player control)
 
-**Where:** from the mill door (54,43), down the mill alley (57,45 to 57,50) into the Ford, through the square, over the bridge, along the main street to the baker (88,55).
+**Where:** from the mill door, along the wall and in at the north gate, down past the hall, across the square, over the ford and along the east bank to the bakery.
 **Sound:** Brindle Ford theme, day arrangement.
 **On stage:** the town waking up: the washer at her line, the walker, the carter, Hattie on her loop shouting about the east gate (all exist; see Chapter 2's sheet for the town). Tilly runs ahead of Wren into town on her loop.
 **Player:** carry the flour. SEE: Wren carries two sacks (the carry pose from P2) the whole way; walking is slightly slower while carrying, and Wren can't run. Talking to anyone works, with a carried-flour first line from a few of them (new keys: `b1_washer_flour` "Calder flour, is it? Mind you don't drop it in my rinse." `b1_carter_flour` "Mind the wheel, I'll not stop for flour.").
 - The baker takes the sacks (`b1_baker_flour`, exists). SEE: Wren sets them on the counter; the carry pose ends.
-- Then the chapter's end: the town is free to walk. The hall (60,50) is the pull: Tilly waits by its door, waving. Chapter 2 starts when the player walks into the square (`b1_flour` set).
+- Then the chapter's end: the town is free to walk. The hall is the pull: Tilly waits by its door, waving. Chapter 2 starts when the player walks into the square (`b1_flour` set).
 **Must have:** Wren carrying the flour through the town in plain sight.
 **Needs:** carry pose that slows walking (and stops running).
 **Point:** Wren is the miller's child, known by everyone in the Ford, on an ordinary errand on an extraordinary day.

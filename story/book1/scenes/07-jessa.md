@@ -10,11 +10,11 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 
 | Who | Where | Notes |
 |---|---|---|
-| Jessa | her end of the duelling ground (63,54), then the back lane, the Tanners' house or the bridge | Hob's deck in its string-mended box |
-| Hattie | the judge's place on the hall steps (61,51) | calls each duel |
-| Teo | a table by the hall steps (59,51) with the bracket chalkboard | marks winners |
-| Mads | the hall porch, in the shade (62,50) | on his stick; doesn't move from the first duel to the last (`b1_crowd_sq4`) |
-| Dad and Tilly | the front of the crowd (64,52) | Tilly on Dad's shoulders with a flag (a rag on a stick) |
+| Jessa | her end of the duelling ground, then the west lane and the Tanners' house, or the north gate | Hob's deck in its string-mended box |
+| Hattie | the judge's place on the hall steps | calls each duel |
+| Teo | a table by the hall steps with the bracket chalkboard | marks winners |
+| Mads | the hall porch, in the shade | on his stick; doesn't move from the first duel to the last (`b1_crowd_sq4`) |
+| Dad and Tilly | the front of the crowd | Tilly on Dad's shoulders with a flag (a rag on a stick) |
 | Bea | not there (`b1_bea_ch7`) | |
 | Coll, Sim Pruett | the duelling ground, first duel | QF2 |
 | Pell, Nell Ashby, Ada, Robin Carse | waiting at the side | QF3, QF4 |
@@ -22,9 +22,28 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 
 ## The places
 
-- **The square as a duelling ground** (55-69, 51-55): *Ask:* a marked-out rectangle in the middle (chalk lines or rope on posts, about 60-66 x 53-55) with a duellist's mark at each end (60,54 and 66,54); benches for the waiting duellists along the south side; the crowd packed round three sides; bunting from the hall to the inn (the fair's lanterns, by day, which the player has seen fall in the Prologue).
-- **The back lane** to **the Tanners' house** (door 55,60).
-- **The bridge** (70-72, 55-56).
+- **The square as a duelling ground**: *Ask:* a marked-out rectangle in the middle of the square (chalk lines or rope on posts) with a duellist's mark at each end; benches for the waiting duellists along the south side; the crowd packed round three sides; bunting from the hall to the inn (the fair's lanterns, by day, which the player has seen fall in the Prologue).
+- **The west lane** to **the Tanners' house** (door 55,74, facing south onto row 75).
+- **The north gate** (62,48), the way home.
+
+## Marks on the big Ford (#169)
+
+These replace every older tile number in this sheet. Names: `ford-map.md`. The square is big enough now for a real tournament crowd: fill it.
+
+| Who or what | Mark |
+|---|---|
+| The duelling ground (rope or chalk) | x 69-79, rows 62-66 |
+| Duellists' marks | west 69,64 (Wren), east 79,64 (Jessa); the same for every duel, the higher seed on the west |
+| Benches for the waiting duellists | row 67, x 70-78, facing north |
+| Hattie, the judge, on the hall steps | 71,59 |
+| Teo's table with the bracket chalkboard | 73,60 |
+| Mads on the porch, in the shade | 68,59 |
+| Dad with Tilly on his shoulders, front of the crowd | 74,68 (south side, behind the benches) |
+| The crowd | west side x 64-67, rows 61-67; south side rows 68-69, x 66-82; east side x 81-84, rows 61-67. As many bodies as the map can hold; at least twenty. |
+| P1b the thatcher and the netmaker, at the back of the crowd | 82,69 and 83,69 (the south-east corner, toward the landing), backs to Wren |
+| P4 Jessa walks off through the crowd | from 79,64 west across the square (the crowd opens for her) to the west lane (62,66), then south down it |
+| P5a the Tanners' door | 55,74: down the west lane (x 61-62) and along row 75 |
+| P5b the north gate | Wren walks home up the lane (from 63,59) to the gate; Jessa comes in through it the other way and stops in the gateway (62,48) |
 
 ---
 
@@ -43,7 +62,7 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 *Added 2026-12-23 (designer's v0.90 playtest: more Prologue-style staged scenes). Overheard; nobody turns to Wren to explain anything.* It shows that the fire still divides the town.
 
 **Where:** the edge of the crowd round the duelling ground, noon.
-**Marks:** to come with the big Ford (Game Dev's four-quarter town). Positions below are described, not in tiles.
+**Marks:** in the table at the top of the sheet.
 **Sound:** the crowd, loud; it drops under the two voices while they talk and rises for the shouts in beat 9.
 **On stage:** the thatcher (new NPC, an older man with a straw-burr on his sleeve) and the netmaker (new NPC, a woman with a half-mended net over her arm), standing together at the back of the crowd, facing the ground, their backs to Wren.
 **Beats** (new key `b1_ch7_overheard`):
@@ -82,7 +101,7 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 
 ### P3. Wren and Jessa (cutscene into battle)
 
-**Where:** the duellist's marks (60,54 Wren, 66,54 Jessa).
+**Where:** the duellists' marks (Wren west, Jessa east).
 **Beats** (`b1_jessa_duel`, staged):
 1. SEE: Wren walks to their mark (scripted). The crowd noise drops.
 2. SEE: Jessa walks to hers. She kneels and opens the box. She takes her father's cards out and shuffles them, slowly; then she puts the empty box down behind her, open, on the ground.
@@ -102,7 +121,7 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 2. Hattie: "Calder goes through!"
 3. SEE: Jessa kneels and gathers her father's cards up off the ground one at a time (a kneel and several small pick-up motions; *this is the image of the chapter*; give it time). She puts them in the box. She ties the string.
 4. Narration: "Jessa is out. No licence this year."
-5. SEE: she stands, holds the box against her chest, and walks off through the crowd, which opens for her (crowd NPCs step aside), down toward the back lane (current path).
+5. SEE: she stands, holds the box against her chest, and walks off through the crowd, which opens for her (crowd NPCs step aside), toward the west lane.
 6. SEE: Wren looks at Dad. Dad looks back and doesn't nod or shake his head. Tilly has stopped waving the flag.
 7. The choice, as now: **Go after her.** / **Let her be.**
 **Must have:** the cards picked up one by one; the string tied; the crowd opening for her.
@@ -111,9 +130,9 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 
 ### P5a. Go after her (remembered: `b1_jessa_follow`)
 
-**Where:** the back lane, then the Tanners' kitchen (`tanner_house`), lamplit though it's day (shutters closed).
+**Where:** the west lane, then the Tanners' kitchen (`tanner_house`), lamplit though it's day (shutters closed).
 **Beats** (`b1_jessa_home`, staged):
-1. SEE: Wren walks the back lane to the Tanners' door (55,60) and goes in.
+1. SEE: Wren walks down the west lane to the Tanners' door and goes in.
 2. SEE: Jessa at the kitchen table with her father's cards laid out in rows (card props on the table). On the wall behind her: a hunter's coat on a peg, old, never moved (Hob's; nobody says so).
 3. Jessa's lines as now: "Come to say sorry?" ... "You had his cards. I had my dad's."
 4. SEE: she starts putting them back in the box, in an order only she knows (repeated small motions).
@@ -123,13 +142,13 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 
 ### P5b. Let her be (remembered: `b1_jessa_letbe`)
 
-**Where:** the square, later; then the bridge.
+**Where:** the square, later; then the north gate.
 **Beats** (`b1_jessa_letbe`, staged):
 1. SEE: fade a little time on (the light a step later, afternoon). The other quarter-finals in the background: Pell and Nell on the ground, very quick (one flash, Nell's creature down); Ada and Robin (two exchanges, Robin down). Hattie calls them (`b1_qf_results` changed to Hattie's voice: "Varrane goes through! Quill goes through!").
-2. SEE: Wren walks home across the bridge. Jessa is coming the other way. She stops in the middle.
+2. SEE: Wren walks home up the lane to the north gate. Jessa is coming in through the gate the other way (she's been out past the wall). She stops in the gateway, where there isn't room for two.
 3. Jessa: "You had his cards. I had my dad's."
 4. SEE: she walks on past before Wren can answer. Wren turns to watch her go.
-**Must have:** the line on the bridge, then her back.
+**Must have:** the line in the gateway, then her back.
 
 ### P6. Home (cutscene, on entering the mill)
 
