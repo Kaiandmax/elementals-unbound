@@ -11,3 +11,12 @@ How it was made (2026-12-23, designer's request "split the town into 4 chunks an
 5. A fix pass over the SE canal end and the fields: a 312x200 crop, inpainted with a two-rectangle mask.
 
 RD edit tools return their files from da8ztllw6by0f.cloudfront.net (allowed in the designer's network settings). `join.py` is a feathered-overlap join that was tried first and dropped: it shows a seam.
+
+## The 3x repaint (2026-12-23, v0.14x)
+
+The designer found the painting too chunky next to the sprites (3 screen px per art px) and off-style. It was repainted at 3x density, so `artpx/map_ford_big.png` is now 2720x1376 (85x43 tiles of 32 px, drawn at k = 1, one art px per screen px, like the sprites and the old tiles). Plain img2img (`create_inference` with `input_image`) re-places every building at any strength, so it can't be used for this. RD `image_edit` keeps the composition:
+
+1. `prep.py`: cut the native 912x464 painting into a 6x3 grid of 168x168 crops (`grid3x.json`; at least 14 px overlap), reduce each to 16 colours, Scale3x it to 504x504 (`scalex.py`), and send it inline as base64 (about 5 KB).
+2. `image_edit` with: "Redraw this close-up of a top-down village map with much finer detail and soft shading: individual roof tiles and shingles, thatch strands, wood grain, half-timbered walls, worn stones, grass texture with small tufts. Keep the same colours ... Thin dark outlines. Keep the exact same composition: every building, roof, lane and garden stays exactly where it is, same sizes and shapes." 18 calls, about 5% of the month.
+3. `assemble.py`: linear feathered blend over the overlaps.
+4. `colour2.py <assembled> <orig 3x> <out> 0.8 10`: keep the edit's fine detail, take lightness from the original blurred at sigma 10 and its blurred colour at 0.8 saturation. This removes chunk-to-chunk tone steps. Then quantize to 64 colours.
