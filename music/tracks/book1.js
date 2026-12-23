@@ -4,7 +4,8 @@
    - fair: Brindle Ford's tune as a reel, then the "Unbound" motif as the second strain.
    - attack: the cold open's lament (The Ford Burning) driven hard, with a new running second half. Layered, so the
      game can drop it to layer 0-1 for P5's "attack music, lower" (setIntensity .2-.5).
-   - battle-stag: low and heavy, Phrygian dominant, the crowned fire wild that walks through the gate. */
+   - battle-stag: low and heavy, Phrygian dominant, the crowned fire wild that walks through the gate.
+   - battle-jessa (Ch 7): Jessa's work song in G Dorian; its second strain is the fair reel in the minor. */
 (function (g) {
   const T = (g.EU_TRACKS = g.EU_TRACKS || []), find = (id) => T.find((t) => t.id === id);
   const add = (t) => T.push(Object.assign({ book: 1 }, t));
@@ -43,5 +44,16 @@
            chords: "1 2 1 5 4 1 2 1" },
       B: { mel: "8:2 7:1 6:1 | 5:2 6:1 5:1 | 4:2 3:1 2:1 | 1:4 | 8:2 9:1 8:1 | 10:2 9:1 8:1 | 7:1 6:1 5:1 2:1 | 1:4",
            chords: "6 6 4 1 6 4 2 1" },
+    } });
+  add({ id: "battle-jessa", name: "Hob's Deck", group: "battle", layered: true, sound: "earth", tonic: "G3", mode: "dorian", bpm: 96,
+    desc: "Ch 7 P3 (b1_jessa3): Jessa's theme, for the last turns of her bracket duel against Wren. A work song, plain and low: a stamping tread, the tune on the celli, no fanfare. The second strain is the Prologue's fair reel (Hob's last night) slowed into the minor, faint, on a fiddle above. It should sound like holding on, not winning.",
+    p1: { duty: .5, env: { vol: 13, dir: -1, step: 8 }, vib: { delay: .35, rate: 4.5, cents: 10 } },
+    p2: { style: "third", duty: .5, env: { vol: 7, dir: -1, step: 5 } }, bass: { style: "whole", wave: "hollow" },
+    drums: "k.......k...s...", drums2: "....h.......h.h.", pad: true,
+    sections: {
+      A: { mel: "1:1 1:1 3:1 2:1 | 1:1.5 0:.5 1:2 | 3:1 3:1 5:1 4:1 | 3:1.5 2:.5 3:2 | 5:1 5:1 4:1 3:1 | 4:1 3:1 2:2 | 3:1 2:1 1:1 0:1 | 1:4",
+           chords: "1 1 3 3 5 4 7 1" },
+      B: { mel: "3:.5 4:.5 3:.5 2:.5 1:.5 2:.5 5:1 | 5:2 4:1 3:1 | 3:.5 4:.5 5:.5 4:.5 3:.5 2:.5 1:1 | 1:3 0:1 | 4:1 4:1 5:1 6:1 | 5:2 4:1 3:1 | 2:1 3:1 4:1 2:1 | 1:4",
+           chords: "1 5 3 1 4 5 7 1" },
     } });
 })(typeof window !== "undefined" ? window : globalThis);
