@@ -41,19 +41,19 @@ Eight who came back with essence. Three are new names (Story's; Game Dev can use
 
 ---
 
-### P0. Sowerby's press (cutscene, on entering the hall after day one, before the draw)
+### P0. The first binding (cutscene, on entering the hall after day one, before the draw)
 
-*Added 2026-12-23 with the essence lore (`05-day-one.md`, "The lore").* No card comes straight from a wild: Sowerby presses each of the eight's jars, free, the hall's gift to the ones who came back.
-**On stage:** Sowerby at his counter with a hand press (a small iron press, a stack of blank cards). The eight queue at his counter, jars in hand. Mads in his corner.
-**Beats** (new key `b1_press`):
-1. "Sowerby's press is out on his counter, a squat iron thing with a stack of blank cards beside it. The eight queue for it, jars in hand."
-2. SEE: Coll goes first; Sowerby uncorks his jar over a blank, the yellow light runs into it, he pulls the handle (sfx: a thunk). Coll holds his card up.
-3. SEE: Wren's turn. The jar's light runs into the blank; thunk. `{ give:<the card of the wild Wren drew off> }` (Game Dev: from day one's remembered wild; `water_deflect` for the reed sprite).
+*Added 2026-12-23 with the essence lore (`05-day-one.md`, "The lore").* No card comes straight from a wild: Sowerby, the Ford's card binder (#157), binds each of the eight's jars into a card, free, the hall's gift to the ones who came back.
+**On stage:** Sowerby at his counter with a row of blank cards he's cut and lettered by hand. The eight queue at his counter, jars in hand. Mads in his corner.
+**Beats** (new key `b1_first_bind`):
+1. "Sowerby's cleared his counter. There's a row of blank cards on it, cut and lettered by hand. The eight queue for it, jars in hand."
+2. SEE: Coll goes first; Sowerby uncorks his jar over a blank, and the yellow light runs into it (sfx: a low hum). Coll holds his card up.
+3. SEE: Wren's turn. The jar's light runs into the blank. `{ give:<the card of the wild Wren drew off> }` (Game Dev: from day one's remembered wild; `water_deflect` for the reed sprite).
 4. "Sowerby: First one's on the hall. After this, you pay like everybody else."
-5. "It's still warm from the press."
-**Must have:** the jar emptied into the card; the press; the card in Wren's hand.
-**Needs:** a press prop and a thunk; the jar's light flowing into a card (the Prologue spark reused).
-**Point:** where cards come from: a wild's essence, a cardwright's press.
+5. "The card's warm. It hums, very faintly, if you hold it to your ear."
+**Must have:** the jar's light going into a hand-made card; the card in Wren's hand.
+**Needs:** blank-card props on the counter and a hum; the jar's light flowing into a card (the Prologue spark reused).
+**Point:** where cards come from: a wild's essence, bound by a binder's hands.
 
 ### P1. The draw (cutscene, on entering the hall after day one)
 
