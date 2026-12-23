@@ -22,7 +22,7 @@ Every piece of music is a score in data, pushed onto `EU_TRACKS`. Load order is 
 | triple | `geyser` `mirage` `aurora` `ash` `forge` `solar` `glacier` `quicksilver` `hurricane` `glass` |
 | zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
 | scene | `seraphine` `cold-open` `homecoming` `mads` `dove` `fair` `attack` |
-| battle | `battle-wild` `battle-contract` `battle-rival` `battle-crowned` `battle-vexis` `battle-exalted` `battle-primordial` `battle-seraphine` `battle-gullet` `battle-cinder-mother` `battle-sluicewarden` `battle-tournament` `battle-davor` `battle-kes` `battle-vol` `battle-stag` |
+| battle | `battle-wild` `battle-contract` `battle-rival` `battle-crowned` `battle-vexis` `battle-exalted` `battle-primordial` `battle-seraphine` `battle-gullet` `battle-cinder-mother` `battle-sluicewarden` `battle-tournament` `battle-davor` `battle-kes` `battle-vol` `battle-stag` `battle-jessa` |
 | stinger | `sting-victory` `sting-defeat` `sting-card` `sting-rankup` `sting-exalted` `sting-pyrrhen` `sting-slackwater` `sting-hollow` `sting-manifest` `sting-phase` `sting-crown` `sting-crew-win` `sting-crew-lose` |
 
 Element and confluence ids match the element keys used in `cards/` (`EL_LIFE`), so the game can pick a theme straight from a deck's element.
@@ -83,7 +83,7 @@ Rows marked * need the cue patch for Game Dev (board m-1797954900001-music) befo
 | Seraphine arrives | `seraphine`* until Chapter 1 |
 | Branch hall and inn | `branch-hall` or the map's own track |
 | Jessa's practice duels; Tin wilds | `battle-contract`; `battle-wild` |
-| The bracket in the square, Jessa and Coll | `battle-tournament` |
+| The bracket in the square, Jessa and Coll | `battle-tournament`; Jessa's last turns `battle-jessa` |
 | Pell, the final | `battle-rival` |
 | The badges at dusk; Mads at the mill that night | `homecoming`*, with `sting-rankup` on the badge |
 
@@ -103,7 +103,7 @@ The sheets replace the table above as Game Dev restages each chapter. Sounds and
 | Ch 2 the hall; Ch 5 morning | `branch-hall` |
 | Ch 5 the fields | a wild-fields theme (to come; `battle-wild` for the fights) |
 | Ch 6 the draw | `branch-hall` stops for the draw (`stop`), silence, then back |
-| Ch 7 the duelling ground | `battle-tournament`; `duel-start` per duel |
+| Ch 7 the duelling ground | `battle-tournament`; `duel-start` per duel. P3 `b1_jessa3`: switch to `battle-jessa` (Jessa's theme) when Jessa's life first drops to half or below (or her last 2 turns), crossfade |
 | Ch 8 the final | `battle-rival` from beat 5 |
 | Ch 9 the badges; the mill | Brindle Ford's fullest arrangement and the melody alone (to come; `homecoming` meanwhile) |
 

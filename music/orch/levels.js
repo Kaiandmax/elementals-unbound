@@ -9,6 +9,7 @@
   "battle-davor": -1.2,
   "battle-exalted": -1.5,
   "battle-gullet": -2,
+  "battle-jessa": 4.7,
   "battle-kes": -2.5,
   "battle-primordial": -0.6,
   "battle-rival": -0.9,

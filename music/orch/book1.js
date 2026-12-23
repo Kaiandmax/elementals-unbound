@@ -360,4 +360,27 @@
          { lvl: 2, role: "mel", inst: "violins", oct: -1, vel: .6 },
          { lvl: 2, role: "perc", inst: "snare", pat: "x.......x.x.....", vel: .25 },
          { lvl: 2, role: "roll", inst: "timp", beats: 4, vel: .65 } ] } };
+  // Jessa (Hob's Deck): a work song. Layer 0 is the tread: low spiccato, stamped bass drum, basses and violas.
+  // Layer 1 a horn holding the chord and a clarinet a third under. Layer 2 the tune on the celli; in the second
+  // strain the fair reel comes back faintly on violins above, the way Hob's last night would.
+  H["battle-jessa"] = { dyn: .95, sections: {
+    A: [ { lvl: 0, role: "ost", inst: "lowspicc", pat: "8", shape: "rock", lo: "G2", hi: "G3", vel: .6 },
+         { lvl: 0, role: "bass", inst: "basses", pat: "whole", lo: "G1", vel: .6 },
+         { lvl: 0, role: "perc", inst: "bassdrum", pat: "x.......x.......", vel: .45 },
+         { lvl: 0, role: "perc", inst: "snare", pat: "....x.......x...", vel: .14 },
+         { lvl: 0, role: "pad", inst: "violas", lo: "D3", hi: "Bb3", n: 3, vel: .36 },
+         { lvl: 1, role: "pad", inst: "horns", lo: "D3", hi: "Bb3", n: 2, vel: .3 },
+         { lvl: 1, role: "harm", inst: "clarinet", int: -2, oct: 0, vel: .34 },
+         { lvl: 2, role: "mel", inst: "celli", oct: -1, vel: .85 },
+         { lvl: 2, role: "perc", inst: "timp", pat: "x...............", vel: .3 } ],
+    B: [ { lvl: 0, role: "ost", inst: "lowspicc", pat: "8", shape: "rock", lo: "G2", hi: "G3", vel: .62 },
+         { lvl: 0, role: "bass", inst: "basses", pat: "whole", lo: "G1", vel: .6 },
+         { lvl: 0, role: "perc", inst: "bassdrum", pat: "x.......x.......", vel: .45 },
+         { lvl: 0, role: "perc", inst: "snare", pat: "....x.......x.x.", vel: .15 },
+         { lvl: 0, role: "pad", inst: "violas", lo: "D3", hi: "Bb3", n: 3, vel: .36 },
+         { lvl: 1, role: "counter", inst: "horns", lo: "D3", hi: "Bb3", every: 2, vel: .34 },
+         { lvl: 1, role: "harm", inst: "clarinet", int: -2, oct: 0, vel: .3 },
+         { lvl: 2, role: "mel", inst: "celli", oct: -1, vel: .8 },
+         { lvl: 2, role: "mel", inst: "violins", oct: 1, vel: .26 },
+         { lvl: 2, role: "perc", inst: "timp", pat: "x.......x.......", vel: .32 } ] } };
 })(typeof window !== "undefined" ? window : globalThis);
