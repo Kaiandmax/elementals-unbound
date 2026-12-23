@@ -199,8 +199,8 @@ function rpgWrenPose(){ const m = RPG.save && rpgMap(); const e = m && (m.wrenPo
 // An NPC's own pose: a string, or a list of { when, unless, as } (first match).
 function rpgNpcPose(n){ const p = n.pose; if (!Array.isArray(p)) return p; const e = p.find(rpgOk); return e ? e.as : undefined; }
 // How fast Wren may walk (a fraction of RPG_SPEED): a lagging follower past its leash holds Wren to its own pace; carrying is heavier.
-function rpgLeadSlow(now){
-  const m = rpgMap(); let k = (RPG.wpose || rpgWrenPose()) === "carry" ? 0.72 : 1;
+function rpgLeadSlow(now, run){
+  const m = rpgMap(), carry = (RPG.wpose || rpgWrenPose()) === "carry"; let k = carry ? 0.72 : run ? RPG_RUN : 1;   // no running with a sack on your shoulders
   for (const n of m.npcs || []){ const f = n.follow; if (!f || typeof f !== "object" || !rpgOk(n) || !rpgOk(f) || n.lag == null) continue;
     if (n.lag >= (f.leash || 2.2)){ k = Math.min(k, (f.speed || 3.4) / RPG_SPEED);
       if (f.text && !RPG.dlg && (!RPG.leashT || now - RPG.leashT > 30000)){ RPG.leashT = now; RPG.held = []; rpgPlay(f.text); } } }

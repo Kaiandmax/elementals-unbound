@@ -56,7 +56,7 @@ function rpgBegin(el){ RPG.save = rpgNewSave(el); RPG.grace = 2; rpgStore(); RPG
 /* ---- Movement: freeform. The hero has a float position (feet, in tile units) and a small box that
    collides with the tile map, sliding along walls and nudged round corners. s.x / s.y stay the tile
    under the feet, so warps, areas, scenes and saves keep working on tiles. ---- */
-const RPG_SPEED = 4.4, RPG_HIT = { hw:0.27, up:0.2, dn:0.1 };   // tiles per second; box half-width and reach above/below the feet
+const RPG_SPEED = 4.4, RPG_RUN = 1.65, RPG_HIT = { hw:0.27, up:0.2, dn:0.1 };   // tiles per second; box half-width and reach above/below the feet
 // The live position. Anything that sets s.x / s.y / s.map directly (warps, losing a fight, the playtest menu) re-centres it.
 function rpgPos(){
   const s = RPG.save, p = RPG.pos;
@@ -98,6 +98,8 @@ function rpgSlide(m, p, dx, dy, h, walk){
   axis(true, dx, dy); axis(false, dy, dx);
   return Math.hypot(p.x - x0, p.y - y0);
 }
+// Sprinting (designer, 2026-12-23): hold Shift, hold the gamepad's B / X button, or tap Run on the touch pad (a toggle).
+function rpgRunning(){ return !!(RPG.shift || (RPG.pad && RPG.pad.run) || RPG.runToggle); }
 // Input as a vector: every held direction key adds in (diagonals), else the gamepad stick or the touch pad.
 function rpgInputVec(){
   let vx = 0, vy = 0;
@@ -132,7 +134,7 @@ function rpgUpdate(dt, now){
   const v = rpgInputVec(); if (!v) return;
   const m = rpgMap(), p = rpgPos(), [vx, vy, last] = v;
   s.dir = rpgFaceOf(vx, vy, last);
-  let left = RPG_SPEED * rpgLeadSlow(now) * dt / 1000, moved = 0; if (rpgBusy()) return;
+  let left = RPG_SPEED * rpgLeadSlow(now, rpgRunning()) * dt / 1000, moved = 0; if (rpgBusy()) return;
   const stuck = !rpgBoxFree(m, p.x, p.y, RPG_HIT, rpgWalkable), walk = stuck ? () => true : rpgWalkable;   // never trap the hero inside something solid
   while (left > 1e-6){ const st = Math.min(left, 0.12); moved += rpgSlide(m, p, vx*st, vy*st, RPG_HIT, walk); left -= st; }
   if (moved > 1e-4){ RPG.moving = true; RPG.walk = (RPG.walk || 0) + moved; } else RPG.bump = now;
@@ -316,6 +318,7 @@ function rpgOnKey(e, down){
     if (down && (d === "up" || d === "down")){ e.preventDefault(); rpgChoiceMove(d); return; }
     if (down && /^[1-9]$/.test(e.key) && +e.key <= opts.length){ e.preventDefault(); rpgChoose(+e.key - 1); return; }
   }
+  if (e.key === "Shift"){ RPG.shift = down; return; }
   const dir = RPG_KEYS[e.key];
   if (dir){ e.preventDefault(); RPG.held = RPG.held.filter(d=>d!==dir); if (down) RPG.held.push(dir); return; }
   if (down && !e.repeat && (e.key==="Enter" || e.key===" " || e.key==="z" || e.key==="Z" || e.key==="x" || e.key==="X")){
@@ -335,7 +338,9 @@ function rpgPollPad(){
   if (!dir && Math.max(Math.abs(ax),Math.abs(ay)) > 0.5) dir = Math.abs(ax) > Math.abs(ay) ? (ax<0?"left":"right") : (ay<0?"up":"down");
   const mag = Math.hypot(ax, ay), analog = mag > 0.25 && !(b(12)||b(13)||b(14)||b(15));
   if ((dir === "up" || dir === "down") && dir !== RPG.pad.dir && RPG.dlg && rpgChoices(RPG.dlg.lines[RPG.dlg.i]).length) rpgChoiceMove(dir);
-  if (dir || RPG.pad.src==="gp") RPG.pad = dir ? { dir, src:"gp", a:RPG.pad.a, vx: analog ? ax : null, vy: analog ? ay : null } : { a:RPG.pad.a };
+  const run = !!(b(1) || b(2));   // B / X held: sprint
+  if (dir || RPG.pad.src==="gp") RPG.pad = dir ? { dir, src:"gp", a:RPG.pad.a, run, vx: analog ? ax : null, vy: analog ? ay : null } : { a:RPG.pad.a, run };
+  else RPG.pad.run = run;
   const a = b(0); if (a && !RPG.pad.a) rpgAction(); RPG.pad.a = a;
 }
 
@@ -508,9 +513,9 @@ function renderWorld(){
     <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><button class="btn" data-btn="rpg-3d" title="Switch the map art: pixel art, classic or 3D">${rpgView() === "3d" ? (RPG3D.ready ? "Art: 3D" : RPG3D.failed ? "Art: 3D (failed)" : "Art: loading 3D…") : rpgView() === "2d" ? "Art: classic" : RPGPX.ready ? "Art: pixel" : "Art: loading…"}</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
       <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button><button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
       <button class="btn" data-btn="rpg-new">${RPG.eraseArm ? "Click again to erase" : "New adventure"}</button><button class="btn" data-btn="rpg-quit">Playtest menu</button></div></div>
-    <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk, Enter or Space to talk."></canvas><div id="rpgui"></div></div>
-    <div class="rpg-pad" aria-hidden="true"><div class="dpad"><button data-pad="up">▲</button><button data-pad="left">◀</button><button data-pad="right">▶</button><button data-pad="down">▼</button></div><div class="padx"><button data-pad="j">Journal</button><button data-pad="m">Map</button><button data-pad="b">Decks</button></div><button class="abtn" data-pad="a">A</button></div>
-    <p class="muted rpg-help">Arrow keys or WASD to walk, Enter, Space or Z to talk and read, J for the journal, M for the map, B for your decks and collection. Monsters roam the wilds and chase you when you get close. A gamepad works too. Progress saves in this browser as you play; "Save to file" makes a copy you can move to another device.${RPG.toast ? " · "+esc(RPG.toast) : ""}</p>
+    <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk (hold Shift to run), Enter or Space to talk."></canvas><div id="rpgui"></div></div>
+    <div class="rpg-pad" aria-hidden="true"><div class="dpad"><button data-pad="up">▲</button><button data-pad="left">◀</button><button data-pad="right">▶</button><button data-pad="down">▼</button></div><div class="padx"><button data-pad="j">Journal</button><button data-pad="m">Map</button><button data-pad="b">Decks</button><button data-pad="run" class="${RPG.runToggle ? "on" : ""}" aria-pressed="${!!RPG.runToggle}">Run</button></div><button class="abtn" data-pad="a">A</button></div>
+    <p class="muted rpg-help">Arrow keys or WASD to walk (hold Shift to run), Enter, Space or Z to talk and read, J for the journal, M for the map, B for your decks and collection. Monsters roam the wilds and chase you when you get close. A gamepad works too. Progress saves in this browser as you play; "Save to file" makes a copy you can move to another device.${RPG.toast ? " · "+esc(RPG.toast) : ""}</p>
   </div>`;
 }
 function rpgUI(){
@@ -588,11 +593,11 @@ function rpgPanel(p){
 function rpgInit(){
   document.addEventListener("keydown", e=>rpgOnKey(e, true));
   document.addEventListener("keyup", e=>rpgOnKey(e, false));
-  window.addEventListener("blur", ()=>{ RPG.held = []; });
+  window.addEventListener("blur", ()=>{ RPG.held = []; RPG.shift = false; });
   document.addEventListener("input", e=>{ if (e.target.id === "rpgdeckname" && RPG.edit) RPG.edit.name = e.target.value; });
   document.addEventListener("change", e=>{ if (e.target.matches && e.target.matches("[data-rpgimport]") && e.target.files[0]) rpgImport(e.target.files[0]); });
   const padDown = e=>{ const b = e.target.closest && e.target.closest("[data-pad]"); if (!b || !RPG.active) return; e.preventDefault(); const k = b.dataset.pad;
-    if (RPG.dlg && rpgChoices(RPG.dlg.lines[RPG.dlg.i]).length && (k === "up" || k === "down")) rpgChoiceMove(k); else if (k==="a") rpgAction(); else if (k==="j") rpgPanel("journal"); else if (k==="m") rpgPanel("map"); else if (k==="b") rpgDecksOpen(); else RPG.pad = { dir:k, src:"touch" }; };
+    if (RPG.dlg && rpgChoices(RPG.dlg.lines[RPG.dlg.i]).length && (k === "up" || k === "down")) rpgChoiceMove(k); else if (k==="a") rpgAction(); else if (k==="j") rpgPanel("journal"); else if (k==="m") rpgPanel("map"); else if (k==="b") rpgDecksOpen(); else if (k==="run"){ RPG.runToggle = !RPG.runToggle; b.classList.toggle("on", RPG.runToggle); b.setAttribute("aria-pressed", RPG.runToggle); } else RPG.pad = { dir:k, src:"touch" }; };
   const padUp = ()=>{ if (RPG.pad.src==="touch") RPG.pad = {}; };
   document.addEventListener("pointerdown", padDown); document.addEventListener("pointerup", padUp); document.addEventListener("pointercancel", padUp);
   // Browsers only start audio after a user gesture.
