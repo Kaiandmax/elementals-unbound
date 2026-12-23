@@ -103,12 +103,18 @@
   town({ id:"bea_small", x:68, y:59, dir:"up", px:"char_bea", size:30, unless:"b1_pro_done", talk:"b1_pro_bea",
          follow:{ speed:3.3, leash:2.3, text:"b1_pro_wait", when:"b1_dad_gone" }, ambient:{ text:"b1_pro_bea_bark", unless:"b1_card" } });
   // P1: the fair
-  town({ id:"dad_fair", x:67, y:61, dir:"right", unless:"b1_dad_gone", talk:"b1_pro_dad" });
+  // P1 marks from Story's big-Ford sheet (#170): Dad at the end of the cider table, Hob and Ilse with the lantern between the hall
+  // and the smithy, fair-goers spread over the square, the inn door and the landing so the big square looks full.
+  town({ id:"dad_fair", x:67, y:63, dir:"left", unless:"b1_dad_gone", talk:"b1_pro_dad" });
+  for (const [i, x] of [[1, 65], [2, 66]]) town({ id:"cider_table" + i, x, y:63, px:"furn_table", size:0.9, unless:"b1_bell", talk:"b1_pro_dad" });
   town({ id:"mads_fair", x:71, y:61, dir:"down", pose:"sit", unless:"b1_mads_down", talk:[ { when:"b1_card", text:"b1_pro_mads_after" }, { text:"b1_pro_light" } ] });
-  town({ id:"hob_fair", x:75, y:61, dir:"down", unless:"b1_hob_down", talk:"b1_pro_hob" });
-  town({ id:"ilse_fair", x:76, y:62, dir:"left", unless:"b1_ilse_down", talk:"b1_pro_ilse" });
-  town({ id:"folk_fair1", x:67, y:60, dir:"right", unless:"b1_bell", route:{ pts:[[67,60],[72,60]], wait:1800, speed:1 }, talk:"b1_pro_folk1" });
-  town({ id:"folk_fair2", x:63, y:59, dir:"right", unless:"b1_bell", route:{ pts:[[63,59],[76,59]], wait:1200 }, talk:"b1_pro_folk2" });
+  town({ id:"hob_fair", x:76, y:60, dir:"down", unless:"b1_hob_down", talk:"b1_pro_hob" });
+  town({ id:"ilse_fair", x:77, y:61, dir:"left", unless:"b1_ilse_down", talk:"b1_pro_ilse" });
+  town({ id:"folk_fair1", x:68, y:67, dir:"right", unless:"b1_bell", route:{ pts:[[68,67],[73,67]], wait:1800, speed:1 }, talk:"b1_pro_folk1" });
+  town({ id:"folk_fair2", x:76, y:68, dir:"left", unless:"b1_bell", route:{ pts:[[76,68],[81,66]], wait:1400, speed:0.9 }, talk:"b1_pro_folk2" });
+  town({ id:"folk_fair6", x:87, y:60, dir:"down", unless:"b1_bell", talk:"b1_pro_folk5" });   // at the inn door
+  for (const [i, x, y, d, k] of [[7, 80, 63, "left", "b1_pro_folk2"], [8, 72, 65, "up", "b1_pro_folk1"], [9, 84, 65, "left", "b1_pro_folk4"], [10, 79, 66, "up", "b1_pro_folk5"]])
+    town({ id:"folk_fair" + i, x, y, dir:d, unless:"b1_bell", talk:k });   // more fair-goers, so the long square reads as full
   town({ id:"folk_fair3", x:66, y:60, dir:"up", unless:"b1_bell", talk:"b1_pro_folk3" });
   town({ id:"folk_fair4", x:89, y:63, dir:"right", unless:"b1_bell", talk:"b1_pro_folk4" });
   town({ id:"keeper_fair", x:100, y:66, dir:"down", unless:"b1_bell", talk:"b1_pro_folk5" });
@@ -235,9 +241,9 @@
   town({ id:"tilly_land", x:89, y:62, dir:"right", size:32, ...land, talk:"b1_tilly_land" });
   town({ id:"jessa_land", x:87, y:64, dir:"right", ...land, talk:"b1_jessa_land" });
   town({ id:"barge_arrive", float:true, x:94, y:46, dir:"down", px:"deco_barge", size:0.72, when:"b1_ch4", unless:"b1_barge_in", talk:"b1_barge" });
-  town({ id:"barge", float:true, x:93, y:62, dir:"down", px:"deco_barge", size:0.72, when:"b1_barge_in", unless:"b1_ch5_done", talk:"b1_barge" });
-  town({ id:"mads_step", float:true, x:92.6, y:61.4, dir:"left", when:"b1_barge_in", unless:"b1_mads_in", talk:"b1_mads_silent" });
-  town({ id:"pell_step", float:true, x:93.2, y:62.4, dir:"left", when:"b1_barge_in", unless:"b1_crowd_home", talk:"b1_pell_hotwater" });
+  town({ id:"barge", float:true, x:95.2, y:62, dir:"down", px:"deco_barge", size:0.72, when:"b1_barge_in", unless:"b1_ch5_done", talk:"b1_barge" });
+  town({ id:"mads_step", float:true, x:94, y:61.5, dir:"left", when:"b1_barge_in", unless:"b1_mads_in", talk:"b1_mads_silent" });
+  town({ id:"pell_step", float:true, x:94.4, y:62.4, dir:"left", when:"b1_barge_in", unless:"b1_crowd_home", talk:"b1_pell_hotwater" });
   town({ id:"watch_inn", x:78, y:64, dir:"right", when:"b1_landed", unless:"b1_inn", talk:"b1_watch_inn" });   // points at the inn (sheet: optional; made required)
   HV.scenes.push(
     { id:"b1_ch4_waiting", area:[76,59,88,70], when:"b1_ch4", unless:"b1_barge_in", text:"b1_ch4_waiting" },
@@ -1127,7 +1133,7 @@ Object.assign(RPG_TEXT, {
     { freeze:true }, { move:"hattie_land", to:[90,64], speed:3, nowait:true }, { move:"wren", to:[90,61], speed:3 }, { face:"wren", dir:"up" },
     { cam:[94,50], speed:6 }, { wait:700 },
     { cam:"barge_arrive", speed:3, nowait:true },
-    { move:"barge_arrive", path:[[95,48],[95,58],[93,62]], speed:2 },
+    { move:"barge_arrive", path:[[95,48],[95,58],[95.2,62]], speed:2 },
     { move:"crowd_land0", to:[89.35,60], speed:1.2, nowait:true }, { move:"crowd_land1", to:[86.35,60], speed:1.2, nowait:true }, { move:"crowd_land2", to:[87.35,62], speed:1.2, nowait:true }, { move:"crowd_land3", to:[88.35,63], speed:1.2, nowait:true }, { move:"crowd_land4", to:[86.35,63], speed:1.2, nowait:true }, { move:"crowd_land5", to:[85.35,61], speed:1.2, nowait:true }, { move:"fisher", to:[88.35,61], speed:1.2, nowait:true }, { move:"baker", to:[87.35,61], speed:1.2, nowait:true }, { move:"tilly_land", to:[89.35,62], speed:1.2, nowait:true }, { move:"jessa_land", to:[87.35,64], speed:1.2, nowait:true },
     { sets:"b1_barge_in" }, { fx:"shake", ms:300 }, { face:"wren", dir:"right" }, { wait:900 },
     { cam:[89,61], speed:4 },

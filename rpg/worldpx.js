@@ -49,6 +49,8 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
 // brown like the paths, so the ground-colour test would let people show through it). Calder Mill country (designer, 2026-12-23, "design new scenes"): the
 // generated ground captured at 1/3, repainted as one scene by RD image_edit at native density, then the town's 3x pass.
 // (A 3x pass straight over the capture came out blockier than the tiles, so the native repaint comes first.)
+// Landing stages over a painting's water (tile x, y, w, h); their tiles are walkable in the rows. Brindle Ford's landing (Chapter 4's barge).
+const PX_DECKS = { hearthvale: [ { x:91.7, y:60.75, w:3.25, h:2.2 } ] };
 const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1 },
   { img:"map_mill", x:70, y:30, w:26, h:16, k:1, lift:{ RHD:1.75 }, liftAll:["RHD"] } ] };
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
@@ -740,6 +742,16 @@ function rpgPxDraw(now){
   // drawn before the glints so painted water still sparkles
   for (const a of PX_PAINT[an.id] || []){ const im = rpgPxImg(a.img); if (!im) continue; const L = a.x * T - camX, Y = a.y * T - camY;
     if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; c.drawImage(im, 0, 0, a.w * T / a.k, a.h * T / a.k, L, Y, a.w * T, a.h * T); }
+  // landing stages drawn over painted water (PX_DECKS): planks across, a dark rim, posts at the water end
+  for (const d of PX_DECKS[an.id] || []){ const L = Math.round(d.x * T - camX), Y = Math.round(d.y * T - camY), W = Math.round(d.w * T), H = Math.round(d.h * T);
+    if (L > VW || Y > VH || L + W < 0 || Y + H < 0) continue;
+    c.fillStyle = "rgba(10,20,40,.35)"; c.fillRect(L + 4, Y + H, W - 4, 5);
+    c.fillStyle = "#3a2716"; c.fillRect(L - 1, Y - 1, W + 2, H + 2);
+    for (let i = 0, n = Math.ceil(H / 7); i < n; i++){ const py = Y + i * 7, ph = Math.min(6, Y + H - py); if (ph <= 0) break;
+      c.fillStyle = i % 2 ? "#8a6840" : "#9a7648"; c.fillRect(L, py, W, ph); c.fillStyle = "#b08a58"; c.fillRect(L, py, W, 1);
+      c.fillStyle = "#5e4228"; for (let k = 0; k < W; k += 22) c.fillRect(L + ((k + i * 11) % W), py + 1, 1, ph - 1); }
+    c.fillStyle = "#2e1e10"; for (const px of [L + W - 6, L + W * 0.45]) { c.fillRect(Math.round(px), Y - 3, 5, H + 9); c.fillStyle = "#4a3220"; c.fillRect(Math.round(px) + 1, Y - 3, 3, 3); c.fillStyle = "#2e1e10"; }
+  }
   // water glints (in a painted area only on water tiles with water all round, so none land on a painted bank)
   const x0 = Math.floor(cx), y0 = Math.floor(cy), wet = (tx, ty) => PX_WATER.includes(rpgTile(m, tx, ty));
   for (let ty = Math.max(0, y0); ty <= Math.min(H - 1, y0 + RPG_VH); ty++) for (let tx = Math.max(0, x0); tx <= Math.min(W - 1, x0 + RPG_VW); tx++){
