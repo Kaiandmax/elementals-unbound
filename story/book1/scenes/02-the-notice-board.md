@@ -135,3 +135,16 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 | Close-up images: the tally, the notice | P3, P5 | the numbers in chalk; the notice as a document |
 | Queue NPCs stepping forward | P4 | Wren waiting in line |
 | A stove and a bench in the hall | P4, P7 | somewhere for Jessa to lean, somewhere to wait |
+
+## As built (Game Dev, #152, v0.121)
+
+Story accepts these changes; the words are on Game Dev's keys in `story/data/book1.js`, and the prose follows the game.
+
+- The burnt house stays at 74,58, east of the river; it doesn't move to the square's edge. West of the river the houses have blackened footings and soot streaks; east of it they are greyed and weathered.
+- Hattie's scene is `b1_ch2_hattie` (replaces the planned `b1_hattie_steps`). The watch shutting the east gate is a camera pan and a bang. Hattie waits on the steps, then inside, until Wren has signed.
+- The queue is `b1_ch2_hall`; Teo is `b1_ch2_teo`; the notice close-up prints `b1_notice` and then `b1_notice_after`. Sowerby (`b1_ch2_sowerby`) has "Forty for the nine." and "It's too low." as two lines, so he can look up for the second.
+- Jessa (`b1_ch2_jessa`) gets one added narration line after she comes over: "She looks at your hands. Nothing in them." Afterwards she's at the well with `b1_jessa_hall_again`.
+- Supper (`b1_ch2_supper`): Dad and Bea are already seated; Wren walks in and sits. Dad's single eat motion replaces "He goes back to his stew."
+- Retired keys: `b1_teo_sign`, `b1_sowerby`, `b1_jessa_hall`, `b1_home2`.
+- **Hattie's talk lines:** `b1_hattie_ch1` no longer uses the goat joke (the cutscene has it): "Yes, it's up. Yes, you can sign." / "Finish whatever your father's got you on first, or he'll come down here and look at me. I hate it when he looks at me." New `b1_hattie_ch2` for her walker after Wren signs (Ch 2 only): "Signed? Good. Day one's out past the wall. It's on the notice, and no, I won't read it to you." *Ask (Game Dev):* `hattie_town2` uses `b1_hattie_ch2` until Chapter 3.
+- **The glass case is scenery, never a shop** (TCG, `m-1798002691700-tcg`): the three cards keep their prices for flavour, but nothing lets the player buy them, and from Chapter 9 it holds Pell's deck marked NOT FOR SALE (see `08-the-final.md` P6).
