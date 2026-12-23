@@ -133,13 +133,16 @@ let bad = 0;
       for (const k of ["move", "face", "battle"]) if (e[k] && e[k] !== "wren" && !people[e[k]]) E(`${where}: scene step names nobody: ${e[k]}`);
       for (const k of ["pose", "on", "from", "to", "at", "cam"]) for (const v of (typeof e[k] === "string" ? [e[k]] : Array.isArray(e[k]) && typeof e[k][0] === "string" ? e[k] : []))
         { const w = k === "to" && v[0] === "@" ? v.slice(1) : v; if (w !== "wren" && !people[w]) E(`${where}: scene step ${k} names nobody: ${v}`); }
-      if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
+      if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke", "toss", "rustle"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
       if (e.card && !["spent", "curl", "burnt"].includes(e.card)) E(`${where}: unknown card ${e.card}`);
-      if (e.show && !["tally", "notice"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
+      if (e.show && !["tally", "notice", "nine", "box"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
       if (e.give && !S.LIB[e.give]) E(`${where}: gives a missing card ${e.give}`);
       if (e.warp && (!M[e.warp.map] || !S.RPG_TILE[(M[e.warp.map].rows[e.warp.y] || "")[e.warp.x]])) E(`${where}: warps onto a solid tile`);
       for (const o of S.rpgList(e.choose)) walkSteps(o.then, where); } };
   for (const [k, list] of Object.entries(S.RPG_TEXT)) walkSteps(list, "text " + k);
+  for (const [id, m] of Object.entries(M)) for (const n of m.npcs || []) for (const [k, key] of Object.entries(n.teach || {})){   // in-battle teaching lines
+    if (!["turn", "creature", "attack", "hit", "charge", "manifest"].includes(k)) E(`${id} ${n.id}: unknown teach trigger ${k}`);
+    if (!S.RPG_TEXT[key]) E(`${id} ${n.id}: teach text '${key}' missing`); }
   for (const [id, m] of Object.entries(M)) for (const [xy, spec] of Object.entries(m.doors || {})){ const [x, y] = xy.split(",").map(Number);
     if (!"D>".includes((m.rows[y] || "")[x] || "?")) E(`${id}: door words at ${xy}, which isn't a door or an exit`);
     for (const k of S.rpgSpecKeys(spec)) if (!S.RPG_TEXT[k]) E(`${id}: door ${xy} text '${k}' missing`); }

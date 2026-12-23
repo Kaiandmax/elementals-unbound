@@ -95,6 +95,7 @@ const RPG_REGIONS = {
       { at:[53,47], rows:RPG_FORD_ROWS },                                                   // Brindle Ford
       { at:[53,35], rows:RPG_MILL_ROWS },                                                   // Calder Mill and its pond
       { at:[61,40], rows:["."] },                                                           // the gap in the mill hedge to the river meadow
+      { at:[66,37], rows:["|||"] },                                                         // the meadow rail Jessa sits on (Ch 3)
       { at:[66,12], rows:["^^^^^^^^^^^^"] },                                               // the Old Weir across the river
       { at:[64,10], rows:["VVV","VVV"] },                                                  // the Weir Vault's sealed door
       { at:[55,23], rows:["RRRR","RRRR","HDHH"] },                                          // the carters' hut

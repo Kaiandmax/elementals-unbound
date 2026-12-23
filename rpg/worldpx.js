@@ -93,7 +93,7 @@ const PX_PLACE = {
     ["garden", 87.2, 64.4], ["hedge", 73.9, 65.4], ["hedge", 78.5, 65.4], ["planter", 84.6, 62.25], ["barrels", 90.9, 62.0],
     // Calder Mill
     ["reeds", 53.5, 36.6], ["reeds2", 53.4, 38.3], ["reeds", 59.6, 36.0], ["reeds2", 60.4, 37.9], ["reeds", 54.2, 35.1], 
-    ["barrels", 58.3, 44.4], ["cart", 53.6, 45.6], ["reeds2", 63.0, 43.3], ["reeds", 68.6, 42.6], ["reeds2", 69.2, 37.5]
+    ["barrels", 58.3, 44.4], ["cart", 53.6, 45.6], ["reeds2", 63.0, 43.3], ["reeds", 64.0, 43.5], ["reeds2", 62.2, 43.6], ["reeds", 68.6, 42.6], ["reeds2", 69.2, 37.5]
   ]
 };
 // Town streets: path tiles inside these rectangles are cobbled; "all" also cobbles open ground (a square).
@@ -659,6 +659,7 @@ function rpgPxDraw(now){
     if (o.smoke) c.filter = `grayscale(${o.smoke.toFixed(2)}) brightness(${(1 - o.smoke * 0.6).toFixed(2)})`;
     c.drawImage(im, Math.round(px + T/2 - w/2), Math.round(py + T - h - 1 - bob), Math.round(w), Math.round(h)); c.restore();
     if (o.pose === "hold") rpgPxHeldCard(c, footX, footY, w, h, dir, now);
+    if (o.pose === "hand") rpgPxHand(c, footX, footY, w, h, dir);
     if (grass){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); } };
   const inGrass = (x, y) => rpgTile(m, Math.floor(x + 0.5), Math.floor(y + 0.9)) === ",";
   // quest markers: the tracked step's target gets a bobbing arrow; unbeaten monster contracts get a glow, a badge and a bigger sprite
@@ -698,6 +699,7 @@ function rpgPxDraw(now){
     rpgPxPose(c, pose, px + T/2, py + T - 1, FS*k*0.5, FEET*k);
     c.drawImage(sheet, (f % 4) * FS, Math.floor(f / 4) * FS, FS, FS, Math.round(px + T/2 - FS/2*k), Math.round(py + T - 1 - FEET*k), Math.round(FS*k), Math.round(FS*k)); c.restore();
     if (pose === "hold") rpgPxHeldCard(c, px + T/2, py + T - 1, FS*k*0.5, FEET*k, s.dir, now);
+    if (pose === "hand") rpgPxHand(c, px + T/2, py + T - 1, FS*k*0.5, FEET*k, s.dir);
     if (pose === "carry") rpgPxCarried(c, px + T/2, py + T - 1, FEET*k, now);
     if (inGrass(fx, fy)){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); }
   };
@@ -742,7 +744,10 @@ function rpgDrawBeastPx(c, px, py, o, now){
 /* ---- Scene helpers (v0.104, Story's scene sheets): poses, a held card, drawn props, lantern strings, world effects ---- */
 // A body pose, applied around the feet point (fx, fy) of a sprite w wide and h tall (the context is already flipped for "left").
 function rpgPxPose(c, pose, fx, fy, w, h){
-  if (!pose || pose === "hold" || pose === "carry") return;
+  if (!pose || pose === "hold" || pose === "carry" || pose === "hand") return;
+  if (pose === "perch"){ c.translate(fx, fy - 12); c.scale(1.06, 0.7); c.translate(-fx, -fy); return; }   // sitting up on the rail
+  if (pose === "ready"){ c.translate(fx, fy); c.scale(1.12, 0.95); c.translate(-fx, -fy); return; }       // squared up to duel, feet apart
+  if (pose === "wipe"){ const t = performance.now(); c.translate(Math.round(Math.sin(t / 55) * 1.5), 0); return; }   // wiping a hand on the trousers
   if (pose === "work"){ const t = performance.now(); c.translate(fx, fy); c.scale(1, 0.94 + 0.05 * Math.abs(Math.sin(t / 260))); c.translate(-fx, -fy); return; }   // bent over the work: a slow bob
   if (pose === "lean"){ c.translate(fx, fy); c.rotate(0.2); c.translate(-fx, -fy); return; }   // leaning on a pole
   if (pose === "kneel" || pose === "hug" || pose === "lift"){ c.translate(fx, fy); c.scale(1.05, pose === "lift" ? 0.82 : 0.72); c.translate(-fx, -fy); }
@@ -754,6 +759,12 @@ function rpgPxPose(c, pose, fx, fy, w, h){
 function rpgPxCarried(c, fx, fy, h, now){
   const im = rpgPxImg("deco_sacks"); if (!im) return; const sw = RPG.moving ? Math.round(Math.sin((RPG.walk || 0) * 6) * 1) : 0;
   c.drawImage(im, 0, 0, im.width, 22, Math.round(fx - im.width * 0.42), Math.round(fy - h * 0.98 + sw), Math.round(im.width * 0.84), 18);
+}
+// A hand held out (pose "hand"): a handshake offered, or an empty palm looked at.
+function rpgPxHand(c, fx, fy, w, h, dir){
+  if (dir === "up") return; const side = dir === "left" ? -1 : dir === "right" ? 1 : 0;
+  const x = Math.round(fx + side * w * 0.5 - 2), y = Math.round(fy - h * 0.48);
+  c.fillStyle = "#2a1e14"; c.fillRect(x - 1, y - 1, 6, 5); c.fillStyle = "#e0b48c"; c.fillRect(x, y, 4, 3);
 }
 // A card held up at arm's length, shaking a little (Wren facing the Stag; the hunters).
 function rpgPxHeldCard(c, fx, fy, w, h, dir, now){
@@ -818,6 +829,15 @@ function rpgPxWorldFx(c, P, now){
     else if (f.kind === "puff" || f.kind === "rise"){ const pts = f.on.length ? f.on.map(feet) : f.at ? [f.at] : [];
       for (const pt of pts){ const [x, y] = P(pt[0], pt[1]); for (let i = 0; i < 9; i++){ const a = i / 9 * Math.PI * 2, r = 6 + k * 22;
         c.globalAlpha = 0.5 * (1 - k); c.fillStyle = "#8a7a62"; c.beginPath(); c.arc(x + Math.cos(a) * r, y - 2 + Math.sin(a) * r * 0.35, 4 + k * 4, 0, Math.PI * 2); c.fill(); } } }
+    else if (f.kind === "toss" && f.from && f.to){   // a deck box thrown in an arc, turning over
+      const x0 = f.from[0], y0 = f.from[1], x1 = f.to[0], y1 = f.to[1], pt = [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 1.3];
+      const [x, y] = P(pt[0], pt[1]); c.translate(Math.round(x), Math.round(y)); c.rotate(k * Math.PI * 3);
+      c.fillStyle = "#2a1e14"; c.fillRect(-5, -4, 10, 8); c.fillStyle = "#8a5a32"; c.fillRect(-4, -3, 8, 6); c.fillStyle = "#e9dcc0"; c.fillRect(-4, -3, 8, 2); }
+    else if (f.kind === "rustle" && f.at){   // reeds shaking: blades whip side to side, a few bits fly up
+      const [x, y] = P(f.at[0], f.at[1] + 0.3), amp = 5 * Math.sin(k * Math.PI);
+      for (let i = 0; i < 9; i++){ const bx = x - 16 + i * 4, sw = Math.sin(now / 45 + i * 1.7) * amp, ht = 14 + (i % 3) * 5;
+        c.strokeStyle = i % 2 ? "#4f7a2e" : "#7fae4a"; c.lineWidth = 2; c.beginPath(); c.moveTo(bx, y); c.quadraticCurveTo(bx + sw * 0.4, y - ht * 0.6, bx + sw, y - ht); c.stroke(); }
+      for (let i = 0; i < 5; i++){ const t = (k * 1.4 + i * 0.2) % 1; c.globalAlpha = 1 - t; c.fillStyle = "#9cc45e"; c.fillRect(Math.round(x - 10 + rpgHash(i, 5, 9) * 20 + Math.sin(i + now / 120) * 3), Math.round(y - 18 - t * 16), 2, 2); } }
     else if (f.kind === "smoke"){ for (const n of f.on){ if (n === "wren") continue; const [fx, fy] = feet(n), [x, y] = P(fx, fy);
       for (let i = 0; i < 10; i++){ const t = (k + i / 10) % 1, r = 6 + t * 16; c.globalAlpha = 0.45 * (1 - t) * (1 - k * 0.5); c.fillStyle = i % 2 ? "#3a3438" : "#5a5256";
         c.beginPath(); c.arc(x + (rpgHash(i, 1, 8) - 0.5) * 28 + Math.sin(now / 300 + i) * 4, y - 10 - t * 50, r, 0, Math.PI * 2); c.fill(); } } }

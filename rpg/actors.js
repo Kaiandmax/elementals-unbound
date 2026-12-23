@@ -47,6 +47,13 @@
      { freeze:true | false } holds everyone on their routes for a beat, even while lines show (the square goes still when Hattie
      shouts); it lifts by itself when the scene ends. A move's to:"@npcId" | "@wren" walks to one tile short of them, on its own side.
      PX_DECO "stove" (the hall's stove); px:"deco_goat" is a goat.
+   Since v0.123 (Chapter 3): poses "perch" (sitting up on a rail or wall), "ready" (squared up to duel, feet apart: every duel in
+     the book), "hand" (a hand held out: a handshake, an empty palm) and "wipe" (wiping a hand on the trousers). World fx
+     { fx:"toss", from, to } (a deck box thrown in an arc) and { fx:"rustle", at:[x,y] } (reeds shaking: something's in there).
+     { show:"nine", title? } opens Mads's tin (the nine cards); { show:"box", open? } is Hob's old deck box, mended with string.
+     A trainer NPC's teach:{ turn, creature, attack, hit, charge, manifest } holds text keys shown in the battle the first time each
+     happens (Jessa teaching as you play; src.html teachTick): your first turn, your first creature on the board, your first attack,
+     the first enemy attack, your first charge, a Manifest you can afford.
    Doors: a door tile ("D") with no open warp is locked; walking into it or pressing A at it plays the map's
      doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back. An exit (">") with no open warp is locked only
      if doors names it (Ch 1: "Dad'll want you on the sacks first"; Wren steps back up into the room).
@@ -54,7 +61,7 @@
      interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js). */
 
 const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze"];
-const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300 };   // world-space effects and their default length (ms)
+const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300, toss:650, rustle:700 };   // world-space effects and their default length (ms)
 function rpgIsAct(e){ return !!e && typeof e === "object" && !e.choose && e.text == null && RPG_ACT_KEYS.some(k => e[k] != null); }
 
 /* ---- Where an NPC stands, in tiles (top-left of its tile box, like n.x / n.y) ---- */
@@ -90,7 +97,8 @@ function rpgActStart(d, e){
   if (e.sfx){ rpgSfx(e.sfx, e.o); e.done = true; return; }
   if (e.music != null){ RPG.cue = e.music === "map" ? null : e.music; rpgMusic(RPG.cue || rpgMapMusic(), e.fade != null ? e.fade : e.music === "none" ? 0.15 : 1.2); e.done = true; return; }
   if (e.card){ RPG.reveal = { prop:e.card, title:e.title, t:Date.now() }; rpgSfx("card-reveal"); setTimeout(rpgUI, 0); return; }
-  if (e.show){ const n = Array.isArray(e.n) ? (e.n.find(rpgOk) || {}).n : e.n; RPG.reveal = { show:e.show, n, was:e.was, title:e.title, t:Date.now() }; setTimeout(rpgUI, 0); return; }
+  if (e.show === "nine"){ RPG.reveal = { set:rpgMadsNine(RPG.save), title:e.title || "The nine cards Mads sent" }; rpgSfx("card-reveal", { el:RPG.save.starter }); setTimeout(rpgUI, 0); return; }
+  if (e.show){ const n = Array.isArray(e.n) ? (e.n.find(rpgOk) || {}).n : e.n; RPG.reveal = { show:e.show, n, was:e.was, open:e.open, title:e.title, t:Date.now() }; setTimeout(rpgUI, 0); return; }
   if (e.freeze != null){ RPG.freeze = !!e.freeze; e.done = true; return; }
   if (e.cam != null){ const f = rpgCamFocus(); RPG.camAt = { x:f[0], y:f[1] };
     e.cn = typeof e.cam === "string" && e.cam !== "wren" ? rpgNpcById(m, e.cam) : null; e.cto = e.cam === "wren" ? null : rpgActPoint(m, e.cam); if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; } return; }
@@ -316,6 +324,9 @@ function rpgShowHTML(r){
     const last = body.length ? body[body.length - 1] : "", m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(last), sig = m ? m[2] : "";
     if (m) body[body.length - 1] = m[1];
     return `<div class="notice" role="img" aria-label="${esc(L.join(" "))}"><b>${esc(head)}</b>${body.map(x => `<p>${esc(x)}</p>`).join("")}${sig ? `<em>${esc(sig)}</em>` : ""}<i class="nt-stamp">B.F.<br>HALL</i></div>`;
+  }
+  if (r.show === "box"){   // Ch 3: Hob's old deck box, mended at one corner with string (open: the string off, the lid up)
+    return `<div class="dbox${r.open ? " open" : ""}" role="img" aria-label="${r.open ? "The old deck box with its string untied and its lid lifted: worn cards inside" : "An old card box, its corner mended with string tied in a knot"}"><i class="db-lid"></i><i class="db-body"></i><i class="db-cards"></i><i class="db-mend"></i><i class="db-string"></i></div>`;
   }
   return "";
 }

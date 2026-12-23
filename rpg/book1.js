@@ -13,7 +13,8 @@
                b1_eat_ok · b1_flour
      Ch 2      b1_goat · b1_hattie_in (the square, P2) · b1_hesk2 · b1_q1 · b1_q2 · b1_q3 (the queue, P4) · b1_signed · b1_read_notice ·
                b1_sowerby · b1_jessa_met · b1_ch3 (set at home)
-     Ch 3      b1_duel1 · b1_duel2 · b1_sprite_out · b1_sprite_gone · b1_hopefuls · b1_ch3_done · b1_ch4
+     Ch 3      b1_ch3_up (Jessa off the rail) · b1_duel1 · b1_duel2 · b1_sprite_out · b1_sprite_gone · b1_hopefuls · b1_jessa_left ·
+               b1_ch3_done · b1_ch4
      Ch 4      b1_barge_in · b1_landed · b1_inn · b1_ch5 (home)
      Ch 5      b1_rules · b1_bound · b1_ada_done (b1_helped_ada: remembered) · b1_ch5_done (dusk bell)
      Ch 6      b1_drawn · b1_ch7 (home)
@@ -33,6 +34,7 @@
     { unless:"b1_bell", mode:"dusk" },
     { unless:"b1_hid", mode:"fire" },
     { unless:"b1_pro_done", mode:"dawn" },
+    { when:"b1_ch3", unless:"b1_duel1", mode:"dawn" },   // Ch 3 P1: early morning in the meadow, mist on the grass
     { when:"b1_landed", unless:"b1_ch5", mode:"night" },
     { when:"b1_ch4", unless:"b1_ch5", mode:"dusk" },
     { when:"b1_ch5_done", unless:"b1_ch7", mode:"night" },
@@ -171,13 +173,23 @@
   town({ id:"drover", x:96, y:55, dir:"right", when:"b1_pro_done", route:{ pts:[[96,55],[110,52],[124,56]], wait:3000, speed:1.1 }, talk:"b1_drover" });
   town({ id:"angler", x:68, y:30, dir:"down", when:"b1_pro_done", route:{ pts:[[68,30],[68,25]], wait:4000, speed:0.7 }, talk:"b1_angler" });
 
-  /* ---- Chapter 3: the river meadow below the mill ---- */
-  town({ id:"jessa_m1", x:66, y:39, dir:"left", when:"b1_ch3", unless:"b1_duel1", talk:"b1_jessa_m1", trainer:"b1_jessa1", flag:"b1_duel1", lostFlag:"b1_duel1", win:"b1_jessa1_win", lose:"b1_jessa1_lose" });
-  town({ id:"jessa_m2", x:66, y:39, dir:"left", when:"b1_duel1", unless:"b1_duel2", talk:"b1_jessa_m2", trainer:"b1_jessa2", flag:"b1_duel2", lostFlag:"b1_duel2", win:"b1_jessa2_end", lose:"b1_jessa2_end" });
-  town({ id:"jessa_m3", x:66, y:39, dir:"left", when:"b1_duel2", unless:"b1_ch4", talk:"b1_jessa_m3" });
-  town({ id:"grass_sprite", x:63, y:42, dir:"right", px:"mon_wind1", sprite:"bird", when:"b1_sprite_out", unless:"b1_sprite_gone", talk:"b1_sprite", trainer:"b1_sprite", flag:"b1_sprite_gone", win:"b1_sprite_win" });
-  town({ id:"coll_arrive", x:65, y:35, dir:"down", when:"b1_hopefuls", unless:"b1_ch4", talk:"b1_coll_meadow" });
-  town({ id:"ada_arrive", x:66, y:35, dir:"down", when:"b1_hopefuls", unless:"b1_ch4", talk:"b1_ada_meadow" });
+  /* ---- Chapter 3: the river meadow below the mill (restaged from story/book1/scenes/03-practice.md, v0.123) ----
+     P1 Jessa perched on the meadow rail (66,38); stepping into the meadow plays b1_ch3_meadow (the thrown deck, the stance) into
+     Duel 1. P2 b1_ch3_box (now:true after the Duel 1 result): sitting in the grass, the tin and Hob's box, into Duel 2.
+     P3 b1_ch3_sprite (Duel 2's result): the reeds rustle, the sprite runs for the mill stream, Wren steps in. P4 b1_ch3_trials
+     (the sprite won): Jessa's closed hand, Coll and Ada down the north road, Jessa walks off. In-battle teaching: `teach`. */
+  town({ id:"jessa_m1", x:66, y:38, dir:"left", when:"b1_ch3", unless:"b1_duel1", pose:[ { unless:"b1_ch3_up", as:"perch" } ], talk:"b1_jessa_m1", trainer:"b1_jessa1", flag:"b1_duel1", lostFlag:"b1_duel1", win:"b1_jessa1_win", lose:"b1_jessa1_lose",
+         teach:{ turn:"b1_teach1_turn", creature:"b1_teach1_creature", attack:"b1_teach1_attack", hit:"b1_teach1_hit" } });
+  town({ id:"jessa_m2", x:66, y:40, dir:"left", when:"b1_duel1", unless:"b1_duel2", talk:"b1_jessa_m2", trainer:"b1_jessa2", flag:"b1_duel2", lostFlag:"b1_duel2", win:"b1_ch3_sprite", lose:"b1_ch3_sprite",
+         teach:{ charge:"b1_teach2_charge", manifest:"b1_teach2_manifest" } });
+  town({ id:"jessa_m3", x:66, y:40, dir:"left", when:"b1_duel2", unless:["b1_ch4", "b1_jessa_left"], talk:"b1_jessa_m3" });
+  town({ id:"grass_sprite", x:63, y:42, dir:"left", px:"mon_wind1", sprite:"bird", when:"b1_sprite_out", unless:"b1_sprite_gone", talk:"b1_sprite", trainer:"b1_sprite", flag:"b1_sprite_gone", win:"b1_ch3_trials" });
+  town({ id:"coll_arrive", x:65, y:33, dir:"down", when:"b1_hopefuls", unless:"b1_ch4", talk:"b1_coll_meadow" });
+  town({ id:"ada_arrive", x:64, y:33, dir:"down", when:"b1_hopefuls", unless:"b1_ch4", talk:"b1_ada_meadow" });
+  HV.scenes.push(
+    { id:"b1_ch3_meadow", area:[62,34,69,45], when:"b1_ch3", unless:"b1_duel1", text:"b1_ch3_meadow" },
+    { id:"b1_ch3_box", now:true, when:"b1_duel1", unless:"b1_duel2", text:"b1_ch3_box" },
+  );
 
   /* ---- Chapter 4: the evening barge ---- */
   const crowd = (pre, when, unless, spots) => spots.forEach(([x, y, dir, k], i) => town({ id:pre + i, x, y, dir, when, unless, talk:k }));
@@ -890,6 +902,81 @@ Object.assign(RPG_TEXT, {
     "Evening. Half the town has gone down to the landing to see which Gold is coming in on the barge."
   ],
   b1_coll_meadow: ["Coll: Nice meadow. We've got nothing like this on the Toll Road. It's all mud."],
+  /* Ch 3 restaged (sheet 03): Game Dev drafts, for Story to move into story/data/book1.js. Lines are Story's where they exist. */
+  b1_ch3_meadow: [
+    { tint:"#e6edf2", a:0.18, ms:0, nowait:true },
+    { face:"wren", dir:"@jessa_m1" }, { wait:500 },
+    { sets:"b1_ch3_up" }, { fx:"puff", at:[66,38] }, { face:"jessa_m1", dir:"@wren" }, { wait:300 },
+    "Jessa: You came.",
+    { fx:"toss", from:"jessa_m1", to:"wren" }, { pose:"wren", as:"hold" },
+    "Jessa: Here. Hall deck. It's terrible. So's mine, so it's fair.",
+    { pose:"wren", as:"" },
+    { move:"jessa_m1", to:[66,40], speed:2.4, nowait:true }, { move:"wren", to:[63,40], speed:2.4 },
+    { face:"wren", dir:"right" }, { wait:250 }, { face:"jessa_m1", dir:"left" }, { pose:["jessa_m1", "wren"], as:"ready" }, { wait:400 },
+    "Jessa: Energy, creatures, attack. That's all today. Nothing clever.",
+    { tint:"none", ms:1200, nowait:true },
+    { sets:"scene_b1_ch3_meadow" }, { battle:"jessa_m1" }
+  ],
+  b1_ch3_box: [
+    { sets:"scene_b1_ch3_box" },   // this scene ends in a battle, so mark it played now
+    { pose:"wren", as:"" },
+    { move:"wren", to:[64,40], speed:2.4 }, { face:"wren", dir:"right" }, { face:"jessa_m2", dir:"left" },
+    { pose:"jessa_m2", as:"sit" }, { wait:700 },
+    { show:"box", title:"An old deck box, mended at one corner with string" },
+    "Jessa: Your nine, then. Build round them.",
+    { pose:"wren", as:"sit" }, { wait:400 },
+    { show:"nine", title:"Mads's tin, open in the grass between you" },
+    { wait:1200 },
+    "Jessa: My dad's. Earth.",
+    { show:"box", open:true, title:"The string comes off" },
+    "Jessa: And if you go easy on me because of it, I'll know.",
+    { pose:["jessa_m2", "wren"], as:"" }, { move:"wren", to:[63,40], speed:2.4 }, { face:"wren", dir:"right" },
+    { pose:["jessa_m2", "wren"], as:"ready" }, { wait:500 },
+    { battle:"jessa_m2" }
+  ],
+  b1_ch3_sprite: [
+    { pose:["jessa_m2", "wren"], as:"" }, { sets:"b1_duel2" },   // the duel's flag now: this scene ends in a battle, so its own sets never run
+    "Jessa: Not bad. You got your Manifest out at the right time, anyway.",
+    { fx:"rustle", at:[63,43] }, { face:"wren", dir:"down" }, { face:"jessa_m3", dir:"down" }, { cam:[63,41.6], speed:4 }, { wait:300 }, { fx:"rustle", at:[63,43], ms:900 },
+    { sets:"b1_sprite_out" }, { fx:"puff", at:[63,42] }, { sfx:"door-bang", o:{ vel:0.4 } },
+    { move:"grass_sprite", path:[[63.3,41.5],[63,41.7]], speed:5 },
+    "Jessa: Grass sprite! Don't let it get in the mill stream, your dad'll kill us!",
+    { move:"wren", to:[62,41.7], speed:5 }, { face:"wren", dir:"right" }, { face:"grass_sprite", dir:"left" }, { pose:"wren", as:"ready" }, { wait:300 }, { cam:"wren", speed:6 },
+    { battle:"grass_sprite" }
+  ],
+  b1_ch3_trials: [
+    { pose:"wren", as:"" },
+    { cam:[63,42.4], speed:6 }, { move:"grass_sprite", to:[63,43.2], speed:7 }, { sets:"b1_sprite_gone" }, { fx:"rustle", at:[63,43], ms:1100 },
+    { cam:"wren", speed:5 }, { face:"wren", dir:"@jessa_m3" },
+    "Jessa: We could've bound something off that. If we were licensed.",
+    { face:"jessa_m3", dir:"down" }, { pose:"jessa_m3", as:"hand" }, { wait:900 }, { pose:"jessa_m3", as:"" }, { wait:300 },
+    "Jessa: Which is what the trials are for, I suppose.",
+    { sets:"b1_hopefuls" }, { pose:"coll_arrive", as:"lean" },
+    { cam:[65,36], speed:4 },
+    { move:"ada_arrive", to:[64,39], speed:1.7, nowait:true }, { move:"coll_arrive", to:[65,39], speed:1.4 },
+    { pose:"ada_arrive", as:"sit" }, { pose:"coll_arrive", as:"" }, { face:"wren", dir:"@coll_arrive" }, { face:"jessa_m3", dir:"@coll_arrive" }, { cam:"wren", speed:4 },
+    "Coll: Is this the way to the Ford? For the trials? I'm Coll. Barrow. My dad drives wagons on the Toll Road.",
+    { pose:"coll_arrive", as:"hand" }, { wait:500 }, { pose:"coll_arrive", as:"wipe" }, { wait:900 }, { pose:"coll_arrive", as:"hand" }, { wait:600 },
+    "Ada: Ada Quill. Hollin's Cross. Is there an inn? Please tell me there's an inn.",
+    { pose:"coll_arrive", as:"" },
+    "Jessa: Three towns, and four places. Brilliant.",
+    { move:"jessa_m3", path:[[63,40],[61,40],[59,40]], speed:2.6 }, { sets:"b1_jessa_left" }, { wait:1100 },
+    { sets:"b1_ch3_done" },
+    { fx:"fadeout", ms:1200 },
+    { pose:["ada_arrive", "coll_arrive"], as:"" },
+    { chapter:"Chapter 4", title:"The Examiner" },
+    { sets:"b1_ch4" },
+    { warp:{ map:"hearthvale", x:61, y:56, dir:"right" } },
+    { fx:"fadein", ms:1200 },
+    "Evening. Half the town has gone down to the landing to see which Gold is on the barge."
+  ],
+  /* In-battle teaching (a trainer's `teach`: one line each, the first time it happens; src.html teachTick). Story's drafts, sheet 03. */
+  b1_teach1_turn: ["Jessa: Three Energy a turn. Spend it or bank it. Spend it."],
+  b1_teach1_creature: ["Jessa: Good. Now it sits there and looks at me."],
+  b1_teach1_attack: ["Jessa: Hit me, then. That's the idea."],
+  b1_teach1_hit: ["Jessa: Block it or take it. Whatever blocks keeps the bruise, too, till something mends it."],
+  b1_teach2_charge: ["Jessa: That's charge. Your basics make it. Save it up."],
+  b1_teach2_manifest: ["Jessa: That's enough for the big one. Go on. Show me what Mads sent you."],
   b1_ada_meadow: ["Ada: An inn. With hot water. That's all I want."],
 
   /* ---- Chapter 4: The Examiner ---- */
