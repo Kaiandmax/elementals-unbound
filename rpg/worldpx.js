@@ -34,6 +34,14 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
 // Named buildings (top-left of the footprint). Brindle Ford (v0.89): every building is picked by hand so the town reads as
 // a place: the branch hall on the square, the inn, the smithy and the bakery on the main street, the hall's barn, thatched
 // cottages by the gates, the house burnt in the fire and never rebuilt, and Calder Mill outside the wall.
+/* Painted areas (designer, 2026-12-23): one Retro Diffusion painting covers a whole area (Brindle Ford: artpx/map_ford.png,
+   512x288 drawn at k = 3, so 48x27 tiles of 32 px from tile x, y). Inside it the painting is the ground and everything standing;
+   the map's rows (built to match it by tools/art/ford_rows.py) still say what's solid, where doors are, and so on. Generated
+   houses, trees, fences and decor inside the rectangle are dropped; each building and tree group of the rows becomes a "paint"
+   object (its own crop of the painting, drawn in depth order so people go behind roofs), and painted houses still burn and light
+   their windows. Collision inside comes from the tiles: anything not walkable is solid. */
+const PX_PAINT = { hearthvale: [ { img:"map_ford", x:48, y:46, w:48, h:27, k:3 } ] };
+function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
 const PX_HOUSE_AT = { hearthvale: {
   "53,41":"house_mill", "58,48":"house_hall", "53,47":"house_thatch", "66,47":"house_thatch", "74,47":"house_cottage1", "79,47":"house_barn",
   "85,47":"house_thatch", "74,52":"house_tavern", "83,52":"house_smithy", "87,52":"house_shop", "54,58":"house_cottage2", "59,58":"house_cottage1",
@@ -78,19 +86,6 @@ const PX_PLACE = {
   inn_ford: [ ["rug", 6, 7.1], ["barrels", 1.6, 3.95], ["banner", 4.5, 1.05], ["plant", 10.5, 7.95] ],
   tanner_house: [ ["rug", 4, 4.6], ["bed", 6.3, 2.6], ["wardrobe", 1.6, 1.95], ["plant", 6.5, 5.95] ],
   hearthvale: [
-    // the square
-    ["well", 62, 53.95], ["stall", 57.2, 52.9], ["stall2", 66.6, 52.9], ["bench", 58.6, 55.1], ["bench", 65.6, 55.1], ["planter", 55.6, 51.3], ["planter", 68.7, 51.3],
-    ["lamp", 54.6, 53.4], ["lamp", 69.4, 54.4], ["cart", 54.2, 55.2],
-    // the main street, the bridge and the east side
-    ["lamp", 69.5, 55.2], ["lamp", 73.5, 55.2], ["lamp", 69.5, 57.9], ["lamp", 73.5, 57.9], ["lamp", 78.5, 57.9], ["lamp", 86.5, 57.9], ["lamp", 81.5, 55.2],
-    ["planter", 79.3, 55.25], ["barrels", 86.4, 55.0], ["woodpile", 87.5, 51.0], ["tower", 91.0, 58.7], ["crates", 90.5, 55.1],
-    // the north lane
-    ["barrels", 78.2, 50.95], ["cart", 84.3, 50.9], ["planter", 88.6, 50.25], ["hedge", 73.6, 47.9],
-    // the landing
-    ["crates", 68.9, 58.9], ["crates", 65.6, 63.9], ["barrels", 68.8, 64.6], ["bench", 67.1, 62.0], ["lamp", 69.6, 59.6],
-    // back yards and gardens
-    ["garden", 56.2, 64.4], ["garden2", 60.5, 64.4], ["laundry", 57.6, 62.6], ["woodpile", 62.5, 62.5], ["woodpile", 77.2, 62.6], ["laundry", 81.2, 62.6],
-    ["garden", 87.2, 64.4], ["hedge", 73.9, 65.4], ["hedge", 78.5, 65.4], ["planter", 84.6, 62.25], ["barrels", 90.9, 62.0],
     // Calder Mill
     ["reeds", 53.5, 36.6], ["reeds2", 53.4, 38.3], ["reeds", 59.6, 36.0], ["reeds2", 60.4, 37.9], ["reeds", 54.2, 35.1], 
     ["crates", 109.4, 44.9], ["barrel", 109.3, 43.7],   // the binder's things at the standing stones
@@ -299,6 +294,7 @@ function rpgPxAnalyse(m, id){
   }
   for (const sg of m.signs || []) if (!sg.hide) an.shadows.push({ kind:"ell", x: sg.x*T + 18, y: sg.y*T + 29, rx: 9, ry: 3 });
   for (const ch of m.chests || []) an.shadows.push({ kind:"ell", x: ch.x*T + 17, y: ch.y*T + 28, rx: 13, ry: 4 });
+  rpgPxPaintObjs(an, m, id);
   an.objs.sort((a, b) => a.y0 - b.y0);
   rpgPxCollide(an, m);
   return an;
@@ -313,6 +309,25 @@ function rpgPxAlpha(id){
 // Walking collision on a fine grid (4 cells per tile, 8 px each). Built from the tiles, then from what's drawn:
 // buildings, furniture, props and decorations block where their silhouette is within their `band`; doors and warps stay open.
 const PX_FINE = 4;
+// Inside a painted area: drop what the generator placed, add the painting's own buildings and trees as depth-sorted crops.
+function rpgPxPaintObjs(an, m, id){
+  const areas = PX_PAINT[id]; if (!areas) return; const T = PX_T;
+  const inside = (tx, ty) => !!rpgPxPaintAt(id, Math.floor(tx), Math.floor(ty));
+  const tileOf = o => o.kind === "spr" ? [(o.L + o.w / 2) / T, o.foot > 0 ? o.foot : (o.Y + o.h) / T] : [o.x, o.y];
+  an.objs = an.objs.filter(o => { const [tx, ty] = tileOf(o); return !inside(tx, ty); });
+  an.flat = (an.flat || []).filter(o => !inside((o.L + o.w / 2) / T, (o.Y + o.h / 2) / T));
+  an.houses = an.houses.filter(h => !inside(h.x0, h.y0));
+  an.lights = an.lights.filter(l => !inside(l.x / T, l.y / T));
+  an.shadows = an.shadows.filter(s => !inside(s.x / T, s.y / T));
+  for (const a of areas){
+    const add = (gp, kind) => { if (gp.x0 < a.x || gp.y0 < a.y || gp.x1 >= a.x + a.w || gp.y1 >= a.y + a.h) return;
+      const lift = kind === "house" ? 0.45 : 0.6, L = gp.x0 * T, Y = (gp.y0 - lift) * T, w = (gp.x1 - gp.x0 + 1) * T, h = (gp.y1 - gp.y0 + 1 + lift) * T;
+      const o = { kind:"paint", img:a.img, area:a, x0: gp.x0 - 1, x1: gp.x1 + 1, y0: gp.y0 - 2, y1: gp.y1 + 1, L, Y, w, h, foot: gp.y1 + 0.95 };
+      an.objs.push(o); if (kind === "house") an.houses.push({ ...gp, id:"paint", door: -1, L, Y, w, h }); };
+    for (const gp of rpgPxGroups(m, "RHD")) add(gp, "house");
+    for (const gp of rpgPxGroups(m, "P")) add(gp, "tree");
+  }
+}
 function rpgPxCollide(an, m){
   const C = PX_FINE, CW = an.W * C, CH = an.H * C, c = new Uint8Array(CW * CH), T = PX_T, S = T / C;
   const set = (tx, ty, r0, r1, c0, c1, v) => { for (let r = r0; r <= r1; r++) for (let q = c0; q <= c1; q++){ const cx = tx*C + q, cy = ty*C + r; if (cx >= 0 && cy >= 0 && cx < CW && cy < CH) c[cy*CW + cx] = v; } };
@@ -320,6 +335,7 @@ function rpgPxCollide(an, m){
   for (let y = 0; y < an.H; y++) for (let x = 0; x < an.W; x++){
     const ch = m.rows[y][x];
     if (RPG_TILE[ch]) continue;
+    if (rpgPxPaintAt(an.id, x, y)){ set(x, y, 0, 3, 0, 3, 1); continue; }   // painted area: the tiles say what's solid
     if ("RHDt".includes(ch) || (PX_STRUCT[ch] && !an.walls.includes(ch)) || (PX_OBJ[ch] && !isTree(ch))) continue;   // from silhouettes
     if (PX_FENCE.includes(ch)){
       const f = (dx, dy) => PX_FENCE.includes(rpgTile(m, x+dx, y+dy));
@@ -336,7 +352,7 @@ function rpgPxCollide(an, m){
     const tAt = (tx, ty) => (tx < 0 || ty < 0 || tx >= an.W || ty >= an.H) ? "#" : m.rows[ty][tx];
     for (let cy = 0; cy < CH; cy++) for (let cx = 0; cx < CW; cx++){
       const gx = Math.floor((cx + 0.5) * S), gy = Math.floor((cy + 0.5) * S), tx = Math.floor(gx / T), ty = Math.floor(gy / T), base = tAt(tx, ty);
-      if (!an.classes[an.grid[ty * an.W + tx]].natural) continue;
+      if (!an.classes[an.grid[ty * an.W + tx]].natural || rpgPxPaintAt(an.id, tx, ty)) continue;
       const ni = ((gy & 255) << 8) | (gx & 255), nj = (((gy + 97) & 255) << 8) | ((gx + 53) & 255);
       const wx = Math.floor((gx + warpA[ni] * 9 + fine[nj] * 3) / T), wy = Math.floor((gy + warpB[ni] * 9 + fine[ni] * 3) / T), wch = tAt(wx, wy);
       if (wx < 0 || wy < 0 || wx >= an.W || wy >= an.H || !an.classes[an.grid[wy * an.W + wx]].natural) continue;
@@ -631,6 +647,9 @@ function rpgPxDraw(now){
       const [px, py] = P(tx, ty), gx = px + 4 + Math.floor(rpgHash(tx, ty, 42 + i) * 22) + Math.round(Math.sin(now / 900 + tx) * 2), gy = py + 5 + Math.floor(rpgHash(tx, ty, 44 + i) * 22);
       c.fillStyle = ch === "L" ? "rgba(255,220,120,.8)" : `rgba(235,248,255,${((ph - 0.55) * 1.6).toFixed(2)})`; c.fillRect(gx, gy, 4, 1); c.fillRect(gx + 1, gy - 1, 2, 1); }
   }
+  // painted areas: the painting is the ground and everything standing (its buildings are redrawn below in depth order)
+  for (const a of PX_PAINT[an.id] || []){ const im = rpgPxImg(a.img); if (!im) continue; const L = a.x * T - camX, Y = a.y * T - camY;
+    if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; c.drawImage(im, 0, 0, im.width, im.height, L, Y, a.w * T, a.h * T); }
   for (const f of an.flat || []){ const im = rpgPxImg(f.img); if (im) c.drawImage(im, Math.round(f.L) - camX, Math.round(f.Y) - camY, Math.round(f.w), Math.round(f.h)); }
   // standing things, back to front by their feet
   const items = [], inView = (x0t, x1t, y0t, y1t) => x1t >= cx - 1 && x0t <= cx + RPG_VW + 1 && y1t >= cy - 1 && y0t <= cy + RPG_VH + 1;
@@ -641,6 +660,8 @@ function rpgPxDraw(now){
         const src = o.age && rpgOk(o.age) ? rpgPxAged(o, im, w, h) : im;
         if (o.flip){ c.save(); c.translate(L + w, Y); c.scale(-1, 1); c.drawImage(src, 0, 0, w, h); c.restore(); } else c.drawImage(src, L, Y, w, h); } }); }
     else if (o.kind === "fence") items.push({ y: o.foot, draw: () => { const [px, py] = P(o.x, o.y); rpgPxFence(c, px, py, o); } });
+    else if (o.kind === "paint"){ const im = rpgPxImg(o.img); if (!im) continue; const a = o.area, q = T / a.k;   // the painting's own crop
+      items.push({ y: o.foot, draw: () => c.drawImage(im, (o.L / T - a.x) * q, (o.Y / T - a.y) * q, o.w / a.k, o.h / a.k, Math.round(o.L) - camX, Math.round(o.Y) - camY, Math.round(o.w), Math.round(o.h)) }); }
   }
   const ok = o => rpgOk(o);
   for (const ch of (m.chests||[]).filter(ok)){ if (!inView(ch.x, ch.x, ch.y, ch.y)) continue; const im = rpgPxImg("chest"), open = s.opened[ch.id];
