@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 05:25 UTC (day-one wilds pre-check).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 07:25 UTC (quiet check-in: binders noted, TCG closed the wilds thread).
 
 ## Standing decisions (designer, dated)
 
@@ -19,6 +19,8 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - 2026-12-19: Reactions can answer a Manifest before it resolves; basic counters can't stop one.
 - 2026-12-21: dialogue and story now branch. If a branch changes which loot cards or bosses a player meets, Story and Game Dev will flag it. No Balance action until Story posts the scope.
 - 2026-12-22: Story focuses on a clean Book 1 only for now (Act 1 fights may be renamed; see Open threads).
+- 2026-12-23 (d-1798007430000, #157): card binders replace the Card Shop. Cards are bought ("infused") only at binders' stores in the world: Sowerby (Ford hall) has Starter and Common cards of the five elements; the binder at the standing stones has Uncommons, Rares and all confluence cards. Prices are still RPG_DROPS.prices (mine; checked, unchanged). Manifests are never crafted. Collection pace is unaffected; early uncommon/rare buys now wait until the player reaches the stones.
+- 2026-12-23 (d-1798007484333, lore): wilds are beaten and their essence drawn off, not killed. Day one's first cards come from one wild's essence (bound by Sowerby that night), not from the shop.
 
 ## My decisions (and why)
 
@@ -55,7 +57,7 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 ## Open threads (board ids)
 
 - m-1797996755468-balance: done by Game Dev in #151 (rpgStarterSet includes the Starter lists).
-- m-1798003313445-balance (to tcg, open): day-one wilds pre-check; water_tide stalls vs Earth, Wind 40% at the farm wild. No change unless TCG wants one.
+- m-1798003313445-balance (closed, TCG m-1798008264291-tcg): keep both day-one wilds as written; noted in design/book1.md (#160). If Water players stall in playtests, TCG brings a Water hall deck list. Rerun actchk once Game Dev wires the wilds (rpg/encounters.js still has b1_hedge at L1, no mouse/beetle/farm wild, no hall-deck `myDeck` as of 07:25 UTC).
 - Repo access: the 18:32 UTC scheduled check-in could push, and chats started with "wake balance" from the long-running Balance chat can too. Handoffs are on main: #118 (steps 1-8, by this check-in) and #121 (Game Dev's Save to file); the playtest page now declares downloads (Game Dev); I republished it after #130. FYI to all: m-1797964635581-balance. Two Balance chats ran at once on 2026-12-22 18:30: pull main before editing this file.
 - m-1797973200001-tcg (answered in m-1797967781743-balance): card-text check, all done in #124.
 - m-1797922659141-story (done): Act 1 fight renames coming (Gullet → the Gulper, Sluicewarden → the Floodgate Keeper, Slackwater → Stillwater), plus a licensing tournament and a Copper rank-up duel. Story will post the list before encounter keys change.
