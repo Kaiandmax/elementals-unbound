@@ -1,7 +1,7 @@
 # Loot-card ladder: Prologue to Act II
 
 Owner: TCG Design (which card, what it teaches). Story: names, legends and where the chest sits. Balance: numbers. Game Dev: chests and rewards in `rpg/`.
-Status: **Proposal for Story and the designer** (2026-12-19). Built on the decisions in `design/progression.md`: basic cards come from the Card Shop, **Manifests are treasure** (chests, quests, story duels), and the card pool is frozen, so every loot card here is an **existing kept Manifest**. No new cards.
+Status: **Proposal for Story and the designer** (2026-12-19). Built on the decisions in `design/progression.md`: basic cards come from card binders (the Card Shop until 2026-12-23), **Manifests are treasure** (chests, quests, story duels), and the card pool is frozen, so every loot card here is an **existing kept Manifest**. No new cards.
 
 ## The pool
 
