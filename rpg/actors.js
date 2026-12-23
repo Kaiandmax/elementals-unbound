@@ -54,6 +54,9 @@
      A trainer NPC's teach:{ turn, creature, attack, hit, charge, manifest } holds text keys shown in the battle the first time each
      happens (Jessa teaching as you play; src.html teachTick): your first turn, your first creature on the board, your first attack,
      the first enemy attack, your first charge, a Manifest you can afford.
+   Since v0.141 (Chapter 4): a move's limp:true walks in a stepped rhythm (two steps, a hitch on the bad leg, the stick: Mads
+     since the beam). { show:"crest" } is the back of Pell's academy deck (the crowned flame). Pose "shuffle" (sitting, turning
+     a deck over and over in the hands). Props "@plate" (a plate on a table) and "@bowl" (a bowl of stew).
    Doors: a door tile ("D") with no open warp is locked; walking into it or pressing A at it plays the map's
      doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back. An exit (">") with no open warp is locked only
      if doors names it (Ch 1: "Dad'll want you on the sacks first"; Wren steps back up into the room).
@@ -125,7 +128,8 @@ function rpgActNear(m, who, to){
   return [b[0] + dx / L - 0.5, b[1] + dy / L - 0.62];
 }
 // Moves a walker toward its next point; true when it has arrived at the last one.
-function rpgActWalk(w, dt, speed){
+function rpgActWalk(w, dt, speed, limp){
+  if (limp){ w.lt = (w.lt || 0) + dt; const ph = (w.lt % 1500) / 1500; speed *= ph < 0.5 ? 1.25 : ph < 0.72 ? 0.12 : ph < 0.88 ? 1 : 0.05; w.hitch = ph >= 0.5 && ph < 0.72; }
   let left = speed * dt / 1000;
   while (left > 0 && w.i < w.pts.length){
     const [tx, ty] = w.pts[w.i], dx = tx - w.x, dy = ty - w.y, L = Math.hypot(dx, dy);
@@ -134,13 +138,13 @@ function rpgActWalk(w, dt, speed){
   }
   const s = RPG.save;
   if (w.wren){ const p = rpgPos(); p.x = w.x + 0.5; p.y = w.y + 0.62; s.x = p.tx = Math.floor(p.x); s.y = p.ty = Math.floor(p.y); if (w.dir) s.dir = w.dir; RPG.moving = w.i < w.pts.length; RPG.walk = (RPG.walk || 0) + speed * dt / 1000; }
-  else { const n = w.n; n.fx = w.x; n.fy = w.y; n.x = Math.round(w.x); n.y = Math.round(w.y); if (w.dir) n.dir = w.dir; n.walking = w.i < w.pts.length;
+  else { const n = w.n; n.fx = w.x; n.fy = w.y; n.x = Math.round(w.x); n.y = Math.round(w.y); if (w.dir) n.dir = w.dir; n.walking = w.i < w.pts.length; n.hitch = n.walking && !!w.hitch;
     if (!n.walking){ n.scripted = false; if (n.follow) n.pin = true; } }   // a follower placed by a scene stays there until Wren walks on
   return w.i >= w.pts.length;
 }
 // Runs background moves and the current step; returns true while a step is holding the dialogue.
 function rpgActTick(dt, now){
-  if (RPG.bg && RPG.bg.length) RPG.bg = RPG.bg.filter(e => e.cam != null ? !rpgCamStep(e, dt) : !rpgActWalk(e.who, dt, e.speed || 3));
+  if (RPG.bg && RPG.bg.length) RPG.bg = RPG.bg.filter(e => e.cam != null ? !rpgCamStep(e, dt) : !rpgActWalk(e.who, dt, e.speed || 3, e.limp));
   const d = RPG.dlg, e = d && d.act; if (!e) return false;
   if (!e.done){
     e.t += dt;
@@ -151,7 +155,7 @@ function rpgActTick(dt, now){
     else if (e.cam != null) e.done = rpgCamStep(e, dt);
     else if (e.fx) e.done = e.t >= (RPG.fx ? RPG.fx.ms : 0);
     else if (e.warp) e.done = !RPG.fade;
-    else if (e.move) e.done = rpgActWalk(e.who, dt, e.speed || 3);
+    else if (e.move) e.done = rpgActWalk(e.who, dt, e.speed || 3, e.limp);
   }
   RPG.skipAct = false;
   if (e.done === "battle") return true;
@@ -327,6 +331,9 @@ function rpgShowHTML(r){
   }
   if (r.show === "box"){   // Ch 3: Hob's old deck box, mended at one corner with string (open: the string off, the lid up)
     return `<div class="dbox${r.open ? " open" : ""}" role="img" aria-label="${r.open ? "The old deck box with its string untied and its lid lifted: worn cards inside" : "An old card box, its corner mended with string tied in a knot"}"><i class="db-lid"></i><i class="db-body"></i><i class="db-cards"></i><i class="db-mend"></i><i class="db-string"></i></div>`;
+  }
+  if (r.show === "crest"){   // Ch 4: the back of Pell's academy deck: Cindergate's crowned flame, gold edges, new
+    return `<div class="crest" role="img" aria-label="The back of a playing card: crimson, edged in new gold, with a crowned flame in the middle"><i class="cr-flame"></i><i class="cr-crown"></i></div>`;
   }
   return "";
 }

@@ -16,7 +16,7 @@
      Ch 2+     b1_ch2_heard (P7b overheard at the tally) · b1_pruett_gone (Ch 3 P0, Pruett's cart)
      Ch 3      b1_ch3_up (Jessa off the rail) · b1_duel1 · b1_duel2 · b1_sprite_out · b1_sprite_gone · b1_hopefuls · b1_jessa_left ·
                b1_ch3_done · b1_ch4
-     Ch 4      b1_barge_in · b1_landed · b1_inn · b1_ch5 (home)
+     Ch 4      scene_b1_ch4_waiting · b1_barge_in · b1_crowd_home · b1_mads_in · b1_landed · b1_inn (the inn scene) · b1_plate · b1_plate_back · b1_ch5 (home)
      Ch 5      b1_rules · b1_bound · b1_ada_done (b1_helped_ada: remembered) · b1_ch5_done (dusk bell)
      Ch 6      b1_drawn · b1_ch7 (home)
      Ch 7      b1_jessa_beaten · b1_jessa_follow | b1_jessa_letbe (remembered) · b1_ch7_done · b1_ch8 (home)
@@ -73,9 +73,11 @@
   );
   // The doors that open close during the fire; the rest say why they're shut.
   for (const w of HV.warps) if (["house", "hall_ford", "inn_ford"].includes(w.to)) w.when = "b1_pro_done";
+  { const i = HV.warps.findIndex(w => w.to === "house"), w = HV.warps[i];   // Ch 4: home only once the inn scene has played (sheet 04 P3)
+    HV.warps.splice(i, 1, { ...w, unless:"b1_ch4" }, { ...w, when:"b1_inn" }); }
   const fire = [ { unless:"b1_bell", text:"b1_door_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_door_fire" } ];
   HV.doors = {
-    "76,43": [ { unless:"b1_bell", text:"b1_door_mill_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_pro_milldoor" } ],
+    "76,43": [ { unless:"b1_bell", text:"b1_door_mill_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_pro_milldoor" }, { when:"b1_ch4", unless:"b1_inn", text:"b1_door_mill_ch4" } ],
     "71,58": fire, "87,59": fire,
     "56,55": [ { unless:"b1_bell", text:"b1_door_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_pro_knock" }, "b1_door_weaver" ], "56,68": [ ...fire, "b1_door_gatehouse" ], "108,54": [ ...fire, "b1_door_singer" ],
     "102,57": [ ...fire, "b1_door_barn" ], "56,62": [ ...fire, "b1_door_cat" ], "79,60": [ ...fire, "b1_door_smithy" ],
@@ -162,12 +164,12 @@
 
   /* ---- The town after the Prologue: people with somewhere to be ---- */
   const D = (k) => "b1_" + k;
-  for (const [id, when, unless] of [["hattie_town", "b1_pro_done", ["b1_flour", "b1_ch5"]], ["hattie_town2", "b1_signed", "b1_ch5"]])   // Ch 2: on the hall steps, then inside
+  for (const [id, when, unless] of [["hattie_town", "b1_pro_done", ["b1_flour", "b1_ch5"]], ["hattie_town2", "b1_signed", ["b1_ch4", "b1_ch5"]]])   // Ch 2: on the hall steps, then inside
     town({ id, x:64, y:59, dir:"right", when, unless, px:"char_hattie",
            route:{ pts:[[64,59],[84,66],[100,66]], wait:1400, speed:1.2 },
            ambient:{ text:"b1_bark_hattie" }, talk:days([["b1_ch4", D("hattie_ch4")], ["b1_ch3", D("hattie_ch3")]], D(id === "hattie_town2" ? "hattie_ch2" : "hattie_ch1")) });   // Story #153: signed-up Hattie has her own line until Ch 3
   town({ id:"hattie_late", x:70, y:60, dir:"down", when:"b1_ch5_done", unless:"b1_ch8_done", talk:days([["b1_ch8", D("hattie_ch8")], ["b1_ch7", D("hattie_ch7")]], D("hattie_ch6")) });
-  town({ id:"tilly_town", x:68, y:60, dir:"right", when:"b1_flour", unless:"b1_ch5",
+  town({ id:"tilly_town", x:68, y:60, dir:"right", when:"b1_flour", unless:"b1_ch4",
          route:{ pts:[[68,60],[72,60],[72,63],[68,63]], loop:true, wait:300, speed:2.2 }, ambient:{ text:"b1_bark_tilly" }, talk:days([["b1_ch3", D("tilly_ch3")]], D("tilly_ch2")) });
   town({ id:"hesk", x:66, y:59, dir:"down", when:"b1_pro_done", talk:[ ...days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]]), { unless:"b1_hesk2", text:"b1_ch2_hesk", sets:"b1_hesk2" }, { text:D("hesk_ch2") } ] });
   town({ id:"carter", x:99, y:66, dir:"right", when:"b1_pro_done", route:{ pts:[[99,66],[110,66]], wait:2200, speed:1.1 },
@@ -176,7 +178,8 @@
   town({ id:"washer", x:55, y:75, dir:"right", when:"b1_pro_done", route:{ pts:[[55,75],[61,75],[61,64],[71,64]], wait:2600, speed:0.9 }, talk:[ flourFirst("b1_washer_flour"), ...days([["b1_ch6", D("washer_ch6")]], D("washer_ch1")) ] });
   town({ id:"walker_e", x:98, y:70, dir:"right", when:"b1_pro_done", route:{ pts:[[98,70],[106,70]], wait:1800, speed:1 }, talk:days([["b1_ch5", D("walker_ch5")]], D("walker_ch1")) });
   town({ id:"smith", x:108, y:66, dir:"down", when:"b1_pro_done", talk:days([["b1_ch5", D("smith_ch5")]], D("smith_ch1")) });
-  town({ id:"baker", x:113, y:66, dir:"down", when:"b1_pro_done", talk:[ { when:"b1_flour", text:"b1_baker_after" }, { when:"b1_flour_up", text:"b1_ch1_baker" }, { text:"b1_baker_early" } ] });
+  for (const [when, unless] of [["b1_pro_done", "b1_ch4"], ["b1_crowd_home", null]])   // Ch 4: at the landing with everyone else (below)
+  town({ id:"baker", x:113, y:66, dir:"down", when, unless, talk:[ { when:"b1_flour", text:"b1_baker_after" }, { when:"b1_flour_up", text:"b1_ch1_baker" }, { text:"b1_baker_early" } ] });
   town({ id:"fisher", x:89, y:63, dir:"right", when:"b1_pro_done", unless:"b1_ch4", talk:"b1_fisher" });
   town({ id:"gatekeeper", x:64, y:54, dir:"down", when:"b1_pro_done", talk:days([["b1_done", D("gate_done")]], D("gate_ch1")) });
   town({ id:"watch", x:124, y:48, dir:"left", when:"b1_pro_done", talk:"b1_watch" });
@@ -214,17 +217,33 @@
   town({ id:"pruett", x:80, y:45, dir:"left", px:"char_pruett", ...yard, talk:"b1_pruett_cart" });
   HV.scenes.push({ id:"b1_ch3_pruett", area:[75,44,77,45], enter:true, when:"b1_ch3", unless:["b1_pruett_gone", "b1_duel1"], text:"b1_ch3_pruett" });
 
-  /* ---- Chapter 4: the evening barge ---- */
+  /* ---- Chapter 4: the evening barge (restaged from story/book1/scenes/04-the-examiner.md on the big Ford, v0.141) ----
+     P1 the crowd on the landing and the square's east end, facing the river. P1a b1_ch4_waiting (first step toward the landing):
+     the baker and the fisher, Hattie behind them, "Four who stay", her look up to the water arch. P1 + P2 b1_ch4_landing (at the
+     front, x 89-93): the barge comes DOWN the river from the water arch (94,48) to the landing (93,62); the crowd leans; Mads limps
+     up to 82,63 and the camera looks west across the whole square; Pell; the nod; the crowd goes home; Mads limps to the lane
+     corner (63,59), looks up toward the mill, turns back to the hall door (71,58) and goes in. P3 b1_ch4_inn (the inn, the first
+     time after the barge): three hopefuls at one table, Pell's deck (the crest close-up). The mill stays shut until then
+     (b1_door_mill_ch4; the watch on the square points at the inn). P4 b1_ch4_home: the extra plate, put down and put back. */
   const crowd = (pre, when, unless, spots) => spots.forEach(([x, y, dir, k], i) => town({ id:pre + i, x, y, dir, when, unless, talk:k }));
-  crowd("crowd_land", "b1_ch4", "b1_ch5", [[88,61,"right","b1_crowd_land1"], [88,60,"down","b1_crowd_land2"], [87,62,"right","b1_crowd_land3"], [89,63,"right","b1_crowd_land4"], [86,63,"right","b1_crowd_land5"]]);
-  town({ id:"tilly_land", x:88, y:62, dir:"right", size:32, when:"b1_ch4", unless:"b1_ch5", talk:"b1_tilly_land" });
-  town({ id:"jessa_land", x:87, y:64, dir:"right", when:"b1_ch4", unless:"b1_ch5", talk:"b1_jessa_land" });
-  town({ id:"barge_arrive", float:true, x:94, y:52, dir:"down", px:"deco_barge", size:0.72, when:"b1_ch4", unless:"b1_barge_in", talk:"b1_barge" });
+  const land = { when:"b1_ch4", unless:"b1_crowd_home" };
+  crowd("crowd_land", "b1_ch4", "b1_crowd_home", [[89,60,"right","b1_crowd_land1"], [86,60,"right","b1_crowd_land2"], [87,62,"right","b1_crowd_land3"], [88,63,"right","b1_crowd_land4"],
+        [86,63,"right","b1_crowd_land5"], [85,61,"right","b1_crowd_land6"], [84,67,"right","b1_crowd_land7"]]);
+  town({ id:"fisher", x:88, y:61, dir:"right", ...land, talk:"b1_fisher" });   // P1a: side by side in the middle of the crowd
+  town({ id:"baker", x:87, y:61, dir:"right", ...land, talk:"b1_baker_after" });
+  town({ id:"hattie_land", x:90, y:60, dir:"down", px:"char_hattie", ...land, route:{ pts:[[90,60],[90,64]], wait:1800, speed:0.9 }, talk:"b1_hattie_ch4" });
+  town({ id:"tilly_land", x:89, y:62, dir:"right", size:32, ...land, talk:"b1_tilly_land" });
+  town({ id:"jessa_land", x:87, y:64, dir:"right", ...land, talk:"b1_jessa_land" });
+  town({ id:"barge_arrive", float:true, x:94, y:46, dir:"down", px:"deco_barge", size:0.72, when:"b1_ch4", unless:"b1_barge_in", talk:"b1_barge" });
   town({ id:"barge", float:true, x:93, y:62, dir:"down", px:"deco_barge", size:0.72, when:"b1_barge_in", unless:"b1_ch5_done", talk:"b1_barge" });
-  town({ id:"mads_step", float:true, x:92, y:61, dir:"left", when:"b1_barge_in", unless:"b1_landed", talk:"b1_mads_silent" });
-  town({ id:"pell_step", float:true, x:93, y:63, dir:"left", when:"b1_barge_in", unless:"b1_landed", talk:"b1_pell_hotwater" });
-  town({ id:"mads_land", x:71, y:59, dir:"up", when:"b1_landed", unless:"b1_ch5", talk:"b1_mads_silent" });
-  HV.scenes.push({ id:"b1_landing", area:[84,59,90,65], when:"b1_ch4", unless:"b1_landed", text:"b1_landing" });
+  town({ id:"mads_step", float:true, x:92.6, y:61.4, dir:"left", when:"b1_barge_in", unless:"b1_mads_in", talk:"b1_mads_silent" });
+  town({ id:"pell_step", float:true, x:93.2, y:62.4, dir:"left", when:"b1_barge_in", unless:"b1_crowd_home", talk:"b1_pell_hotwater" });
+  town({ id:"watch_inn", x:78, y:64, dir:"right", when:"b1_landed", unless:"b1_inn", talk:"b1_watch_inn" });   // points at the inn (sheet: optional; made required)
+  HV.scenes.push(
+    { id:"b1_ch4_waiting", area:[76,59,88,70], when:"b1_ch4", unless:"b1_barge_in", text:"b1_ch4_waiting" },
+    { id:"b1_ch4_landing", area:[89,59,93,66], when:["b1_ch4", "scene_b1_ch4_waiting"], unless:"b1_landed", text:"b1_ch4_landing" },
+  );
+  HV.ambBy.push({ when:"b1_ch4", unless:"b1_crowd_home", loops:["crowd"], vel:0.35, rect:[74,56,96,72] }, { when:"b1_ch4", unless:"b1_ch5", loops:["river"], vel:0.4, rect:[84,56,96,70] });
 
   /* ---- Chapter 5: day one, the bound-wild test ---- */
   crowd("hope_", "b1_ch5", "b1_rules", [[65,62,"up","b1_hopeful1"], [67,61,"up","b1_hopeful2"], [72,62,"up","b1_hopeful3"], [74,62,"up","b1_hopeful4"]]);
@@ -310,12 +329,15 @@
   town({ id:"sluice_open", x:81, y:38, px:"@sluice_open", still:true, when:"b1_job_sluice", talk:"b1_sluice_done" });
   town({ id:"dad_out", x:76, y:44, dir:"down", px:"char_dad", when:"b1_dad_out", unless:"b1_dad_oiling", talk:"b1_ch1_dad_nod" });
   town({ id:"dad_yard", x:80, y:39, dir:"right", px:"char_dad", pose:"kneel", when:"b1_dad_oiling", unless:"b1_dad_in", talk:"b1_dad_oil" });
+  // Ch 4 P4: two places set at the table; the third plate goes down at the empty end and back onto the shelf (b1_plate)
+  for (const [i, x, y] of [[1, 5, 3], [2, 5, 4]]) npc(H, { id:"plate_" + i, x, y, px:"@plate", still:true, layer:1.6, when:"b1_inn", unless:"b1_ch5", talk:"b1_plate" });
+  npc(H, { id:"plate_3", x:4, y:4, px:"@plate", still:true, layer:1.6, when:"b1_plate", unless:"b1_plate_back", talk:"b1_plate" });
   npc(H, { id:"mads_home", x:7, y:3, dir:"left", when:"b1_badges", unless:"b1_done", talk:"b1_mads_home" });
   M.house.scenes.push(
     { id:"b1_ch1_wake", now:true, when:"b1_pro_done", unless:"b1_dad_talk1", text:"b1_ch1_wake" },
     { id:"b1_ch1_tilly", now:true, when:["b1_job_hopper", "b1_job_sacks", "b1_job_sluice"], unless:"b1_tilly_in", text:"b1_ch1_tilly" },
     { id:"b1_home2", when:["b1_signed", "b1_jessa_met"], unless:"b1_ch3", text:"b1_ch2_supper" },
-    { id:"b1_home4", when:"b1_landed", unless:"b1_ch5", text:"b1_home4" },
+    { id:"b1_ch4_home", when:["b1_landed", "b1_inn"], unless:"b1_ch5", text:"b1_ch4_home" },
     { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_home6" },
     { id:"b1_home7", when:"b1_ch7_done", unless:"b1_ch8", text:"b1_home7" },
     { id:"b1_home9", when:"b1_badges", unless:"b1_done", text:"b1_home9", end:"b1_end_card" },
@@ -372,8 +394,14 @@
   /* ---- The inn ---- */
   const I = M.inn_ford.npcs;
   npc(I, { id:"keeper", x:6, y:2, dir:"down", when:"b1_pro_done", talk:days([["b1_ch8", D("keeper_ch8")], ["b1_landed", D("keeper_ch4")]], D("keeper_ch1")) });
-  npc(I, { id:"pell_inn", x:3, y:4, dir:"right", when:"b1_landed", unless:"b1_ch5", talk:"b1_pell_inn", sets:"b1_inn" });
-  npc(I, { id:"drinker", x:8, y:4, dir:"left", when:"b1_pro_done", talk:days([["b1_ch7", D("drinker_ch7")], ["b1_ch4", D("drinker_ch4")]], D("drinker_ch1")) });
+  // Ch 4 P3: Pell arguing at the bar's left end, then at Coll and Ada's table with his bags (same id, so scenes find whichever shows)
+  npc(I, { id:"pell_inn", x:5, y:4, dir:"up", when:"b1_landed", unless:"b1_inn", talk:"b1_pell_hotwater" });
+  npc(I, { id:"pell_inn", x:9, y:4, dir:"down", pose:"sit", when:"b1_inn", unless:"b1_ch5", talk:"b1_pell_inn" });
+  npc(I, { id:"coll_inn", x:10, y:5, dir:"left", pose:"sit", when:"b1_landed", unless:"b1_ch5", talk:"b1_coll_inn" });
+  npc(I, { id:"ada_inn", x:10, y:6, dir:"left", pose:"sit", when:"b1_landed", unless:"b1_ch5", talk:"b1_ada_inn" });
+  npc(I, { id:"bowl_inn", x:9, y:5, px:"@bowl", still:true, layer:1.6, when:"b1_landed", unless:"b1_ch5", talk:"b1_coll_inn" });
+  M.inn_ford.scenes.push({ id:"b1_ch4_inn", when:"b1_landed", unless:"b1_inn", sets:"b1_inn", text:"b1_ch4_inn" });
+  npc(I, { id:"drinker", x:3, y:2, dir:"right", when:"b1_pro_done", talk:days([["b1_ch7", D("drinker_ch7")], ["b1_ch4", D("drinker_ch4")]], D("drinker_ch1")) });
 
   /* ---- The Tanners' house (only if you go after Jessa) ---- */
   npc(M.tanner_house.npcs, { id:"jessa_home", x:5, y:2, dir:"down", when:"b1_jessa_follow", unless:"b1_done", talk:"b1_jessa_home_again" });
@@ -1077,22 +1105,96 @@ Object.assign(RPG_TEXT, {
   b1_ada_meadow: ["Ada: An inn. With hot water. That's all I want."],
 
   /* ---- Chapter 4: The Examiner ---- */
-  b1_landing: [
-    "The barge from Hollin's Cross comes in slow round the bend, with its lantern lit.",
-    { move:"barge_arrive", to:[97,73], speed:1.4 },
-    { sets:"b1_barge_in" },
-    "People push forward to see.",
-    { move:"mads_step", path:[[93,71],[89,63]], speed:1.4 },
-    "It's Mads. Home for the first time in ten years.",
-    "He steps off and looks at the square for a long moment without saying anything.",
-    { move:"pell_step", path:[[93,71],[89,63]], speed:2.2 },
-    "Behind him, a young man in a crimson academy jacket with the badges torn off.",
-    "Pell: Which inn has hot water? There's an inn, surely. Tell me there's an inn.",
-    "Tilly: Is that a Gold? Is HE a Gold?",
-    "Hattie: That one's a hopeful, Tilly, same as the rest. Mads is your examiner.",
-    "Hattie: He sleeps at the hall, not at the mill, so nobody can say he favoured anyone. Off home, all of you.",
-    { sets:"b1_landed" }
+  /* Chapter 4 restaged (v0.141) from sheet 04 on the big Ford. New keys, because story/data/book1.js overrides by key:
+     b1_ch4_waiting (P1a), b1_ch4_landing (P1 + P2), b1_ch4_inn (P3), b1_ch4_home (P4). The words are Story's from the sheet. */
+  b1_ch4_waiting: [
+    { freeze:true }, { cam:[87,60], speed:5 },
+    "Fisher: A Gold could clear every wild between here and Hollin's Cross in a week.",
+    "Baker: And be gone in a fortnight. They always go.",
+    "Fisher: So what's he for, then?",
+    { move:"hattie_land", path:[[90,59.4],[86,59.4],[86,61]], speed:2.2 }, { face:"hattie_land", dir:"right" }, { wait:400 },
+    "Hattie: He's for picking four. Four who stay.",
+    { face:"fisher", dir:"left" }, { face:"baker", dir:"left" }, { wait:500 },
+    { face:"hattie_land", dir:"up" }, { cam:[93,49], speed:6 }, { wait:1600 }, { cam:[87,60], speed:6 },
+    "Hattie: Ten years I've had a wall and a bell, and nobody to send out past either of them.",
+    { face:"hattie_land", dir:"right" }, { wait:400 },
+    "Hattie: Off the edge, you two. You'll be in the river, and I'm not fishing you out.",
+    { move:"fisher", to:[87.9,61.2], speed:1.5, nowait:true }, { move:"baker", to:[86.9,61.2], speed:1.5, nowait:true }, { wait:300 },
+    { move:"hattie_land", path:[[86,59.4],[90,59.4],[90,60]], speed:2 }, { face:"fisher", dir:"right" }, { face:"baker", dir:"right" },
+    { cam:"wren", speed:6 }
   ],
+  b1_ch4_landing: [
+    { freeze:true }, { move:"hattie_land", to:[90,64], speed:3, nowait:true }, { move:"wren", to:[90,61], speed:3 }, { face:"wren", dir:"up" },
+    { cam:[94,50], speed:6 }, { wait:700 },
+    { cam:"barge_arrive", speed:3, nowait:true },
+    { move:"barge_arrive", path:[[95,48],[95,58],[93,62]], speed:2 },
+    { move:"crowd_land0", to:[89.35,60], speed:1.2, nowait:true }, { move:"crowd_land1", to:[86.35,60], speed:1.2, nowait:true }, { move:"crowd_land2", to:[87.35,62], speed:1.2, nowait:true }, { move:"crowd_land3", to:[88.35,63], speed:1.2, nowait:true }, { move:"crowd_land4", to:[86.35,63], speed:1.2, nowait:true }, { move:"crowd_land5", to:[85.35,61], speed:1.2, nowait:true }, { move:"fisher", to:[88.35,61], speed:1.2, nowait:true }, { move:"baker", to:[87.35,61], speed:1.2, nowait:true }, { move:"tilly_land", to:[89.35,62], speed:1.2, nowait:true }, { move:"jessa_land", to:[87.35,64], speed:1.2, nowait:true },
+    { sets:"b1_barge_in" }, { fx:"shake", ms:300 }, { face:"wren", dir:"right" }, { wait:900 },
+    { cam:[89,61], speed:4 },
+    { move:"mads_step", path:[[91.6,61.8],[90.6,62.6]], speed:1.4, limp:true },
+    "It's Mads. Ten years, and he's home.",
+    { move:"mads_step", path:[[89.6,65],[83,65],[82,63]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { face:"mads_step", dir:"left" }, { wait:800 },
+    { cam:[68,60], speed:3.5 }, { wait:3000 }, { cam:"mads_step", speed:6 },
+    { wait:1000 }, { face:"mads_step", dir:"down" }, { wait:600 },
+    { move:"pell_step", path:[[92,63],[90.4,64.6]], speed:2.4 }, { face:"mads_step", dir:"right" },
+    "Pell: Which inn has hot water? There is an inn? Somebody nod.",
+    "Tilly: Is that the Gold? Is HE the Gold?",
+    "Hattie: That one's a hopeful, Tilly, same as the rest. Mads is your examiner.",
+    { face:"mads_step", dir:"@wren" }, { face:"wren", dir:"@mads_step" }, { wait:1400 }, { face:"mads_step", dir:"left" },
+    "Hattie: Home, all of you!",
+    { move:"crowd_land0", path:[[90,65],[96,67],[104,66]], speed:2.2, nowait:true }, { move:"crowd_land1", path:[[84,60],[82,58],[82,50]], speed:2.4, nowait:true }, { move:"crowd_land2", path:[[84,63],[80,70],[80,80]], speed:2.2, nowait:true }, { move:"crowd_land3", path:[[90,65],[97,67],[106,66]], speed:2.3, nowait:true }, { move:"crowd_land4", path:[[84,64],[80,71],[80,82]], speed:2, nowait:true }, { move:"crowd_land5", path:[[82,59],[82,50]], speed:2.2, nowait:true }, { move:"crowd_land6", path:[[81,70],[80,82]], speed:2.4, nowait:true }, { move:"fisher", path:[[89,64],[92,67],[100,66]], speed:2, nowait:true }, { move:"baker", path:[[88,65],[96,67],[108,66]], speed:2.1, nowait:true }, { move:"tilly_land", path:[[86,65],[81,70],[80,82]], speed:3, nowait:true }, { move:"jessa_land", path:[[84,66],[81,70],[80,84]], speed:2.6, nowait:true }, { move:"hattie_land", path:[[86,66],[81,70],[80,82]], speed:1.8, nowait:true }, { move:"pell_step", path:[[88,60.6],[87,60.2]], speed:2, nowait:true },
+    { move:"mads_step", path:[[74,62.6],[66,62.6],[63,60],[63,59]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { sets:"b1_crowd_home" },
+    { face:"mads_step", dir:"up" }, { cam:[62,53], speed:2.5 }, { wait:2400 }, { cam:"mads_step", speed:4 },
+    { face:"mads_step", dir:"right" }, { wait:700 },
+    { move:"mads_step", path:[[64,60],[70,60],[71,59],[71,58]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { sfx:"door-creak" }, { sets:"b1_mads_in" }, { wait:700 },
+    "He's sleeping at the hall. So nobody can say he favoured anyone.",
+    { fx:"fadeout", ms:900 }, { sets:"b1_landed" }, { cam:"wren", speed:99 }, { fx:"fadein", ms:900 }
+  ],
+  b1_ch4_inn: [
+    "Innkeeper: Every bed's taken. There's the cupboard under the stairs, and there's a carter in it.",
+    "Pell: I'll pay double.",
+    "Innkeeper: Then there's a carter in it at double.",
+    { pose:"coll_inn", as:"hand" },
+    "Coll: There's floor in our room. It's good floor. I've checked it.",
+    { face:"pell_inn", dir:"@coll_inn" }, { wait:600 }, { face:"pell_inn", dir:"down" }, { wait:500 }, { face:"pell_inn", dir:"@coll_inn" }, { wait:500 },
+    { pose:"coll_inn", as:"sit" }, { move:"pell_inn", to:[9,4], speed:2.2 }, { face:"pell_inn", dir:"down" }, { wait:400 },
+    "Ada: You tore your badges off.",
+    "Pell: They came off.",
+    "Ada: With a knife. Those threads are cut, not pulled. My father sells cloth.",
+    "Pell: Your father must be wonderful at parties.",
+    "Coll: I'm Coll. That's Ada. She's nice, really.",
+    "Ada: I'm not.",
+    { pose:"pell_inn", as:"shuffle" }, { wait:1800 },
+    { show:"crest", title:"The back of Pell's deck" },
+    "Coll: Is that a real academy deck?",
+    "Pell: It's a deck.",
+    { pose:"pell_inn", as:"sit" }, { wait:600 },
+    "Ada: Twenty-three signed. Four places. Three of us at one table.",
+    { face:"pell_inn", dir:"@wren" }, { wait:600 },
+    "Pell: Four, if you count the miller's.",
+    { face:"coll_inn", dir:"@wren" }, { face:"ada_inn", dir:"@wren" }, { wait:300 }, { pose:"coll_inn", as:"hand" }, { wait:900 }, { pose:"coll_inn", as:"sit" }
+  ],
+  b1_ch4_home: [
+    { move:"dad", path:[[7,2],[5,2]], speed:2 }, { face:"dad", dir:"up" }, { wait:700 },
+    { move:"dad", path:[[3,2],[3,4]], speed:1.8 }, { face:"dad", dir:"right" }, { sets:"b1_plate" }, { sfx:"cup-down" }, { wait:2200 },
+    { sets:"b1_plate_back" }, { move:"dad", path:[[3,2],[5,2]], speed:1.8 }, { face:"dad", dir:"up" }, { wait:600 },
+    { move:"dad", path:[[6,2],[6,3]], speed:2 }, { face:"dad", dir:"left" },
+    "Bea: He's at the hall. Hattie said.",
+    "Dad: I know where he is.",
+    { wait:900 },
+    { fx:"fadeout", ms:1200 },
+    { chapter:"Chapter 5", title:"Day One" },
+    { sets:"b1_ch5" },
+    { fx:"fadein", ms:1200 },
+    "Dawn. The hopefuls are gathering in the hall yard."
+  ],
+  b1_crowd_land6: ["It'll be a Silver, you watch. They never send a real Gold to a town this size."],
+  b1_crowd_land7: ["I heard Seraphine Vael herself. My cousin's friend heard it at Hollin's Cross."],
+  b1_coll_inn: ["Coll: He's all right. He gave me his pudding. I don't think he meant to, but he did."],
+  b1_ada_inn: ["Ada: Pell Varrane. Cindergate academy, till about a month ago. I'd like to know why he left, and he'd like me not to."],
+  b1_door_mill_ch4: ["Dad won't have supper till Mads is settled. Go and see the town."],
+  b1_watch_inn: ["Watch: Half the hopefuls are at the inn. The other half are being sick behind it."],
+  b1_plate: ["A plate, set for supper."],
   b1_barge: ["The Hollin's Cross barge. It smells of river and tar."],
   b1_mads_silent: ["Mads nods to you. That's all. He's keeping away until the trials are done."],
   b1_pell_hotwater: ["Pell: Hot water. Anyone?"],
@@ -1108,17 +1210,6 @@ Object.assign(RPG_TEXT, {
   b1_crowd_land5: ["I was at the fair that night. I was there."],
   b1_tilly_land: ["Tilly: I'm going to be a Gold. Like him. Watch me."],
   b1_jessa_land: ["Jessa: So that's the examiner.", "She doesn't say anything else."],
-  b1_home4: [
-    "Supper. Dad sets an extra plate.",
-    "Then he looks at it, and puts it back.",
-    "Bea: He's at the hall. For the rules.",
-    "Dad: I know where he is.",
-    { fx:"fadeout", ms:1200 },
-    { chapter:"Chapter 5", title:"Day One" },
-    { sets:"b1_ch5" },
-    { fx:"fadein", ms:1200 },
-    "Dawn. The hopefuls are gathering in the hall yard."
-  ],
   b1_mads_hall: ["Mads is writing in the hall ledger. He looks up, and then back down. Not yet."],
 
   /* ---- Chapter 5: Day One ---- */

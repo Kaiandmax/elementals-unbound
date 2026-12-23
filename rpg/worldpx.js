@@ -776,6 +776,7 @@ function rpgPxDraw(now){
     c.drawImage(im, Math.round(px + T/2 - w/2), Math.round(py + T - h - 1 - bob), Math.round(w), Math.round(h)); c.restore();
     if (o.pose === "hold") rpgPxHeldCard(c, footX, footY, w, h, dir, now);
     if (o.pose === "hand") rpgPxHand(c, footX, footY, w, h, dir);
+    if (o.pose === "shuffle") rpgPxShuffle(c, footX, footY, w, h * 0.62, dir, now);
     if (grass){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); } };
   const inGrass = (x, y) => rpgTile(m, Math.floor(x + 0.5), Math.floor(y + 0.9)) === ",";
   // quest markers: the tracked step's target gets a bobbing arrow; unbeaten monster contracts get a glow, a badge and a bigger sprite
@@ -800,7 +801,7 @@ function rpgPxDraw(now){
     const size = n.size || n.scale || (n.sprite || fl ? (hunt || here ? 0.9 : 0.62) : 42);
     items.push({ y: ny + 0.62, draw: () => { const [px, py] = P(nx, ny - 0.28);
       if (hunt || (here && n.sprite)) glow(px, py, here ? "#ffd84a" : "#ff7a3a");
-      const o = { pose: n.posed !== undefined ? n.posed : rpgNpcPose(n) };
+      const o = { pose: n.hitch ? "limp" : n.posed !== undefined ? n.posed : rpgNpcPose(n) };
       if (n.rise) o.rise = Math.min(1, (now - n.rise.t0) / n.rise.ms); if (n.smoke) o.smoke = Math.min(1, (now - n.smoke.t0) / n.smoke.ms);
       person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size, false, o); } });
     if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 26 : 20), here ? "goal" : "hunt"); } });
@@ -861,13 +862,14 @@ function rpgDrawBeastPx(c, px, py, o, now){
 // A body pose, applied around the feet point (fx, fy) of a sprite w wide and h tall (the context is already flipped for "left").
 function rpgPxPose(c, pose, fx, fy, w, h){
   if (!pose || pose === "hold" || pose === "carry" || pose === "hand") return;
+  if (pose === "limp"){ c.translate(fx, fy); c.rotate(-0.07); c.scale(1, 0.96); c.translate(-fx, -fy); return; }   // the hitch on the bad leg
   if (pose === "perch"){ c.translate(fx, fy - 12); c.scale(1.06, 0.7); c.translate(-fx, -fy); return; }   // sitting up on the rail
   if (pose === "ready"){ c.translate(fx, fy); c.scale(1.12, 0.95); c.translate(-fx, -fy); return; }       // squared up to duel, feet apart
   if (pose === "wipe"){ const t = performance.now(); c.translate(Math.round(Math.sin(t / 55) * 1.5), 0); return; }   // wiping a hand on the trousers
   if (pose === "work"){ const t = performance.now(); c.translate(fx, fy); c.scale(1, 0.94 + 0.05 * Math.abs(Math.sin(t / 260))); c.translate(-fx, -fy); return; }   // bent over the work: a slow bob
   if (pose === "lean"){ c.translate(fx, fy); c.rotate(0.2); c.translate(-fx, -fy); return; }   // leaning on a pole
   if (pose === "kneel" || pose === "hug" || pose === "lift"){ c.translate(fx, fy); c.scale(1.05, pose === "lift" ? 0.82 : 0.72); c.translate(-fx, -fy); }
-  else if (pose === "sit"){ c.translate(fx, fy); c.scale(1.08, 0.62); c.translate(-fx, -fy); }
+  else if (pose === "sit" || pose === "shuffle"){ c.translate(fx, fy); c.scale(1.08, 0.62); c.translate(-fx, -fy); }
   else if (pose === "down" || pose === "carried"){ c.translate(fx - h * 0.5, fy - w * 0.42 - (pose === "carried" ? 10 : 0)); c.rotate(Math.PI / 2); c.scale(1, 0.9); c.translate(-fx, -fy); }
   else if (pose === "tipped"){ c.translate(fx + h * 0.3, fy); c.rotate(1.25); c.translate(-fx, -fy); }
 }
@@ -881,6 +883,13 @@ function rpgPxHand(c, fx, fy, w, h, dir){
   if (dir === "up") return; const side = dir === "left" ? -1 : dir === "right" ? 1 : 0;
   const x = Math.round(fx + side * w * 0.5 - 2), y = Math.round(fy - h * 0.48);
   c.fillStyle = "#2a1e14"; c.fillRect(x - 1, y - 1, 6, 5); c.fillStyle = "#e0b48c"; c.fillRect(x, y, 4, 3);
+}
+// A deck turned over and over in the hands (pose "shuffle": Pell at the inn): a crimson card back flipping to its edge and back.
+function rpgPxShuffle(c, fx, fy, w, h, dir, now){
+  if (dir === "up") return; const side = dir === "left" ? -1 : dir === "right" ? 1 : 0, k = Math.abs(Math.cos(now / 260)), cw = Math.max(1, Math.round(7 * k));
+  const x = Math.round(fx + side * w * 0.22 - cw / 2), y = Math.round(fy - h * 0.55);
+  c.fillStyle = "#2a1408"; c.fillRect(x - 1, y - 1, cw + 2, 12); c.fillStyle = Math.cos(now / 260) > 0 ? "#9a1e22" : "#d8c49a"; c.fillRect(x, y, cw, 10);
+  if (cw > 3){ c.fillStyle = "#e6b84a"; c.fillRect(x, y, cw, 1); c.fillRect(x, y + 9, cw, 1); }
 }
 // A card held up at arm's length, shaking a little (Wren facing the Stag; the hunters).
 function rpgPxHeldCard(c, fx, fy, w, h, dir, now){
@@ -905,6 +914,11 @@ function rpgPxProp(c, kind, px, py, now, n){
     c.fillStyle = "#3a2716"; c.fillRect(L - 2, top, 5, T + 8); c.fillRect(R - 3, top, 5, T + 8); c.fillStyle = "#5a3e24"; c.fillRect(L - 4, top - 3, R - L + 8, 5);
     c.fillStyle = "#7a5634"; c.fillRect(L + 3, b - 12, R - L - 6, 12); c.fillStyle = "#5a3e24"; for (let i = 0; i < 3; i++) c.fillRect(L + 3, b - 12 + i * 4, R - L - 6, 1);
     if (up){ c.fillStyle = "rgba(220,240,255,.75)"; for (let i = 0; i < 5; i++){ const y = py + 8 + ((now / 60 + i * 7) % 16); c.fillRect(L + 4 + i * 4, y, 2, 3); } } }
+  else if (kind === "@plate" || kind === "@bowl"){   // on a table: a plate (Ch 4's extra place), a bowl of stew (Coll at the inn)
+    const x = px + T/2, y = py + T/2 + 2; c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x + 1, y + 2, 8, 4, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = kind === "@bowl" ? "#6a4426" : "#e8e2d2"; c.beginPath(); c.ellipse(x, y, 8, 4, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = kind === "@bowl" ? "#9a6a34" : "#c9c0aa"; c.beginPath(); c.ellipse(x, y - 0.5, 5, 2.4, 0, 0, Math.PI*2); c.fill();
+    if (kind === "@bowl" && Math.sin(now / 400) > 0){ c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(x - 1, y - 8 - (now / 200 % 4), 1, 3); c.fillRect(x + 2, y - 10 - (now / 260 % 4), 1, 3); } }
   else if (kind === "@scorch"){ const g = c.createRadialGradient(px + T/2, py + T/2, 2, px + T/2, py + T/2, T * 0.75); g.addColorStop(0, "rgba(16,10,8,.92)"); g.addColorStop(0.7, "rgba(40,22,12,.7)"); g.addColorStop(1, "rgba(40,22,12,0)");
     c.fillStyle = g; c.fillRect(px - T * 0.3, py - T * 0.6, T * 1.6, T * 1.9);
     for (let i = 0; i < 7; i++){ if (Math.sin(now / 160 + i * 2.3 + px) < 0.2) continue; c.fillStyle = i % 2 ? "#ff8a3a" : "#ffcf6a"; c.fillRect(px + 4 + rpgHash(i, px, 3) * 24, py - 8 + rpgHash(i, py, 4) * 34, 2, 2); } }
