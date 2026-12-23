@@ -64,7 +64,7 @@ const RPG_TRAINERS = {
   // Balance (2026-12-22, tools/actchk.js, player AI L3 on a Starter): the must-win duels, Jessa 3 and Coll, life -3 -> -5
   // (~60% -> ~70-74%). The Stag is held ~79% of the time; practice duels 72-83%; wilds 100%. Pell ~24% with fire_swarm (target
   // 20-30%); with TCG Design's fire_academy, life -6 gives ~29% (-5 gives ~19%, -7 ~35%).
-  b1_stag:   { name:"The Burning Stag", deck:"fire_fury", level:3, lifeMod:10, survive:3, lossOk:true, music:"battle-stag" },
+  b1_stag:   { name:"The Burning Stag", deck:"fire_fury", level:2, lifeMod:10, survive:3, lossOk:true, music:"battle-stag" },
   b1_jessa1: { name:"Jessa", deck:"earth_starter", level:2, lifeMod:-3, lossOk:true, music:"battle-contract" },
   b1_jessa2: { name:"Jessa", deck:"earth_wall", level:2, lifeMod:-3, lossOk:true, music:"battle-contract" },
   b1_sprite: { name:"Grass sprite", deck:"wind_starter", level:1, lifeMod:-5, music:"battle-wild" },

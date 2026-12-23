@@ -246,6 +246,11 @@ const MANI_PIN = Object.assign({
   // Rally the Flames at 1 Energy (text unchanged) and Firebolt at 1 Energy for 2 damage. In tier now 54% and 53%.
   fire_rally_the_flames:             { cost:1 },
   fire_firebolt:                     { cost:1, fx:"play: dmg t 2 |  oc2: dmg face 2" },
+  // Not loot: Starter matchups (Balance, 2026-12-22). Fire Starter beat Wind 83% (Pyroclastic Surge wipes Wind's small
+  // flyers; without it 35%) and Wind beat Water/Earth 75-76% (Sovereign of Gales, 5/5 Airborne Haste). One more charge
+  // each: Fire vs Wind 83 -> 67, Lightning vs Fire 70 -> 64; Wind vs Water/Earth only 76/72 -> 71/70 (L3, 600 a pair).
+  pyroclastic_surge:                 { cost:5 },
+  sovereign_gales:                   { cost:6 },
 }, globalThis.MANIPIN_OVR||{});
 for (const [id, p] of Object.entries(MANI_PIN)){ const d = LIB[id]; if (!d || !p) continue;
   if (p.cost != null){ if (d.manifest) d.mcost[d.el] = p.cost; else d.cost = p.cost; }   // charge for a Manifest, Energy for a basic
