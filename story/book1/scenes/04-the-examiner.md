@@ -34,6 +34,21 @@ The evening of the same day. Half the town is at the river landing to see which 
 **Sound:** crowd murmur; the river. Brindle Ford theme, dusk.
 **On stage:** the crowd at the landing, all facing the river (south-east). Tilly at the front on tiptoe. Jessa at the back, arms folded. Hattie walking the front edge telling people to get back.
 **Player:** free to work the crowd before the barge comes. The crowd's lines (exist) are guesses about which Gold it'll be. Add two guesses so the question builds (new keys): `b1_crowd_land6` "It'll be a Silver, you watch. They never send a real Gold to a town this size." `b1_crowd_land7` "I heard Seraphine Vael herself. My cousin's friend heard it at Hollin's Cross." The barge comes when Wren reaches the front of the crowd (the current area trigger).
+**P1a. Waiting for the barge** (cutscene, the first time Wren steps onto the landing; added 2026-12-23 from the designer's playtest: the town's hope in the four, shown and overheard). New key `b1_ch4_waiting`.
+- On stage: the baker (65,60) and the fisher (66,60) at the middle of the crowd, side by side, facing the river. Hattie walks the front edge (64-68,58) behind them.
+1. SEE: Wren reaches the crowd; control is taken. Camera on the baker and the fisher.
+2. Fisher: "A Gold could clear every wild between here and Hollin's Cross in a week."
+3. Baker: "And be gone in a fortnight. They always go."
+4. Fisher: "So what's he for, then?"
+5. SEE: Hattie stops behind them. They don't know she's there until she speaks.
+6. Hattie: "He's for picking four. Four who stay."
+7. SEE: the baker and the fisher both turn. Hattie isn't looking at them. She's looking back up at the town wall, at the lanterns along the walkway (camera follows her look for a beat: the wall, the bell tower).
+8. Hattie: "Ten years I've had a wall and a bell, and nobody to send out past either of them."
+9. SEE: she looks back down. Hattie: "Off the edge, you two. You'll be in the river, and I'm not fishing you out."
+10. SEE: they shuffle back a step. Hattie walks on along the front. Control returns. The crowd's guesses (below) are there to hear before Wren pushes to the front.
+- Must have: "Four who stay"; Hattie looking at the wall.
+- Point: a Gold is a visit, but the four Tins are the Ford's answer to ten years without hunters, and Hattie has been carrying that alone.
+
 **Beats** (`b1_landing`, staged):
 1. SEE: the barge's lantern appears round the bend to the south and comes slowly upriver (current move). The crowd leans forward together (a one-step shuffle forward for every crowd NPC).
 2. SEE: the barge bumps the landing (a small shake). A bargeman throws a rope; it's tied off.
@@ -63,7 +78,38 @@ The evening of the same day. Half the town is at the river landing to see which 
 **Must have:** the stop at the alley and the turn away.
 **Point:** the rule is fair, and it costs him.
 
-### P3. Pell at the inn (player control, optional; the deck plant)
+### P3. Three hopefuls at the inn (cutscene the first time Wren walks into the inn in Chapter 4, then player control; the deck plant)
+
+*Restaged 2026-12-23 from the designer's playtest ("see a few of the hunter hopefuls interacting"). Coll and Ada asked for an inn at the end of Chapter 3; Pell asked for one at the landing. They all end up at the same inn on the same night with no beds. This replaces Pell alone at a table (the old version is below, as the talk afterwards).*
+
+**Where:** the inn (`inn_ford`), evening, lamplit. Every table full, coats on every peg.
+**Sound:** busy inn chatter, cups; the hearth. No music.
+**On stage:** the innkeeper behind the bar (6,2). Pell at the bar's left end (5,4), his two bags at his feet, facing up at the innkeeper. Coll and Ada at the right-hand table: Coll at 10,5 with a bowl of stew, Ada at 10,6 with a little ledger open, both facing left. The drinker at 8,4 as now.
+**Beats** (new key `b1_ch4_inn`):
+1. SEE: Wren comes in at the door (4,7); control is taken. Pell is mid-argument.
+2. Innkeeper: "Every bed's taken. There's the cupboard under the stairs, and there's a carter in it."
+3. Pell: "I'll pay double."
+4. Innkeeper: "Then there's a carter in it at double."
+5. SEE: Coll stands up, waves his spoon to get Pell's attention. Coll: "There's floor in our room. It's good floor. I've checked it."
+6. SEE: Pell looks at Coll. At the floor. At Coll again. Then he picks up both bags and walks over to the table (5,4 to 9,4) and drops them.
+7. Ada (not looking up from the ledger): "You tore your badges off."
+8. Pell: "They came off."
+9. Ada: "With a knife. Those threads are cut, not pulled. My father sells cloth."
+10. Pell: "Your father must be wonderful at parties."
+11. Coll: "I'm Coll. That's Ada. She's nice, really." Ada: "I'm not."
+12. SEE: Pell sits. He takes a deck from inside his jacket and starts turning it over and over in his hands (the shuffle loop), not looking at it. Close-up: the card back, the academy crest (a crowned flame) with gold edges, new.
+13. Coll: "Is that a real academy deck?"
+14. Pell: "It's a deck." SEE: it goes back inside his jacket, under the torn threads where the badges were.
+15. Ada: "Twenty-three signed. Four places. Three of us at one table."
+16. SEE: Pell looks across the room and sees Wren by the door. Pell: "Four, if you count the miller's."
+17. SEE: all three look at Wren. Coll waves the spoon again, friendly. Control returns.
+**Player (after):** Pell's talk is the old scene, trimmed: "The water's lukewarm, and my bed is a wagon lad's floor. Rustic." / "You were at the landing, staring at the Gold like he'd hung the moon." / "See you in the final. Try to get there." (`b1_pell_inn`, reworded). New talk keys for the other two: `b1_coll_inn` "Coll: He's all right. He gave me his pudding. I don't think he meant to, but he did." and `b1_ada_inn` "Ada: Pell Varrane. Cindergate academy, till about a month ago. I'd like to know why he left, and he'd like me not to."
+**Must have:** the deck in his hands and the crest close-up (the plant for Chapter 8); "Four, if you count the miller's."; the three of them at one table, already a sort of group.
+**Needs:** the card-back close-up and shuffle loop (as before); a bowl prop for Coll, or none.
+**Optional or required?** I'd make it required: the mill door says "Dad won't have supper till Mads is settled. Go and see the town." (new key `b1_door_mill_ch4`) until `b1_ch4_inn` has played, and Teo or the watch points at the inn ("Half the hopefuls are at the inn. The other half are being sick behind it."; new key `b1_watch_inn`). Game Dev's call.
+**Point:** the competition is three people who'll be sharing a floor tonight, and Wren is already counted in. Pell kept the cards, and Ada has noticed the badges.
+
+**The original P3 (kept for reference; its lines now come after the cutscene):**
 
 **Where:** the inn, evening, lamplit. Every table full.
 **On stage:** Pell alone at a corner table (3,4), his bags on the bench beside him. The innkeeper behind the bar. The drinker.
@@ -97,6 +143,7 @@ The evening of the same day. Half the town is at the river landing to see which 
 ## Lines to add or change in `story/data/book1.js`
 
 - New: `b1_crowd_land6`, `b1_crowd_land7`, `b1_mads_hall_not_mill`.
+- New 2026-12-23: `b1_ch4_waiting` (P1a), `b1_ch4_inn` (P3), `b1_coll_inn`, `b1_ada_inn`, and optionally `b1_door_mill_ch4` and `b1_watch_inn`. `b1_pell_inn` is reworded (his bed is now Coll's floor). Game Dev stages the scenes, and Story then moves the words into story data.
 - Cut from `b1_landing`: Hattie's line about the hall (moves to P2 as staging).
 - Cut from `b1_home4`: the two narration lines describing the plate (staged instead).
 - Story will make these changes when Game Dev has the staging in.
