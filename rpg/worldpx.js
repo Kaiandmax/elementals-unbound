@@ -44,6 +44,8 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
    houses, trees, fences and decor inside the rectangle are dropped; each building and tree group of the rows becomes a "paint"
    object (its own crop of the painting, drawn in depth order so people go behind roofs), and painted houses still burn and light
    their windows. Collision inside comes from the tiles: anything not walkable is solid. */
+// More areas can be added as further entries ({ img, x, y, w, h, k }). A 3x image_edit pass over a capture of the generated
+// ground (the mill country and the fields, 2026-12-23 test) came out blockier than the generated tiles, so those stay generated.
 const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1 } ] };
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
 const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill" } };   // the town's own houses are in its painting
@@ -730,17 +732,19 @@ function rpgPxDraw(now){
       const ch = rpgPxChunk(an, m, kx, ky), sx = kx * S - camX, sy = ky * S - camY;
       const cw = Math.min(S, W * T - kx * S), chh = Math.min(S, H * T - ky * S); c.drawImage(ch, 0, 0, cw, chh, sx, sy, cw, chh);
     }
-  // water glints
-  const x0 = Math.floor(cx), y0 = Math.floor(cy);
+  // painted areas: the painting is the ground and everything standing (its buildings are redrawn below in depth order);
+  // drawn before the glints so painted water still sparkles
+  for (const a of PX_PAINT[an.id] || []){ const im = rpgPxImg(a.img); if (!im) continue; const L = a.x * T - camX, Y = a.y * T - camY;
+    if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; c.drawImage(im, 0, 0, a.w * T / a.k, a.h * T / a.k, L, Y, a.w * T, a.h * T); }
+  // water glints (in a painted area only on water tiles with water all round, so none land on a painted bank)
+  const x0 = Math.floor(cx), y0 = Math.floor(cy), wet = (tx, ty) => PX_WATER.includes(rpgTile(m, tx, ty));
   for (let ty = Math.max(0, y0); ty <= Math.min(H - 1, y0 + RPG_VH); ty++) for (let tx = Math.max(0, x0); tx <= Math.min(W - 1, x0 + RPG_VW); tx++){
     const ch = m.rows[ty][tx]; if (!PX_WATER.includes(ch)) continue;
+    if (rpgPxPaintAt(an.id, tx, ty) && !(wet(tx - 1, ty) && wet(tx + 1, ty) && wet(tx, ty - 1) && wet(tx, ty + 1))) continue;
     for (let i = 0; i < 2; i++){ const ph = Math.sin(now / 520 + rpgHash(tx, ty, 40 + i) * 6.28); if (ph < 0.55) continue;
       const [px, py] = P(tx, ty), gx = px + 4 + Math.floor(rpgHash(tx, ty, 42 + i) * 22) + Math.round(Math.sin(now / 900 + tx) * 2), gy = py + 5 + Math.floor(rpgHash(tx, ty, 44 + i) * 22);
       c.fillStyle = ch === "L" ? "rgba(255,220,120,.8)" : `rgba(235,248,255,${((ph - 0.55) * 1.6).toFixed(2)})`; c.fillRect(gx, gy, 4, 1); c.fillRect(gx + 1, gy - 1, 2, 1); }
   }
-  // painted areas: the painting is the ground and everything standing (its buildings are redrawn below in depth order)
-  for (const a of PX_PAINT[an.id] || []){ const im = rpgPxImg(a.img); if (!im) continue; const L = a.x * T - camX, Y = a.y * T - camY;
-    if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; c.drawImage(im, 0, 0, a.w * T / a.k, a.h * T / a.k, L, Y, a.w * T, a.h * T); }
   for (const f of an.flat || []){ const im = rpgPxImg(f.img); if (im) c.drawImage(im, Math.round(f.L) - camX, Math.round(f.Y) - camY, Math.round(f.w), Math.round(f.h)); }
   // standing things, back to front by their feet
   const items = [], inView = (x0t, x1t, y0t, y1t) => x1t >= cx - 1 && x0t <= cx + RPG_VW + 1 && y1t >= cy - 1 && y0t <= cy + RPG_VH + 1;
