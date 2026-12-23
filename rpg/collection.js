@@ -18,7 +18,13 @@ const RPG_DECK_ELS = () => [...BASE_ELS, ...Object.keys(CONFLUENCE).filter(rpgDe
 // The prebuilt deck a new deck of an element starts from: its Starter, or for a confluence its common deck.
 function rpgBaseDeck(el){ return DECK_BY_ID[el+"_starter"] || Object.values(DECK_BY_ID).find(d => d.el === el && d.tier === "common") || Object.values(DECK_BY_ID).find(d => d.el === el); }
 // A Starter set: the element's Starter-rarity cards (basics and Manifests).
-function rpgStarterSet(el){ return Object.values(LIB).filter(d => d.el === el && d.r === "s" && rpgDeckable(d)).map(d => d.id); }
+// The Starter rarity cards plus whatever the Starter deck swapped in (Quake for Earth, #147/#148), so the default deck is always owned.
+function rpgStarterSet(el){
+  const ids = new Set(Object.values(LIB).filter(d => d.el === el && d.r === "s" && rpgDeckable(d)).map(d => d.id));
+  const dk = typeof DECK_BY_ID !== "undefined" && DECK_BY_ID[el + "_starter"];
+  if (dk) for (const id of [...dk.main, ...dk.manifests]) if (LIB[id] && rpgDeckable(LIB[id])) ids.add(id);
+  return [...ids];
+}
 // Elements whose Starter set you own.
 function rpgSetEls(s){
   if (RPG_COLL.starterSets === "all") return BASE_ELS.slice();
