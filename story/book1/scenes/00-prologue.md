@@ -209,6 +209,16 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 Music: the fair fiddle (P1), the alarm bell (P3), attack music (P3-P5), the reeds' quiet with the mill wheel (P6), the Stag theme (P7), Seraphine's entrance (P8).
 
+## As built (Game Dev, #139, v0.104)
+
+Story accepts these map changes; the prose follows them when it's revised.
+
+- The way round is past the weaver's house (col 56, beside the burning alley), along the strip behind the hall (row 47) and out of the north gate. The north road (65,49) burns too. The weaver's door (53,49) is the barred door with the crying. No bean rows.
+- Weaver's Yard is the gap east of the gatehouse (69,47-49).
+- Four fair-goers block the bridge instead of a sign.
+- Marks: Hob down at 64,55, Ilse in front of him at 65,54, Mads under the beam at 61,51. The Stag stops at 68,55 and walks back out east after the beam falls.
+- Simplified: the lanterns go out together; Hob has no ladder; Bea barks "The well!" instead of tugging; the lost shoe is in the words only.
+
 ## Prose to bring in line with the map
 
 - Dad says "Up the mill alley", not "Down the lane, over the bridge": the mill is north of the square, not over the river. The walk home goes out the north gate and across the meadow, not round by the wash-house and over the bridge.
