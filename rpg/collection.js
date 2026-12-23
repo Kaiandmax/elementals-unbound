@@ -157,8 +157,8 @@ function rpgDeckEdit(id){ const d = (RPG.save.decks||[]).find(x => x.id === id);
 
 function rpgDecksHTML(){
   const s = RPG.save, tab = RPG.edit ? "decks" : (RPG.deckTab || "decks");
-  const tabs = `<div class="rp-tabs" role="tablist"><button class="btn${tab==="decks"?" on":""}" role="tab" aria-selected="${tab==="decks"}" data-btn="rpg-tab-decks">Decks</button><button class="btn${tab==="coll"?" on":""}" role="tab" aria-selected="${tab==="coll"}" data-btn="rpg-tab-coll">Collection</button><button class="btn${tab==="shop"?" on":""}" role="tab" aria-selected="${tab==="shop"}" data-btn="rpg-tab-shop">Card Shop</button></div>`;
-  const body = RPG.edit ? rpgEditorHTML() : tab === "coll" ? rpgCollectionHTML() : tab === "shop" ? rpgShopHTML() : rpgDeckListHTML();
+  const tabs = `<div class="rp-tabs" role="tablist"><button class="btn${tab==="decks"?" on":""}" role="tab" aria-selected="${tab==="decks"}" data-btn="rpg-tab-decks">Decks</button><button class="btn${tab==="coll"?" on":""}" role="tab" aria-selected="${tab==="coll"}" data-btn="rpg-tab-coll">Collection</button></div>`;
+  const body = RPG.edit ? rpgEditorHTML() : tab === "coll" ? rpgCollectionHTML() : rpgDeckListHTML();
   return `<div class="rpg-panel rpg-decks" role="dialog" aria-label="Decks"><div class="rp-head"><h2>${RPG.edit ? (RPG.edit.id ? "Edit deck" : "New deck") : "Decks"}</h2>${RPG.edit ? "" : tabs}<button class="btn" data-btn="rpg-close">Close (B)</button></div>
     <div class="rp-body">${body}${RPG.toast && RPG.panel === "decks" ? `<p class="muted" role="status">${esc(RPG.toast)}</p>` : ""}</div></div>`;
 }
@@ -174,7 +174,7 @@ function rpgDeckListHTML(){
   const newBtns = els.map(e => `<button class="btn el-${e}" data-decknew="${e}">New ${esc(ELS[e])} deck</button>`).join("");
   return `<ul class="dk-list">${rpgDeckRowHTML(starter, false)}${mine.map(d => rpgDeckRowHTML(d, true)).join("")}</ul>
     <div class="row">${(s.decks||[]).length < RPG_COLL.maxDecks ? newBtns : `<span class="muted">You can keep ${RPG_COLL.maxDecks} decks.</span>`}</div>
-    <p class="muted">A deck is 10 different basic cards (two copies of each) and 4 Manifests, all one element. Your Starter deck stays as it is; copy it to change it. Change decks any time outside a battle. More cards: win duels for essence and spend it in the Card Shop.${RPG_COLL.starterSets === "beaten" ? " Beat a wild monster of another element to get that element's Starter set." : ""}</p>`;
+    <p class="muted">A deck is 10 different basic cards (two copies of each) and 4 Manifests, all one element. Your Starter deck stays as it is; copy it to change it. Change decks any time outside a battle. More cards: win duels for essence, then take it to a card binder (Sowerby in the Brindle Ford hall; the binder at the standing stones) to have cards infused.${RPG_COLL.starterSets === "beaten" ? " Beat a wild monster of another element to get that element's Starter set." : ""}</p>`;
 }
 function rpgCardBtn(d, on, fresh){
   return `<button class="dk-pick${on ? " on" : ""}${fresh ? " fresh" : ""}" data-deckpick="${esc(d.id)}" aria-pressed="${on}" title="${on ? "In the deck: click to take it out" : "Click to put it in"}">${cardHTML(d)}${fresh ? `<span class="dk-new">New</span>` : ""}</button>`;
@@ -194,37 +194,59 @@ function rpgCollectionHTML(){
   const s = RPG.save, own = rpgOwned(s), sets = rpgSetEls(s);
   const groups = RPG_DECK_ELS().map(e => { const o = rpgOwnedOf(s, e), n = o.basics.length + o.manis.length; if (!n) return "";
     return `<h3 class="lbl el-${e}">${esc(ELS[e])} <span class="muted">· ${n} cards${sets.includes(e) ? " · Starter set owned" : ""}</span></h3><div class="dk-grid">${[...o.manis, ...o.basics].map(d => `<div class="dk-pick view">${cardHTML(d)}</div>`).join("")}</div>`; }).join("");
-  return `<p class="muted">${own.size} cards you can build with. Cards you buy or find are yours to keep; there are no copies to collect.</p>${groups}`;
+  return `<p class="muted">${own.size} cards you can build with. Cards a binder infuses for you, or that you find, are yours to keep; there are no copies to collect.</p>${groups}`;
 }
 function rpgSfx(id, o){ if (typeof Music === "undefined" || !Music.sfx || !rpgSoundOn()) return; try { Music.sfx(id, o || {}); } catch(e){} }
-/* ---- Card Shop: basic cards of an element, bought with that element's essence (designer, 2026-12-19) ---- */
+/* ---- Card binders (designer, 2026-12-23; replaces the Card Shop in the Decks panel): a binder hand-crafts a card and infuses it
+   with the essence a tamer has taken from monsters, and only then is it yours. Binders keep stores at certain places in the world;
+   talking to one (an NPC with binder:"<id>") opens their counter. Each binder works some rarities and elements (their speciality):
+     rarities  which card rarities they craft ("s" Starter, "c" Common, "u" Uncommon, "r" Rare)
+     els       "base" (the five elements) or "all" (the five, plus confluence cards of every rarity once you hold that essence)
+   Prices are RPG_DROPS.prices (Balance's). Manifests are never crafted: they're treasure. Deck building stays open anywhere. ---- */
+const RPG_BINDERS = {
+  sowerby: { name:"Sowerby's counter", where:"the branch hall in Brindle Ford", rarities:["s", "c"], els:"base",
+             blurb:"Old Sowerby crafts the plain cards every tamer starts from: Starter and Common cards of the five elements." },
+  stones:  { name:"The binder at the standing stones", where:"the standing stones east of Brindle Ford", rarities:["u", "r"], els:"all",
+             blurb:"Out at the stones, where the old energy runs strong, the binder works the harder cards: Uncommons and Rares, and confluence cards too." },
+};
 function rpgPrice(d){ return RPG_DROPS.prices[d.r]; }
-function rpgShopPool(s, el){
+// Every card a binder could ever craft (owned or not): basics of their rarities and elements.
+// A binder with els:"all" also crafts confluence cards of any rarity (no one else does).
+function rpgBinderCan(b, d){ if (!d || !rpgDeckable(d) || d.manifest || rpgPrice(d) == null) return false;
+  return CONFLUENCE[d.el] ? b.els === "all" : b.rarities.includes(d.r) && BASE_ELS.includes(d.el); }
+function rpgBinderEls(b, s){ const ess = s.essence || {}; return [...BASE_ELS, ...(b.els === "all" ? Object.keys(CONFLUENCE).filter(e => rpgDeckEl(e) && (ess[e] || 0) > 0) : [])]; }
+function rpgShopPool(s, el, b){
   const own = rpgOwned(s), ord = { s:0, c:1, u:2, r:3 };
-  return Object.values(LIB).filter(d => d.el === el && rpgDeckable(d) && !d.manifest && rpgPrice(d) != null && !own.has(d.id))
+  return Object.values(LIB).filter(d => d.el === el && (b ? rpgBinderCan(b, d) : rpgDeckable(d) && !d.manifest && rpgPrice(d) != null) && !own.has(d.id))
     .sort((a,b) => (ord[a.r]-ord[b.r]) || a.cost-b.cost || a.name.localeCompare(b.name));
 }
+// Where a card can be infused (binder names), for the hints elsewhere.
+function rpgBindersFor(d){ return Object.values(RPG_BINDERS).filter(b => rpgBinderCan(b, d)).map(b => b.name); }
+function rpgBinderOpen(id){ if (!RPG_BINDERS[id]) return; RPG.binder = id; RPG.panel = "binder"; RPG.toast = null; RPG.held = []; rpgUI(); }
 function rpgBuy(id){
-  const s = RPG.save, d = LIB[id]; if (!s || !d || !rpgDeckable(d) || d.manifest) return;
+  const s = RPG.save, d = LIB[id], b = RPG_BINDERS[RPG.binder]; if (!s || !b || RPG.panel !== "binder" || !rpgBinderCan(b, d)) return;
   const p = rpgPrice(d), have = (s.essence || {})[d.el] || 0;
-  if (rpgOwned(s).has(id) || p == null) return;
-  if (have < p){ rpgSfx("ui-error"); RPG.toast = `${d.name} costs ${p} ${ELS[d.el]} essence; you have ${have}.`; return rpgUI(); }
-  s.essence[d.el] = have - p; s.collection.push(id); rpgSfx("card-reveal", { el:d.el }); RPG.toast = `Bought ${d.name}. ${have - p} ${ELS[d.el]} essence left.`;
+  if (rpgOwned(s).has(id)) return;
+  if (have < p){ rpgSfx("ui-error"); RPG.toast = `${d.name} takes ${p} ${ELS[d.el]} essence to infuse; you have ${have}.`; return rpgUI(); }
+  s.essence[d.el] = have - p; s.collection.push(id); rpgSfx("card-reveal", { el:d.el }); RPG.toast = `${d.name} is infused and in your collection. ${have - p} ${ELS[d.el]} essence left.`;
   rpgStore(); rpgUI();
 }
-function rpgShopHTML(){
-  const s = RPG.save, ess = s.essence || {};
-  // Base elements always; a confluence once you hold its essence (its enemies appear from Silver and Adamant ranks).
-  const els = [...BASE_ELS, ...Object.keys(CONFLUENCE).filter(e => rpgDeckEl(e) && (ess[e] || 0) > 0)];
-  const el = RPG.shopEl && els.includes(RPG.shopEl) ? RPG.shopEl : els.slice().sort((a,b) => (ess[b]||0) - (ess[a]||0))[0];
+function rpgBinderHTML(){
+  const s = RPG.save, ess = s.essence || {}, b = RPG_BINDERS[RPG.binder]; if (!b) return "";
+  const els = rpgBinderEls(b, s);
+  const el = RPG.shopEl && els.includes(RPG.shopEl) ? RPG.shopEl : els.slice().sort((a,c) => (ess[c]||0) - (ess[a]||0))[0];
   const chips = els.map(e => `<button class="btn el-${e}${e===el?" on":""}" data-shopel="${e}" aria-pressed="${e===el}">${esc(ELS[e])} · ${ess[e]||0}</button>`).join("");
-  const pool = rpgShopPool(s, el), have = ess[el] || 0, R = { s:"Starter", c:"Common", u:"Uncommon", r:"Rare" };
-  const groups = ["s","c","u","r"].map(r => { const L = pool.filter(d => d.r === r); if (!L.length) return "";
-    return `<h3 class="lbl">${R[r]} <span class="muted">· ${RPG_DROPS.prices[r]} essence each · ${L.length} to buy</span></h3><div class="dk-grid">${L.map(d =>
-      `<div class="dk-pick view shop">${cardHTML(d)}<button class="btn${have >= RPG_DROPS.prices[r] ? " primary" : ""}" data-buy="${esc(d.id)}"${have >= RPG_DROPS.prices[r] ? "" : " disabled"}>Buy · ${RPG_DROPS.prices[r]}</button></div>`).join("")}</div>`; }).join("");
-  return `<div class="row">${chips}</div>
-    <p class="muted">Win duels to earn essence of your opponent's element, then spend it here. You have <b>${have} ${esc(ELS[el])} essence</b>.${CONFLUENCE[el] ? ` A ${esc(ELS[el])} deck also needs 4 ${esc(ELS[el])} Manifests.` : ""} Manifests aren't sold: find them in chests and earn them in quests.</p>
-    ${groups || `<p class="muted">You own every ${esc(ELS[el])} card the shop sells.</p>`}`;
+  const pool = rpgShopPool(s, el, b), have = ess[el] || 0, R = { s:"Starter", c:"Common", u:"Uncommon", r:"Rare" };
+  const groups = ["s", "c", "u", "r"].map(r => { const L = pool.filter(d => d.r === r); if (!L.length) return "";
+    return `<h3 class="lbl">${R[r]} <span class="muted">· ${RPG_DROPS.prices[r]} essence to infuse · ${L.length} to craft</span></h3><div class="dk-grid">${L.map(d =>
+      `<div class="dk-pick view shop">${cardHTML(d)}<button class="btn${have >= RPG_DROPS.prices[r] ? " primary" : ""}" data-buy="${esc(d.id)}"${have >= RPG_DROPS.prices[r] ? "" : " disabled"}>Infuse · ${RPG_DROPS.prices[r]}</button></div>`).join("")}</div>`; }).join("");
+  const others = Object.entries(RPG_BINDERS).filter(([k]) => k !== RPG.binder).map(([, o]) => `${o.name} (${o.where})`).join("; ");
+  const body = `<p class="muted">${esc(b.blurb)} Pick a card and the binder infuses it with your essence; then it's in your collection to build with, anywhere. You have <b>${have} ${esc(ELS[el])} essence</b>.${CONFLUENCE[el] ? ` A ${esc(ELS[el])} deck also needs 4 ${esc(ELS[el])} Manifests.` : ""} Manifests are never crafted: find them in chests and earn them in quests.</p>
+    <div class="row">${chips}</div>
+    ${groups || `<p class="muted">You own every ${esc(ELS[el])} card this binder crafts.</p>`}
+    ${others ? `<p class="muted">Other binders: ${esc(others)}.</p>` : ""}`;
+  return `<div class="rpg-panel rpg-decks rpg-binder" role="dialog" aria-label="${esc(b.name)}"><div class="rp-head"><h2>${esc(b.name)}</h2><button class="btn" data-btn="rpg-close">Leave (Esc)</button></div>
+    <div class="rp-body">${body}${RPG.toast ? `<p class="muted" role="status">${esc(RPG.toast)}</p>` : ""}</div></div>`;
 }
 // Click handling for the panel; returns true when it handled the click.
 function rpgDecksClick(el){
@@ -242,7 +264,6 @@ function rpgDecksClick(el){
     case "rpg-decks": rpgDecksOpen(); return true;
     case "rpg-tab-decks": RPG.deckTab = "decks"; RPG.toast = null; rpgUI(); return true;
     case "rpg-tab-coll": RPG.deckTab = "coll"; RPG.toast = null; rpgUI(); return true;
-    case "rpg-tab-shop": RPG.deckTab = "shop"; RPG.toast = null; rpgUI(); return true;
     case "rpg-deck-save": rpgEditSave(false); return true;
     case "rpg-deck-saveuse": rpgEditSave(true); return true;
     case "rpg-deck-fill": rpgEditFill(); return true;

@@ -63,6 +63,10 @@ let bad = 0;
   { const lo = () => 0, hi = () => 0.999, w = S.rpgEssenceRoll("fire_starter", "wild", { rnd:lo }), el = S.rpgEssenceRoll("fire_starter", "wild", { rnd:lo, elite:true }), bo = S.rpgEssenceRoll("fire_starter", "trainer", { rnd:hi, boss:true });
     if (!(el.n > w.n) || !(bo.n > el.n)) err("drops", `elite/boss rewards not larger: ${w.n} ${el.n} ${bo.n}`); }
   for (const d of Object.values(S.LIB)) if (S.rpgDeckable(d) && !d.manifest && S.RPG_DROPS.prices[d.r] == null) err("shop", `${d.id} (${d.r}) has no price`);
+  // Card binders (designer, 2026-12-23): every priced basic card can be infused by some binder, and every binder has a store in the world.
+  for (const d of Object.values(S.LIB)) if (S.rpgDeckable(d) && !d.manifest && S.RPG_DROPS.prices[d.r] != null && !Object.values(S.RPG_BINDERS).some(b => S.rpgBinderCan(b, d))) err("binders", `${d.id} (${d.r}, ${d.el}): no binder crafts it`);
+  { const at = new Set(); for (const m of Object.values(S.RPG_MAPS)) for (const n of m.npcs || []) if (n.binder){ const id = typeof n.binder === "string" ? n.binder : n.binder.id; if (!S.RPG_BINDERS[id]) err("binders", `${n.id}: unknown binder ${id}`); at.add(id); }
+    for (const id of Object.keys(S.RPG_BINDERS)) if (!at.has(id)) err("binders", `binder ${id} has no store in the world`); }
 
 }
 // Death chains end: Crown of Wildfire against Bottomless Bog once looped forever (Balance, 2026-11-06).
