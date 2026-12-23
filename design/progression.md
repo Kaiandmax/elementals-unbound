@@ -1,14 +1,18 @@
 # Collection, deckbuilding and loot cards
 
-Owner: TCG Design. Status: **Decided (designer, 2026-12-19): essence and the Card Shop.** The rule sets A/B/C and the Forge below are kept for the record; they are superseded.
+Owner: TCG Design. Status: **Decided (designer, 2026-12-19): essence; 2026-12-23: card binders replace the Card Shop.** The rule sets A/B/C and the Forge below are kept for the record; they are superseded.
 
-## Decided: essence, the Card Shop, and where Manifests come from (designer, 2026-12-19)
+## Decided: essence, card binders, and where Manifests come from (designer, 2026-12-19; binders 2026-12-23)
 
 - **Essence is the currency.** Won duels (and minor chests) give essence of the enemy deck's element: 5 element essences, 10 dual and 10 triple confluence essences. Numbers are Balance's (`tools/shop.js`, `RPG_DROPS` in `rpg/encounters.js`): about 1,130 wins (~94 h) for every basic card.
-- **The Card Shop sells basic cards** of an essence's element or confluence (common 10, uncommon 30, rare 100). Confluence cards appear once you hold that confluence's essence, which its enemies drop when the story brings them in.
-- **Manifests are treasure**, never sold: chests, quests and story duels.
+- **Card binders make basic cards** (designer, 2026-12-23, `d-1798007430000`, #157; replaces the Card Shop). Cards join the collection only at a binder's store in the world: you bring essence, the binder infuses a hand-made card with it (common 10, uncommon 30, rare 100). Deck building stays open anywhere. Each binder has a speciality (`RPG_BINDERS` in `rpg/collection.js`):
+  - **Sowerby** (Brindle Ford branch hall): Starter and Common cards of the five elements.
+  - **The binder at the standing stones:** Uncommons, Rares, and confluence cards of every rarity. Confluence cards appear once you hold that confluence's essence, which its enemies drop when the story brings them in.
+  - Why this split works for the card game: commons build a working deck from day one; the engines, statics and rule-benders (uncommon and rare, see the rarity rule in `confluence-cards.md`) are a trip out, so reaching the stones is a felt power step. Later binders can be added as new rows (for example one per region) without changing the rule.
+- **Lore** (designer, 2026-12-23, `d-1798007484333`): hunters beat a raging wild, draw its essence off and let it go; no card comes straight from a wild. Fresh essence from one wild keeps its shape and binds into that wild's card (Book 1's day one, `book1.md`); pooled essence binds into any card of its element.
+- **Manifests are treasure**, never sold or crafted by a binder: chests, quests and story duels.
 - **Confluence Manifests:** the first boss or contract of each confluence rewards a **set of 4 of its Manifests**, like a Starter set, so you can build that confluence's deck ("you unlocked Steam"). Its other Manifests are hidden in chests and quests in the regions where it appears (Story places them; TCG Design picks which).
-- **The Forge is retired.** The shop is the only way to get basic cards, so Game Dev doesn't build the Forge in Adventure. Designed cards keep their `sig`/recipe data, unused.
+- **The Forge is retired.** Binders are the only way to get basic cards, so Game Dev doesn't build the Forge in Adventure. Designed cards keep their `sig`/recipe data, unused.
 - Deck shape stays 10 basics x2 + 4 Manifests of the deck's element or confluence.
 
 What already exists and these options build on:
