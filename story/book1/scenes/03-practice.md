@@ -2,7 +2,7 @@
 
 *Story, 2026-12-22. For Game Dev. Drafted from the chapter plan and the demo (v0.90), ahead of the prose. Format: `README.md`. Shared needs: `00-prologue.md`.*
 
-The next morning, in the river meadow below the mill. Jessa brings two of the hall's practice decks. Duel 1 teaches Energy, creatures and attacking; Jessa wins and enjoys it (or loses and is annoyed). Duel 2 teaches charge and a Manifest: Wren builds around Mads's nine cards, and Jessa plays her father's old Earth deck. A grass sprite, a real wild, small and angry, bursts out of the reeds; they drive it off together, and neither can bind it yet, because that's what the trials are for. Two hopefuls come down the north road: Coll Barrow and Ada Quill.
+The next morning, in the river meadow below the mill. Jessa brings two of the hall's practice decks. Duel 1 teaches Energy, creatures and attacking; Jessa wins and enjoys it (or loses and is annoyed). Duel 2 teaches charge and a Manifest: Wren builds around Mads's nine cards, and Jessa plays her father's old Earth deck. A grass sprite, a real wild, small and raging, bursts out of the reeds; Wren beats it and it runs off calm, but neither of them may draw its essence yet, because that's what the trials are for. Two hopefuls come down the north road: Coll Barrow and Ada Quill.
 
 **Today in the demo:** Jessa stands in the meadow; talking to her starts Duel 1, then Duel 2, then the sprite appears with a shake, then Coll and Ada walk in. It all works. **What's missing:** the meadow is empty around them; the teaching is left to the battle screen with no lead-in; the box of Hob's deck, the most important prop in the chapter, is only a line; and the arrival of the hopefuls is two walk-ons. This sheet stages the morning as a friendship (the two of them easy together, the way they'll never quite be again after Chapter 7).
 
@@ -85,7 +85,7 @@ Draft for Duel 2:
 **Where:** the meadow.
 **Beats** (`b1_sprite_win`, staged):
 1. SEE: the sprite shoots back into the reeds; the reeds shake and are still.
-2. Jessa: "We could've bound something off that. If we were licensed."
+2. "The green glare goes out of the sprite all at once, like a lamp turned down, and it's gone into the reeds. Small. Frightened. Fine." Jessa: "All that essence, gone up in the air. We could've drawn it off, if we were licensed." (Essence lore, 2026-12-23: only licensed hunters may draw essence.)
 3. SEE: Jessa looks at her own empty hand, closes it. Jessa: "Which is what the trials are for, I suppose."
 4. SEE: voices from the north road. Camera turns north. Coll and Ada come down the road, packs on their backs, mud to the knee (current move, slower; Coll's pack makes him lean).
 5. Coll and Ada's lines as now. SEE: Coll puts out a hand to shake, realises it's muddy, wipes it on his trousers, and holds it out again. Ada sits down on her pack the moment she stops walking.
@@ -110,3 +110,13 @@ The in-battle teaching lines (when the hook exists), and no new talk keys otherw
 | A thrown or handed object | P1 | Jessa tossing Wren a deck |
 | In-battle lines on triggers | Duels 1 and 2 | Jessa teaching as you play |
 | Reeds that rustle | P3 | something's in there |
+
+## As built (Game Dev, #156, v0.125)
+
+Story accepts these changes; the words are on Game Dev's keys in `story/data/book1.js`, and the prose follows the game.
+
+- Keys: `b1_ch3_meadow` (P1), `b1_ch3_box` (P2, after Duel 1's result), `b1_ch3_sprite` (Duel 2's result, P3), `b1_ch3_trials` (P4). Retired: `b1_jessa2_end`, `b1_sprite_win`. `b1_jessa_m1`/`m2` stay as talk fallbacks.
+- No deck screen in P2: Duel 2 uses the player's current deck, and the tin close-up shows the nine (without the spent card).
+- A short rail at 66-68,37 for Jessa to perch on. The sprite bursts out at 63,43; Wren steps in on its west side, between it and the mill stream.
+- The beats are shown without new narration (the thrown deck, the stance, Hob's box and its string, the closed hand, Coll's wipe-and-handshake, Ada on her pack, Jessa leaving through the hedge gap). Story adds one narration line in P4 for the essence lore (the glare going out of the sprite) and "it's raging" to Jessa's warning.
+- In-battle teaching lines (`b1_teach1_*`, `b1_teach2_*`) show once each, as barks; the words now live in `story/data/book1.js`.

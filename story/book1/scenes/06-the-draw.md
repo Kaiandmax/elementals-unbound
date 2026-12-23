@@ -8,7 +8,7 @@ The evening of day one. In the hall, the eight names go into a hat for the brack
 
 ## The bracket (fixes the demo)
 
-Eight who came back with a binding. Three are new names (Story's; Game Dev can use them as NPC ids):
+Eight who came back with essence. Three are new names (Story's; Game Dev can use them as NPC ids):
 
 | Quarter-final | | Winner (plan) |
 |---|---|---|
@@ -40,6 +40,20 @@ Eight who came back with a binding. Three are new names (Story's; Game Dev can u
 - **Calder Mill** at night. *Ask:* stairs. The mill needs a staircase up to the bedrooms (for this chapter and Chapter 9, where Wren listens from the stairs). The room is 12x9; a stair against the left wall (1-2, 2-6) going up out of the room would do, even if the upstairs isn't a map.
 
 ---
+
+### P0. Sowerby's press (cutscene, on entering the hall after day one, before the draw)
+
+*Added 2026-12-23 with the essence lore (`05-day-one.md`, "The lore").* No card comes straight from a wild: Sowerby presses each of the eight's jars, free, the hall's gift to the ones who came back.
+**On stage:** Sowerby at his counter with a hand press (a small iron press, a stack of blank cards). The eight queue at his counter, jars in hand. Mads in his corner.
+**Beats** (new key `b1_press`):
+1. "Sowerby's press is out on his counter, a squat iron thing with a stack of blank cards beside it. The eight queue for it, jars in hand."
+2. SEE: Coll goes first; Sowerby uncorks his jar over a blank, the yellow light runs into it, he pulls the handle (sfx: a thunk). Coll holds his card up.
+3. SEE: Wren's turn. The jar's light runs into the blank; thunk. `{ give:<the card of the wild Wren drew off> }` (Game Dev: from day one's remembered wild; `water_deflect` for the reed sprite).
+4. "Sowerby: First one's on the hall. After this, you pay like everybody else."
+5. "It's still warm from the press."
+**Must have:** the jar emptied into the card; the press; the card in Wren's hand.
+**Needs:** a press prop and a thunk; the jar's light flowing into a card (the Prologue spark reused).
+**Point:** where cards come from: a wild's essence, a cardwright's press.
 
 ### P1. The draw (cutscene, on entering the hall after day one)
 

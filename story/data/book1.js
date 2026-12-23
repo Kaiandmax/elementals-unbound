@@ -200,6 +200,8 @@ Object.assign(RPG_TEXT, {
     { cam:[64,53], speed:9 }, { wait:500 }, { sets:"b1_stag_gone" }, { fx:"flash", ms:700 }, { wait:1000 }, { cam:"wren", speed:9 },
     { tint:"none", ms:2500, nowait:true }, { wait:1400 },
     "It's very quiet. The wheel is still turning.",
+    "Down past the burnt hedge, a stag is running for the trees. Just a stag, singed and shaking.",
+    "Three thin dogs go after it. None of them looks back.",
     { face:"seraphine", dir:"left" }, { move:"seraphine", to:[58,44], speed:1.2 }, { face:"seraphine", dir:"left" }, { pose:"seraphine", as:"kneel" },
     "Seraphine: Did you stand in front of her the whole time?",
     "You nod.",
@@ -246,7 +248,7 @@ Object.assign(RPG_TEXT, {
   b1_sign_tin: [
     "The tin on the shelf. Nine cards in it, one for every year since the fire. And one more, worn soft, that does nothing.",
     "Mads sends a card every year on the night of the fire, with a note from wherever he is.",
-    "This year's reads, \"Off a wild in the Saltmere canals. It bites. Don't let your sister play with it. M.\""
+    "This year's reads, \"Drawn off a wild in the Saltmere canals. It bites. Don't let your sister play with it. M.\""
   ],
   b1_bea_ch1: ["Bea's doing the mill's accounts at the kitchen table, ink to the elbow.", "Bea: Dad's added the oats twice again. Don't tell him. I'll fix it."],
   b1_bea_ch1b: ["Bea doesn't look up from the accounts. Which means she heard every word."],
@@ -371,14 +373,14 @@ Object.assign(RPG_TEXT, {
     "Teo: Day one's out past the wall. It's on the notice. Hattie'll shout it all again anyway."
   ],
   b1_teo_after_sign: ["Teo: You're on the list. I've checked. Twice. Three times, actually."],
-  b1_teo_ch5: ["Teo: Eight back with a binding. I wasn't one of them. There's always next year. Is there? There is."],
+  b1_teo_ch5: ["Teo: Eight back with essence. I wasn't one of them. There's always next year. Is there? There is."],
   b1_teo_ch7: ["Teo: I'm keeping the bracket. Somebody has to, and Hattie says I've got the neatest hand in the hall."],
   b1_teo_after: ["Teo: Tin. I wrote you into the ledger myself. I did your capital W very carefully."],
   // P5: the notice (printed as a sheet; the bracketed last line becomes Hattie's signature)
   b1_notice: [
     "BRINDLE FORD LICENSING TRIALS",
     "Four Tin places this spring.",
-    "Day one is the bound-wild test. Days two and three are the bracket, in the market square.",
+    "Day one: beat a wild and bring back its essence. Days two and three are the bracket, in the market square.",
     "The examiner is a Gold hunter, name to follow. (H. Brask, Branch Master)"
   ],
   b1_notice_after: ["Four places. You count the queue behind you without meaning to."],
@@ -392,7 +394,7 @@ Object.assign(RPG_TEXT, {
     { pose:"sowerby", as:"work" },
     "He doesn't raise it. He goes back to his loupe."
   ],
-  b1_sowerby_again: ["Sowerby: Forty. Still too low. Still my offer."],
+  b1_sowerby_again: ["Sowerby: Forty. Still too low. Still my offer.", "Sowerby: Or bring me essence, once you're licensed, and I'll press you cards of your own. That's the trade."],
   b1_sowerby_after: ["Sowerby: Bought a whole deck tonight. Academy cards, every one. Don't ask me who from, because I won't say."],
   b1_sowerby_case: ["A glass case, locked. Three cards in it, each with a price on a string. None of the prices is under two hundred."],
   // P7: Jessa
@@ -439,33 +441,84 @@ Object.assign(RPG_TEXT, {
     "She takes another deck out of her bag. The box is old and mended at one corner with string.",
     "Jessa: My dad's. Earth. And if you go easy on me because of it, I'll know."
   ],
-  b1_jessa2_end: [
-    "Jessa: Not bad. You got your Manifest out at the right time, anyway.",
-    { sets:"b1_sprite_out" },
-    { fx:"shake", ms:400 },
-    "Something bursts out of the reeds: small, green, and very, very angry. A real wild.",
-    "Jessa: Grass sprite! Don't let it get in the mill stream, your dad'll kill us!"
+  // Chapter 3 restaged by Game Dev from the scene sheet (#156); steps are his, words are Story's. Retired: b1_jessa2_end,
+  // b1_sprite_win. b1_jessa_m1/m2 stay as talk fallbacks. In-battle teaching lines show once each, as barks.
+  b1_ch3_meadow: [
+    { tint:"#e6edf2", a:0.18, ms:0, nowait:true },
+    { face:"wren", dir:"@jessa_m1" }, { wait:500 },
+    { sets:"b1_ch3_up" }, { fx:"puff", at:[66,38] }, { face:"jessa_m1", dir:"@wren" }, { wait:300 },
+    "Jessa: You came.",
+    { fx:"toss", from:"jessa_m1", to:"wren" }, { pose:"wren", as:"hold" },
+    "Jessa: Here. Hall deck. It's terrible. So's mine, so it's fair.",
+    { pose:"wren", as:"" },
+    { move:"jessa_m1", to:[66,40], speed:2.4, nowait:true }, { move:"wren", to:[63,40], speed:2.4 },
+    { face:"wren", dir:"right" }, { wait:250 }, { face:"jessa_m1", dir:"left" }, { pose:["jessa_m1", "wren"], as:"ready" }, { wait:400 },
+    "Jessa: Energy, creatures, attack. That's all today. Nothing clever.",
+    { tint:"none", ms:1200, nowait:true },
+    { sets:"scene_b1_ch3_meadow" }, { battle:"jessa_m1" }
   ],
-  b1_jessa_m3: ["Jessa: Next time we'll bind one. Properly. When we're allowed."],
-  b1_sprite: ["The sprite hisses at you like a kettle coming to the boil."],
-  b1_sprite_win: [
-    "The sprite shoots back into the reeds.",
-    "Jessa: We could've bound something off that. If we were licensed.",
+  b1_ch3_box: [
+    { sets:"scene_b1_ch3_box" },   // this scene ends in a battle, so mark it played now
+    { pose:"wren", as:"" },
+    { move:"wren", to:[64,40], speed:2.4 }, { face:"wren", dir:"right" }, { face:"jessa_m2", dir:"left" },
+    { pose:"jessa_m2", as:"sit" }, { wait:700 },
+    { show:"box", title:"An old deck box, mended at one corner with string" },
+    "Jessa: Your nine, then. Build round them.",
+    { pose:"wren", as:"sit" }, { wait:400 },
+    { show:"nine", title:"Mads's tin, open in the grass between you" },
+    { wait:1200 },
+    "Jessa: My dad's. Earth.",
+    { show:"box", open:true, title:"The string comes off" },
+    "Jessa: And if you go easy on me because of it, I'll know.",
+    { pose:["jessa_m2", "wren"], as:"" }, { move:"wren", to:[63,40], speed:2.4 }, { face:"wren", dir:"right" },
+    { pose:["jessa_m2", "wren"], as:"ready" }, { wait:500 },
+    { battle:"jessa_m2" }
+  ],
+  b1_ch3_sprite: [
+    { pose:["jessa_m2", "wren"], as:"" }, { sets:"b1_duel2" },   // the duel's flag now: this scene ends in a battle, so its own sets never run
+    "Jessa: Not bad. You got your Manifest out at the right time, anyway.",
+    { fx:"rustle", at:[63,43] }, { face:"wren", dir:"down" }, { face:"jessa_m3", dir:"down" }, { cam:[63,41.6], speed:4 }, { wait:300 }, { fx:"rustle", at:[63,43], ms:900 },
+    { sets:"b1_sprite_out" }, { fx:"puff", at:[63,42] }, { sfx:"door-bang", o:{ vel:0.4 } },
+    { move:"grass_sprite", path:[[63.3,41.5],[63,41.7]], speed:5 },
+    "Jessa: Grass sprite, and it's raging! Don't let it get in the mill stream, your dad'll kill us!",
+    { move:"wren", to:[62,41.7], speed:5 }, { face:"wren", dir:"right" }, { face:"grass_sprite", dir:"left" }, { pose:"wren", as:"ready" }, { wait:300 }, { cam:"wren", speed:6 },
+    { battle:"grass_sprite" }
+  ],
+  b1_ch3_trials: [
+    { pose:"wren", as:"" },
+    { cam:[63,42.4], speed:6 }, { move:"grass_sprite", to:[63,43.2], speed:7 }, { sets:"b1_sprite_gone" }, { fx:"rustle", at:[63,43], ms:1100 },
+    "The green glare goes out of the sprite all at once, like a lamp turned down, and it's gone into the reeds. Small. Frightened. Fine.",
+    { cam:"wren", speed:5 }, { face:"wren", dir:"@jessa_m3" },
+    "Jessa: All that essence, gone up in the air. We could've drawn it off, if we were licensed.",
+    { face:"jessa_m3", dir:"down" }, { pose:"jessa_m3", as:"hand" }, { wait:900 }, { pose:"jessa_m3", as:"" }, { wait:300 },
     "Jessa: Which is what the trials are for, I suppose.",
-    { sets:"b1_hopefuls" },
-    { move:"coll_arrive", to:[65,40], nowait:true, speed:2 }, { move:"ada_arrive", to:[66,40], speed:2 },
-    "Two strangers come down the north road with packs on their backs and mud to the knee.",
+    { sets:"b1_hopefuls" }, { pose:"coll_arrive", as:"lean" },
+    { cam:[65,36], speed:4 },
+    { move:"ada_arrive", to:[64,39], speed:1.7, nowait:true }, { move:"coll_arrive", to:[65,39], speed:1.4 },
+    { pose:"ada_arrive", as:"sit" }, { pose:"coll_arrive", as:"" }, { face:"wren", dir:"@coll_arrive" }, { face:"jessa_m3", dir:"@coll_arrive" }, { cam:"wren", speed:4 },
     "Coll: Is this the way to the Ford? For the trials? I'm Coll. Barrow. My dad drives wagons on the Toll Road.",
+    { pose:"coll_arrive", as:"hand" }, { wait:500 }, { pose:"coll_arrive", as:"wipe" }, { wait:900 }, { pose:"coll_arrive", as:"hand" }, { wait:600 },
     "Ada: Ada Quill. Hollin's Cross. Is there an inn? Please tell me there's an inn.",
+    { pose:"coll_arrive", as:"" },
     "Jessa: Three towns, and four places. Brilliant.",
+    { move:"jessa_m3", path:[[63,40],[61,40],[59,40]], speed:2.6 }, { sets:"b1_jessa_left" }, { wait:1100 },
     { sets:"b1_ch3_done" },
     { fx:"fadeout", ms:1200 },
+    { pose:["ada_arrive", "coll_arrive"], as:"" },
     { chapter:"Chapter 4", title:"The Examiner" },
     { sets:"b1_ch4" },
     { warp:{ map:"hearthvale", x:61, y:56, dir:"right" } },
     { fx:"fadein", ms:1200 },
     "Evening. Half the town has gone down to the landing to see which Gold is on the barge."
   ],
+  b1_teach1_turn: ["Jessa: Three Energy a turn. Spend it or bank it. Spend it."],
+  b1_teach1_creature: ["Jessa: Good. Now it sits there and looks at me."],
+  b1_teach1_attack: ["Jessa: Hit me, then. That's the idea."],
+  b1_teach1_hit: ["Jessa: Block it or take it. Whatever blocks keeps the bruise, too, till something mends it."],
+  b1_teach2_charge: ["Jessa: That's charge. Your basics make it. Save it up."],
+  b1_teach2_manifest: ["Jessa: That's enough for the big one. Go on. Show me what Mads sent you."],
+  b1_jessa_m3: ["Jessa: Next time we draw the essence off properly. When we're allowed."],
+  b1_sprite: ["The sprite hisses at you like a kettle coming to the boil."],
   b1_coll_meadow: ["Coll: Nice meadow. It's all mud where I'm from. Mud and wagons. And more mud."],
   b1_ada_meadow: ["Ada: An inn. With hot water. I'm not asking for anything else from life."],
 
@@ -517,10 +570,11 @@ Object.assign(RPG_TEXT, {
 
   /* ---- Chapter 5: Day One ---- */
   b1_rules: [
-    "Twenty-three hopefuls in the hall yard, and every one of them holding the same tired hall deck.",
+    "Twenty-three hopefuls in the hall yard, every one of them holding the same tired hall deck and an empty glass jar.",
     "Hattie: Right! Listen, because I'm only shouting this once more.",
-    "Hattie: Out past the wall. Beat a wild. Bind something off it. Back through the south gate before the dusk bell.",
-    "Hattie: No binding, no bracket. No exceptions. That means you too, Teo.",
+    "Hattie: Out past the wall. Find a raging wild, beat it, and draw its essence off into that jar.",
+    "Hattie: Back through the south gate before the dusk bell. Empty jar, no bracket. No exceptions. That means you too, Teo.",
+    "Hattie: And nobody kills anything. You beat it, you draw it off, you let it go. If I hear different, you're done here. For good.",
     "Hattie: South gate's open. Well? Go!",
     { sets:"b1_rules" }
   ],
@@ -535,13 +589,21 @@ Object.assign(RPG_TEXT, {
   b1_hopeful4: ["Is that the examiner, up on the wall? He hasn't moved."],
   b1_mads_wall: ["Mads is watching the fields from the wall with his chin on his staff. He doesn't speak to anyone all day."],
   b1_hattie_notyet: ["Hattie: Back already, and empty-handed? Out you go. The bell's hours off."],
-  b1_reed: ["A reed sprite, quick and slippery, ducking in and out of the rushes."],
+  b1_reed: ["A reed sprite, raging, all teeth and splash, ducking in and out of the rushes. There's a blue glare coming off it like heat off a road."],
   b1_reed_win: [
-    "The sprite's beaten. As it slips back into the water, something stays behind in your hand.",
+    "The sprite's beaten. The blue glare pours off it into your jar, and it goes still.",
+    "Just a reed sprite now, small and tired. It slips back into the water.",
+    "The jar's warm in your hand, and you can feel a shape in it: the twist the sprite used to slip your last blow.",
     { give:"water_deflect" },
-    "It's the twist it used to slip your last blow, sealed into a card. A binding.",
+    "That's what Sowerby will press from it. Your first card that's truly yours.",
     { sets:"b1_bound" },
     "The south gate's a long walk back, and the bell won't wait for you."
+  ],
+  // Chapter 6 P0, Sowerby's press (new scene for Game Dev; the give goes between the lines, see 06-the-draw.md)
+  b1_press: [
+    "Sowerby's press is out on his counter, a squat iron thing with a stack of blank cards beside it. The eight queue for it, jars in hand.",
+    "Sowerby: First one's on the hall. After this, you pay like everybody else.",
+    "It's still warm from the press."
   ],
   b1_ada_hurt: [
     "Ada Quill is sitting in the bottom of the hedge, holding her ankle. Something in the hedge got her.",
@@ -555,17 +617,17 @@ Object.assign(RPG_TEXT, {
         "Ada: Go. I mean it. I'll manage.",
         "You leave her there. You look back once, and she waves you on." ] } ] }
   ],
-  b1_pell_field: ["Pell: Three bindings before noon. Is there anything out here that fights back?"],
+  b1_pell_field: ["Pell: Jar full by ten. Is there anything out here that actually fights back?"],
   b1_jessa_field: ["Jessa's deep in the reeds, soaked to the knee, and empty-handed.", "Jessa: Don't. Just don't."],
-  b1_coll_field: ["Coll: I bound a beetle! A big one! That counts, doesn't it? Hattie never said beetles didn't count."],
+  b1_coll_field: ["Coll: I did a beetle! A big one! Look, the jar's gone all yellow. That counts, doesn't it? Hattie never said beetles didn't count."],
   b1_hattie_back: [
-    "Hattie looks at your binding, then at you, for longer than you'd like.",
+    "Hattie holds your jar up to the light, then looks at you, for longer than you'd like.",
     "Hattie: That'll do. In.",
     { wait:500 },
     "The dusk bell starts to ring.",
     "Hattie: Eight! Eight out of twenty-three! Shut the gates!",
     { move:"jessa_late", to:[64,65], speed:4 },
-    "Jessa comes through as the gate swings shut, soaked and furious, something wriggling in her fist.",
+    "Jessa comes through as the gate swings shut, soaked and furious, with a jar in her fist that's only just glowing.",
     "Jessa: Don't. Say. Anything.",
     { sets:"b1_ch5_done" },
     { fx:"fadeout", ms:1200 },
@@ -691,7 +753,7 @@ Object.assign(RPG_TEXT, {
     "Pell: Good evening. If you've come to gloat, you'll have to wait. Mr Sowerby is very slow.",
     "Sowerby: Forty-eight. Fifty. That's the lot.",
     "Pell: They gave me those the day I enrolled. I tore off the badges when I left. I didn't think to give the cards back.",
-    "Pell: Tomorrow I'll go out past the wall and bind something. Then I'll have one card that's mine.",
+    "Pell: Tomorrow I'll go out past the wall and draw something off myself. Then I'll have one card that's mine.",
     "Pell: Your Reactions are sloppy, by the way. You held Energy back and never used it. Just saying.",
     "He takes the money and goes. That was advice. It's the nearest Pell gets to thank you.",
     { sets:"b1_ch8_done" },
@@ -772,7 +834,7 @@ Object.assign(RPG_TEXT, {
   b1_drinker_ch4: ["Mads Orrin. Home. Well, well. Took him long enough."],
   b1_drinker_ch7: ["Hob's girl lost to the miller's. Hob would've bought her a drink anyway. And lost a bet on it."],
   b1_bea_ch3: ["Bea: Jessa's in the meadow. She's been there since it got light. I watched her from the window."],
-  b1_bea_ch5: ["Bea: Bring back a binding. Not a beetle. Anything but a beetle."],
+  b1_bea_ch5: ["Bea: Bring back a full jar. Not beetle. Anything but beetle."],
   b1_bea_ch7: ["Bea: I'm not coming to watch. Tilly will tell me every move anyway. Louder than it happened."],
   b1_bea_ch8: ["Bea: I've done the sums on Pell. You can beat him. Probably. Possibly."],
   b1_bea_after: ["Bea: Tin. I've put it in the accounts. Under improvements."],
