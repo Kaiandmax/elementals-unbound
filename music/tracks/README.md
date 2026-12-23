@@ -20,8 +20,8 @@ Every piece of music is a score in data, pushed onto `EU_TRACKS`. Load order is 
 | element | `main` `fire` `water` `earth` `wind` `lightning` |
 | dual | `volcano` `wildfire` `plasma` `steam` `swamp` `ice` `storm` `sand` `metal` `tempest` |
 | triple | `geyser` `mirage` `aurora` `ash` `forge` `solar` `glacier` `quicksilver` `hurricane` `glass` |
-| zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
-| scene | `seraphine` `cold-open` `homecoming` `mads` `dove` `fair` `attack` |
+| zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `brindle-morning` `brindle-market` `brindle-night` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
+| scene | `seraphine` `cold-open` `homecoming` `mads` `dove` `fair` `attack` `brindle-full` `brindle-alone` |
 | battle | `battle-wild` `battle-contract` `battle-rival` `battle-crowned` `battle-vexis` `battle-exalted` `battle-primordial` `battle-seraphine` `battle-gullet` `battle-cinder-mother` `battle-sluicewarden` `battle-tournament` `battle-davor` `battle-kes` `battle-vol` `battle-stag` `battle-jessa` |
 | stinger | `sting-victory` `sting-defeat` `sting-card` `sting-rankup` `sting-exalted` `sting-pyrrhen` `sting-slackwater` `sting-hollow` `sting-manifest` `sting-phase` `sting-crown` `sting-crew-win` `sting-crew-lose` |
 
@@ -99,13 +99,18 @@ The sheets replace the table above as Game Dev restages each chapter. Sounds and
 | P6 the reeds | no music: `mill-wheel` loop, `fire-crackle`, one `crash` |
 | P7 dawn | the wheel only, then `battle-stag` when the Stag appears |
 | P8 Seraphine | `battle-stag` cuts (`stop({fade: .05})`), `seraphine` enters with the light |
-| Ch 1-4 the Ford by day | `brindle-ford` (morning/dusk/night arrangements still to come) |
+| Ch 1 the mill and the chores; Ch 3 practice by the river | `brindle-morning` (quiet, no drums; sits under `mill-wheel` and `birdsong`) |
+| Ch 1 later in the day; Ch 4 the Ford by day | `brindle-ford` (the day arrangement) |
+| Ch 2 the market and the square | `brindle-market` (under `market` and `smithy`) |
+| Ch 6 the town at night (river, the inn) | `brindle-night` (quiet; the inn's noise on top). The mill afterwards: no music, `mill-wheel` only |
 | Ch 2 the hall; Ch 5 morning | `branch-hall` |
 | Ch 5 the fields | a wild-fields theme (to come; `battle-wild` for the fights) |
 | Ch 6 the draw | `branch-hall` stops for the draw (`stop`), silence, then back |
 | Ch 7 the duelling ground | `battle-tournament`; `duel-start` per duel. P3 `b1_jessa3`: switch to `battle-jessa` (Jessa's theme) when Jessa's life first drops to half or below (or her last 2 turns), crossfade |
 | Ch 8 the final | `battle-rival` from beat 5 |
-| Ch 9 the badges; the mill | Brindle Ford's fullest arrangement and the melody alone (to come; `homecoming` meanwhile) |
+| Ch 9 the pinning | `brindle-full` (the crowd hushed; `sting-rankup` on each badge if wanted) |
+| Ch 9 the mill | no music, `mill-wheel` only, until the last beat |
+| Ch 9 beat 14, the end | `brindle-alone` (the melody alone), faded out over `b1_end_card` with `Music.stop({fade: 6})` or so |
 
 ### Act I demo cue sheet (story/demo/act1.md)
 

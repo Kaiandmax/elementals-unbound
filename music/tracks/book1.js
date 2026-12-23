@@ -5,10 +5,14 @@
    - attack: the cold open's lament (The Ford Burning) driven hard, with a new running second half. Layered, so the
      game can drop it to layer 0-1 for P5's "attack music, lower" (setIntensity .2-.5).
    - battle-stag: low and heavy, Phrygian dominant, the crowned fire wild that walks through the gate.
-   - battle-jessa (Ch 7): Jessa's work song in G Dorian; its second strain is the fair reel in the minor. */
+   - battle-jessa (Ch 7): Jessa's work song in G Dorian; its second strain is the fair reel in the minor.
+   - brindle-morning / -market / -night / -full / -alone: the Brindle Ford theme (zones.js) in the arrangements the
+     scene sheets ask for (Ch 1 and 3 morning, Ch 2 market, Ch 6 night, Ch 9 the pinning and the last beat). Same
+     tune and chords as `brindle-ford` (the day arrangement); only tempo, feel and orchestra change. */
 (function (g) {
   const T = (g.EU_TRACKS = g.EU_TRACKS || []), find = (id) => T.find((t) => t.id === id);
   const add = (t) => T.push(Object.assign({ book: 1 }, t));
+  const sec = (id, L) => ({ mel: find(id).sections[L].mel, chords: find(id).sections[L].chords });
 
   add({ id: "fair", name: "The Harvest Fair", group: "scene", sound: "main", tonic: "G3", mode: "ionian", bpm: 132,
     desc: "Prologue P1-P2: the Brindle Ford theme played as a fair, a fiddle reel over stamping feet, with the motif as its second strain. Stops dead at the bell.",
@@ -56,4 +60,30 @@
       B: { mel: "3:.5 4:.5 3:.5 2:.5 1:.5 2:.5 5:1 | 5:2 4:1 3:1 | 3:.5 4:.5 5:.5 4:.5 3:.5 2:.5 1:1 | 1:3 0:1 | 4:1 4:1 5:1 6:1 | 5:2 4:1 3:1 | 2:1 3:1 4:1 2:1 | 1:4",
            chords: "1 5 3 1 4 5 7 1" },
     } });
+  // ---- the Brindle Ford theme, arranged for the times of day the scene sheets ask for ----
+  const BF = () => ({ A: sec("brindle-ford", "A"), B: sec("brindle-ford", "B") });
+  add({ id: "brindle-morning", name: "Brindle Ford, Morning", group: "zone", sound: "main", tonic: "G3", mode: "ionian", bpm: 92,
+    desc: "Ch 1 and Ch 3: the Ford waking up. The town's tune on a flute over a slow harp, the strings barely there; an oboe takes the motif in the second half with a celesta glinting above. No drums: the wheel and the birds are the rhythm.",
+    p1: { duty: .25, env: { vol: 11, dir: -1, step: 8 }, vib: { delay: .3, rate: 5, cents: 12 } },
+    p2: { style: "echo", delay: 1, duty: .125, env: { vol: 5, dir: -1, step: 8 } }, bass: { style: "pedal", wave: "soft" },
+    drums: "", pad: true, sections: BF() });
+  add({ id: "brindle-market", name: "Brindle Ford, Market Day", group: "zone", sound: "main", tonic: "G3", mode: "ionian", bpm: 120,
+    desc: "Ch 2: the market at mid-morning, Hattie shouting about the east gate. The tune quick and busy on an oboe over off-beat pizzicato-like strings and a stepping bass; the violins and a horn call take the second half. A light snare, like a cart over cobbles.",
+    p1: { duty: .5, env: { vol: 12, dir: -1, step: 4 }, vib: { delay: .2, rate: 6, cents: 10 } },
+    p2: { style: "oompah", duty: .25, env: { vol: 7, dir: -1, step: 2 } }, bass: { style: "march", wave: "tri" },
+    drums: "k.h.s.h.k.h.s.hh", pad: false, sections: BF() });
+  add({ id: "brindle-night", name: "Brindle Ford, Night", group: "zone", sound: "main", tonic: "G3", mode: "ionian", bpm: 72,
+    desc: "Ch 6: the night after the draw; the river and the inn. The tune slowed right down on a lone horn over held violas and a harp that hardly moves; a clarinet answers in the second half with the celli a sixth below. Quiet enough to sit under the inn's noise.",
+    p1: { duty: .5, env: { vol: 10, dir: -1, step: 12 }, vib: { delay: .4, rate: 4.5, cents: 14 } },
+    p2: { style: "counter", duty: .25, env: { vol: 5, dir: -1, step: 12 } }, bass: { style: "whole", wave: "soft" },
+    drums: "", pad: true, sections: BF() });
+  add({ id: "brindle-full", name: "Brindle Ford, Four Tins", group: "scene", sound: "main", tonic: "G3", mode: "ionian", bpm: 96,
+    desc: "Ch 9: the pinning. The Brindle Ford theme in its fullest arrangement: violins and celli in octaves, then the motif on trumpets and violins together over horns, choir, harp and timpani. Proud, not triumphant: a town seeing four of its own made Tin.",
+    p1: { duty: .5, env: { vol: 13, dir: -1, step: 8 }, vib: { delay: .25, rate: 5.5, cents: 12 } },
+    p2: { style: "counter", duty: .25, env: { vol: 8, dir: -1, step: 6 } }, bass: { style: "octave", wave: "tri" },
+    drums: "k.......k...s...", pad: true, sections: BF() });
+  add({ id: "brindle-alone", name: "Brindle Ford, Alone", group: "scene", sound: "main", tonic: "G3", mode: "ionian", bpm: 92,
+    desc: "Ch 9, the last beat of Book 1: the town's tune alone for the first time since the Prologue's fair. One clarinet, then one flute for the motif; nothing underneath. The game fades it out over the end card.",
+    p1: { duty: .5, env: { vol: 11, dir: -1, step: 10 }, vib: { delay: .3, rate: 5, cents: 12 } },
+    p2: { style: "none" }, bass: { style: "none" }, drums: "", pad: false, sections: BF() });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -383,4 +383,74 @@
          { lvl: 2, role: "mel", inst: "celli", oct: -1, vel: .8 },
          { lvl: 2, role: "mel", inst: "violins", oct: 1, vel: .26 },
          { lvl: 2, role: "perc", inst: "timp", pat: "x.......x.......", vel: .32 } ] } };
+  // ---- the Brindle Ford theme for the times of day (tracks/book1.js) ----
+  // Morning: flute over a slow harp and high, thin strings; the oboe takes the motif with a celesta above. No drums.
+  H["brindle-morning"] = { dyn: .78, sections: {
+    A: [ { role: "mel", inst: "flute", oct: 0, vel: .78 },
+         { role: "arp", inst: "harp", div: 4, lo: "G3", span: 2, vel: .38 },
+         { role: "pad", inst: "violins", lo: "B4", hi: "G5", n: 2, vel: .18 },
+         { role: "pad", inst: "violas", lo: "D3", hi: "B3", n: 2, vel: .26 },
+         { role: "bass", inst: "celli", pat: "whole", lo: "G2", vel: .38 } ],
+    B: [ { role: "mel", inst: "oboe", oct: 0, vel: .8 },
+         { role: "harm", inst: "clarinet", int: -2, oct: 0, vel: .32 },
+         { role: "counter", inst: "celesta", lo: "D5", hi: "B5", every: 2, vel: .22 },
+         { role: "arp", inst: "harp", div: 8, lo: "G2", span: 2, vel: .34 },
+         { role: "pad", inst: "choiroo", lo: "B3", hi: "G4", n: 3, vel: .24 },
+         { role: "bass", inst: "celli", pat: "whole", lo: "G2", vel: .38 } ] } };
+
+  // Market day: quick and busy. Oboe over off-beat spiccato chords and a stepping bass; violins and a horn call after.
+  H["brindle-market"] = { dyn: .85, sections: {
+    A: [ { role: "mel", inst: "oboe", oct: 0, vel: .8 },
+         { role: "hits", inst: "spicc", pat: "..x...x.", lo: "B3", hi: "G4", vel: .26 },
+         { role: "bass", inst: "lowspicc", pat: "march", lo: "G2", vel: .5 },
+         { role: "arp", inst: "harp", div: 8, lo: "G2", span: 2, vel: .28 },
+         { role: "pad", inst: "violas", lo: "D3", hi: "B3", n: 3, vel: .26 },
+         { role: "perc", inst: "snare", pat: "....x.......x.x.", vel: .12 } ],
+    B: [ { role: "mel", inst: "violins", oct: 0, vel: .82 },
+         { role: "mel", inst: "flute", oct: 0, vel: .35 },
+         { role: "counter", inst: "horns", lo: "D3", hi: "B3", every: 2, vel: .4 },
+         { role: "hits", inst: "spicc", pat: "..x...x.", lo: "B3", hi: "G4", vel: .26 },
+         { role: "bass", inst: "lowspicc", pat: "march", lo: "G2", vel: .5 },
+         { role: "perc", inst: "snare", pat: "....x.......x.x.", vel: .16 },
+         { role: "perc", inst: "timp", pat: "x.......x.......", vel: .16 } ] } };
+
+  // Night: a lone horn over held violas and a harp that hardly moves; a clarinet answers with the celli a sixth below.
+  H["brindle-night"] = { dyn: .72, sections: {
+    A: [ { role: "mel", inst: "horns", oct: -1, vel: .7 },
+         { role: "arp", inst: "harp", div: 2, lo: "G2", span: 2, vel: .3 },
+         { role: "pad", inst: "violas", lo: "B2", hi: "G3", n: 3, vel: .28 },
+         { role: "bass", inst: "basses", pat: "whole", lo: "G1", vel: .36 } ],
+    B: [ { role: "mel", inst: "clarinet", oct: 0, vel: .72 },
+         { role: "harm", inst: "celli", int: -5, oct: 0, vel: .3 },
+         { role: "counter", inst: "celesta", lo: "D5", hi: "B5", every: 4, vel: .14 },
+         { role: "arp", inst: "harp", div: 2, lo: "G2", span: 2, vel: .28 },
+         { role: "pad", inst: "choiroo", lo: "G3", hi: "D4", n: 3, vel: .22 },
+         { role: "bass", inst: "basses", pat: "whole", lo: "G1", vel: .36 } ] } };
+
+  // Four Tins: the fullest arrangement. Violins and celli in octaves on the tune; then trumpets and violins on the motif
+  // over horns, choir, harp and timpani. A cymbal swell into the loop rather than a roll (seam clicks, see #137).
+  H["brindle-full"] = { dyn: .95, sections: {
+    A: [ { role: "mel", inst: "violins", oct: 0, vel: .86 },
+         { role: "mel", inst: "celli", oct: -1, vel: .55 },
+         { role: "harm", inst: "flute", int: -2, oct: 0, vel: .3 },
+         { role: "arp", inst: "harp", div: 8, lo: "G2", span: 2, vel: .4 },
+         { role: "pad", inst: "violas", lo: "D3", hi: "B3", n: 3, vel: .38 },
+         { role: "pad", inst: "horns", lo: "D3", hi: "B3", n: 3, vel: .3 },
+         { role: "bass", inst: "basses", pat: "half", lo: "G1", vel: .55 },
+         { role: "perc", inst: "timp", pat: "x.......x.......", vel: .3 } ],
+    B: [ { role: "mel", inst: "trumpets", oct: 0, vel: .7 },
+         { role: "mel", inst: "violins", oct: 0, vel: .86 },
+         { role: "harm", inst: "horns", int: -2, oct: -1, vel: .5 },
+         { role: "counter", inst: "celli", lo: "G2", hi: "D3", every: 2, vel: .4 },
+         { role: "arp", inst: "harp", div: 8, lo: "G2", span: 2, vel: .4 },
+         { role: "pad", inst: "choir", lo: "B3", hi: "G4", n: 3, vel: .45 },
+         { role: "bass", inst: "basses", pat: "half", lo: "G1", vel: .6 },
+         { role: "bass", inst: "lowbrass", pat: "whole", lo: "G2", vel: .3 },
+         { role: "perc", inst: "timp", pat: "x.......x...x...", vel: .4 },
+         { role: "swell", inst: "cym", beats: 4, vel: .4 } ] } };
+
+  // Alone: the tune and nothing under it. A clarinet, then a flute for the motif.
+  H["brindle-alone"] = { dyn: .8, sections: {
+    A: [ { role: "mel", inst: "clarinet", oct: 0, vel: .8 } ],
+    B: [ { role: "mel", inst: "flute", oct: 0, vel: .78 } ] } };
 })(typeof window !== "undefined" ? window : globalThis);
