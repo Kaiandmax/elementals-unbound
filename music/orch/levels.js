@@ -83,6 +83,7 @@
   "volcano": 3.1,
   "water": 1.4,
   "weir-vault": 6.3,
+  "wild-fields": 7.1,
   "wild-forest": 7.6,
   "wild-hills": 4.8,
   "wild-moor": 6,

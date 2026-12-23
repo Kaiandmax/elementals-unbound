@@ -20,7 +20,7 @@ Every piece of music is a score in data, pushed onto `EU_TRACKS`. Load order is 
 | element | `main` `fire` `water` `earth` `wind` `lightning` |
 | dual | `volcano` `wildfire` `plasma` `steam` `swamp` `ice` `storm` `sand` `metal` `tempest` |
 | triple | `geyser` `mirage` `aurora` `ash` `forge` `solar` `glacier` `quicksilver` `hurricane` `glass` |
-| zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `brindle-morning` `brindle-market` `brindle-night` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
+| zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `brindle-morning` `brindle-market` `brindle-night` `wild-fields` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
 | scene | `seraphine` `cold-open` `homecoming` `mads` `dove` `fair` `attack` `brindle-full` `brindle-alone` |
 | battle | `battle-wild` `battle-contract` `battle-rival` `battle-crowned` `battle-vexis` `battle-exalted` `battle-primordial` `battle-seraphine` `battle-gullet` `battle-cinder-mother` `battle-sluicewarden` `battle-tournament` `battle-davor` `battle-kes` `battle-vol` `battle-stag` `battle-jessa` |
 | stinger | `sting-victory` `sting-defeat` `sting-card` `sting-rankup` `sting-exalted` `sting-pyrrhen` `sting-slackwater` `sting-hollow` `sting-manifest` `sting-phase` `sting-crown` `sting-crew-win` `sting-crew-lose` |
@@ -104,7 +104,7 @@ The sheets replace the table above as Game Dev restages each chapter. Sounds and
 | Ch 2 the market and the square | `brindle-market` (under `market` and `smithy`) |
 | Ch 6 the town at night (river, the inn) | `brindle-night` (quiet; the inn's noise on top). The mill afterwards: no music, `mill-wheel` only |
 | Ch 2 the hall; Ch 5 morning | `branch-hall` |
-| Ch 5 the fields | a wild-fields theme (to come; `battle-wild` for the fights) |
+| Ch 5 the fields (P3, the open day) | `wild-fields` (under `larks`; `battle-wild` for the fights; `bell-hand` for the warning bell and the dusk bell). Back to `branch-hall` or `brindle-ford` once Wren's through the gate |
 | Ch 6 the draw | `branch-hall` stops for the draw (`stop`), silence, then back |
 | Ch 7 the duelling ground | `battle-tournament`; `duel-start` per duel. P3 `b1_jessa3`: switch to `battle-jessa` (Jessa's theme) when Jessa's life first drops to half or below (or her last 2 turns), crossfade |
 | Ch 8 the final | `battle-rival` from beat 5 |

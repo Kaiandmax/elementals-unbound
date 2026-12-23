@@ -6,6 +6,8 @@
      game can drop it to layer 0-1 for P5's "attack music, lower" (setIntensity .2-.5).
    - battle-stag: low and heavy, Phrygian dominant, the crowned fire wild that walks through the gate.
    - battle-jessa (Ch 7): Jessa's work song in G Dorian; its second strain is the fair reel in the minor.
+   - wild-fields (Ch 5): the open day in the Ford fields. Wide leaps over open fifths, a ticking ostinato under it
+     (the day running out); the second strain carries the motif. Never resolves home at the end of a strain.
    - brindle-morning / -market / -night / -full / -alone: the Brindle Ford theme (zones.js) in the arrangements the
      scene sheets ask for (Ch 1 and 3 morning, Ch 2 market, Ch 6 night, Ch 9 the pinning and the last beat). Same
      tune and chords as `brindle-ford` (the day arrangement); only tempo, feel and orchestra change. */
@@ -59,6 +61,17 @@
            chords: "1 1 3 3 5 4 7 1" },
       B: { mel: "3:.5 4:.5 3:.5 2:.5 1:.5 2:.5 5:1 | 5:2 4:1 3:1 | 3:.5 4:.5 5:.5 4:.5 3:.5 2:.5 1:1 | 1:3 0:1 | 4:1 4:1 5:1 6:1 | 5:2 4:1 3:1 | 2:1 3:1 4:1 2:1 | 1:4",
            chords: "1 5 3 1 4 5 7 1" },
+    } });
+  add({ id: "wild-fields", name: "The Wild Fields", group: "zone", sound: "main", tonic: "D3", mode: "dorian", bpm: 104,
+    desc: "Ch 5 P3: day one of the trials, the Ford fields under a moving sun. Open and wide, a little tense: the tune leaps over open fifths on a flute, a quiet spiccato ticks under everything like the day running out, and the horns take the motif in the second strain. Each strain ends on the fifth, never quite home.",
+    p1: { duty: .25, env: { vol: 12, dir: -1, step: 8 }, vib: { delay: .25, rate: 5.5, cents: 12 } },
+    p2: { style: "arp", div: 8, duty: .125, env: { vol: 5, dir: -1, step: 1 } }, bass: { style: "pedal", wave: "soft" },
+    drums: "k.......k.h.....", pad: true,
+    sections: {
+      A: { mel: "1:1.5 5:.5 5:2 | 4:.5 5:.5 6:1 5:2 | 8:1.5 7:.5 6:1 5:1 | 4:3 2:1 | 1:1.5 5:.5 5:2 | 4:.5 5:.5 6:1 8:2 | 7:1 6:1 5:1 4:1 | 5:4",
+           chords: "1 4 1 7 1 4 7 5" },
+      B: { mel: "1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2 | 8:1 7:.5 6:.5 7:1 5:1 | 6:2 4:2 | 3:1 4:1 5:1 7:1 | 8:1.5 9:.5 10:2 | 9:1 8:1 7:1 6:1 | 5:2 2:2",
+           chords: "1 4 7 4 3 1 7 5" },
     } });
   // ---- the Brindle Ford theme, arranged for the times of day the scene sheets ask for ----
   const BF = () => ({ A: sec("brindle-ford", "A"), B: sec("brindle-ford", "B") });
