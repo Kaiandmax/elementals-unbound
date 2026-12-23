@@ -12,9 +12,9 @@
    Each map tile is 32 px here; ground textures are 64 px. */
 const RPGPX = { ready:false, loading:false, failed:false, img:{}, canvas:null, ctx:null, mapId:null, an:null, chunks:new Map(), fx:null };
 const PX_T = 32, PX_CH = 16, PX_CHUNK_MAX = 48;
-// Sprite sizes (designer, 2026-12-23: "sprites are too small"): people (char_*, Wren) draw about 56 px tall on 32 px tiles,
-// monsters (mon_*) 1.4x their old scale. Every explicit size (an NPC's size, wrenSize, a mob's scale) is multiplied by these.
-const PX_PEOPLE_K = 4 / 3, PX_MON_K = 1.4;
+// Sprite sizes (designer, 2026-12-23: "sprites are too small"): people (char_*, Wren) draw about 64 px tall (2 tiles) on 32 px tiles,
+// monsters (mon_*) 1.6x their old scale. Every explicit size (an NPC's size, wrenSize, a mob's scale) is multiplied by these.
+const PX_PEOPLE_K = 64 / 42, PX_MON_K = 1.6;   // designer, 2026-12-23: people about 64 px (2 tiles), monsters to match
 function rpgPxSizeK(id){ return id && id.startsWith("mon_") ? PX_MON_K : id && (id.startsWith("char_") || id.startsWith("walk_")) ? PX_PEOPLE_K : 1; }
 // Ground texture per tile, with an optional tint (multiply) for variants that reuse a texture.
 const PX_GROUND = {
@@ -808,7 +808,7 @@ function rpgPxDraw(now){
       const o = { pose: n.hitch ? "limp" : n.posed !== undefined ? n.posed : rpgNpcPose(n) };
       if (n.rise) o.rise = Math.min(1, (now - n.rise.t0) / n.rise.ms); if (n.smoke) o.smoke = Math.min(1, (now - n.smoke.t0) / n.smoke.ms);
       person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size, false, o); } });
-    if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 26 : 20), here ? "goal" : "hunt"); } });
+    if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 34 : 28), here ? "goal" : "hunt"); } });
   }
   const step = rpgStepFrame(), p = rpgPos();
   const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = (look === "b" ? 0.72 : 0.95) * PX_PEOPLE_K;
@@ -831,8 +831,8 @@ function rpgPxDraw(now){
     items.push({ y: o.py != null ? o.py : y + 0.9, draw: () => {
       if (id) person(x, y, id, o.dir === "right" ? "left" : "down", (o.moving ? Math.sin(now/110 + o.id) > 0 : Math.sin(now/300 + o.id) > 0) ? 1 : 0, (o.elite ? 0.85 : 0.62), inGrass(x, y));
       else { const [px, py] = P(x, y); rpgDrawBeastPx(c, px, py, o, now); }
-      if (o.elite){ const [px, py] = P(x, y); c.fillStyle = "#2a1a08"; c.fillRect(px+11, py-35, 10, 7); c.fillStyle = "#ffd84a"; c.fillRect(px+12, py-31, 8, 3); c.fillRect(px+12, py-34, 2, 3); c.fillRect(px+15, py-34, 2, 3); c.fillRect(px+18, py-34, 2, 3); }
-      if (o.chase){ const [px, py] = P(x, y), b = Math.round(Math.sin(now / 90) * 1.5); c.fillStyle = "#2a1a08"; c.fillRect(px+14, py-27+b, 5, 10); c.fillStyle = "#ffd84a"; c.fillRect(px+15, py-26+b, 3, 5); c.fillRect(px+15, py-20+b, 3, 2); } } });
+      if (o.elite){ const [px, py] = P(x, y); c.fillStyle = "#2a1a08"; c.fillRect(px+11, py-45, 10, 7); c.fillStyle = "#ffd84a"; c.fillRect(px+12, py-41, 8, 3); c.fillRect(px+12, py-44, 2, 3); c.fillRect(px+15, py-44, 2, 3); c.fillRect(px+18, py-44, 2, 3); }
+      if (o.chase){ const [px, py] = P(x, y), b = Math.round(Math.sin(now / 90) * 1.5); c.fillStyle = "#2a1a08"; c.fillRect(px+14, py-35+b, 5, 10); c.fillStyle = "#ffd84a"; c.fillRect(px+15, py-34+b, 3, 5); c.fillRect(px+15, py-28+b, 3, 2); } } });
   }
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
   for (const st of (m.strings || []).filter(ok)) rpgPxString(c, st, camX, camY, now);
