@@ -107,6 +107,13 @@
     "chalk":      { group: "scene", desc: "Chalk on a board, a short word (the bracket, Chapter 6).",
       play: (k) => { [0, .14, .3].forEach((t, i) => k.noise({ type: "bandpass", f0: 2600 + i * 300, f1: 2200, q: 5, at: t, dur: .11, gain: .1, atk: .01 }));
         k.tone({ type: "triangle", f0: 2400, at: .3, dur: .05, gain: .02 }); return .5; } },
+    "door-creak": { group: "scene", desc: "A wooden door swung open on old hinges (Chapter 5 P1b, doors opening along the street; the inn door, Chapter 6 P3b).",
+      play: (k) => { k.tone({ type: "sawtooth", f0: 170, f1: 250, dur: .55, hold: .2, gain: .04, lp: 1200, atk: .05 });
+        for (let i = 0; i < 16; i++) k.noise({ type: "bandpass", f0: 900 + i * 25, q: 6, at: .02 + i * .034 - i * i * .0006, dur: .02, gain: .07 - i * .002 });
+        k.tone({ type: "sine", f0: 150, f1: 90, at: .62, dur: .08, gain: .08 }); return .8; } },
+    "cup-down":   { group: "scene", desc: "A wooden cup set down on a table (the inn, Chapter 6 P3b): a small knock and a rattle.",
+      play: (k) => { k.tone({ type: "sine", f0: 240, f1: 170, dur: .08, gain: .3 }); k.noise({ type: "bandpass", f0: 1800, q: 2, dur: .03, gain: .12 });
+        k.tone({ type: "triangle", f0: 900, at: .07, dur: .05, gain: .03 }); k.noise({ type: "bandpass", f0: 2400, q: 2, at: .07, dur: .02, gain: .05 }); return .25; } },
     "cockerel":   { group: "scene", desc: "A cockerel crowing from a yard across town (Chapter 5, dawn of day one): once, a little distant.",
       play: (k) => { crow(k); return 1.5; } },
     // ---- ambience beds: loop with Music.loopSfx(id), stop with Music.stopSfx(id, {fade}) ----
@@ -149,6 +156,19 @@
         chirp(k, [[2.8, 2100, 3000], [3.1, 2300, 1900]], .045);
         chirp(k, [[3.6, 5000, 4200], [3.7, 5200, 4400]], .02);
         return 4.2; } },
+    "hearth":     { group: "ambience", loop: true, desc: "A small fire in a hearth (the inn, Chapter 6 P3b): a soft low flutter with the odd pop, far smaller than the town burning.",
+      play: (k) => { bed(k, { type: "lowpass", f0: 300, q: .5, gain: .18, seed: .17 }, 2.6, .6);
+        bed(k, { type: "bandpass", f0: 1200, q: .7, gain: .025, seed: .29 }, 2.6, .6);
+        for (let i = 0; i < 6; i++) k.noise({ type: "highpass", f0: 2200 + (i * 911) % 2600, q: .9, at: .15 + i * .41 + (i * 31 % 7) * .02, dur: .02, gain: .025 + (i % 3) * .01 });
+        k.noise({ type: "lowpass", f0: 500, q: .8, at: 1.7, dur: .1, gain: .05 }); return 2.6; } },
+    "feet-rush":  { group: "ambience", loop: true, desc: "Many feet running on packed earth (Chapter 5 P1b, the hopefuls' rush to the gate): uneven steps, near and far.",
+      play: (k) => { [[.29, 1, 0], [.33, .8, .07], [.27, .6, .15], [.37, .45, .21], [.31, .35, .11]].forEach(([T, v, off], r) => {
+          for (let t = off; t < 2; t += T) { const j = ((r * 7 + Math.round(t * 100)) % 5) * .006;
+            k.noise({ type: "lowpass", f0: 420 + r * 60, q: .8, at: t + j, dur: .05, gain: .16 * v });
+            k.tone({ type: "sine", f0: 95 - r * 5, f1: 60, at: t + j, dur: .06, gain: .12 * v });
+            k.noise({ type: "bandpass", f0: 1600, q: 1.5, at: t + j + .01, dur: .03, gain: .03 * v }); } });
+        bed(k, { type: "bandpass", f0: 900, q: .7, gain: .035, seed: .41 }, 2, .5); // dust and breath under the steps
+        return 2; } },
     "larks":      { group: "ambience", loop: true, desc: "Skylarks high over the wild fields (Chapter 5): a long, fast, warbling song from far above.",
       play: (k) => { for (let i = 0; i < 34; i++) { const f = 3000 + ((i * 1597) % 1900), up = i % 3 ? 1.15 : .88;
           k.tone({ type: "sine", f0: f, f1: f * up, at: i * .1 + (i * 17 % 5) * .006, dur: .06, gain: .03 + (i % 4) * .006 }); }
@@ -188,7 +208,7 @@
   // target peak per group (dBFS); music sits near -16 dBFS RMS with peaks around -2, so impacts land just under it
   const PEAK = { ui: -15, card: -11, combat: -8, turn: -13, scene: -9, ambience: -20 };
   Object.entries(SFX).forEach(([id, x]) => { x.peak = x.peak || PEAK[x.group]; });
-  SFX.manifest.peak = -5; SFX.attack.peak = -11; SFX["card-draw"].peak = -14; SFX["pen-scratch"].peak = SFX.chalk.peak = -16; SFX["bell-alarm"].peak = -10; SFX.crash.peak = -6; SFX.cockerel.peak = -15;
+  SFX.manifest.peak = -5; SFX.attack.peak = -11; SFX["card-draw"].peak = -14; SFX["pen-scratch"].peak = SFX.chalk.peak = -16; SFX["bell-alarm"].peak = -10; SFX.crash.peak = -6; SFX.cockerel.peak = -15; SFX["cup-down"].peak = -16; SFX["door-creak"].peak = -14;
 
   function play(ctx, out, id, t, opts = {}) {
     const s = SFX[id]; if (!s) throw new Error("no sound effect " + id);
