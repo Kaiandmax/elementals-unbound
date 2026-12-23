@@ -127,11 +127,6 @@ Object.assign(RPG_TEXT, {
   b1_pro_ilse_down: ["Ilse is lying in front of Hob, where she stood. You look away."],
   b1_pro_mads_beam: ["Mads, under the beam. Dad's with him.", "Dad said take Bea home."],
   b1_pro_dad_beam: ["Dad has the beam in both hands, his sleeves pulled down over them. He doesn't see you.", "He told you to go."],
-  b1_pro_shoe: [
-    "Bea has lost a shoe. She didn't say until now.",
-    "Bea: Is Dad coming?",
-    "Wren: Mind the step."
-  ],
   b1_pro_milldoor: ["Smoke is rolling out under the mill door.", "You thought as far as the mill. You didn't think any further.", { text:"b1_pro_reeds" }],
   b1_pro_carriers: ["They don't stop. They've carried him all the way from the square."],
   b1_pro_mads_door: ["Mads: Don't look at the leg. Look at the tablecloth. It's somebody's best."],
@@ -301,7 +296,7 @@ Object.assign(RPG_TEXT, {
   b1_dad_eat: ["Dad: Eat."],
   // P5: the flour
   b1_door_mill_flour: ["The baker's two sacks are still by the chute."],
-  b1_take_flour: ["You get the baker's two sacks up across your shoulders. The bakery is at the far end of the main street."],
+  b1_take_flour: ["You get the baker's two sacks up across your shoulders. The bakery is over the ford, at the end of the east bank lane."],
   b1_washer_flour: ["Calder flour, is it? Mind you don't drop it in my rinse water."],
   b1_carter_flour: ["Carter: Mind the wheel. I'll not stop for flour."],
   b1_baker_ate: ["Baker: You've had breakfast, at least? Your father would've made you."],
@@ -445,7 +440,7 @@ Object.assign(RPG_TEXT, {
     { face:"washer_tally", dir:"@wren" },
     "Washer: Good luck, love. We mean it.",
     { face:"hesk", dir:"up" },
-    { move:"washer_tally", path:[[65,63], [61,63], [61,75], [55,75], [55,74]], speed:2.2 }, { wait:1400 },
+    { move:"washer_tally", path:[[65,63], [56,63], [56,62]], speed:2.2 }, { wait:1400 },
     { cam:"wren", speed:9 }, { sets:"b1_ch2_heard" }
   ],
   // P8: supper
