@@ -238,6 +238,17 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 Music: the fair fiddle (P1), the alarm bell (P3), attack music (P3-P5), the reeds' quiet with the mill wheel (P6), the Stag theme (P7), Seraphine's entrance (P8).
 
+## As built (Game Dev, #172, v0.140; big Ford)
+
+Story accepted these.
+
+- The fire line across the lane runs 59-66,54 (one tile wider than the sheet: 59,54 was walkable round the weaver's corner).
+- One hound to time at the mouth of the hall alley (hound_r1); hound_r3 moved off the mouth to the square's east side (85,60-64).
+- Fires added on the inn's back on the river bank (90-92,51), so the bank north of the landing can't skip the hall alley.
+- No fires on the back strip. The bell stops as Wren steps out of the north gate (flag `b1_gate_out`).
+- `b1_pro_meadow` plays on the strip at 66-69,46-47; `b1_pro_shoe` is retired (dropped from story data).
+- Quest lines (Story's words): "Fire across the lane to the north gate. Find another way out with Bea." and "Take Bea home to the mill, along the outside of the wall."
+
 ## As built (Game Dev, #139, v0.104; old town)
 
 Story accepted these; the old town's tile numbers are dropped. The big Ford's marks are at the top of the sheet, and P5 is restaged above.
