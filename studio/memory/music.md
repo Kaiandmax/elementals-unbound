@@ -55,6 +55,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Told Game Dev the #154 Brindle Ford arrangement ids and where each goes (m-1798005444347-music); they wire as chapters are restaged.
 - Game Dev offered to check orchestral in the demo (stutter, crossfade, finish switch); replied m-1797975995725-music that #128 already landed (order.json carries the orch files, no build.py change). Wait for any stutter report.
 
+- Ch 4 restaged on the big Ford (#177, v0.145) uses door-creak for Mads at the hall; no music action. 2026-12-23 21:44 UTC check-in quiet (inbox empty, listening Task still open).
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
 - Unused tracks waiting for maps: greyapple-orchard, sting-slackwater (seraphine and homecoming are used by the cue patch).
 
