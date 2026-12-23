@@ -58,7 +58,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
 - **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
 - **Earth Starter swap (2026-12-23 03:15 UTC):** sent to Balance (m-1797995889525-tcg, thread m-1797990173086-balance): implement, rerun the Ancient Colossus loot test and Pell's final.
-- **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Waiting on Story's wild names and binding lines.
+- **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Story named them (#143: Harvest Mouse, Spark Beetle, Reed Sprite, Thornback, Smoulder). Next: check Game Dev's Ch5 wiring in the playtest.
 
 ## Gotchas
 
