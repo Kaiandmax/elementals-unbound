@@ -80,6 +80,7 @@ let bad = 0;
 // reserve or retired cards, and a saved deck plays a real game while registered.
 { const sv = S.rpgFixSave(S.rpgNewSave("water")), own = S.rpgOwned(sv);
   if (!S.rpgStarterSet("water").every(id => own.has(id))) { console.error("collection: new save lacks its Starter set"); bad++; }
+  for (const el of ["fire","water","earth","wind","lightning"]) { const dk = S.DECK_BY_ID[el+"_starter"], set = new Set(S.rpgStarterSet(el)); if (dk && ![...dk.main, ...dk.manifests].every(id => set.has(id))) { console.error("collection: "+el+" Starter set lacks part of its Starter deck"); bad++; } }
   if ([...own].some(id => S.LIB[id].reserve || S.LIB[id].retired || S.LIB[id].el !== "water")) { console.error("collection: owns a reserve, retired or off-element card at start"); bad++; }
   const res = Object.values(S.LIB).find(d => d.reserve && d.el === "fire"); if (res) sv.collection.push(res.id);
   if (res && S.rpgOwned(sv).has(res.id)) { console.error("collection: a reserve card became buildable"); bad++; }
