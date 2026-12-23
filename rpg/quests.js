@@ -33,7 +33,8 @@ const RPG_QUESTS = [
     { done:"b1_ch3_done",    text:"A wild in the reeds. Drive it off.", at:{ map:"hearthvale", x:85, y:41 } },
   ] },
   { id:"b1_ch4", kind:"main", title:"Chapter 4: The Examiner", start:"b1_ch4", steps:[
-    { done:"b1_landed",      text:"Half the town is at the landing to see the barge come in.", at:{ map:"hearthvale", x:89, y:63 } },
+    { done:"b1_landed",      text:"Half the town is at the landing to see the barge come in.", at:{ map:"hearthvale", x:90, y:61 } },
+    { done:"b1_inn",         text:"Half the hopefuls are at the inn tonight.", at:{ map:"hearthvale", x:87, y:59 } },
     { done:"b1_ch5",         text:"Go home for supper.", at:B1_HOME },
   ] },
   { id:"b1_ch5", kind:"main", title:"Chapter 5: Day One", start:"b1_ch5", steps:[
