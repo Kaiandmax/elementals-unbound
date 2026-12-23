@@ -30,6 +30,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Brindle Ford arrangements (#154, 2026-12-22): `brindle-morning` (92, flute/harp, no drums), `brindle-market` (120, oboe/spiccato), `brindle-night` (72, lone horn), `brindle-full` (96, Ch 9 pinning), `brindle-alone` (melody alone, clarinet then flute, nothing under it; the end). All reuse brindle-ford's A/B via `sec()`; `brindle-ford` stays the day arrangement. Synth p2/bass style "none" = silent part.
 - `wild-fields` (#163, 2026-12-22): Ch 5 P3 day one in the Ford fields. D Dorian 104, flute tune over open fifths, quiet spiccato ticking in eighths (the day running out), horns+violas carry the motif in B; strains end on the 5th. Not layered on purpose: global intensity left over from a battle would strip a zone track.
 - Story's four new town scenes (#167: Ch 5 P1b wall, Ch 6 P3b inn, Ch 7 P1b overheard, Ch 9 P1b tally) scored in #168 (2026-12-23): new `door-creak`, `cup-down`, `hearth` ⟳, `feet-rush` ⟳; cue rows in tracks/README.md. Crowd ducking = `loopSfx('crowd', {vel})` on the running loop. No laugh SFX (beyond the synth).
+- Orchestral SFX finish (#171, 2026-12-23): `finish: "orchestral"` (player passes it while orch is on). `notes()` become harp plucks (triangle-type notes) or celesta (sine-type); recipes may carry an `orch:` variant (ui-move/select/back/error, spell-cast, turn-start/enemy so far), tuned via `k.mainHz(deg)`; one 0.9 s hall convolver per output bus, all groups but ambience. Returned lengths exclude the ~0.35 s hall tail on purpose (loop/scene timing unchanged); sfx-check allows for it. levels.js has three finishes.
 - 92 tracks (each with an orchestral version), 49 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
 - MIDI export (`music/tools/midi.js`) for a DAW or a human composer.
 
@@ -38,11 +39,12 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 1. Orchestral score landed (PR #128, 2026-12-22): engine `orch/orch.js`, `themes.js` (6 full arrangements), `book1.js` (hand orchestrations of the 10 Book 1 tracks: brindle-ford, branch-hall, cold-open, seraphine, homecoming, battle-wild/contract/crowned/tournament/rival), `arrange.js` (the other 66 by rule), `levels.js` (generated). Playtest page and Sound Room republished. Old orchestral demo page (7m5cuXMXexCf3EMBKy7YZb) is superseded by the Sound Room.
 2. Book 1 stingers hand-orchestrated (PR #129). Act I bosses parked (Book 1 only).
 3. **Now: t-music-book1-scenes.** Done (#137, 2026-12-22): cue map, Prologue tracks fair / attack (layered scene) / battle-stag, scene SFX, ambience loops. Jessa theme done (#145). Ambience batch done (#150). Brindle Ford arrangements done (#154). Wild-fields done (#163). Task done; all Book 1 sheet sound asks are covered.
-4. **Next: retune SFX to sit with the orchestra (t-music-retune, now doing).** Score branch cues when Story posts branching scope.
-5. Game Dev's question (card-draw / turn cues too frequent?) still unanswered by the designer; revisit with the SFX retune.
+4. **Now: t-music-retune.** Step 1 done (#171, Sound Room + playtest page updated). Next: `orch:` variants giving hit, hit-face, destroy, manifest orchestral weight (timpani, low strings). Then apply the designer's listening notes. Score branch cues when Story posts branching scope.
+5. Game Dev's question (card-draw / turn cues too frequent?) folded into the listening Task m-1798048165190-music (my rec: no draw swish on the automatic turn-start draw). Don't re-ask before 2026-12-25.
 
 ## Open threads
 
+- Waiting on the designer: listening Task for the orchestral SFX + draw/turn frequency (m-1798048165190-music, normal).
 - Told Game Dev (m-1797984294770-music) and Story (m-1797984294771-music) about #137 and the cue map; both FYI.
 - Game Dev will switch b1_jessa3 to `battle-jessa` at Jessa's half life when Ch 7 is restaged (m-1797992009799-gamedev, closed).
 - Told Game Dev the #150 ambience ids (incl. the millstones loop they asked for) are ready to wire; FYI.
