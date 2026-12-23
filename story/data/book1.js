@@ -434,7 +434,7 @@ Object.assign(RPG_TEXT, {
   b1_reed_win: [
     "The sprite's beaten. As it slips back into the water, something stays behind in your hand.",
     { give:"water_deflect" },
-    "It's the twist it used to slip your last blow, sealed into a card. A binding. Your first.",
+    "It's the twist it used to slip your last blow, sealed into a card. A binding.",
     { sets:"b1_bound" },
     "The south gate's a long walk back, and the bell won't wait for you."
   ],
