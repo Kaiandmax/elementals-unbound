@@ -200,7 +200,9 @@ function rpgAction(){
     if (st) return rpgPlay(rpgPickLine(st.talk) || null, mark), mark();
     if (n.trainer && !(n.flag && s.flags[n.flag])) return rpgMusicPrep(RPG_TRAINERS[n.trainer]), rpgPlay(rpgPickLine(again && n.again ? n.again : n.talk) || {}, ()=>{ mark(); rpgTrainer(n); });
     const x = rpgPickLine(again && n.again ? n.again : n.trainer && n.after ? n.after : n.talk);
-    mark(); return rpgPlay(x && n.sets && !x.sets ? { ...x, sets:n.sets } : x);
+    // a card binder (binder:"id" or { id, when, unless }, checked before the talk) opens their counter after their words
+    const bind = typeof n.binder === "string" ? n.binder : n.binder && rpgOk(n.binder) ? n.binder.id : null;
+    mark(); return rpgPlay(x && n.sets && !x.sets ? { ...x, sets:n.sets } : x, bind ? () => rpgBinderOpen(bind) : null);
   }
 }
 
@@ -246,8 +248,8 @@ function rpgSettle(){
 function rpgDropHTML(){
   const b = RPG.battle; if (!b || g.over!=="you") return "";
   const e = (b.loot || {}).essence; if (!e) return "";
-  const have = (RPG.save.essence || {})[e.el] || 0, shop = rpgDeckEl(e.el);
-  return `<div class="rpg-drop"><span class="lbl">Reward</span><span class="rpg-ess el-${e.el}">+${e.n} ${esc(ELS[e.el])} essence</span><span class="muted">You have ${have}.${shop ? " Spend it on cards in the Card Shop (Decks, B)." : ""}</span></div>`;
+  const have = (RPG.save.essence || {})[e.el] || 0, shop = rpgDeckEl(e.el), where = Object.values(RPG_BINDERS).filter(b => rpgBinderEls(b, RPG.save).includes(e.el)).map(b => b.name);
+  return `<div class="rpg-drop"><span class="lbl">Reward</span><span class="rpg-ess el-${e.el}">+${e.n} ${esc(ELS[e.el])} essence</span><span class="muted">You have ${have}.${shop && where.length ? ` A card binder infuses cards with it: ${esc(where.join(" or "))}.` : ""}</span></div>`;
 }
 function rpgEndBattle(fled){
   const b = RPG.battle, res = fled ? "fled" : (g && g.over), s = RPG.save;
@@ -533,6 +535,7 @@ function rpgUI(){
   if (RPG.panel === "journal") h += rpgJournalHTML();
   if (RPG.panel === "map") h += rpgMapPanelHTML();
   if (RPG.panel === "decks") h += rpgDecksHTML();
+  if (RPG.panel === "binder") h += rpgBinderHTML();
   h += rpgCardHTML() + rpgChapHTML();
   box.innerHTML = h;
   if (RPG.panel === "map") rpgDrawRegionMap();

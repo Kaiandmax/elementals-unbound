@@ -93,6 +93,7 @@ const PX_PLACE = {
     ["garden", 87.2, 64.4], ["hedge", 73.9, 65.4], ["hedge", 78.5, 65.4], ["planter", 84.6, 62.25], ["barrels", 90.9, 62.0],
     // Calder Mill
     ["reeds", 53.5, 36.6], ["reeds2", 53.4, 38.3], ["reeds", 59.6, 36.0], ["reeds2", 60.4, 37.9], ["reeds", 54.2, 35.1], 
+    ["crates", 109.4, 44.9], ["barrel", 109.3, 43.7],   // the binder's things at the standing stones
     ["barrels", 58.3, 44.4], ["cart", 53.6, 45.6], ["reeds2", 63.0, 43.3], ["reeds", 64.0, 43.5], ["reeds2", 62.2, 43.6], ["reeds", 68.6, 42.6], ["reeds2", 69.2, 37.5]
   ]
 };

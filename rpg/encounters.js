@@ -37,7 +37,7 @@ const RPG_ENCOUNTERS = {
     { deck:"earth_crystal", level:2, lifeMod:-5, w:1 } ] }
 };
 /* Rewards (designer, 2026-12-19, board 24vd7qm4cbqmop6cx4py): duels drop essence, a currency of the enemy deck's
-   element, instead of cards. Essence buys basic cards of that element in the Card Shop (Decks panel, B), so no card is
+   element, instead of cards. Card binders infuse basic cards of that element with it (RPG_BINDERS in rpg/collection.js; designer 2026-12-23), so no card is
    a grind to farm and players can save for a few rares or buy many commons. Dual and triple enemies drop their
    confluence's essence (it will buy confluence cards later, unlocked by the story). Manifests stay treasure: they come
    only from chests, quests and story duels.

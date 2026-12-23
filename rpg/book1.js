@@ -171,6 +171,8 @@
   // out in the Hearthvale: people on the roads
   town({ id:"farmhand", x:64, y:70, dir:"down", when:"b1_pro_done", route:{ pts:[[64,70],[64,80]], wait:2400, speed:1 }, talk:"b1_farmhand" });
   town({ id:"drover", x:96, y:55, dir:"right", when:"b1_pro_done", route:{ pts:[[96,55],[110,52],[124,56]], wait:3000, speed:1.1 }, talk:"b1_drover" });
+  // The binder at the standing stones (designer, 2026-12-23): Uncommon, Rare and confluence cards (RPG_BINDERS.stones). Story names them.
+  town({ id:"stone_binder", x:110, y:44, dir:"right", px:"char_folk2", when:"b1_pro_done", binder:"stones", talk:[ { unless:"met_stone_binder", text:"b1_binder_first" }, { text:"b1_binder_again" } ] });
   town({ id:"angler", x:68, y:30, dir:"down", when:"b1_pro_done", route:{ pts:[[68,30],[68,25]], wait:4000, speed:0.7 }, talk:"b1_angler" });
 
   /* ---- Chapter 3: the river meadow below the mill (restaged from story/book1/scenes/03-practice.md, v0.123) ----
@@ -297,7 +299,9 @@
   /* ---- The branch hall ---- */
   const B = M.hall_ford.npcs;
   npc(B, { id:"teo", x:3, y:2, dir:"down", when:"b1_pro_done", talk:[ { unless:"b1_signed", text:"b1_ch2_teo", sets:"b1_signed" }, ...days([["b1_done", D("teo_after")], ["b1_ch7", D("teo_ch7")], ["b1_ch5", D("teo_ch5")]], D("teo_after_sign")) ] });
-  npc(B, { id:"sowerby", x:10, y:2, dir:"down", when:"b1_pro_done", talk:[ { unless:"b1_sowerby", text:"b1_ch2_sowerby", sets:"b1_sowerby" }, ...days([["b1_ch8_done", D("sowerby_after")]], D("sowerby_again")) ] });
+  // Sowerby is Brindle Ford's card binder (designer, 2026-12-23): after the first meeting, talking to him opens his counter (RPG_BINDERS.sowerby).
+  npc(B, { id:"sowerby", x:10, y:2, dir:"down", when:"b1_pro_done", binder:{ id:"sowerby", when:"b1_sowerby" },
+           talk:[ { unless:"b1_sowerby", text:"b1_ch2_sowerby", sets:"b1_sowerby" }, ...days([["b1_ch8_done", D("sowerby_after")]], D("sowerby_bind")) ] });
   npc(B, { id:"jessa_hall", x:6, y:5, dir:"left", pose:"lean", when:"b1_flour", unless:["b1_jessa_met", "b1_ch3"], talk:"b1_ch2_jessa" });
   npc(B, { id:"mads_hall", x:12, y:6, dir:"left", when:"b1_landed", unless:"b1_badges", talk:"b1_mads_hall" });
   for (const [id, x, y, dir] of [["hattie_draw", 7, 4, "down"], ["jessa_draw", 5, 6, "up"], ["pell_draw", 9, 6, "up"], ["coll_draw", 4, 5, "right"], ["ada_draw", 10, 5, "left"], ["hope_draw1", 6, 7, "up"], ["hope_draw2", 8, 7, "up"]])
@@ -901,6 +905,13 @@ Object.assign(RPG_TEXT, {
     { fx:"fadein", ms:1200 },
     "Evening. Half the town has gone down to the landing to see which Gold is coming in on the barge."
   ],
+  /* Card binders (designer, 2026-12-23): Game Dev drafts for Story. Sowerby's counter, and the binder at the standing stones. */
+  b1_sowerby_bind: ["Sowerby: Forty. Still too low. Still my offer.", "Sowerby: Or you've brought essence. Plain stock I'll bind you here. The fancy work's done out at the stones."],
+  b1_binder_first: [
+    "Binder: Mind the ring. The old energy runs strong between these stones. It's why I work here, and not in some town.",
+    "Binder: Bring me what you took off the wilds, and I'll put it into a card I've made by hand. The harder cards, mind. Plain stock's Sowerby's trade."
+  ],
+  b1_binder_again: ["Binder: Back, are you? Let's see what you've brought."],
   b1_coll_meadow: ["Coll: Nice meadow. We've got nothing like this on the Toll Road. It's all mud."],
   /* Ch 3 restaged (sheet 03): Game Dev drafts, for Story to move into story/data/book1.js. Lines are Story's where they exist. */
   b1_ch3_meadow: [
