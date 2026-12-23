@@ -107,6 +107,8 @@
     "chalk":      { group: "scene", desc: "Chalk on a board, a short word (the bracket, Chapter 6).",
       play: (k) => { [0, .14, .3].forEach((t, i) => k.noise({ type: "bandpass", f0: 2600 + i * 300, f1: 2200, q: 5, at: t, dur: .11, gain: .1, atk: .01 }));
         k.tone({ type: "triangle", f0: 2400, at: .3, dur: .05, gain: .02 }); return .5; } },
+    "cockerel":   { group: "scene", desc: "A cockerel crowing from a yard across town (Chapter 5, dawn of day one): once, a little distant.",
+      play: (k) => { crow(k); return 1.5; } },
     // ---- ambience beds: loop with Music.loopSfx(id), stop with Music.stopSfx(id, {fade}) ----
     "mill-wheel": { group: "ambience", loop: true, desc: "Calder Mill's wheel, close and steady: water spilling, paddles slapping, the axle's creak. One turn per loop. Prologue P6-P8, Chapters 1, 2, 6, 9.", play: (k) => wheel(k, 2.4) },
     "mill-wheel-fast": { group: "ambience", loop: true, desc: "The wheel with the sluice open (Chapter 1, after the sluice job): the same sound, turning faster.", play: (k) => wheel(k, 1.7) },
@@ -122,12 +124,56 @@
       play: (k) => { bed(k, { type: "lowpass", f0: 1100, q: .4, gain: .2, seed: .7 }, 3.2, .7);
         for (let i = 0; i < 6; i++) k.tone({ type: "sine", f0: 500 + (i * 211) % 400, f1: 800 + (i * 157) % 500, at: .3 + i * .45, dur: .06, gain: .025 });
         return 3.2; } },
+    "millstones": { group: "ambience", loop: true, desc: "The millstones grinding (Chapter 1 chores, inside the mill): a low stone rumble with grit, under the wheel.",
+      play: (k) => { bed(k, { type: "lowpass", f0: 240, q: .5, gain: .4, seed: .21 }, 2.4, .5);
+        bed(k, { type: "bandpass", f0: 900, q: 1.2, gain: .05, seed: .37 }, 2.4, .5);
+        [[46, .1], [92, .035]].forEach(([f, gain]) => k.tone({ type: "sine", f0: f, f1: f * .97, atk: 1, hold: .2, dur: 2.2, gain })); // one slow swell per turn of the stone
+        for (let i = 0; i < 5; i++) k.noise({ type: "bandpass", f0: 1400 + (i * 433) % 900, q: 2, at: .2 + i * .45 + (i * 29 % 7) * .02, dur: .05, gain: .03 });
+        return 2.4; } },
+    "market":     { group: "ambience", loop: true, desc: "Market chatter (Brindle Ford square by day, Chapter 2): busier and brighter than the crowd, a stall-holder calling now and then, a cart rolling by.",
+      play: (k) => { for (let i = 0; i < 8; i++) k.noise({ type: "bandpass", f0: 480 + (i * 191) % 700, f1: 420 + (i * 233) % 760, q: 3.5, at: i * .42, dur: .5, gain: .11, atk: .12, hold: .35, seed: i * .11 });
+        [[.8, 620, 880], [2.3, 760, 540]].forEach(([at, a, b]) => k.noise({ type: "bandpass", f0: a, f1: b, q: 7, at, dur: .5, gain: .16, atk: .05, hold: .25 }));
+        for (let i = 0; i < 6; i++) k.noise({ type: "lowpass", f0: 300, q: 1.5, at: 1.4 + i * .09, dur: .06, gain: .06 });
+        bed(k, { type: "bandpass", f0: 800, q: .7, gain: .08, seed: .45 }, 3.4, .6); return 3.4; } },
+    "smithy":     { group: "ambience", loop: true, desc: "A hammer at the smithy across the square (Chapter 2 market): metal on the anvil, a short pattern and a rest, heard from a distance.",
+      play: (k) => { [0, .42, .84, 1.12, 1.4].forEach((t, i) => anvil(k, t, i === 4 ? 1 : .7)); return 3.2; } },
+    "kettle":     { group: "ambience", loop: true, desc: "A kettle simmering on the stove (the branch hall, Chapter 2; the mill hearth, Chapter 7): a soft hiss and small bubbles.",
+      play: (k) => { bed(k, { type: "highpass", f0: 3200, q: .5, gain: .07, seed: .63 }, 2.8, .6);
+        bed(k, { type: "bandpass", f0: 450, q: .9, gain: .07, seed: .81 }, 2.8, .6);
+        for (let i = 0; i < 11; i++) k.tone({ type: "sine", f0: 320 + (i * 173) % 380, f1: 600 + (i * 211) % 500, at: .1 + i * .24 + (i * 41 % 5) * .02, dur: .04, gain: .05 });
+        return 2.8; } },
+    "birdsong":   { group: "ambience", loop: true, desc: "Birdsong over the meadow (Chapter 3 morning): a few small birds chirping and answering, near and far.",
+      play: (k) => { chirp(k, [[0, 3200, 4200], [.12, 3400, 4500], [.24, 3600, 4800]], .05);
+        chirp(k, [[.9, 2600, 2200], [1.05, 2900, 2400]], .04);
+        chirp(k, [[1.7, 4400, 3600], [1.78, 4400, 3600], [1.86, 4400, 3600], [1.94, 4600, 3800]], .03);
+        chirp(k, [[2.8, 2100, 3000], [3.1, 2300, 1900]], .045);
+        chirp(k, [[3.6, 5000, 4200], [3.7, 5200, 4400]], .02);
+        return 4.2; } },
+    "larks":      { group: "ambience", loop: true, desc: "Skylarks high over the wild fields (Chapter 5): a long, fast, warbling song from far above.",
+      play: (k) => { for (let i = 0; i < 34; i++) { const f = 3000 + ((i * 1597) % 1900), up = i % 3 ? 1.15 : .88;
+          k.tone({ type: "sine", f0: f, f1: f * up, at: i * .1 + (i * 17 % 5) * .006, dur: .06, gain: .03 + (i % 4) * .006 }); }
+        for (let i = 0; i < 12; i++) k.tone({ type: "sine", f0: 4200 + (i * 677) % 1200, f1: 3800, at: .05 + i * .29, dur: .05, gain: .012 });
+        return 3.5; } },
   };
   // a struck bell: inharmonic partials (hum, prime, tierce, quint, nominal) that ring on
   function bell(k, f, at, dur, gain) {
     [[.5, .5], [1, 1], [1.19, .55], [1.5, .35], [2, .45], [2.74, .2]].forEach(([r, gg]) => k.tone({ type: "sine", f0: f * r, at, dur: dur * (r < 1.1 ? 1.3 : .8), gain: gain * gg }));
     k.noise({ type: "bandpass", f0: f * 3, q: 2, at, dur: .02, gain: gain * .6 });
   }
+  // a cockerel crowing far off: a reedy voice (sawtooth through a lowpass) in four notes, the last long and falling
+  function crow(k, d = 1) {
+    [[0, 620, 780, .14], [.17, 820, 900, .14], [.34, 900, 860, .16], [.53, 980, 640, .7]].forEach(([at, a, b, dur]) => {
+      k.tone({ type: "sawtooth", f0: a, f1: b, at, dur, hold: dur * .5, gain: .12 * d, lp: 2200, atk: .03 });
+      k.tone({ type: "square", f0: a * 2, f1: b * 2, at, dur, hold: dur * .5, gain: .025 * d, lp: 3000, atk: .03 }); });
+    k.noise({ type: "bandpass", f0: 2400, q: 2, at: .53, dur: .7, hold: .3, gain: .04 * d, atk: .05 });
+  }
+  // a hammer blow on an anvil, distant: inharmonic ring, dulled
+  function anvil(k, at, v) {
+    [[1, 1], [2.32, .5], [3.88, .3], [5.1, .15]].forEach(([r, gg]) => k.tone({ type: "sine", f0: 1180 * r, at, dur: .5 / r + .1, gain: .07 * gg * v }));
+    k.noise({ type: "bandpass", f0: 2600, q: 1.5, at, dur: .03, gain: .12 * v });
+  }
+  // a small bird's chirps: [at, f0, f1] each
+  function chirp(k, list, gain) { list.forEach(([at, a, b]) => k.tone({ type: "sine", f0: a, f1: b, at, dur: .07, gain })); }
   // a steady noise bed that crossfades into the next pass of its loop: fades in over atk, holds past len by half
   // of that, then fades out while the next pass fades in
   function bed(k, p, len, atk) { k.noise(Object.assign({ atk, hold: len - atk * .5, dur: atk * 2.4 }, p)); }
@@ -142,7 +188,7 @@
   // target peak per group (dBFS); music sits near -16 dBFS RMS with peaks around -2, so impacts land just under it
   const PEAK = { ui: -15, card: -11, combat: -8, turn: -13, scene: -9, ambience: -20 };
   Object.entries(SFX).forEach(([id, x]) => { x.peak = x.peak || PEAK[x.group]; });
-  SFX.manifest.peak = -5; SFX.attack.peak = -11; SFX["card-draw"].peak = -14; SFX["pen-scratch"].peak = SFX.chalk.peak = -16; SFX["bell-alarm"].peak = -10; SFX.crash.peak = -6;
+  SFX.manifest.peak = -5; SFX.attack.peak = -11; SFX["card-draw"].peak = -14; SFX["pen-scratch"].peak = SFX.chalk.peak = -16; SFX["bell-alarm"].peak = -10; SFX.crash.peak = -6; SFX.cockerel.peak = -15;
 
   function play(ctx, out, id, t, opts = {}) {
     const s = SFX[id]; if (!s) throw new Error("no sound effect " + id);

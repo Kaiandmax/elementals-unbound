@@ -52,12 +52,19 @@ Scene sheets ask for sounds as scene steps. One-shots play with `Music.sfx(id)`;
 | `door-bang` | Tilly running in, Ch 1 P3 |
 | `pen-scratch` | Teo writing a name, one per letter (Ch 2); Bea's pen |
 | `chalk` | the bracket on the chalkboard, Ch 6 |
+| `cockerel` | a cockerel across town at dawn, Ch 5 P1 (peaks at -15: distant) |
 | `mill-wheel` ⟳ | the wheel, close and steady: P6-P8, Ch 1, Ch 2 supper, Ch 9 mill |
 | `mill-wheel-fast` ⟳ | after the sluice job in Ch 1 (swap from `mill-wheel`) |
 | `mill-wheel-slow` ⟳ | at night with the sluice down, Ch 6 |
 | `fire-crackle` ⟳ | the town burning, P5-P6 |
 | `crowd` ⟳ | the fair, the examiner's arrival (Ch 4), the duelling ground (Ch 7-9); lower `vel` for a hush |
 | `river` ⟳ | the river by the meadow and the square at night |
+| `millstones` ⟳ | the stones grinding while the Ch 1 chores run (inside the mill; under `mill-wheel`/`mill-wheel-fast`): a low rumble that swells once a turn |
+| `market` ⟳ | Brindle Ford square by day, Ch 2 (brighter than `crowd`, with a stall-holder's call and a cart) |
+| `smithy` ⟳ | the smithy's hammer across the square, Ch 2 (pair with `market`) |
+| `kettle` ⟳ | a kettle simmering: the branch hall, Ch 2 P3; Dad at the hearth, Ch 7 |
+| `birdsong` ⟳ | the meadow in the morning, Ch 3 (with `river` and a faint `mill-wheel`, low `vel`) |
+| `larks` ⟳ | skylarks over the wild fields, Ch 5 |
 
 Ambience beds peak at -20 dBFS (under the music); scene one-shots at -9 (the crash -6, pen and chalk -16).
 
