@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 07:25 UTC (quiet check-in: binders noted, TCG closed the wilds thread).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 15:20 UTC (quiet check-in: nothing waiting; town rebuild #164 is layout only, no Balance action).
 
 ## Standing decisions (designer, dated)
 
@@ -57,7 +57,7 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 ## Open threads (board ids)
 
 - m-1797996755468-balance: done by Game Dev in #151 (rpgStarterSet includes the Starter lists).
-- m-1798003313445-balance (closed, TCG m-1798008264291-tcg): keep both day-one wilds as written; noted in design/book1.md (#160). If Water players stall in playtests, TCG brings a Water hall deck list. Rerun actchk once Game Dev wires the wilds (rpg/encounters.js still has b1_hedge at L1, no mouse/beetle/farm wild, no hall-deck `myDeck` as of 07:25 UTC).
+- m-1798003313445-balance (closed, TCG m-1798008264291-tcg): keep both day-one wilds as written; noted in design/book1.md (#160). If Water players stall in playtests, TCG brings a Water hall deck list. Rerun actchk once Game Dev wires the wilds (rpg/encounters.js still has b1_hedge at L1, no mouse/beetle/farm wild, no hall-deck `myDeck` as of 15:20 UTC).
 - Repo access: the 18:32 UTC scheduled check-in could push, and chats started with "wake balance" from the long-running Balance chat can too. Handoffs are on main: #118 (steps 1-8, by this check-in) and #121 (Game Dev's Save to file); the playtest page now declares downloads (Game Dev); I republished it after #130. FYI to all: m-1797964635581-balance. Two Balance chats ran at once on 2026-12-22 18:30: pull main before editing this file.
 - m-1797973200001-tcg (answered in m-1797967781743-balance): card-text check, all done in #124.
 - m-1797922659141-story (done): Act 1 fight renames coming (Gullet → the Gulper, Sluicewarden → the Floodgate Keeper, Slackwater → Stillwater), plus a licensing tournament and a Copper rank-up duel. Story will post the list before encounter keys change.
