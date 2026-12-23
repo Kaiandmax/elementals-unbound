@@ -37,7 +37,7 @@ const RPG_STORY = {
   firstRank: "Hopeful", ranks: [ { flag:"b1_licensed", name:"Tin" } ], rankStinger: "sting-rankup"
 };
 // Book 1 opens on the night of the fire: the harvest fair in Brindle Ford's square (rpg/book1.js has the story).
-const RPG_START = { map:"hearthvale", x:60, y:60, dir:"up" };
+const RPG_START = { map:"hearthvale", x:68, y:63, dir:"up" };
 const PRO_FORD_HEAL = { map:"house", x:4, y:6 };
 // Interiors. Calder Mill, the branch hall and the inn always open; the Tanners' house only when Jessa lets you in.
 // Story NPCs, scenes and lighting for these rooms come from rpg/book1.js.
@@ -54,7 +54,7 @@ const RPG_MAPS = {
       "W__________W",
       "W__________W",
       "WWWW>>WWWWWW" ],
-    warps:[ { x:4, y:8, to:"hearthvale", tx:54, ty:44, dir:"down" }, { x:5, y:8, to:"hearthvale", tx:54, ty:44, dir:"down" } ],
+    warps:[ { x:4, y:8, to:"hearthvale", tx:76, ty:44, dir:"down" }, { x:5, y:8, to:"hearthvale", tx:76, ty:44, dir:"down" } ],
     npcs:[], signs:[ { x:6, y:1, text:"b1_sign_tin", sets:"b1_tin", show:"mads" } ], chests:[], scenes:[]
   },
   hall_ford: {
@@ -70,7 +70,7 @@ const RPG_MAPS = {
       "W____________W",
       "W____________W",
       "WWWWWW>>WWWWWW" ],
-    warps:[ { x:6, y:9, to:"hearthvale", tx:63, ty:56, dir:"down" }, { x:7, y:9, to:"hearthvale", tx:63, ty:56, dir:"down" } ],
+    warps:[ { x:6, y:9, to:"hearthvale", tx:71, ty:59, dir:"down" }, { x:7, y:9, to:"hearthvale", tx:71, ty:59, dir:"down" } ],
     npcs:[], signs:[ { x:7, y:1, text:"b1_notice", sets:"b1_read_notice" } ], chests:[], scenes:[]
   },
   inn_ford: {
@@ -85,7 +85,7 @@ const RPG_MAPS = {
       "W_tt____tt_W",
       "W__________W",
       "WWWW>>WWWWWW" ],
-    warps:[ { x:4, y:8, to:"hearthvale", tx:76, ty:56, dir:"down" }, { x:5, y:8, to:"hearthvale", tx:76, ty:56, dir:"down" } ],
+    warps:[ { x:4, y:8, to:"hearthvale", tx:87, ty:60, dir:"down" }, { x:5, y:8, to:"hearthvale", tx:87, ty:60, dir:"down" } ],
     npcs:[], signs:[], chests:[], scenes:[]
   },
   tanner_house: {
@@ -99,7 +99,7 @@ const RPG_MAPS = {
       "W______W",
       "W______W",
       "WWW>>WWW" ],
-    warps:[ { x:3, y:7, to:"hearthvale", tx:54, ty:61, dir:"down" }, { x:4, y:7, to:"hearthvale", tx:54, ty:61, dir:"down" } ],
+    warps:[ { x:3, y:7, to:"hearthvale", tx:55, ty:75, dir:"down" }, { x:4, y:7, to:"hearthvale", tx:55, ty:75, dir:"down" } ],
     npcs:[], signs:[], chests:[], scenes:[]
   }
 };
