@@ -29,7 +29,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **2026-12-23, essence replaces bindings** (supersedes 2026-10-30 bindings; board `d-1798007484333`):
   - A wild rages when too much essence floods it. A hunter beats it, **draws the essence off** (into a jar) and lets it go, calm. No card comes straight from a wild.
   - **Killing a wild is taboo** in the guild; some groups kill anyway (nuance for later books).
-  - A **cardwright presses essence into cards** (Sowerby at the Ford). Hunters stay **"hunters"** (not Tamers).
+  - **Card binders** hand-make cards and bind essence into them (designer's term, Game Dev #157): Sowerby at the Ford binds plain stock (Starter, Common); the binder at the standing stones (speaker "Binder", unnamed) does Uncommons, Rares and confluence cards. Hunters stay **"hunters"** (not Tamers).
   - Day one: bring back essence before the dusk bell.
 - **2026-10-30, rank-ups:** a monthly tournament at the hall. Entrants duel each other, and the winner faces the branch master, who plays a regional deck at the strength of the rank sought. If there's only one entrant, it's a single duel against the master.
 - **2026-10-30:** the Exalted seat stays a vote of the Seven, for now. Part Two has a Gold posting with a proper rank-up tournament. The emergency promotions stay as they are for now (Gold after the Ford surge, Adamant after the rift) and may be revisited.
@@ -85,8 +85,8 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **2026-12-22, day-one wilds** (TCG's picks, #141; my names, #143, words in `05-day-one.md`): Harvest Mouse (Wind, Swift Courier), Spark Beetle (Lightning, Shock Reflex, Coll's), Reed Sprite (Deflect), Thornback (Earth hedgehog the size of a sheepdog, hurt Ada; Stone Sentry), Smoulder (old fire fox on Pruett's hayrick, Sim Pruett warns of it; Backdraft, the answer to Pell). Proposed keys `b1_mouse(_win)`, `b1_beetle(_win)`, `b1_hedge(_win)`, `b1_smoulder(_win)`, `b1_smoulder_hint`, `b1_bea_beetle`; Game Dev places the steps. `b1_reed_win` no longer says "Your first." Hall decks: one per element, "the one with your element on the lid". Jessa has a Chapter 3 line for the first enemy attack.
 - **2026-12-23, essence details (mine):**
   - Only licensed hunters may draw essence, so the hall lends each hopeful a jar for day one. Raging wilds show a glare of their element's colour, and it pours into the jar on a win.
-  - Fresh essence from one wild still holds its shape, so a day-one jar presses into that wild's card (TCG's five, sheet 05). Pooled essence presses into any card of its element (the Card Shop). A great wild's essence presses into a Manifest.
-  - Sowerby presses the eight's first cards free that night (sheet 06 P0, key `b1_press`); the `give` moves there from `b1_reed_win`. I've asked Game Dev to do it.
+  - Fresh essence from one wild still holds its shape, so a day-one jar binds into that wild's card (TCG's five, sheet 05). Pooled essence binds into any card of its element (the binders' counters). Only a great wild's essence holds a Manifest.
+  - Sowerby binds the eight's first cards free that night (sheet 06 P0, key `b1_first_bind`); the `give` moves there from `b1_reed_win`. I've asked Game Dev to do it. Binder words: `b1_sowerby_bind`, `b1_binder_first/again` (#159).
   - The Prologue Stag isn't killed: the fire comes off it, and an ordinary red deer and three thin dogs run off. Hattie's rules say "nobody kills anything".
   - Kept "the Unbinding" (Part Two) and the Founders' seals on the Primordials: those are seals, not card bindings. Tied in: the Founders sealed the Primordials because killing is taboo.
   - Coin still exists alongside essence (Sowerby pays Pell in coin; Pell wants cards from essence he drew himself).
@@ -112,10 +112,10 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Mads dies at the midpoint.
   - Keep Jessa.
   - My picks: keep, keep, yes, keep.
-- **TCG Design:** essence: confirm a day-one jar presses into that wild's card, and reword `design/book1.md` (`m-1798007484335-story`). Day one answered and named (#141, #143; thread closed). Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
+- **TCG Design:** essence: confirm a day-one jar binds into that wild's card, and reword `design/book1.md` (`m-1798007484335-story`). Day one answered and named (#141, #143; thread closed). Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
 - **Balance:** Pell is set (top AI level, 6 less life, about 29% player wins; `m-1797954600003-balance`), waiting to be pushed. FYI sent: Act 1 fight names will change.
 - **Game Dev:**
-  - Chapter 3 moved and the essence asks (move the `give` to Sowerby's press, jars, glare, the Stag as a deer): `m-1798007484334-story`. Hattie's Ch 2 line done (#155).
+  - Chapter 3 moved and the essence asks (move the `give` to Sowerby's counter, jars, glare, the Stag as a deer): `m-1798007484334-story`. Hattie's Ch 2 line done (#155).
   - Pronoun tokens, `m-1797924080114-story`.
   - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, and the playtest page is republished with Story's words (v0.91, `m-1797955520002-gamedev`). Mads's nine show on screen after `b1_sign_tin`, titled "The nine cards Mads sent" (title is fine).
   - Pronoun tokens are built (`m-1797926600003-gamedev`); smoke fails on an unknown token.
