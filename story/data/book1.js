@@ -250,17 +250,59 @@ Object.assign(RPG_TEXT, {
   ],
   b1_bea_ch1: ["Bea's doing the mill's accounts at the kitchen table, ink to the elbow.", "Bea: Dad's added the oats twice again. Don't tell him. I'll fix it."],
   b1_bea_ch1b: ["Bea doesn't look up from the accounts. Which means she heard every word."],
-  b1_ch1_dad: [
-    "Dad: Sluice is sticking again. I'll have a look after.",
-    "You work the morning through without much talk. There's never been much need.",
-    { sets:"b1_tilly_in" },
-    { move:"tilly_run", path:[[4,6],[5,5]], speed:4 },
-    { sets:"b1_tilly_done" },
-    "Tilly: It's up! The notice! At the hall! The trials!",
-    "Dad goes on tying off a sack. He takes his time over the knot.",
-    "Dad: Eat first.",
-    "Dad: Then the baker's flour on your way in. She'll want it before noon."
+  // Chapter 1 restaged by Game Dev from the scene sheet (#146); steps are his, words are Story's. His short pokes
+  // (b1_grain_early/_held/_done, b1_hopper_*, b1_chute_done, b1_stones_early, b1_sluice_*, b1_ch1_dad_nod) and the
+  // steps-only keys b1_ch1_tin and b1_ch1_baker stay in rpg/book1.js.
+  // P1: waking
+  b1_ch1_wake: [
+    { move:"wren", path:[[7,6],[7,2],[6,2]], speed:2.6 }, { face:"wren", dir:"up" },
+    { cam:[6,1], speed:4 }, { wait:1400 }, { cam:"wren", speed:4 },
+    "The wheel's been going since before it was light. So has Dad."
   ],
+  b1_hearth: ["Porridge in the pot, gone solid. Dad made it at five and forgot it at five past."],
+  b1_cabinet: ["Dad's good shirt, ironed, folded, never worn. And Mum's shawl, which nobody takes out."],
+  b1_door_mill_early: ["Dad'll want you on the sacks first."],
+  // P2: the morning's work
+  b1_ch1_work: [
+    "Dad: Sluice is sticking again. Take the pole to it when you've a minute.",
+    "He goes back to the stones. The hopper's low, and there are full sacks waiting at the chute."
+  ],
+  b1_work_grain: ["You heave a sack of grain up across your shoulders. It was heavier when you were twelve. Not by much."],
+  b1_work_hopper: [ { fx:"puff", at:[9,3] }, "Grain into the hopper. It goes down with a hiss like rain." ],
+  b1_work_sacks: [ { pose:"wren", as:"work" }, { wait:700 }, { pose:"wren", as:"" },
+    "Three full sacks. You tie them off the way Dad taught you: two turns and a hitch." ],
+  b1_ch1_sluice: [
+    { face:"wren", dir:"@sluice" }, { pose:"wren", as:"lean" }, { fx:"shake", ms:350 }, { wait:600 },
+    { sets:"b1_job_sluice" }, { pose:"wren", as:"" }, { fx:"puff", at:[59,38] },
+    "The gate sticks, then gives all at once. The race runs white under it, and the wheel picks up.",
+    { sets:"b1_dad_out" }, { move:"dad_out", path:[[55,44],[58,44],[58,39]], speed:1.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
+  ],
+  b1_dad_oil: ["Dad's oiling the hinge a drop at a time, working each drop in with his thumb. He's always done it that way."],
+  // P3: Tilly
+  b1_dad_work_done: ["Dad: That's it."],
+  b1_ch1_tilly: [
+    { sets:"b1_dad_in" }, { move:"dad_walk", path:[[5,7],[7,7],[7,5],[8,5],[8,4]], speed:2.2 }, { face:"dad_walk", dir:"right" },
+    { text:"b1_dad_work_done" }, { pose:"dad_walk", as:"work" }, { wait:900 },
+    { sfx:"door-bang" }, { sets:"b1_tilly_in" }, { move:"tilly_run", path:[[4,7],[4,6],[5,5]], speed:5.5 }, { fx:"puff", at:[5,5] }, { face:"tilly_run", dir:"@wren" },
+    "Tilly: It's up! The notice! At the hall! The trials!",
+    { face:"wren", dir:"@dad_walk" }, { wait:1800 }, { pose:"dad_walk", as:"" }, { wait:900 },
+    { pose:"bea", as:"" }, { wait:500 }, { text:"b1_bea_ch1b" },
+    "Dad: Eat first.",
+    "Dad: Then the baker's flour on your way in. She'll want it before noon.",
+    { fx:"puff", at:"tilly_run" }, { text:"b1_tilly_house" },
+    { sets:"b1_tilly_done" }
+  ],
+  // P4: eat first
+  b1_hearth_eat: ["You eat the porridge standing up. Dad watches you do it and doesn't say sit down."],
+  b1_hearth_after: ["The pot's scraped clean and left to soak."],
+  b1_dad_eat: ["Dad: Eat."],
+  // P5: the flour
+  b1_door_mill_flour: ["The baker's two sacks are still by the chute."],
+  b1_take_flour: ["You get the baker's two sacks up across your shoulders. The bakery is at the far end of the main street."],
+  b1_washer_flour: ["Calder flour, is it? Mind you don't drop it in my rinse water."],
+  b1_carter_flour: ["Carter: Mind the wheel. I'll not stop for flour."],
+  b1_baker_ate: ["Baker: You've had breakfast, at least? Your father would've made you."],
+  b1_baker_noeat: ["Baker: You look like you've not eaten. Your father will hear about that."],
   b1_tilly_house: ["Tilly: Four places! Teo said! You're going. You're going, aren't you? Everyone says you're going."],
   b1_dad_flour: ["Dad: Flour won't walk itself to the baker."],
   b1_baker_early: ["Baker: No flour, no bread. You can tell your father I said so."],

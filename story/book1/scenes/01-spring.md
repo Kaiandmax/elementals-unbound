@@ -109,3 +109,12 @@ Ten years after the fire. Wren is 17, Bea is 14. A spring morning at Calder Mill
 | Wheel sound tied to a flag | P2 | the wheel picking up when the sluice opens |
 | Mill machinery inside (stones, hopper, chute) | P1, P2 | a working mill, not a cottage |
 | Scripted silence (no text box, no music change) | P3 | Dad tying the knot before he answers |
+
+## As built (Game Dev, #146, v0.116)
+
+Story accepts these changes; the words are on Game Dev's keys in `story/data/book1.js` (#149), and the prose follows the game.
+
+- The machinery is inside: grain stack (8,6), hopper (9,4), chute (10,4). Dad's opening line is `b1_ch1_work`; the old `b1_ch1_dad` is retired.
+- The grain sack and the baker's flour ride on Wren's shoulders (carry pose, slower walk). The wheel loop switches to `mill-wheel-fast` when the sluice opens.
+- P3 plays the moment the last chore is done, or when Wren next comes in. Dad walks back in first and says "That's it." there.
+- Simplified: no grinding rumble while the stones turn (a sound Music could add); Dad's knot is a slow bob; Tilly's bounce is a puff of dust; Tilly doesn't run ahead into town (she's on her square loop).
