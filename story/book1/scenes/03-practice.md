@@ -45,6 +45,7 @@ The next morning, in the river meadow below the mill. Jessa brings two of the ha
 - First turn: "Three Energy a turn. Spend it or bank it. Spend it."
 - First creature: "Good. Now it sits there and looks at me."
 - First attack: "Hit me, then. That's the idea."
+- First time the enemy attacks (TCG Design's addition, #141: blocking, and damage that stays): "Block it or take it. Whatever blocks keeps the bruise, too, till something mends it."
 Draft for Duel 2:
 - First charge: "That's charge. Your basics make it. Save it up."
 - Manifest castable: "That's enough for the big one. Go on. Show me what Mads sent you."
