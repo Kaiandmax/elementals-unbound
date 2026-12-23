@@ -36,7 +36,7 @@ The houses round the square had been put up the summer after the fire. They were
 
 There was the well, with a new bucket on an old rim. There was the smithy, and somebody hitting something in it. Round all of it was the wall. It had gone up after, too, timber sharpened at the top and twice the height of the old one, with a walk along the inside where the watch went up and down. You could see it over the roofs from anywhere in the Ford.
 
-Hesk was at the hall wall beside the door with a stick of chalk. He always had chalk on his fingers, the way the baker always had flour. The wall there was covered in rows of little gates, four strokes and one across. There had been another count higher up, a short one, and somebody had rubbed most of it out with a sleeve.
+Hesk was at the hall wall beside the door with a stick of chalk. He always had chalk on his fingers. The wall there was covered in rows of little gates, four strokes and one across. There had been another count higher up, a short one, and somebody had rubbed most of it out with a sleeve.
 
 Hesk put one more stroke on the end of the last row. He stood back and looked at it.
 
@@ -74,9 +74,9 @@ Wren opened his mouth.
 
 "Wren Calder. I know. I have to ask. It's the rules."
 
-He dipped the pen and began. He wrote slowly, the way people write when they're worried about getting it wrong, and the nib scratched on every letter.
+He dipped the pen and began. He wrote slowly, and the nib scratched on every letter.
 
-"I've sat the trials twice," he said, to the page. "Third time lucky, they say." He went on to the C. "Somebody says it. I'm sure somebody does."
+"I've sat the trials twice," he said, to the page. "Third time lucky, they say." He made the W twice as big as the rest, and went on to the C. "Somebody says it. I'm sure somebody does."
 
 He blotted it. Wren read it upside down. It didn't say Ken.
 
@@ -99,7 +99,7 @@ Four places. He counted the queue behind him without meaning to. He got to eleve
 
 Old Sowerby had his counter at the other end of the back wall. He had a jeweller's loupe screwed into one eye and a tray of cards in front of him, and he was going along them with a pair of tweezers. He didn't look up when Wren came past.
 
-"Calder's child," he said. "I hear you've a tin of Orrin's cards up at the mill."
+"Calder's boy," he said. "I hear you've a tin of Orrin's cards up at the mill."
 
 Wren stopped.
 
@@ -125,10 +125,6 @@ Jessa Tanner had already signed. She was leaning on the stove as if she paid the
 
 She pushed herself off the stove and came over, close, and looked at his hands. There was nothing in them.
 
-"Practice tomorrow? The meadow under your mill. I'll bring two hall decks. Hattie owes me."
-
-"All right."
-
 She went to the door. She stopped there with her hand flat on it, and didn't turn round.
 
 "Bring the tin."
@@ -151,7 +147,7 @@ Hesk was at the wall with the chalk in his hand, facing it. The carter had pulle
 
 "She saw the fire."
 
-Nobody said anything. The carter's horse shifted, and the harness clinked. The carter turned his head and looked across the square at the houses on the far side, at the new yellow wood and the black stone under it. Then he looked back.
+The carter's horse shifted, and the harness clinked. The carter turned his head and looked across the square at the houses on the far side, at the new yellow wood and the black stone under it. Then he looked back.
 
 "Who goes out for them, then? Hattie can't be out in the fields and in that hall both."
 
@@ -219,7 +215,7 @@ Bea put her spoon down. "Did Sowerby make you an offer?"
 
 "No," Bea agreed, and picked her spoon up again.
 
-The wheel knocked. Dad ate. Nobody said anything for long enough that Wren could hear the pot on the hearth.
+The wheel knocked. Dad ate. Wren could hear the pot ticking on the hearth.
 
 "He means good luck," said Bea.
 
@@ -227,4 +223,4 @@ The wheel knocked. Dad ate. Nobody said anything for long enough that Wren could
 
 Bea looked at Wren across the table and rolled her eyes, very slightly. Dad saw. He went on eating.
 
-When the bowls were done Wren got the tin down off the shelf. He didn't open it. He put it on the hearth beside his boots, where he'd see it in the morning, and nobody said anything about that either.
+When the bowls were done Wren got the tin down off the shelf. He didn't open it. He put it on the hearth beside his boots, where he'd see it in the morning.

@@ -30,11 +30,11 @@ Sowerby turned the jar over. The blue came out slowly, more like water than ligh
 
 "First one's on the hall," said Sowerby. "After this, you pay like everybody else."
 
-The card was warm. Wren held it to his ear without thinking about it, the way you'd hold a shell. It was humming, very faintly, like the wheel heard through a wall. When he looked up, Coll had his own card pressed to his ear and was nodding at it.
+The card was warm. Wren held it to his ear without thinking about it. It was humming, very faintly, like the wheel heard through a wall. When he looked up, Coll had his own card pressed to his ear and was nodding at it.
 
 Ada stood at the counter on one foot, with the toes of the other just touching the boards. Robin Carse came away from it looking into his empty jar, as if there might be more at the bottom. Jessa was last. She'd been last through the gate, too. Her hair was still wet at the ends, and her jar was so faint that Sowerby held it right up to the lamp before he'd take the cork out. Whatever was in it went into the card without a sound. She put the card in her pocket without looking at it.
 
-In the corner by the far shelf, Mads was writing in the hall ledger, with one leg out straight under the table on an upturned crate. He hadn't looked up once.
+In the corner by the far shelf, Mads was writing in the hall ledger. He hadn't looked up once.
 
 ---
 
@@ -46,9 +46,9 @@ Teo had written the eight names out at his desk in his best hand and folded each
 
 "First out of the hat plays the second," she said. "Calder, you're first. In you go."
 
-The eight had made a half circle round her without anybody telling them to, and it was further across than it looked. The inside of the hat was still warm. It smelled of wet wool and peppermints. He could feel the folded scraps against his fingers, and he could have had any one of them.
+The eight had made a half circle round her. The inside of the hat was still warm. It smelled of wet wool and peppermints. He could feel the folded scraps against his fingers, and he could have had any one of them.
 
-Nobody said anything. The stove ticked.
+The stove ticked.
 
 He took one out and unfolded it. *J. Tanner*, in Teo's neat hand.
 
@@ -89,19 +89,19 @@ Pell had already gone.
 
 Wren went toward the corner. He got as far as the end of Sowerby's counter. Mads looked up, saw who it was, and looked back down at the ledger. Not yet.
 
-Jessa was by the door, with her hand on the latch. Wren went over.
+Jessa was by the door, with her hand on the latch. Wren started over.
 
-"I mean it," she said. "Don't."
+"I mean it," she said.
 
-She'd gone before he got there. The door banged behind her and swung open again by itself, and the cold came in.
+She was gone before he got there. The door banged behind her and swung open again by itself, and the cold came in.
 
-"Draw's done," said Hattie. "Bed. All of you. Now."
+"Draw's done," said Hattie. "Home. All of you. Now."
 
 ---
 
 The square was empty. A cat was sitting on the rim of the well, and it watched him come down the hall steps and didn't move for him. The way home was up the lane from the north-west corner, out through the north gate and along under the wall. He went the other way.
 
-He went down the south lane as far as the burnt house, and stood in front of it for a while for no reason, and came back. There were more lights than there should have been at that time of night. Candles upstairs at the smithy. Candles all down the south lane. Over the river the singer's house had a lamp in every window, and for once nobody in it was singing.
+He went down the south lane as far as the burnt house, and back, and down it again. There were more lights than there should have been at that time of night. Candles upstairs at the smithy. Candles all down the south lane. Over the river the singer's house had a lamp in every window, and for once nobody in it was singing.
 
 The fisher was at the landing, on his upturned bucket, with a line out into the dark. He was always there. As far as Wren knew, he'd never caught anything.
 
@@ -113,11 +113,11 @@ Wren looked at the water. It was black and fast and high with the thaw. You coul
 
 You could. The inn was the only loud thing in the town. A man had come out onto the step to light his pipe, and he was saying something back in through the door as Wren came up.
 
-"Hob's girl and the miller's. In the first round. Somebody up there's got a nasty sense of humour."
+"Tanner and Calder, of all of them. Somebody up there's got a nasty sense of humour."
 
 He saw Wren, took the pipe out of his mouth, and went back in without lighting it.
 
-Inside, the fire had burned down and half the tables were empty. The innkeeper was wiping the bar in slow circles. Coll and Ada and Pell were at the same table as the night the barge came in, and none of them had noticed him.
+Inside, the fire had burned down and half the tables were empty. The innkeeper was wiping the bar in slow circles. Coll and Ada and Pell were at the same table as last night, and none of them had noticed him.
 
 Coll had a bowl of stew. "Sim Pruett," he said. "I don't know anything about Sim Pruett."
 
@@ -133,7 +133,7 @@ Coll thought about it. "Who's Robin Carse, then?"
 
 Coll ate some stew. Then he turned to Pell with the spoon still up. "You've got Nell Ashby. She's nice. She lent me a pencil."
 
-Pell didn't answer. The academy deck was face down on the table in front of him, and he had his hand flat on top of it. He wasn't shuffling. Wren had never seen that deck anywhere near Pell's hands without Pell shuffling it. His thumb moved along the edge of the cards, once, and stopped.
+Pell didn't answer. The academy deck was face down on the table in front of him, and he had his hand flat on top of it. He wasn't shuffling. Last night the deck hadn't stopped moving in his hands. He tapped the edge of it once with one finger, and stopped.
 
 "He's been like that since the draw," said Ada.
 
@@ -173,7 +173,7 @@ The candle burned down until it was mostly wick. A long time after midnight, the
 
 Dad came down in his nightshirt with his own candle. He didn't look surprised. He looked at Wren, and at the card, and went on down past him and sat on the bottom step, two below, with his back against the wall.
 
-For a while neither of them said anything. Then Dad tipped his head at the wall.
+Dad tipped his head at the wall.
 
 "Wheel's slow tonight," he said. "Hear it? I had the sluice down at ten."
 
@@ -191,9 +191,9 @@ Wren hadn't known that. He didn't say so.
 
 Dad was quiet for so long that Wren thought that was all of it. Then:
 
-"Jessa plays like him. Don't let that fool you. She doesn't laugh when she loses."
+"That's his deck she's got. She minds losing more than he ever did."
 
-He got up. He did it slowly, with his hands on his knees, and in the candlelight the backs of them were shiny and tight and pink in the creases. On his way up past Wren he put one of them on top of Wren's head, and left it there a moment, and took it away.
+He got up. He did it slowly, with his hands on his knees. On his way up past Wren he put one of them on top of Wren's head, and left it there a moment, and took it away.
 
 "Bed," he said.
 

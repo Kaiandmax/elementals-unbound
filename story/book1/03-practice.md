@@ -72,7 +72,7 @@ She drew, and he drew. He looked at the five cards in his hand and couldn't thin
 
 "Three Energy a turn," said Jessa. "Spend it or bank it." She waited. "Spend it."
 
-He held up the card with the moustache on it. The light went up off it, thin and blue, and he laid it face up in the wet grass in front of his boots. Something came up off it and sat there. It was a frog about the size of a cat, the colour of pond water, and it looked round at the meadow and then at him, as if he'd woken it.
+He held up the card with the moustache on it. The light went up off it, thin and blue, and he laid it face up in the wet grass in front of his boots. Something came up off it and sat there. It was a frog as big as a hen, the colour of pond water, and it looked round at the meadow and then at him, as if he'd woken it.
 
 "Good," said Jessa. "Now it sits there and looks at me."
 
@@ -112,7 +112,7 @@ He sat down opposite her and took the tin out of his coat and opened it in the g
 
 He laid the nine out in a row. The rest were in his coat pocket, the cards he'd saved and swapped for since he was small, held together with a bit of thread. He went through them and put some by the nine and some back in his pocket, and changed his mind about two of them, and changed it back. The spent card stayed in the bottom of the tin. He didn't take it out.
 
-Jessa watched him do it. She looked at the tin, and then at the nine in the grass, for a long time. She didn't touch any of it.
+Jessa watched him do it. She looked at the tin, and then at the nine in the grass. She didn't touch any of it.
 
 "My dad's," she said. "Earth."
 
@@ -132,9 +132,9 @@ When he picked up his next card, the backs of his hands went cold, as if he'd ha
 
 "That's charge," said Jessa. "Your basics make it. Save it up."
 
-He saved it. It was hard. Jessa didn't come at him. She didn't need to. She built. She put down a wall of stacked grey stones with a sort of face in it, and something low and bristling behind that, and every time his creatures went across at her they went into stone and came back bruised. The stakes stung him at the end of every turn whether he did anything or not. The cold went up past his wrists.
+He saved it. It was hard. Jessa didn't come at him at all. She built. She put down a wall of stacked grey stones with a sort of face in it, and something low and bristling behind that, and every time his creatures went across at her they went into stone and came back bruised. The stakes stung him at the end of every turn whether he did anything or not. The cold went up past his wrists.
 
-Once she had her hand fanned out and stopped. She was looking at one card. He could only see the back of it. Her thumb went along its edge, once, and then she moved it to the end of her hand and laid down another wall instead.
+Once she had her hand fanned out and stopped. She was looking at one card. He could only see the back of it. She held it a moment, and then she moved it to the end of her hand and laid down another wall instead.
 
 His fingers were stiff with it now.
 
@@ -146,13 +146,13 @@ Water came up out of the meadow. It came up through the grass all round his boot
 
 "Oh, there it is," said Jessa.
 
-He sent everything he had. Some of it got past the stone. She went back on her heels, and then again, and for a turn she wasn't grinning.
+He sent the lot. Some of it got past the stone. She went back on her heels, and then again, and for a turn she wasn't grinning.
 
 It wasn't enough. The stones held. The stakes stung him, and stung him again, and on the turn after that she sent the low bristling thing round the end of the posts and he had nothing left in front of him to put in its way.
 
-She was on three. He sat down in the grass again, on purpose this time.
+He'd had her down to three. He sat down in the grass again, on purpose this time.
 
-"Not bad," said Jessa. She was trying not to look pleased, and not managing. "You got your Manifest out at the right time, anyway."
+"Not bad," said Jessa. The grin was back. "You got your Manifest out at the right time, anyway."
 
 ---
 
@@ -160,7 +160,7 @@ The reeds by the millrace moved.
 
 There was no wind. They both turned to look. The reeds shook again, a whole patch of them at once, and then something came out of the bottom of them at a run.
 
-It was small. It was about as big as a hare, and green, made out of grass and seed heads and something brighter than either. There was a green glare coming off it like light through a bottle. It saw them and screamed, a thin high noise, and went off along the bank toward the mill stream as fast as it could go.
+It was about as big as a hare, and green, made out of grass and seed heads and something brighter than either. There was a green glare coming off it like light through a bottle. It saw them and screamed, a thin high noise, and went off along the bank toward the mill stream as fast as it could go.
 
 "Grass sprite, and it's raging!" Jessa was on her feet. "Don't let it get in the mill stream, your dad'll kill us!"
 
@@ -208,10 +208,10 @@ She went back up the meadow to where her things were, and put the hall decks in 
 
 Coll was looking round at the meadow, at the river and the mill and the reeds.
 
-"Nice meadow," he said. "It's all mud where I'm from. Mud and wagons. And more mud."
+"Nice meadow," he said. "It's all mud where I'm from. Mud and wagons."
 
 "There's an inn," Wren told Ada. "On the square. By the landing."
 
 Ada shut her eyes.
 
-"An inn," she said. "With hot water. I'm not asking for anything else from life."
+"How far is the inn?" she said. "In steps, if you know it."

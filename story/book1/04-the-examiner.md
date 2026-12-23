@@ -6,7 +6,7 @@
 
 Dad was sweeping the step.
 
-Wren stopped at the edge of the yard to be sure. He'd come back from the meadow with mud to the knee and the tin in his coat, and Dad was out at the mill door with the yard broom, sweeping the step. Nobody swept the step. Through the open door behind him the wheel was going round with nobody at the stones.
+Wren stopped at the edge of the yard to be sure. He'd been down in the meadow with the tin most of the day, and he had mud to the knee, and Dad was out at the mill door with the yard broom, sweeping the step. Nobody swept the step. Through the open door behind him the wheel was going round with nobody at the stones.
 
 "Barge is in tonight, I hear," Dad said. He didn't look up. "Go on, if you want to see."
 
@@ -30,7 +30,7 @@ The crowd was packed along the end of the square where it opened onto the river,
 
 "Somebody at the well says it's Mads Orrin," a woman was saying. "Ten years he's stayed away. Why would he come back for us?"
 
-"It'll be a Silver, you watch," said the man next to her. "They never send a real Gold to a town this size."
+"It'll be a Silver," said the man next to her. "They never send a real Gold to a town this size."
 
 "I heard Seraphine Vael herself. My cousin's friend heard it at Hollin's Cross."
 
@@ -50,7 +50,7 @@ Jessa was at the back. He'd gone straight past her. She was by the inn step with
 
 "I'm not here to wave at anybody," she said. "I want to see who's judging me. That's all."
 
-She didn't say anything else. She didn't take her eyes off the river, either.
+She didn't take her eyes off the river.
 
 ---
 
@@ -70,8 +70,6 @@ Hattie had been working her way along the front of the crowd, telling people to 
 
 They both turned round. Hattie wasn't looking at them. She was looking up past the inn roof at the town wall, where the river came in under the arch. The watch had lit the lanterns along the walkway, a row of small yellow lights with not many people between them.
 
-"Ten years I've had a wall and a bell," she said, "and nobody to send out past either of them."
-
 She looked down. "Off the edge, you two. You'll be in the river, and I'm not fishing you out."
 
 They shuffled back. Hattie went on along the front. "Barge is due," Wren heard her tell the next lot. "Clear the landing. It's a landing, not a fair."
@@ -80,17 +78,17 @@ They shuffled back. Hattie went on along the front. "Barge is due," Wren heard h
 
 A lantern showed under the water arch, low on the river.
 
-Nobody said anything. The whole crowd leaned forward at once, half a step, and Hattie said "Back!" and it went back about an inch.
+The whole crowd leaned forward at once, half a step, and Hattie said "Back!" and it went back about an inch.
 
 It was the barge from Hollin's Cross. It came down slowly with the current, with a man at the long oar at the stern keeping her off the wall. There were crates piled in the middle under a cover, and two people sitting on the crates.
 
 It bumped the landing hard enough to sit Tilly down. A rope went over, and somebody caught it and took a turn round a post.
 
-One of the two people on the crates stood up. He took his time over it. He had a stick, and when he came to the edge of the barge he put the stick across onto the landing first and leaned on it, and stepped over after it, and brought the other foot across, and then the stick again.
+One of the two people on the crates stood up. He took his time over it. He had a stick. He put it across onto the landing first, and leaned on it, and stepped over after it.
 
 The crowd had gone quiet. Wren could hear the river going under the boards.
 
-It was Mads. Ten years, and he was home.
+It was Mads.
 
 He had a long coat on that had gone grey at the hem with the road, and a pack on one shoulder. He was thinner than Wren remembered, or else Wren was bigger. There was a badge on the front of the coat, a plain round one, and as he passed the barge's lantern it went gold for a moment and then back to nothing much. It wanted a polish.
 
@@ -98,7 +96,7 @@ Somebody near Wren took his hat off. Somebody else said "Gold," very quietly, as
 
 Mads came up off the landing into the square, past all of them, and stopped.
 
-He didn't say anything. He was looking west, over their heads, all the way across the square. Wren turned round to see what he was looking at.
+He was looking west, over their heads, all the way across the square. Wren turned round to see what he was looking at.
 
 There was the well. There was the hall, new wood on old stone, with the scorch still up the front of it. There was the porch, where the boards at the west end were paler than the rest and one of the posts didn't match. There were the cobbles in front of the hall steps, a patch of them laid later than the others, not quite level.
 
@@ -126,9 +124,7 @@ The young man in the jacket picked his bags up again.
 
 Mads turned his head then. He didn't look for Wren. He looked straight at him, over all the heads, as if he'd known from the barge where he was standing.
 
-He nodded, once. Nothing else.
-
-Then he looked away.
+He nodded, once, and looked away.
 
 "Home, all of you!" said Hattie.
 
@@ -146,9 +142,9 @@ He stood there and looked up it. From the landing Wren could just see the top of
 
 Then he turned round and came back along the front of the hall as slowly as he'd gone, and went up the hall steps one at a time, and in. The door shut behind him.
 
-He was sleeping at the hall, then. So nobody could say he'd favoured anyone.
+He was sleeping at the hall, then.
 
-Wren looked at the lane for a while after there was nothing in it to see. Then he went to the inn. Coll and Ada had wanted an inn, that morning in the meadow, and he'd told them where it was. And supper would be late.
+Wren looked at the lane for a while after there was nothing in it to see. Supper would be late. He went to the inn.
 
 ---
 
@@ -164,7 +160,7 @@ The young man in the crimson jacket was at the bar with his two bags at his feet
 
 At a table on the right somebody stood up and waved a spoon. It was Coll. He had a bowl of stew in front of him, and Ada was beside him with a little ledger open next to her cup.
 
-"There's floor in our room," Coll called. "It's good floor. I've checked it."
+"There's floor in my room," Coll called. "It's good floor. I've checked it."
 
 The young man looked at Coll. He looked down at the floor of the inn, as if he might see Coll's floor through it. He looked at Coll again. Then he picked up both bags and carried them over to the table and dropped them.
 
@@ -180,7 +176,7 @@ Ada didn't look up from the ledger. "You tore your badges off."
 
 "I'm not," said Ada.
 
-The young man sat down. He took a deck of cards out from inside his jacket and began turning it over in his hands, cutting it and squaring it and cutting it again, not looking at it, the way the fisher worked his line. Every time the top card came round, Wren saw the back of it. It was dark red, edged with gold, with a crest in the middle: a flame with a crown on it. The gold was bright and the corners were sharp.
+The young man sat down. He took a deck of cards out from inside his jacket and began turning it over in his hands, cutting it and squaring it and cutting it again without looking at it. Every time the top card came round, Wren saw the back of it. It was dark red, edged with gold, with a crest in the middle: a flame with a crown on it. The gold was bright and the corners were sharp.
 
 "Is that a real academy deck?" said Coll.
 
@@ -205,8 +201,6 @@ He went over. There wasn't anywhere to sit, so he stood.
 "You haven't tried the water," said Ada.
 
 "I can tell from here." He looked at Wren properly. "You were at the landing, staring at the Gold like he'd hung the moon."
-
-Wren didn't say anything to that.
 
 "See you in the final." The young man got up and collected his bags. "Try to get there."
 

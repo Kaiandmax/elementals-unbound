@@ -22,7 +22,7 @@ Dad was at the stones with his back to the room and his sleeves rolled up. Flour
 
 The tin was on the shelf over the hearth, between the salt box and the clock that didn't go. It had held toffees once, and there was still a picture of a toffee on the lid, worn down to the tin in a ring where thumbs went. Wren got it down. He did most mornings. He didn't know why, and nobody had ever asked him.
 
-Nine cards, one for every year since the fire. Mads sent one every year on the night of the fair, and it always came late, and it always came with a note from wherever he was. A Highcourt card with a gilt edge, half of it rubbed off. A Thunderhold one that made the hair on Wren's wrist stand up if he held it too long. A brown one from a place he'd had to ask Bea to find on the map.
+Nine cards, one for every fair since the fire. Mads sent one every year on the night of the fair, and it always came late, and it always came with a note from wherever he was. A Highcourt card with a gilt edge, half of it rubbed off. A Thunderhold one, cold enough to make his fingers ache if he held it too long. A green one, the colour of deep water, from a place he'd had to ask Bea to find on the map.
 
 This year's was on top. The note was still folded round it.
 
@@ -64,7 +64,7 @@ The skin on the backs of Dad's hands was smooth and shiny and pulled tight over 
 
 He was tying off the last sack when the door banged open hard enough to bounce.
 
-It was Tilly. She was eight, and one of her socks was down round her ankle, and she'd run the whole way. She skidded on the flour by the table and caught herself on Bea's chair, and Bea moved the inkpot without looking.
+It was Tilly from the smithy. She was eight, and one of her socks was down round her ankle, and she'd run the whole way. She skidded on the flour by the table and caught herself on Bea's chair, and Bea moved the inkpot without looking.
 
 "It's up!" Tilly said. "The notice! At the hall! The trials!"
 
@@ -72,7 +72,7 @@ Wren looked at Dad.
 
 Dad went on with the knot. He had the neck of the sack gathered in one hand and the twine in the other, and he took two turns round it, and then he took his time over the hitch, as if it was a knot he didn't do very often. The wheel went round. Tilly opened her mouth and shut it again.
 
-At the table, Bea's pen had stopped. She didn't look up from the accounts. That was how Wren knew she'd heard every word.
+At the table, Bea's pen had stopped. She didn't look up from the accounts.
 
 Dad pulled the knot tight and set the sack down with the others.
 
@@ -130,11 +130,11 @@ She looked at him over the sacks. "You've had breakfast, at least? Your father w
 
 "I had it standing up."
 
-"That counts." She was already cutting the twine on the first sack, Dad's knot, two turns and a hitch. "Off to the hall? The whole town's off to the hall." She jerked her chin at the door. "Go on, then. Bread at noon. Go and get your name down before Teo runs out of ink."
+"That counts." She was already cutting the twine on the first sack. "Off to the hall? The whole town's off to the hall." She jerked her chin at the door. "Go on, then. Bread at noon. Go and get your name down before Teo runs out of ink."
 
 ---
 
-He went back over the ford with nothing to carry, and it was a different crossing. He went from stone to stone without thinking about it and came up the bank into the square at nearly a run.
+He went back over the ford with nothing to carry. He went from stone to stone without thinking about it and came up the bank into the square at nearly a run.
 
 There were more people at the hall door now. There was a queue.
 

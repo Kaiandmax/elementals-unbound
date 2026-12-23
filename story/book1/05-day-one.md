@@ -56,7 +56,7 @@ Teo, who had nothing to do with it, stepped back a pace.
 
 "And nobody kills anything." She looked along the rows, at every face in turn. "You beat it, you draw it off, you let it go. If I hear different, you're done here. For good."
 
-Nobody said anything. Even the cockerel had stopped.
+Even the cockerel had stopped.
 
 "South gate's open," said Hattie. "Well? Go!"
 
@@ -70,7 +70,7 @@ They went past the hall wall all together, and Hesk was already at his tally wit
 
 "Pruett's again, in the night. The fox."
 
-As Wren went by, Hesk looked round at him and lifted the chalk an inch. That was all. The count under it said thirty-four.
+As Wren went by, Hesk looked round at him and lifted the chalk an inch. The count under it said thirty-four.
 
 The baker was at the mouth of the south lane with a basket of yesterday's heels on her arm. She held one out. Coll took it going past and didn't slow down.
 
@@ -94,7 +94,7 @@ Hattie was at the gate already, with the ledger open along her arm. She'd been o
 
 "Calder. Tick."
 
-He went through. On the other side he looked back and up. Mads was on the wall walk a little way along from the gate, with both hands on the top of his stick and his chin on his hands, looking out over the fields. He didn't look down.
+He went through. On the other side he looked back and up. Mads was still at the end of the wall walk, with both hands on the top of his stick and his chin on his hands, looking out over the fields.
 
 ---
 
@@ -120,7 +120,7 @@ Down the furrow behind him a beetle as big as a fist was trundling away. There w
 
 The Brindle went out of the town under the water gate and away south-west, with reeds along both banks higher than his head. Wren went in among them. The mud took his boots to the ankle and let go of them with a noise.
 
-He heard it first: a hiss, and something hitting the water in two places at once. Then there was a reed sprite in the rushes in front of him, all teeth and splash, ducking in and out. There was a blue glare coming off it like heat off a road. It had a nick out of the fin along its back.
+There was a hiss, and something hit the water in two places at once. Then there was a reed sprite in the rushes in front of him, all teeth and splash, ducking in and out. The blue glare on it shook like heat off a road. It had a nick out of the fin along its back.
 
 He laid a card down on the mud. The otter came up off it sleek and brown and went for the sprite, and the sprite hit it with a slap of water that Wren felt across his own face, cold enough to make his eyes run. He laid the next one. The sprite came for him then, and something went in under his ribs like falling in the race in March.
 
@@ -142,7 +142,7 @@ He didn't. He went back the way he'd come.
 
 ---
 
-He came up through the near fields again. Pell was sitting on a field gate with his jar on the top bar beside him. There was red light in it, turning over slowly, like a coal when you blow on it. He had a watch out on a chain. He looked at it and snapped it shut.
+He came up through the near fields again. Pell was sitting on a field gate with his jar on the top bar beside him. There was red light in it, turning over slowly. He had a watch out on a chain. He looked at it and snapped it shut.
 
 "Ten," he said. "Jar full by ten. Is there anything out here that actually fights back?"
 
@@ -164,7 +164,7 @@ Wren stood there a moment. Then he climbed over the stile beside him, carefully,
 
 The hedges along the west end of the path were old and thick, hawthorn and bramble, higher than a man. He was walking along the bottom of one, looking into it, when it moved.
 
-Something the size of a sheepdog came out of it, all quills. A thornback. It went low and fast, with a brown glare coming off it like dust off a beaten rug, straight across the path in front of him and away over the field. Wren had a card in his hand by then. He put it away again.
+Something the size of a sheepdog came out of it, all quills. A thornback. It went low and fast, with a dull brown glare on it, straight across the path in front of him and away over the field. Wren had a card in his hand by then. He put it away again.
 
 Ada Quill was sitting in the bottom of the hedge where it had come out, holding her ankle.
 
@@ -176,19 +176,19 @@ Her stocking was torn at the ankle. There were three dark holes in it in a row.
 
 "I took a short cut," she said. "I'd worked out it saved a quarter of an hour."
 
-Wren got down on his knees and picked up her cards. There were nine in the grass and one under the hedge, and he had to lie on his front to reach that one. He gave her the box and the jar, and she held them on her lap. Then he took off his scarf and strapped the ankle with it, round and round and crossed over, and tied it off, two turns and a hitch.
+Wren got down on his knees and picked up her cards. There were nine in the grass and one under the hedge, and he had to lie on his front to reach that one. He gave her the box and the jar, and she held them on her lap. Then he took off his scarf and strapped the ankle with it, round and round and crossed over, and tied it off with Dad's knot.
 
 Ada watched him do it. She'd gone white round the mouth.
 
 He got her up. She put an arm round his neck and he put one round her waist, and they went back along the hedge toward the field path one hop at a time.
 
-It took a long while. Ada didn't say anything for the first hundred hops or so. Then she said, "Four hundred and twelve," and when he looked at her, "If you were wondering."
+It took a long while. Ada was quiet for the first hundred hops or so. Then she said, "Four hundred and twelve," and when he looked at her, "If you were wondering."
 
 At the path she stopped on one foot to get her breath.
 
 "You didn't have to," she said.
 
-He didn't answer that. They went on.
+They went on.
 
 By the time they came to where the field path met the south road, the sun was past the top of the sky. The shadows were starting to lean toward the wall.
 
@@ -196,7 +196,7 @@ Sim Pruett was sitting on the bank by the road eating bread, with his jar lit be
 
 "I'll take her," he said. "I'm going in anyway."
 
-He hitched Ada up onto his back as if she was a sack of meal. Ada let him. Over his shoulder she looked at Wren.
+He hitched Ada up onto his back like a sack of meal. Ada let him. Over his shoulder she looked at Wren.
 
 "I won't forget it," she said.
 
@@ -204,7 +204,7 @@ Wren was looking south. Pruett's Farm sat at the bottom of the road, a long low 
 
 "Dad's been after that fox since before the fire," said Sim. "It's had every hen we own. Don't go near the rick."
 
-There was an old fox lying on top of Pruett's hayrick in the sun, with a coat like banked coals. Its tail hung down over the edge of the rick. The tail was smoking. Pell was sitting on the farm wall below it with his chin in his hand, looking up at it.
+There was an old fox lying on top of Pruett's hayrick in the sun, with a coat like banked coals. Its tail hung down over the edge of the rick. The tail was smoking. Pell was sitting on the farm wall below it with his chin in his hand, looking up at it. His jar stood on the wall beside him, full. He had nothing else to do.
 
 Sim went off up the road toward the gate with Ada on his back. Wren watched the fox a little longer. Then he turned round and went back east, to the river.
 
@@ -218,7 +218,7 @@ Before the last card went, he pulled the cork out with his teeth.
 
 The sprite was beaten. The blue glare poured off it into the jar like water into a funnel, all of it, and the sprite went still.
 
-It was just a reed sprite now, small and tired. It looked at him. Then it slipped back into the water, and he watched it go down through the brown until he couldn't.
+Without the glare it was small, and tired. It looked at him. Then it slipped back into the water, and he watched it go down through the brown until he couldn't.
 
 The jar was warm in his hand. He could feel a shape in it: the twist the sprite had used to slip his last blow.
 
@@ -234,7 +234,7 @@ Round the bend, Jessa was still in the river. She was further in than she'd been
 
 "I heard it."
 
-She didn't look round. He stood on the bank with the jar warm against his chest. Then he went. The south gate was a long walk back, and the bell wouldn't wait for him.
+She didn't look round. He stood on the bank with the jar warm against his chest. Then he went. It was a long walk back to the south gate.
 
 ---
 

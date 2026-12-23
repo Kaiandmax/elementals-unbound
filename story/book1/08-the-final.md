@@ -28,7 +28,7 @@ There were wagons all along the strip under the wall, which there never were, wi
 
 The carter had unhitched in the corner of the square and was sitting on his own tailboard.
 
-"Final today," he said, as Wren went by. "Half the Toll Road's come in to watch."
+"Half the Toll Road's come in to watch," he said, as Wren went by.
 
 It looked like more than half. The rope and the benches and the lanterns were up the same as yesterday, but the crowd went right back to the landing now. There were people on the inn step and sitting on the rim of the well, and two boys up on the smithy roof.
 
@@ -64,7 +64,7 @@ When the last bird went, Coll looked at his empty hands for a second. Then he ca
 
 "You are, Barrow," said Hattie. "Go and tell your father."
 
-He didn't have to. There was a noise in the crowd like a cow stuck in a ditch, and a man the size of a door in a wagoner's coat came under the rope and picked Coll up round the middle. Coll was the biggest of the eight. His feet came right off the cobbles and went round once.
+He didn't have to. There was a noise in the crowd like a cow stuck in a ditch, and a man the size of a door in a wagoner's coat came under the rope and picked Coll up round the middle. Coll's feet came right off the cobbles and went round once.
 
 ---
 
@@ -74,7 +74,7 @@ Wren sat down on the end of the bench. His hands had started to shake now it was
 
 Ada came out to the east mark carefully. Her ankle was strapped up tight in a clean bandage, and she put her weight on it as if it was a foot she'd borrowed. Then she squared up properly, feet apart and chin down, exactly the way you were supposed to.
 
-Pell walked out to the west mark without hurrying. He didn't take the stance. He stood with his weight on one leg, the way people stand on the landing when the barge is late. From the bench Wren could see the backs of his cards: dark red, edged with gold, with something on them that caught the light whenever his hand moved.
+Pell walked out to the west mark without hurrying. He didn't take the stance. He stood with his weight on one leg, the way people stand on the landing when the barge is late. From the bench Wren could see the backs of his cards, red and gold, catching the light whenever his hand moved.
 
 "Begin," said Hattie.
 
@@ -92,7 +92,7 @@ Ada was still standing with her cards up. Pell had squared his deck on his palm 
 
 "The final!" Hattie shouted. "Calder and Varrane!"
 
-Ada limped over and sat down next to Wren. She put her bad foot up on the rail and looked at it.
+Ada limped over and sat down next to Wren. She stuck her bad foot out in front of her and looked at it.
 
 "Four turns," she said. "He beat me in four turns and looked bored for every one of them."
 
@@ -122,7 +122,7 @@ Hattie rang the bell. He walked out to the west mark, and the square went quiet.
 
 He could hear the river going under the landing. He could hear a horse out on the strip, shaking its harness. He looked round once. He didn't know why. Right at the back, in the mouth of the west lane, somebody was standing with their arms folded. A man moved in front of them, and when he moved again there was nobody there.
 
-Pell came out from the landing end, and the crowd opened to let him through. He walked to the east mark and stopped. Then he put his feet apart and his weight on both of them and brought his cards up, the way Jessa had stood yesterday, the way Ilse Varr had stood in the road on the night of the fair.
+Pell came out from the landing end, and the crowd opened to let him through. He walked to the east mark and stopped. Then he put his feet apart and his weight on both of them and brought his cards up, the way Jessa had stood yesterday.
 
 On the bench, Ada sat up.
 
@@ -134,17 +134,17 @@ Teo tossed a coin. Pell didn't watch it come down. He went first.
 
 He didn't drag it out.
 
-An Ember Whelp came off his first card already running. It was small and quick and the colour of a coal when you blow on it, and it went straight past Wren's Tide Sprite and caught him across the back of the hand like a spark off the grate. Then it trotted back to Pell's side of the ground and sat down with its tongue out.
+An Ember Whelp came off his first card already running. It was small and quick and bright orange, and it went straight past Wren's Tide Sprite and caught him across the back of the hand like a spark off the grate. Then it trotted back to Pell's side of the ground and sat down with its tongue out.
 
-Wren had Deflect in his hand. He'd had it since the deal. He had three Energy to spend, and he spent one and kept two back for it, and let the Whelp go. It was only a Whelp.
+Wren had Deflect in his hand. He'd had it since the deal. He had three Energy to spend, and he spent two and kept one back for it, and let the Whelp go. It was only a Whelp.
 
-On Pell's second turn there were two more, and they didn't wait either. Nothing Pell played waited. One of them threw a knife of fire into the Tide Sprite on the way past, and the sprite was still steaming when the other hit Wren in the chest. It was like standing too close when Dad opened the bread oven. The Whelp came round and nipped him again. Teo wrote 8 under CALDER before Wren had got a second creature down.
+On Pell's second turn there were two more, and they didn't wait either. Nothing Pell played waited. One of them threw a knife of fire into the Tide Sprite on the way past, and the sprite was still steaming when the other hit Wren in the chest like a shovelful of coals. The Whelp came round and nipped him again. Teo wrote 8 under CALDER before Wren had got a second creature down.
 
-He kept the two Energy back. Deflect was for something bigger. He'd know it when he saw it.
+He kept the one Energy back. Deflect was for something bigger. He'd know it when he saw it.
 
-He got a Riverbank Sage down, and drew. He got Healing Spring down behind it, and after that the charge came in under his feet every turn whether he did anything or not. He put the Coral Warden in front and got a little life back off it. The Whelp came round and nipped him, and he let it.
+He got a Riverbank Sage down, and drew. He got Healing Spring down behind it, and after that the charge came up under his feet every turn without his asking. He put the Coral Warden in front and got a little life back off it. The Whelp came round and nipped him, and he let it.
 
-By his fifth turn he had the Leviathan Calf up, grey-blue and enormous, with water running off it onto the cobbles, and Pell's creatures had started to go into it and not come out. Wren sent it across. Pell took it standing up and didn't move his feet. Under VARRANE, Teo wrote 10.
+By his fifth turn he had the Leviathan Calf up, grey-blue and enormous, with water running off it onto the cobbles, and Pell's creatures had started to go into it and not come out. Wren sent it across. Pell took it standing up and didn't move his feet. Under VARRANE, Teo wrote 6.
 
 Pell put three down at once on his next turn and sent the lot. The Calf took one. The Warden took one. The third went through the Sage, and the Sage didn't get up. Wren held.
 
@@ -152,7 +152,7 @@ Then it was his turn, and he had the charge.
 
 Tidal Wave had cleared Jessa's side yesterday. It came up off the cobbles behind him, and the crowd at the west end stepped back, and it went across the duelling ground the height of a man. Everything on Pell's side went up in it and came apart. They didn't burn out. They went back to being cards. Wren saw each one go, a red flicker back into Pell's hand, and Pell had to catch them.
 
-There was nothing on Pell's side of the rope. Wren sent the Calf and the Warden across it, and Pell went down to three.
+There was nothing on Pell's side of the rope. Wren sent the Warden across it, and Pell went down to three.
 
 Three, and nothing standing, and Wren had two creatures left and either of them would finish it. Somebody at the front started to cheer, and somebody else shut them up.
 
@@ -164,7 +164,7 @@ Then the Coral Warden went up in a column of fire, and the Calf went down on its
 
 It had gone quiet again. Somewhere in the crowd Tilly was asking what had happened, and Dad wasn't answering.
 
-Wren had nothing on the ground. He had the Deflect in his hand, and two Energy kept back for it, and Deflect wouldn't move a thing that size. He had five charge.
+Wren had nothing on the ground. He had the Deflect in his hand, and Energy kept back for it, and Deflect wouldn't move a thing that size. He had five charge.
 
 He put the charge down.
 
@@ -195,7 +195,5 @@ Wren looked down. The Deflect was still in his hand. It was still humming.
 When he looked up again, the crowd had turned away toward Hattie on the steps, and he could see Pell's face. Pell wasn't smiling any more. He was looking down at the cards in his hand, and his thumb was going along the edges of them, as if he was counting something.
 
 Wren knew what. He was counting it too. Pell on three with nothing standing, and the two cards off the Blaze. Pell on two with everything frozen, and the one card he'd drawn.
-
-He'd had him twice. Twice Pell's cards had got him out of it, and they both knew it.
 
 Pell looked up and saw Wren watching. He didn't look away. After a moment he put the deck inside his jacket, under the cut threads, and took his hand off it straight away.

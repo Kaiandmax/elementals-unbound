@@ -18,7 +18,7 @@ Mads was at the west end of the porch, with both hands on the top of his stick.
 
 Hattie stood on the top step with a small tin box. Teo was beside her with the ledger open along his arm and the pen ready and his tongue between his teeth.
 
-"Four new Tins for the Brindle Ford hall," Hattie said. She didn't shout it. She didn't need to. "Step up when I call your name, and not before."
+"Four new Tins for the Brindle Ford hall," Hattie said. She didn't shout it. "Step up when I call your name, and not before."
 
 Coll stepped up. Hattie looked at him. He stepped back.
 
@@ -32,7 +32,7 @@ Coll's father made a noise they probably heard in Hollin's Cross.
 
 "Pell Varrane."
 
-Nobody had come for Pell either. The square clapped politely. Pell went up and stood very straight while Hattie pinned his badge on, just below the cut threads, and then he bowed to her, and to the square, as if the clapping had been a great deal more.
+Nobody had come for Pell either. The square clapped politely. Pell went up and stood very straight while Hattie pinned his badge on, and then he bowed to her, and to the square, as if the clapping had been a great deal more.
 
 "Wren Calder."
 
@@ -48,7 +48,7 @@ Wren looked up. Hattie had already straightened, with a hand on her knee, and wa
 
 He turned round.
 
-It was all faces and lantern light. Dad was at the front of it. He didn't cheer. He looked at Wren and nodded, once. Nothing else. Up on his shoulders Tilly was screaming, with no words in it, and the flag was going round and round. Bea had her hands up over her head, clapping. Wren had never seen her do that for anything.
+It was all faces and lantern light. Dad was at the front of it. He didn't cheer. He looked at Wren and nodded, once. Up on his shoulders Tilly was screaming, with no words in it, and the flag was going round and round. Bea had her hands up over her head, clapping. Wren had never seen her do that for anything.
 
 He went back down into the line. Teo leaned over as he passed.
 
@@ -76,7 +76,7 @@ Hattie came down the steps one at a time, with a hand on the rail. "Tin," she to
 
 Then the crowd was in among them. People Wren had known all his life shook his hand as if they'd only just met him. A man he didn't know at all told him, "Four Tins! Four, in one spring!" as if he might not have heard. Somebody behind him said, "The miller's. Who'd have thought it?" and then, "Everyone. Everyone thought it." An old woman got hold of his sleeve and wouldn't let go.
 
-"I saw it," she said. "The night of the fire. The miller's one, standing in front of the little one. I saw it with my own eyes."
+"That's him," she said. "The night of the fire. The miller's one, standing in front of the little one. Everybody knows that."
 
 He didn't know what to say to that. He said thank you. She patted his sleeve and let it go.
 
@@ -126,7 +126,7 @@ The carter cleared his throat. "I'll still not stop the wagon for you," he said.
 
 There was a lamp burning in the hall.
 
-Wren thought Mads might be in there. It was where he'd been sleeping all week. The door was on the latch. Inside it was dark, except for the one lamp on Sowerby's counter, and somebody standing at the counter with his back to the door.
+Wren thought Mads might be in there. It was where he'd been sleeping since the barge. The door was on the latch. Inside it was dark, except for the one lamp on Sowerby's counter, and somebody standing at the counter with his back to the door.
 
 It was Pell. He didn't turn round.
 
@@ -136,11 +136,9 @@ Wren stayed by the door.
 
 The academy deck was laid out on the counter in rows, every card face up. Wren hadn't seen the fronts before. In the lamplight they were very bright: the whelp, the drakes, the phoenix, and at the end of the last row the big one, the one that had got up out of the cobbles. Behind the counter the glass case was standing open.
 
-Sowerby was counting coins onto the wood in small stacks. He did it slowly, and his lips moved.
+Sowerby was counting gold onto the wood in small stacks. He did it slowly, and his lips moved. Pell wasn't watching.
 
-"Forty-eight," he said. "Fifty. That's the lot."
-
-Sowerby had offered Wren forty for the nine.
+"Four hundred," Sowerby said. "That's the lot."
 
 Pell put one hand flat on the rows and pushed them across the counter all at once, the way you'd push away a plate.
 
@@ -156,9 +154,7 @@ Pell picked up the coins a stack at a time and put them away in different pocket
 
 "Your Reactions are sloppy, by the way," he said. "You held Energy back and never used it." He came past Wren to the door. "Just saying."
 
-He nodded to Wren in the doorway and went out. As he went under the lamp Wren saw the badge on his jacket, the new tin one, pinned just below the cut threads where the others had been.
-
-That was advice. It was the nearest Pell was going to get to thank you.
+He nodded to Wren in the doorway and went out. As he went under the lamp Wren saw the badge on his jacket, the new tin one.
 
 Wren's hand had gone to his coat, where the tin was.
 
@@ -182,33 +178,31 @@ Dad looked up. He tipped his head at the stairs.
 
 Wren put the tin back on the shelf, between the salt box and the clock, and went to the stairs. He sat down on the third stair, in the shadow, where he'd sat the night of the draw.
 
-Nobody said anything for a bit. The wheel went round, slow, with the sluice down for the night.
+The wheel went round, slow, with the sluice down for the night.
 
 "Barley's dear in Saltmere," Mads said. "Dearer than here."
 
 "It'll come down," said Dad. "It always comes down after the thaw."
 
-"Road from Hollin's Cross is worse than I remember."
+"Road up from Saltmere is worse than I remember."
 
 "It's always worse than you remember."
 
 Dad picked up the jug and filled both cups. Mads waited until he'd done it.
 
-"Hattie's put a new roof on the barn."
+"Hattie's still got that goat."
 
-"Last autumn," said Dad. "Took her a month. She did most of it herself."
+"Different goat," said Dad. "Same gate."
 
 Then neither of them said anything.
 
-The wheel went round. Mads turned his cup on the table, a quarter turn and then another, and didn't drink from it. Dad looked down once, under the table, at Mads's leg, stuck out straight under the table. Then he looked away.
-
-They didn't talk about the fire.
+The wheel went round. Mads turned his cup on the table, a quarter turn and then another, and didn't drink from it. Dad looked down once, under the table. Then he looked away.
 
 After a while Mads put both hands on the table and got up. He took a step toward the door, and then another, and on the second one his leg locked. He stopped dead with one hand flat on the table.
 
 "Oh, for the love of—" He looked down at it. "Come on, you useless bloody thing."
 
-Dad got up. He didn't say anything. He picked up the stick from where it leaned and held it out, and Mads took it. The skin over Dad's knuckles shone in the lamplight. Neither of them looked at the other.
+Dad got up. He picked up the stick from where it leaned and held it out, and Mads took it. The skin over Dad's knuckles shone in the lamplight. Neither of them looked at the other.
 
 Mads got the leg going again. At the door he stopped and looked back into the kitchen: the table with the two cups on it, and the shelf over the hearth, with the tin on it between the salt box and the clock.
 
@@ -216,7 +210,7 @@ Mads got the leg going again. At the door he stopped and looked back into the ki
 
 "The hall will have you," said Dad.
 
-Mads looked past him, up the stairs, to where Wren was sitting in the dark. He didn't say anything. One corner of his mouth went up.
+Mads looked past him, up the stairs, to where Wren was sitting in the dark. One corner of his mouth went up.
 
 Then he went out.
 

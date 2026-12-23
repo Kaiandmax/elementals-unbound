@@ -6,7 +6,7 @@
 
 His boots were by the hearth, side by side, with the toes to the warm.
 
-Bea was at the table with the ledger. She didn't look up when he came down. Dad was at the stones.
+Bea was at the table with the ledger. Dad was at the stones.
 
 "I'm not coming to watch," Bea said. "Tilly will tell me every move anyway. Louder than it happened."
 
@@ -20,7 +20,7 @@ Dad didn't turn round. "I'll be there," he said to the stones. "Tilly's made me 
 
 ---
 
-There were posts driven in between the cobbles in the middle of the square, with a rope run round them. Inside the rope the ground was swept and marked out in chalk, a long box with a mark at each end. There were benches along the south side of it. Somebody had got the old lanterns out of wherever they'd been for ten years and strung them from the hall to the inn, not very straight. They weren't lit. It was noon, and they hung there in the sun with dust on the glass.
+There were posts driven in between the cobbles in the middle of the square, with a rope run round them. Inside the rope the ground was swept and marked out in chalk, a long box with a mark at each end. There were benches along the south side of it. Somebody had got the old lanterns out of wherever they'd been for ten years and strung them from the hall to the inn. They weren't lit. It was noon, and they hung there in the sun with dust on the glass.
 
 The whole town had come. Wren tried to think of anybody who hadn't, and could only think of Bea. People were three deep round three sides of the rope. They were sitting on the rim of the well and standing on the smithy's mounting block. The baker had shut the shop. Hesk was at the hall wall with the chalk in his hand, and he made a stroke as Wren went past and didn't look round.
 
@@ -56,7 +56,7 @@ He went along the back of the crowd to get round to the benches. At the south-ea
 
 "I didn't say she didn't."
 
-Neither of them said anything for a bit. Wren found he'd stopped walking.
+Wren found he'd stopped walking.
 
 "I put the Tanners' roof back on, after," said the thatcher. "Nobody asked me to. Nobody paid me."
 
@@ -76,7 +76,7 @@ Somebody in the crowd shouted, "Go on, the miller's!" and somebody else, at the 
 
 The netmaker turned her head and saw Wren. She put a hand on the thatcher's arm. He turned round too, and went a dull red under the weather in his face.
 
-"Good luck, Wren," he said. He was looking at the rope. "I mean that."
+"Good luck, Wren," he said. He was looking at the rope.
 
 ---
 
@@ -116,7 +116,7 @@ She opened with the stakes. She'd opened with them in the meadow, too. She laid 
 
 Wren laid down the Sage. It was an old man the colour of river water, leaning on a staff, and it looked at the stakes and then round at Wren as if he'd brought it somewhere unsuitable. It gave him a card, which was what it was for. He had three to spend. He spent two and kept one back.
 
-Jessa built. She laid down a boar with a back like a hedge, and a grey guard that stood with its arms folded. When the Sage went in, the boar took it on its back, and a quill went into Wren's wrist. 13. At the end of her turn the stakes took their splinter. 12. She hadn't come at him once. She didn't need to.
+Jessa built. She laid down the low bristling thing from the meadow, a boar with a back like a hedge, and the wall of grey stones with the face in it. When the Sage went in, the boar took it on its back, and a quill went into Wren's wrist. 13. At the end of her turn the stakes took their splinter. 12. She hadn't come at him once.
 
 He could feel his charge coming up, cold, at the backs of his hands, the way the race fills when the sluice goes up. He laid down the Calf, and it came up faster.
 
@@ -126,19 +126,19 @@ Behind him somebody said "Oh," quite quietly, the way you do when you've dropped
 
 The last time Wren had seen it, he'd had Bea by the wrist.
 
-He stood there with a card in his hand and couldn't think which one it was. The grey thing came across the chalk at him, and he kept the Calf back, because the Calf was all he had, and let it come. It hit him like the end of a swinging door. When he could see again he was down on one knee on the mark, and Teo was writing 8 under CALDER, and then the stakes did it again and Teo wrote 7. Under TANNER it still said 16.
+He stood there with a card in his hand and couldn't think which one it was. The grey thing came across the chalk at him, and he kept the Calf out of its way, because he couldn't spare the Calf, and let it come. It hit him like the end of a swinging door. When he could see again he was down on one knee on the mark, and Teo was writing 8 under CALDER, and then the stakes did it again and Teo wrote 7. Under TANNER it still said 16.
 
 "Your go," said Jessa.
 
 He got up. He had four charge. He had the card for it.
 
-It came down the duelling ground like the Brindle over the ford in a spring flood. It went over the stakes and the boar and the guard, and when it had gone past there was nothing on Jessa's side but cards lying face up in the wet, and she had to bend down and pick them up and put them back in her hand. Only the grey thing was still standing, with water running off it.
+It came down the duelling ground like the Brindle over the ford in a spring flood. It went over the stakes and the boar and the stone wall, and when it had gone past there was nothing on Jessa's side but cards lying face up in the wet, and she had to bend down and pick them up and put them back in her hand. Only the grey thing was still standing, with water running off it.
 
 He sent everything he had while the ground was clear. The grey thing caught the Calf on its shoulder; the rest got past. Jessa rocked back on her heels and didn't step off her mark. 11.
 
-For two turns after that they traded, and he lost the trading. She put her stakes back, and her boar. The ground jumped under his creatures and the Sage went down. He hit her when he could and she hit back, and the stakes took their splinter every turn whether he did anything or not. Teo wrote 5, and then 3. Under TANNER it said 4.
+For two turns after that they traded, and he lost the trading. She put her stakes back, and her boar. The ground jumped under his creatures and the Sage went down. He hit her when he could and she hit back, and the stakes took their splinter every turn. Teo wrote 5, and then 3. Under TANNER it said 4.
 
-Then she laid down the rhino.
+Then she laid down the rhino. It was a young one, no bigger than a calf, and it pawed the cobbles.
 
 It came up out of the ground at the end of her row, all horn and shoulder, and stood there pawing at the chalk, and everybody in the square could count.
 
@@ -162,7 +162,7 @@ The cobbles went dark and wet. Something came up through them that was mostly ar
 
 He sent the Calf. Nothing she had could move to stop it.
 
-It went through. Teo didn't write anything. He didn't need to.
+It went through. Teo put the chalk down.
 
 The grey thing was the last to go. It sank back into the cobbles in front of Jessa, slowly, the way it had come up, and then there were just the stones and the chalk.
 
@@ -173,8 +173,6 @@ The square was quiet. Then it was very loud.
 "Calder goes through!"
 
 Jessa knelt down. Her father's cards were lying where she'd played them, in a row on the cobbles in front of her, with the frost going off them. She picked them up one at a time. She didn't hurry. She wiped each one on her sleeve before it went in the box. When she had them all she shut the lid and wound the string round twice and tied it.
-
-Jessa was out. No licence this year.
 
 She stood up with the box held against her chest. She walked down the length of the chalk and past him without looking at him, and on toward the crowd on the west side, and the crowd opened for her. People stepped back without being asked, and closed up again behind her. She went across the square and into the mouth of the west lane, and he couldn't see her any more.
 
@@ -216,9 +214,7 @@ The lane was very bright after the lamp. Somewhere up toward the square, Teo was
 
 ---
 
-Dad was home before him. He was at the hearth with the kettle, and he didn't turn round.
-
-He didn't ask about Jessa. He put the kettle on instead, which came to the same thing.
+Dad was home before him. He was at the hearth, putting the kettle on, and he didn't turn round. He didn't ask about Jessa.
 
 Bea was at the table with the ledger.
 
