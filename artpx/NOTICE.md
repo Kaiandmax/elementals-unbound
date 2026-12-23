@@ -23,3 +23,5 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `deco_stove`, `deco_goat` | The branch hall's pot-bellied stove with its kettle, and the goat that got through the east gate (Chapter 2) (v0.118) | `rd_core__fantasy`, background removed, trimmed (the goat mirrored to face left) |
 
 Renderer: `rpg/worldpx.js`. Collision in this view comes from the drawn silhouettes (a fine grid). Water, ground blending, wall faces, fences, decor and shadows are drawn by code there, not from images. `tools/smoke.js` fails if a referenced image is missing.
+
+| `char_pruett` | Pruett, Sim's father (a farmer with a straw hat), for Chapter 3's "Pruett at the mill gate" (v0.132) | `rd_core__fantasy`, background removed, trimmed |

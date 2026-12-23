@@ -13,7 +13,7 @@
                win: text key after a win (default <id>_win); sets: flag(s) set after talking
      signs   [{ x, y, text }]              text is a text spec; a sign is solid, so a sign with `unless` can block a road
      chests  [{ id, x, y, card, text?, sets?, stinger? }]   card is a card id, opened once per save; text plays after the reveal
-     scenes  [{ id, at:[x,y] | area:[x0,y0,x1,y1] | (neither: on entering the map), text, sets?, stinger?, music?, end?, repeat? }]
+     scenes  [{ id, at:[x,y] | area:[x0,y0,x1,y1] | (neither: on entering the map), text, sets?, stinger?, music?, end?, repeat?, enter? }]   (enter:true: an area scene also plays when Wren arrives in the area through a warp)
                one-time unless repeat: playing it sets the flag scene_<id>; end: a text key shown as a full-screen end card
                again?: talking to them twice in a row (ends on another talk, a map change or any new flag); states?: [{ when, unless,
                talk }] checked first; ambient?: short lines, one floats over them when you walk within 3 tiles. Talking sets met_<id>.

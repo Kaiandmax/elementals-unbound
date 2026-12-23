@@ -13,6 +13,7 @@
                b1_eat_ok · b1_flour
      Ch 2      b1_goat · b1_hattie_in (the square, P2) · b1_hesk2 · b1_q1 · b1_q2 · b1_q3 (the queue, P4) · b1_signed · b1_read_notice ·
                b1_sowerby · b1_jessa_met · b1_ch3 (set at home)
+     Ch 2+     b1_ch2_heard (P7b overheard at the tally) · b1_pruett_gone (Ch 3 P0, Pruett's cart)
      Ch 3      b1_ch3_up (Jessa off the rail) · b1_duel1 · b1_duel2 · b1_sprite_out · b1_sprite_gone · b1_hopefuls · b1_jessa_left ·
                b1_ch3_done · b1_ch4
      Ch 4      b1_barge_in · b1_landed · b1_inn · b1_ch5 (home)
@@ -196,6 +197,15 @@
     { id:"b1_ch3_box", now:true, when:"b1_duel1", unless:"b1_duel2", text:"b1_ch3_box" },
   );
 
+  /* Ch 3 P0, "Pruett at the mill gate" (sheet 03, added 2026-12-23): the first time Wren steps out of the mill in Chapter 3, Dad is
+     loading seed grain onto Pruett's cart. Marks fitted to the yard: Dad 55,44 by the door, the cart on the path at 56,45 (clear of
+     the yard's parked cart and the barrels), Pruett at its head 58,45. The cart leaves through the mill gate (57,46) down the alley. */
+  const yard = { when:"b1_ch3", unless:["b1_pruett_gone", "b1_duel1"] };
+  town({ id:"dad_pruett", x:55, y:44, dir:"right", px:"char_dad", pose:"work", ...yard, talk:"b1_dad_ch3" });
+  town({ id:"cart_pruett", x:56, y:45, dir:"left", px:"deco_cart", size:0.95, ...yard, talk:"b1_pruett_cart" });
+  town({ id:"pruett", x:58, y:45, dir:"left", px:"char_pruett", ...yard, talk:"b1_pruett_cart" });
+  HV.scenes.push({ id:"b1_ch3_pruett", area:[53,44,55,45], enter:true, when:"b1_ch3", unless:["b1_pruett_gone", "b1_duel1"], text:"b1_ch3_pruett" });
+
   /* ---- Chapter 4: the evening barge ---- */
   const crowd = (pre, when, unless, spots) => spots.forEach(([x, y, dir, k], i) => town({ id:pre + i, x, y, dir, when, unless, talk:k }));
   crowd("crowd_land", "b1_ch4", "b1_ch5", [[69,58,"right","b1_crowd_land1"], [69,57,"down","b1_crowd_land2"], [69,58,"right","b1_crowd_land3"], [69,59,"right","b1_crowd_land4"], [64,60,"right","b1_crowd_land5"]]);
@@ -276,10 +286,14 @@
   npc(H, { id:"dad_work", x:8, y:4, dir:"right", px:"char_dad", when:"b1_pro_done", unless:["b1_job_sluice", "b1_tilly_done"], pose:working,
            talk:[ { unless:"b1_dad_talk1", text:"b1_ch1_work", sets:"b1_dad_talk1" }, { text:"b1_ch1_dad_nod" } ] });
   npc(H, { id:"dad_walk", x:4, y:8, dir:"up", px:"char_dad", when:"b1_dad_in", unless:"b1_tilly_done", talk:"b1_ch1_dad_nod" });
-  npc(H, { id:"dad", x:8, y:4, dir:"right", when:"b1_tilly_done", talk:[
+  const dadTalk = [
     { unless:"b1_flour", text:"b1_dad_flour" }, { unless:"b1_ch3", text:"b1_dad_ch2" }, { unless:"b1_ch4", text:"b1_dad_ch3" },
     { unless:"b1_ch5", text:"b1_dad_ch4" }, { unless:"b1_ch7", text:"b1_dad_ch5" }, { unless:"b1_final", text:"b1_dad_ch7" },
-    { unless:"b1_done", text:"b1_dad_ch8" }, { text:"b1_dad_after" } ] });
+    { unless:"b1_done", text:"b1_dad_ch8" }, { text:"b1_dad_after" } ];
+  // Ch 3 P0: on the morning of Chapter 3 Dad is out in the yard loading Pruett's cart (dad_pruett) until that scene sends him in.
+  // Same id in three entries with separate flags, so scenes that move "dad" find whichever is shown.
+  for (const [when, unless] of [["b1_tilly_done", "b1_ch3"], [["b1_ch3", "b1_pruett_gone"], "b1_ch4"], ["b1_ch4", null]])
+    npc(H, { id:"dad", x:8, y:4, dir:"right", when:[].concat(when, "b1_tilly_done"), unless, talk:dadTalk });
   npc(H, { id:"bea", x:6, y:4, dir:"left", when:"b1_pro_done", pose:[ { unless:"b1_tilly_done", as:"work" } ], talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
   npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:32, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
   npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:32, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
@@ -336,6 +350,16 @@
     { when:"b1_pro_done", loops:["smithy"], vel:0.5, rect:[79,51,89,58] },
   );
   M.hall_ford.ambBy = [ { when:"b1_pro_done", loops:["kettle"], vel:0.4 } ];
+  /* Ch 2 P7b, "Overheard at the tally" (Story's sheet 02, added 2026-12-23 after the v0.90 playtest): the first time Wren steps
+     out of the hall after signing and meeting Jessa, Hesk, the carter and the washer are talking at the tally and don't see her.
+     Marks in the painted town (#164): Hesk 58,56 at the tally (facing the hall wall), the washer 57,57, the carter 60,57 with his
+     cart at 61,57, Wren on the hall step at 63,56. The cart leaves along row 58 and over the row-56 bridge; the washer goes in
+     at her door (54,60). */
+  const heard = { when:"b1_jessa_met", unless:["b1_ch3", "b1_ch2_heard"] };
+  town({ id:"washer_tally", x:57, y:57, dir:"right", px:"char_folk1", ...heard, talk:"b1_washer_ch1" });
+  town({ id:"carter_tally", x:60, y:57, dir:"left", px:"char_folk3", ...heard, talk:"b1_carter_ch1" });
+  town({ id:"cart_tally", x:61, y:57, dir:"right", px:"deco_cart", size:0.95, ...heard, talk:"b1_carter_ch1" });
+  HV.scenes.push({ id:"b1_ch2_overheard", area:[62,56,64,57], enter:true, when:["b1_signed", "b1_jessa_met"], unless:["b1_ch3", "b1_ch2_heard"], text:"b1_ch2_overheard" });
 
   /* ---- The inn ---- */
   const I = M.inn_ford.npcs;
@@ -917,6 +941,57 @@ Object.assign(RPG_TEXT, {
   b1_binder_again: ["Binder: Back, are you? Let's see what you've brought."],
   b1_coll_meadow: ["Coll: Nice meadow. We've got nothing like this on the Toll Road. It's all mud."],
   /* Ch 3 restaged (sheet 03): Game Dev drafts, for Story to move into story/data/book1.js. Lines are Story's where they exist. */
+  // Ch 2 P7b (sheet 02): words quoted from Story's sheet; staging is Game Dev's.
+  b1_ch2_overheard: [
+    { freeze:true }, { face:"wren", dir:"left" }, { face:"hesk", dir:"up" }, { face:"washer_tally", dir:"right" }, { face:"carter_tally", dir:"left" },
+    { cam:[60,57], speed:7 }, { wait:500 },
+    "Carter: That one this morning's, Hesk?",
+    "Hesk: Pruett's top field, first light. Sim saw it from the rick.",
+    { sfx:"chalk" }, { wait:500 },
+    "Washer: Thirty-one. My mother never saw ten in a year, and she's seventy.",
+    "Carter: Your mother never saw a lot of things.",
+    "Washer: She saw the fire.",
+    { wait:900 }, { face:"carter_tally", dir:"down" }, { wait:1500 }, { face:"carter_tally", dir:"left" }, { wait:500 },
+    "Carter: Who goes out for them, then? Hattie can't be out in the fields and in that hall both.",
+    { face:"hesk", dir:"down" },
+    "Hesk: Hollin's Cross sends a hunter when they've one to spare. Last one came in the snow. Gone before the thaw.",
+    "Washer: So it's us and the wall.",
+    "Hesk: Four Tins by the end of the week. Four's not nothing.",
+    "Carter: Four children with a card each.",
+    { face:"washer_tally", dir:"up" }, { wait:350 }, { face:"washer_tally", dir:"@wren" }, { wait:400 },
+    "Washer: One of them's right behind you.",
+    { face:"carter_tally", dir:"@wren" }, { face:"hesk", dir:"@wren" }, { wait:1000 },
+    { face:"carter_tally", dir:"down" }, { wait:300 },
+    { move:"carter_tally", path:[[61,58], [69,58], [69,56], [79,56]], speed:3.6, nowait:true }, { wait:550 },
+    { move:"cart_tally", path:[[62,58], [68,58], [69,57], [78,56]], speed:3.6, nowait:true }, { wait:700 },
+    { face:"washer_tally", dir:"@wren" },
+    "Washer: Good luck, love. We mean it.",
+    { face:"hesk", dir:"up" },
+    { move:"washer_tally", path:[[57,60], [55,60], [54,60]], speed:2.2 }, { wait:1400 },
+    { cam:"wren", speed:9 }, { sets:"b1_ch2_heard" }
+  ],
+  // Ch 3 P0 (sheet 03): words quoted from Story's sheet; Dad's last line is b1_dad_ch3's, said here first.
+  b1_ch3_pruett: [
+    { freeze:true }, { face:"wren", dir:"right" }, { cam:[56,44], speed:7 }, { wait:600 },
+    "Pruett: Four hens Tuesday. Four. Left the feathers on my step like it was paying me for them.",
+    "Dad: The fox.",
+    "Pruett: The fox. Had my hens since before the fire, that fox. Now it smokes. Sim says its tail smokes.",
+    { pose:"dad_pruett", as:"" }, { wait:500 }, { face:"dad_pruett", dir:"down" }, { wait:700 }, { face:"dad_pruett", dir:"right" },
+    "Pruett: I wrote to Hollin's Cross for a hunter. They wrote back. Lovely letter. Good paper.",
+    "Dad: Hattie's doing what she can.",
+    "Pruett: Hattie's one woman with a bad knee and a bell.",
+    { face:"pruett", dir:"@wren" }, { wait:700 }, { face:"pruett", dir:"@dad_pruett" }, { wait:300 },
+    "Pruett: That's yours sitting the trials? Sim's sitting too. Somebody had better get through.",
+    { pose:"dad_pruett", as:"work" }, { wait:1100 }, { pose:"dad_pruett", as:"" }, { wait:500 },
+    { move:"pruett", path:[[57,46], [57,53]], speed:2.4, nowait:true }, { wait:500 },
+    { move:"cart_pruett", path:[[57,46], [57,52]], speed:2.4, nowait:true }, { wait:900 },
+    { face:"dad_pruett", dir:"@wren" }, { wait:400 },
+    "Dad: Meadow's wet. Mind your boots.",
+    { move:"wren", to:[53,44], speed:2 }, { face:"wren", dir:"right" },
+    { move:"dad_pruett", path:[[54,44], [54,43]], speed:1.8 }, { wait:1200 },
+    { cam:"wren", speed:9 }, { sets:"b1_pruett_gone" }
+  ],
+  b1_pruett_cart: ["Pruett: Seed grain for the top field. If the fox leaves me any field."],   // draft (only reachable mid-scene)
   b1_ch3_meadow: [
     { tint:"#e6edf2", a:0.18, ms:0, nowait:true },
     { face:"wren", dir:"@jessa_m1" }, { wait:500 },
