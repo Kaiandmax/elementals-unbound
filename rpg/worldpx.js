@@ -48,7 +48,7 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
 // ground (the mill country and the fields, 2026-12-23 test) came out blockier than the generated tiles, so those stay generated.
 const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1 } ] };
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
-const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill" } };   // the town's own houses are in its painting
+const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill", "79,104":"house_cottage2" } };   // the town's own houses are in its painting; Pruett's farmhouse is a cottage, not the shop
 // Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
 // The burnt house was a whole house on the night of the fair (the Prologue is ten years before the rest).
 // Ch 2 (scene sheet P1): the half of Brindle Ford that burned is new timber on old, blackened stone footings; east of the river
