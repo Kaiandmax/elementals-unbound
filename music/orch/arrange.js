@@ -129,7 +129,7 @@
       sections[L] = { mel: s.mel, chords: s.chords, mode: s.mode, dyn: hand && hand.dyn != null ? hand.dyn : DYN[kind],
         orch: h || ARR[kind](f, i, Object.assign({}, x, { mode: s.mode || mode })) }; });
     return { id: t.id, name: t.name, group: t.group, desc: t.desc, auto: hand ? "hand" : kind, tonic, mode, bpm, meter, form: t.form, once: !!t.once,
-      layered: kind === "battle" || kind === "theme", sections };
+      layered: kind === "battle" || kind === "theme" || (!!hand && !!t.layered), sections };
   }
   for (const t of g.EU_TRACKS || []) if (!have.has(t.id)) OT.push(arrange(t));
   g.EU_ORCH_ARRANGE = arrange;

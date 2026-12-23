@@ -39,4 +39,26 @@ The same effect asked for more than three times within 80 ms plays only three ti
 | `bounce` | A creature returned to hand | the "Returned" `fxNote` |
 | `turn-start` / `turn-enemy` | A turn begins | turn start |
 
-Checks: `node music/tools/sfx-check.js` renders every effect (and every element variant) in both finishes and flags any peak above -3 dBFS or below -20 dBFS, tails that don't die away, and NaN samples. Target peaks: interface -15 dBFS, cards -11, combat -8, Manifest -5, turns -13. The music sits near -16 dBFS RMS with peaks around -2, so impacts land just under it.
+### Book 1 scene sounds and ambience (story/book1/scenes/)
+
+Scene sheets ask for sounds as scene steps. One-shots play with `Music.sfx(id)`; loops (marked ⟳) with `Music.loopSfx(id, {vel})` until `Music.stopSfx(id, {fade})` (`fade: 0` cuts dead, e.g. the bell stopping mid-ring; `Music.stopSfx()` stops every loop, e.g. on a map change). One loop per id; calling `loopSfx` again for a running id only changes its `vel`. Loops go through the effects volume.
+
+| Id | Where (scene sheet) |
+|---|---|
+| `bell-alarm` ⟳ | the gate bell, P3 until the meadow in P5 (stop with `fade: 0`) |
+| `bell-hand` | Hattie's warning bell and dusk bell, Ch 5 |
+| `duel-start` | each duel's start on the duelling ground, Ch 7 |
+| `crash` | the hall roof offscreen (P6), the porch beam (P3) |
+| `door-bang` | Tilly running in, Ch 1 P3 |
+| `pen-scratch` | Teo writing a name, one per letter (Ch 2); Bea's pen |
+| `chalk` | the bracket on the chalkboard, Ch 6 |
+| `mill-wheel` ⟳ | the wheel, close and steady: P6-P8, Ch 1, Ch 2 supper, Ch 9 mill |
+| `mill-wheel-fast` ⟳ | after the sluice job in Ch 1 (swap from `mill-wheel`) |
+| `mill-wheel-slow` ⟳ | at night with the sluice down, Ch 6 |
+| `fire-crackle` ⟳ | the town burning, P5-P6 |
+| `crowd` ⟳ | the fair, the examiner's arrival (Ch 4), the duelling ground (Ch 7-9); lower `vel` for a hush |
+| `river` ⟳ | the river by the meadow and the square at night |
+
+Ambience beds peak at -20 dBFS (under the music); scene one-shots at -9 (the crash -6, pen and chalk -16).
+
+Checks: `node music/tools/sfx-check.js` renders every effect (and every element variant) in both finishes and flags any peak above -3 dBFS or below -20 dBFS, tails that don't die away, and NaN samples. Target peaks: interface -15 dBFS, cards -11, combat -8, Manifest -5, turns -13, scene -9, ambience -20 (loops skip the tail check, since each pass overlaps the next). The music sits near -16 dBFS RMS with peaks around -2, so impacts land just under it.

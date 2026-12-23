@@ -37,10 +37,10 @@
       if (p.f1) osc.frequency.exponentialRampToValueAtTime(p.f1, s + p.dur * (p.sweep || 1));
       const pk = (p.gain || .3) * vel * (chip ? .6 : 1), atk = p.atk || .004;
       a.gain.setValueAtTime(0, s); a.gain.linearRampToValueAtTime(pk, s + atk);
-      a.gain.setTargetAtTime(0, s + atk, (p.dur - atk) / 4);
+      a.gain.setTargetAtTime(0, s + atk + (p.hold || 0), Math.max(.005, (p.dur - atk) / 4));
       let head = a;
       if (p.lp && !chip) { const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = p.lp; a.connect(f); head = f; }
-      osc.connect(a); head.connect(pan); osc.start(s); osc.stop(s + p.dur * 1.6 + .05);
+      osc.connect(a); head.connect(pan); osc.start(s); osc.stop(s + (p.hold || 0) + p.dur * 1.6 + .05);
     };
     const noise = (p) => { // {type, f0, f1, q, at, dur, gain, atk}
       const s = t + (p.at || 0), src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), a = ctx.createGain();
@@ -48,8 +48,8 @@
       f.type = p.type || "bandpass"; f.Q.value = p.q || 1; f.frequency.setValueAtTime(p.f0, s);
       if (p.f1 && !chip) f.frequency.exponentialRampToValueAtTime(p.f1, s + p.dur);
       const pk = (p.gain || .3) * vel, atk = p.atk || .003;
-      a.gain.setValueAtTime(0, s); a.gain.linearRampToValueAtTime(pk, s + atk); a.gain.setTargetAtTime(0, s + atk, (p.dur - atk) / 4);
-      src.connect(f); f.connect(a); a.connect(pan); src.start(s, (s * 5.3) % .5); src.stop(s + p.dur * 1.6 + .05);
+      a.gain.setValueAtTime(0, s); a.gain.linearRampToValueAtTime(pk, s + atk); a.gain.setTargetAtTime(0, s + atk + (p.hold || 0), Math.max(.005, (p.dur - atk) / 4));
+      src.connect(f); f.connect(a); a.connect(pan); src.start(s, (s * 5.3 + (p.seed || 0)) % .9); src.stop(s + (p.hold || 0) + p.dur * 1.6 + .05);
     };
     const notes = (degs, step, p = {}) => { const deg = scaleOf(o.el || "main");
       degs.forEach((d, i) => tone(Object.assign({ type: "triangle", f0: hz(deg(d)), at: (p.at || 0) + i * step, dur: p.dur || .18, gain: p.gain || .16 }, p.o || {}))); };
@@ -87,12 +87,62 @@
     // ---- turns ----
     "turn-start": { group: "turn", desc: "Your turn begins: a soft bell.", play: (k) => { k.tone({ type: "sine", f0: 1175, dur: .5, gain: .12 }); k.tone({ type: "sine", f0: 2350, dur: .3, gain: .04 }); return .55; } },
     "turn-enemy": { group: "turn", desc: "The enemy's turn begins: a lower bell.", play: (k) => { k.tone({ type: "sine", f0: 784, dur: .5, gain: .12 }); k.tone({ type: "sine", f0: 1568, dur: .3, gain: .04 }); return .55; } },
+    // ---- Book 1 scenes (story/book1/scenes/): bells, crashes and small foley, as scene steps ----
+    "bell-alarm": { group: "scene", loop: true, desc: "The gate bell (Prologue P3): a hard alarm, struck fast with no gaps, unlike any other bell. Loops with Music.loopSfx('bell-alarm') until the player reaches the meadow; Music.stopSfx cuts it mid-ring.",
+      play: (k) => { for (let i = 0; i < 4; i++) bell(k, 698 * (i % 2 ? .997 : 1), i * .3, 1.1, .11); return 1.2; } },
+    "bell-hand":  { group: "scene", desc: "Hattie's hand bell (the day-one warning bell, the dusk bell): a small bright bell shaken five times.",
+      play: (k) => { for (let i = 0; i < 5; i++) bell(k, 1568, i * .17, .5, .07 - i * .006); return 1.4; } },
+    "duel-start": { group: "scene", desc: "A duel begins in the square (Chapter 7): one drum stroke and a small bell.",
+      play: (k) => { k.tone({ type: "sine", f0: 95, f1: 48, dur: .5, gain: .5 }); k.noise({ type: "lowpass", f0: 900, q: .6, dur: .12, gain: .2 }); bell(k, 1175, .12, .7, .06); return .9; } },
+    "crash":      { group: "scene", desc: "A roof comes down offscreen (Prologue P6, P3's porch beam): a long low collapse with sparks crackling up after it.",
+      play: (k) => { k.tone({ type: "sine", f0: 80, f1: 30, dur: 1.6, gain: .5, sweep: .7 });
+        k.noise({ type: "lowpass", f0: 2600, f1: 160, q: .6, dur: 2.2, gain: .3, atk: .02 });
+        k.noise({ type: "bandpass", f0: 500, f1: 180, q: .8, dur: 1.4, gain: .2, at: .25 });
+        for (let i = 0; i < 14; i++) k.noise({ type: "highpass", f0: 3000 + (i * 997) % 3000, q: 1, at: .5 + i * .11 + (i * 37 % 7) * .012, dur: .03, gain: .09 - i * .005 });
+        return 2.4; } },
+    "door-bang":  { group: "scene", desc: "A door flung open against the wall (Tilly runs in, Chapter 1).",
+      play: (k) => { k.tone({ type: "sine", f0: 130, f1: 55, dur: .18, gain: .45 }); k.noise({ type: "lowpass", f0: 1800, f1: 500, q: .8, dur: .12, gain: .25 }); k.tone({ type: "triangle", f0: 310, f1: 290, at: .02, dur: .25, gain: .05 }); return .35; } },
+    "pen-scratch": { group: "scene", desc: "A pen on paper, one stroke (Teo writing a name: one per letter, Chapter 2).",
+      play: (k) => { k.noise({ type: "bandpass", f0: 5200, f1: 4200, q: 3, dur: .09, gain: .1, atk: .01 }); k.noise({ type: "bandpass", f0: 4600, q: 4, at: .08, dur: .05, gain: .07 }); return .18; } },
+    "chalk":      { group: "scene", desc: "Chalk on a board, a short word (the bracket, Chapter 6).",
+      play: (k) => { [0, .14, .3].forEach((t, i) => k.noise({ type: "bandpass", f0: 2600 + i * 300, f1: 2200, q: 5, at: t, dur: .11, gain: .1, atk: .01 }));
+        k.tone({ type: "triangle", f0: 2400, at: .3, dur: .05, gain: .02 }); return .5; } },
+    // ---- ambience beds: loop with Music.loopSfx(id), stop with Music.stopSfx(id, {fade}) ----
+    "mill-wheel": { group: "ambience", loop: true, desc: "Calder Mill's wheel, close and steady: water spilling, paddles slapping, the axle's creak. One turn per loop. Prologue P6-P8, Chapters 1, 2, 6, 9.", play: (k) => wheel(k, 2.4) },
+    "mill-wheel-fast": { group: "ambience", loop: true, desc: "The wheel with the sluice open (Chapter 1, after the sluice job): the same sound, turning faster.", play: (k) => wheel(k, 1.7) },
+    "mill-wheel-slow": { group: "ambience", loop: true, desc: "The wheel at night with the sluice down (Chapter 6): slow and quiet.", play: (k) => wheel(k, 3.4, .7) },
+    "fire-crackle": { group: "ambience", loop: true, desc: "The town burning, a street away (Prologue P5-P6): a low roar and crackle.",
+      play: (k) => { bed(k, { type: "lowpass", f0: 420, q: .5, gain: .22, seed: .3 }, 2.5, .6);
+        for (let i = 0; i < 9; i++) k.noise({ type: "highpass", f0: 2500 + (i * 1373) % 3500, q: .9, at: .1 + i * .27 + (i * 53 % 9) * .02, dur: .025, gain: .03 + (i % 3) * .012 });
+        return 2.5; } },
+    "crowd":      { group: "ambience", loop: true, desc: "A crowd murmuring (the fair, the examiner's arrival, the duelling ground): voices without words.",
+      play: (k) => { for (let i = 0; i < 6; i++) k.noise({ type: "bandpass", f0: 420 + (i * 173) % 500, f1: 380 + (i * 211) % 520, q: 3, at: i * .4, dur: .6, gain: .12, atk: .25, hold: .6, seed: i * .13 });
+        bed(k, { type: "bandpass", f0: 700, q: .8, gain: .07, seed: .5 }, 2.6, .6); return 2.6; } },
+    "river":      { group: "ambience", loop: true, desc: "The river Brindle running by: a soft wash with a little burble.",
+      play: (k) => { bed(k, { type: "lowpass", f0: 1100, q: .4, gain: .2, seed: .7 }, 3.2, .7);
+        for (let i = 0; i < 6; i++) k.tone({ type: "sine", f0: 500 + (i * 211) % 400, f1: 800 + (i * 157) % 500, at: .3 + i * .45, dur: .06, gain: .025 });
+        return 3.2; } },
   };
+  // a struck bell: inharmonic partials (hum, prime, tierce, quint, nominal) that ring on
+  function bell(k, f, at, dur, gain) {
+    [[.5, .5], [1, 1], [1.19, .55], [1.5, .35], [2, .45], [2.74, .2]].forEach(([r, gg]) => k.tone({ type: "sine", f0: f * r, at, dur: dur * (r < 1.1 ? 1.3 : .8), gain: gain * gg }));
+    k.noise({ type: "bandpass", f0: f * 3, q: 2, at, dur: .02, gain: gain * .6 });
+  }
+  // a steady noise bed that crossfades into the next pass of its loop: fades in over atk, holds past len by half
+  // of that, then fades out while the next pass fades in
+  function bed(k, p, len, atk) { k.noise(Object.assign({ atk, hold: len - atk * .5, dur: atk * 2.4 }, p)); }
+  // one turn of the mill wheel; period in seconds
+  function wheel(k, T, v = 1) {
+    bed(k, { type: "lowpass", f0: 700, q: .5, gain: .2 * v, seed: T * .1 }, T, .5);
+    for (let i = 0; i < 4; i++) k.noise({ type: "bandpass", f0: 380 - i * 15, q: 1.6, at: i * T / 4 + .02, dur: .16, gain: .13 * v, atk: .015 });
+    k.tone({ type: "sawtooth", f0: 150, f1: 128, at: T * .55, dur: .35, gain: .035 * v, lp: 800, atk: .08 });
+    return T;
+  }
 
   // target peak per group (dBFS); music sits near -16 dBFS RMS with peaks around -2, so impacts land just under it
-  const PEAK = { ui: -15, card: -11, combat: -8, turn: -13 };
+  const PEAK = { ui: -15, card: -11, combat: -8, turn: -13, scene: -9, ambience: -20 };
   Object.entries(SFX).forEach(([id, x]) => { x.peak = x.peak || PEAK[x.group]; });
-  SFX.manifest.peak = -5; SFX.attack.peak = -11; SFX["card-draw"].peak = -14;
+  SFX.manifest.peak = -5; SFX.attack.peak = -11; SFX["card-draw"].peak = -14; SFX["pen-scratch"].peak = SFX.chalk.peak = -16; SFX["bell-alarm"].peak = -10; SFX.crash.peak = -6;
 
   function play(ctx, out, id, t, opts = {}) {
     const s = SFX[id]; if (!s) throw new Error("no sound effect " + id);

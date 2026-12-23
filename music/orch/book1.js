@@ -287,4 +287,77 @@
          { role: "counter", inst: "horns", lo: "D3", hi: "Bb3", every: 2, vel: .42 },
          { role: "bass", inst: "basses", pat: "whole", lo: "Bb1", vel: .48 },
          { role: "perc", inst: "timp", pat: "x.......", vel: .45 } ] } };
+
+  // ---- Book 1 scene sheets: the Prologue (tracks/book1.js) ----
+  // The harvest fair: a fiddle reel. Solo-ish violins on the tune, clarinet a third under, pizzicato oom-pah, a
+  // stepping bass, frame drum and snare brushes; the flute doubles the motif strain an octave up.
+  H["fair"] = { dyn: .85, sections: {
+    A: [ { role: "mel", inst: "violins", oct: 0, vel: .82 },
+         { role: "harm", inst: "clarinet", int: -2, oct: 0, vel: .35 },
+         { role: "hits", inst: "spicc", pat: "x.x.x.x.", lo: "B3", hi: "G4", vel: .3 },
+         { role: "bass", inst: "lowspicc", pat: "march", lo: "G2", vel: .55 },
+         { role: "perc", inst: "bassdrum", pat: "x...x...x...x...", vel: .32 },
+         { role: "perc", inst: "snare", pat: "..x...x...x...xx", vel: .14 } ],
+    B: [ { role: "mel", inst: "violins", oct: 0, vel: .85 },
+         { role: "mel", inst: "flute", oct: 1, vel: .3 },
+         { role: "harm", inst: "clarinet", int: -2, oct: 0, vel: .35 },
+         { role: "hits", inst: "spicc", pat: "x.x.x.x.", lo: "B3", hi: "G4", vel: .3 },
+         { role: "counter", inst: "horns", lo: "D3", hi: "B3", every: 2, vel: .28 },
+         { role: "bass", inst: "lowspicc", pat: "march", lo: "G2", vel: .55 },
+         { role: "perc", inst: "bassdrum", pat: "x...x...x...x...", vel: .35 },
+         { role: "perc", inst: "snare", pat: "..x...x...x...xx", vel: .16 } ] } };
+
+  // The attack: running low strings and taiko (layer 0: the way home), tremolo and brass hits (1), the lament on
+  // horns and celli, then the falling strain on violins over trumpets (2).
+  H["attack"] = { dyn: .95, sections: {
+    A: [ { lvl: 0, role: "ost", inst: "lowspicc", pat: "8", shape: "rock", lo: "C2", hi: "C3", vel: .72 },
+         { lvl: 0, role: "bass", inst: "basses", pat: "whole", lo: "C1", vel: .65 },
+         { lvl: 0, role: "perc", inst: "taiko", pat: "x.x...x.x.x...x.", vel: .48 },
+         { lvl: 0, role: "pad", inst: "choir", lo: "G3", hi: "D4", n: 3, vel: .38 },
+         { lvl: 1, role: "pad", inst: "trem", lo: "C4", hi: "G4", n: 3, vel: .32 },
+         { lvl: 1, role: "hits", inst: "lowbrass", pat: "X..x..x.", lo: "C2", hi: "G2", vel: .6 },
+         { lvl: 1, role: "perc", inst: "timp", pat: "x...x...", vel: .45 },
+         { lvl: 2, role: "mel", inst: "horns", oct: 0, vel: .9 },
+         { lvl: 2, role: "mel", inst: "celli", oct: 0, vel: .5 },
+         { lvl: 2, role: "perc", inst: "snare", pat: "x.xx..x.x.xx..x.", vel: .28 },
+         { lvl: 2, role: "swell", inst: "cym", beats: 2, vel: .4 } ],
+    B: [ { lvl: 0, role: "ost", inst: "lowspicc", pat: "8", shape: "rock", lo: "C2", hi: "C3", vel: .74 },
+         { lvl: 0, role: "bass", inst: "basses", pat: "whole", lo: "C1", vel: .65 },
+         { lvl: 0, role: "perc", inst: "taiko", pat: "x.x...x.x.x.x.x.", vel: .5 },
+         { lvl: 0, role: "pad", inst: "choir", lo: "G3", hi: "D4", n: 3, vel: .42 },
+         { lvl: 1, role: "ost", inst: "spicc", pat: "16", shape: "arp", lo: "C4", hi: "C5", vel: .26 },
+         { lvl: 1, role: "harm", inst: "horns", int: -2, oct: -1, vel: .48 },
+         { lvl: 1, role: "perc", inst: "timp", pat: "x...x...", vel: .48 },
+         { lvl: 2, role: "mel", inst: "violins", oct: 0, vel: .92 },
+         { lvl: 2, role: "mel", inst: "trumpets", oct: -1, vel: .55 },
+         { lvl: 2, role: "perc", inst: "snare", pat: "x.xx..x.x.xx..x.", vel: .3 },
+         { lvl: 2, role: "swell", inst: "cym", beats: 2, vel: .45 } ] } };
+
+  // The Stag: a tread. Basses and low brass on every step, taiko and bass drum, a low choir; tremolo and trumpet
+  // stabs join (1); the tune on tubas-and-horns low, the celli doubling (2). B lifts it to violins and horns.
+  H["battle-stag"] = { dyn: 1, sections: {
+    A: [ { lvl: 0, role: "bass", inst: "basses", pat: "half", lo: "F1", vel: .64 },
+         { lvl: 0, role: "bass", inst: "lowbrass", pat: "whole", lo: "F2", vel: .5 },
+         { lvl: 0, role: "perc", inst: "taiko", pat: "x.......x..x....", vel: .6 },
+         { lvl: 0, role: "perc", inst: "bassdrum", pat: "x.......x.......", vel: .5 },
+         { lvl: 0, role: "pad", inst: "choir", lo: "F3", hi: "C4", n: 3, vel: .45 },
+         { lvl: 1, role: "pad", inst: "trem", lo: "C3", hi: "Ab3", n: 3, vel: .35 },
+         { lvl: 1, role: "hits", inst: "trumpets", pat: "X.......", lo: "C4", hi: "A4", vel: .45 },
+         { lvl: 1, role: "perc", inst: "timp", pat: "x...x...", vel: .5 },
+         { lvl: 2, role: "mel", inst: "lowbrass", oct: 0, vel: .9 },
+         { lvl: 2, role: "mel", inst: "horns", oct: 0, vel: .7 },
+         { lvl: 2, role: "mel", inst: "celli", oct: 0, vel: .45 },
+         { lvl: 2, role: "crash", inst: "cym", vel: .7 } ],
+    B: [ { lvl: 0, role: "bass", inst: "basses", pat: "half", lo: "F1", vel: .64 },
+         { lvl: 0, role: "bass", inst: "lowbrass", pat: "whole", lo: "F2", vel: .5 },
+         { lvl: 0, role: "perc", inst: "taiko", pat: "x.......x..x..x.", vel: .62 },
+         { lvl: 0, role: "perc", inst: "bassdrum", pat: "x.......x.......", vel: .5 },
+         { lvl: 0, role: "pad", inst: "choir", lo: "F3", hi: "Db4", n: 3, vel: .5 },
+         { lvl: 1, role: "pad", inst: "trem", lo: "C4", hi: "Ab4", n: 3, vel: .32 },
+         { lvl: 1, role: "hits", inst: "lowbrass", pat: "X...x...", lo: "F2", hi: "C3", vel: .55 },
+         { lvl: 1, role: "perc", inst: "timp", pat: "x.x.x...", vel: .5 },
+         { lvl: 2, role: "mel", inst: "horns", oct: -1, vel: .92 },
+         { lvl: 2, role: "mel", inst: "violins", oct: -1, vel: .6 },
+         { lvl: 2, role: "perc", inst: "snare", pat: "x.......x.x.....", vel: .25 },
+         { lvl: 2, role: "roll", inst: "timp", beats: 4, vel: .65 } ] } };
 })(typeof window !== "undefined" ? window : globalThis);
