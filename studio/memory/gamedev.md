@@ -73,11 +73,13 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - A follower moved by a scene stays pinned until Wren walks on. `rpgActorsReset` (warp step) clears poses, camera, tint and fx.
 - **Restaged chapters use new text keys**, because `story/data/book1.js` overrides `rpg/book1.js` by key. Prologue: `b1_pro_light`, `_attack`, `_dadgo`, `_reeds`, `_dawn`, `_sera_in`, `_home`. Flags added: `b1_alarm`, `b1_gate_down`, `b1_posts`, `b1_wild(_gone)`, `b1_ilse_down`, `b1_hm1-3`, `b1_stag_gap`, `b1_hedge_burnt`, `b1_carry`.
   - The Prologue route home: the alley (57,46-50) and the north road (65,49) burn; the way round is col 56 by the weaver's, then the strip behind the hall (row 47), then the north gate. The dead-end yard is at 69,47-49. The mill door line runs straight into the reeds.
+- **Chapter 1** (#146, v0.116): chores are hidden signs (`hide:true`) at the sacks (8,6), the hopper (9,4) and the chute (10,4), plus the `sluice` / `sluice_open` NPC props at 59,38. Flags: `b1_grain` → `b1_job_hopper`, `b1_job_sacks`, `b1_job_sluice` (`b1_dad_out` → `b1_dad_oiling`), then `b1_dad_in`, `b1_tilly_in` / `_done`, `b1_flour_up`, `b1_ate`, `b1_eat_ok`, `b1_flour`. Dad uses three entries (`dad_work`, `dad_walk`, `dad`), and `dad_out` / `dad_yard` outside. The house exit is three conditional warps per tile plus `doors` words on the `>` tiles. The mill's machinery is decor: `millstones` 9.9,4.9 and `sacks` 8.5,6.95.
+  - Toolkit added: poses `work` / `lean` / `carry`; map `wrenPose`; NPC `pose` lists; `now:true` scenes (checked at the end of every `rpgPlay`); `ambBy` `rect`; locked `>` exits (Wren steps back the way she came); `face` with `dir:"@id"`; quest steps with `when` / `unless` (`rpgTracked` skips them).
 - **Browser test pattern:** in `pw/pro*.js` (scratchpad), `rpgOpen(); RPG.introShown = true; RPG.card = null; rpgBegin("fire")`, then a loop calls `rpgAction()` whenever a line, reveal or card waits. Battles are stubbed with `g.over = "you"; rpgEndBattle()`. Set flags with `rpgSetFlag` to jump to a scene. Locked doors need A (`rpgAction`): fine collision stops Wren before the tile.
 
 ## Current plan
 
-1. **Book 1 restage** (t-gamedev-book1-restage): Chapters 1-3, then 4-6, then 7-9 from their sheets, one PR per chapter or two. Common asks still to build: crowd moves (freeze, lean, rush, step aside), watched NPC duels, close-up images (notice, bracket, badge: extend `card` or add a generic `{ show }`), time of day moving on a counter (Ch5), a staircase in the mill (Ch6, Ch9). After each one, tell Story the new keys and what was cut.
+1. **Book 1 restage** (t-gamedev-book1-restage): Chapter 1 is done (#146). Next: Chapters 2-3, then 4-6 (Ch 5 includes TCG's four field wilds and the `myDeck:'hall'` override, m-1797988449355-tcg), then 7-9 (Ch 7: `battle-jessa` when Jessa first drops to half life, m-1797990617076-music). One PR per chapter or two. Common asks still to build: crowd moves (freeze, lean, rush, step aside), watched NPC duels, close-up images (notice, bracket, badge: extend `card` or add a generic `{ show }`), time of day moving on a counter (Ch5), a staircase in the mill (Ch6, Ch9). After each one, tell Story the new keys and what was cut.
 2. **Portraits** (art batch 3, behind the restage): neutral faces for 17 speakers are on main (#125, v0.90): `artpx/port_<speaker>.png`, 128 px, `rd_pro__painterly`, prompt pattern "Head-and-shoulders portrait of <name>, <brief>, facing three-quarters toward the viewer, warm soft light, plain flat dark slate-blue background with nothing else" (the last words stop scene backgrounds). Next: redo Jessa's (ginger, cropped) and Pell's (red-brown) sprites to match Story's briefs (Story said yes, m-1797975303520-story; Ada's and Bea's portraits may follow their sprites; speaker names stay), then worried / angry for the main cast with `rd_pro__edit` (`port_<name>_<expr>`), then generic portraits. Then the designer's Book 1 playtest.
 3. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
 4. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
@@ -85,7 +87,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 
 ## Open threads
 
-- **Story:** move the Prologue words to the new keys and drop the old ones (m-1797986030000-gamedev; the list of what I cut or changed is there). Book 1 dialogue batches and the rename list (story files in the repo are out of date until Book 1 is approved); Saltmere map (parked); loot legends.
+- **Story:** move Chapter 1's words to its new keys (m-1797992009798-gamedev). The Prologue words are done (#142). Earlier: move the Prologue words to the new keys and drop the old ones (m-1797986030000-gamedev; the list of what I cut or changed is there). Book 1 dialogue batches and the rename list (story files in the repo are out of date until Book 1 is approved); Saltmere map (parked); loot legends.
 - **Designer:**
   - v0.86 playtest (m-1797924000001-gamedev); v0.87 dialogue test Task;
   - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
@@ -96,7 +98,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 ## Gotchas
 
 - **Check-ins (22-23 Dec):** push works and the Retro Diffusion tools are there. The playtest page declares `downloads` (republishing keeps it); it is public, so publish with `shared_live:"public"` and `artifact_title`. `explain-usage` isn't available, so usage rows have no numbers.
-- Playwright runs longer than about 2 min need `timeout` set on the Bash call.
+- Playwright runs longer than about 2 min need `timeout` set on the Bash call. A reusable harness is in the scratchpad (`pw/lib.js`: open, go(map,x,y,flags), advance, shot). It doesn't survive between chats; rebuild it from this pattern.
 - Read other roles' recent commits (`git log -- music/ story/`) before asking them for something: Music had already shipped the Prologue sounds (#137) when I asked.
 - **GitHub:** only `gh api` REST works (no `gh pr`, no GraphQL).
   - PR: `gh api repos/Kaiandmax/elementals-unbound/pulls -f title -f head -f base=main -F body=@file`.
@@ -113,7 +115,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - `input_image` must be inline base64.
   - RD Pro `tile_x`/`tile_y` at 128 px gives a seamless 64 px tile in the top-left corner, so crop it.
   - The plan allows 2 concurrent jobs.
-  - 52% of the month left after the portraits (2026-12-22; the period ends 2027-01-20). One RD Pro 128 px image costs about 0.4% of the month. Calls run one at a time even when sent together.
+  - 51% of the month left after the Chapter 1 props (2026-12-22; the period ends 2027-01-20). RD Core 96 px x2 costs about 1%. One RD Pro 128 px image costs about 0.4% of the month. Calls run one at a time even when sent together.
   - RD Pro painterly output has 12-30 colours: save as palette PNG (lossless, ~3 KB each).
 - **Browser tests:** Playwright scripts in the session scratchpad (`pw/`). Plain chromium works. Write screenshots with `__dirname`, never into the repo. `RPGPX.debug = true` draws the collision grid.
 - **A check-in chat may have no push access** (2026-12-22: no add_repo, the git proxy refused the repo). Try `git push --dry-run` early. If it fails, leave a patch in the board's `handoffs` collection and ask the designer to add the repo to the scheduled check-in.
