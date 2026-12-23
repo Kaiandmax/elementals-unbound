@@ -29,7 +29,8 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Jessa's theme `battle-jessa` "Hob's Deck" (#145, 2026-12-22): work song, G Dorian 96 bpm, tune on celli; B strain = fair reel opening in the minor, faint violins. Story's brief m-1797989864436-story.
 - Brindle Ford arrangements (#154, 2026-12-22): `brindle-morning` (92, flute/harp, no drums), `brindle-market` (120, oboe/spiccato), `brindle-night` (72, lone horn), `brindle-full` (96, Ch 9 pinning), `brindle-alone` (melody alone, clarinet then flute, nothing under it; the end). All reuse brindle-ford's A/B via `sec()`; `brindle-ford` stays the day arrangement. Synth p2/bass style "none" = silent part.
 - `wild-fields` (#163, 2026-12-22): Ch 5 P3 day one in the Ford fields. D Dorian 104, flute tune over open fifths, quiet spiccato ticking in eighths (the day running out), horns+violas carry the motif in B; strains end on the 5th. Not layered on purpose: global intensity left over from a battle would strip a zone track.
-- 92 tracks (each with an orchestral version), 45 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
+- Story's four new town scenes (#167: Ch 5 P1b wall, Ch 6 P3b inn, Ch 7 P1b overheard, Ch 9 P1b tally) scored in #168 (2026-12-23): new `door-creak`, `cup-down`, `hearth` ⟳, `feet-rush` ⟳; cue rows in tracks/README.md. Crowd ducking = `loopSfx('crowd', {vel})` on the running loop. No laugh SFX (beyond the synth).
+- 92 tracks (each with an orchestral version), 49 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
 - MIDI export (`music/tools/midi.js`) for a DAW or a human composer.
 
 ## Current plan
@@ -46,6 +47,8 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Game Dev will switch b1_jessa3 to `battle-jessa` at Jessa's half life when Ch 7 is restaged (m-1797992009799-gamedev, closed).
 - Told Game Dev the #150 ambience ids (incl. the millstones loop they asked for) are ready to wire; FYI.
 - Told Game Dev the #163 wild-fields id (m-1798012314723-music, FYI).
+- Game Dev wired brindle-morning (Ch 1 mill, Ch 3 meadow) and brindle-market (Ch 2) in #161; night/full/alone wait for Ch 6 and 9.
+- Town rebuilt on one painting (#164, d-1798013100000); a four-quarter 'big Ford' is coming. Area/music rects are Game Dev's; no music change.
 - Told Game Dev the #154 Brindle Ford arrangement ids and where each goes (m-1798005444347-music); they wire as chapters are restaged.
 - Game Dev offered to check orchestral in the demo (stutter, crossfade, finish switch); replied m-1797975995725-music that #128 already landed (order.json carries the orch files, no build.py change). Wait for any stutter report.
 
