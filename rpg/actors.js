@@ -42,13 +42,18 @@
      A scene with now:true also plays the moment its flags hold after any talk or scene ends (the last chore, wherever it's done).
      ambBy entries may take rect:[x0,y0,x1,y1] (tiles where Wren must be: the wheel is heard only in the mill yard). The props
      "@sluice" / "@sluice_open" draw Calder Mill's sluice gate shut or lifted with water running under it.
+   Since v0.118 (Chapter 2): { show:"tally" | "notice", n? } a close-up of a thing (Hesk's chalk tally: n is the count, a number or
+     [{ when, unless, n }], first match; was:9 is last year's, rubbed out above. The notice prints RPG_TEXT.b1_notice on the hall's sheet).
+     { freeze:true | false } holds everyone on their routes for a beat, even while lines show (the square goes still when Hattie
+     shouts); it lifts by itself when the scene ends. A move's to:"@npcId" | "@wren" walks to one tile short of them, on its own side.
+     PX_DECO "stove" (the hall's stove); px:"deco_goat" is a goat.
    Doors: a door tile ("D") with no open warp is locked; walking into it or pressing A at it plays the map's
      doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back. An exit (">") with no open warp is locked only
      if doors names it (Ch 1: "Dad'll want you on the sacks first"; Wren steps back up into the room).
    Time of day: a map's tod:[{ when, unless, mode }] (first match) picks "day" | "dawn" | "dusk" | "night" | "fire";
      interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js). */
 
-const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music"];
+const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze"];
 const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300 };   // world-space effects and their default length (ms)
 function rpgIsAct(e){ return !!e && typeof e === "object" && !e.choose && e.text == null && RPG_ACT_KEYS.some(k => e[k] != null); }
 
@@ -68,7 +73,7 @@ function rpgActorsReset(m){
     n.x = n.home[0]; n.y = n.home[1]; n.fx = n.fy = null; n.rt = null; n.walking = false;
     n.posed = n.rise = n.smoke = n.gone = n.lag = n.pin = undefined;
   }
-  RPG.trail = []; RPG.wpose = null; RPG.camAt = null; RPG.tint = null; RPG.wfx = []; RPG.cue = null; RPG.ambT = 0;
+  RPG.freeze = false; RPG.trail = []; RPG.wpose = null; RPG.camAt = null; RPG.tint = null; RPG.wfx = []; RPG.cue = null; RPG.ambT = 0;
 }
 
 /* ---- Scene steps ---- */
@@ -85,6 +90,8 @@ function rpgActStart(d, e){
   if (e.sfx){ rpgSfx(e.sfx, e.o); e.done = true; return; }
   if (e.music != null){ RPG.cue = e.music === "map" ? null : e.music; rpgMusic(RPG.cue || rpgMapMusic(), e.fade != null ? e.fade : e.music === "none" ? 0.15 : 1.2); e.done = true; return; }
   if (e.card){ RPG.reveal = { prop:e.card, title:e.title, t:Date.now() }; rpgSfx("card-reveal"); setTimeout(rpgUI, 0); return; }
+  if (e.show){ const n = Array.isArray(e.n) ? (e.n.find(rpgOk) || {}).n : e.n; RPG.reveal = { show:e.show, n, was:e.was, title:e.title, t:Date.now() }; setTimeout(rpgUI, 0); return; }
+  if (e.freeze != null){ RPG.freeze = !!e.freeze; e.done = true; return; }
   if (e.cam != null){ const f = rpgCamFocus(); RPG.camAt = { x:f[0], y:f[1] };
     e.cn = typeof e.cam === "string" && e.cam !== "wren" ? rpgNpcById(m, e.cam) : null; e.cto = e.cam === "wren" ? null : rpgActPoint(m, e.cam); if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; } return; }
   if (e.tint != null){ const now = performance.now(), cur = rpgTintNow(now), to = e.tint === "none" ? [cur[0], cur[1], cur[2], 0] : [...rpgHex(e.tint), e.a != null ? e.a : 0.35];
@@ -97,11 +104,17 @@ function rpgActStart(d, e){
   if (e.fx){ RPG.fx = { kind: e.fx, t: performance.now(), ms: e.ms || (e.fx === "shake" ? 600 : e.fx === "flash" ? 500 : 900) }; if (e.fx === "fadeout") RPG.black = true; if (e.fx === "fadein") RPG.black = false; return; }
   if (e.warp){ const w = e.warp, s = RPG.save; rpgFade(() => { s.map = w.map; s.x = w.x; s.y = w.y; s.dir = w.dir || s.dir; RPG.cam = null; rpgActorsReset(RPG_MAPS[w.map]); rpgStore(); render(); }); return; }
   if (e.move){
-    const pts = (e.path || [e.to]).map(p => [p[0], p[1]]);
+    const near = typeof e.to === "string" && e.to[0] === "@" ? e.to.slice(1) : null;
+    const pts = near ? [rpgActNear(m, e.move, near)] : (e.path || [e.to]).map(p => [p[0], p[1]]);
     if (e.move === "wren"){ const p = rpgPos(); e.who = { wren:true, pts, i:0, x:p.x - 0.5, y:p.y - 0.62 }; }
     else { const n = rpgNpcById(m, e.move); if (!n){ e.done = true; return; } const [x, y] = rpgNpcXY(n); e.who = { n, pts, i:0, x, y }; n.scripted = true; }
     if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; }
   }
+}
+// One tile short of `to`, on the mover's side (in n.x / n.y units).
+function rpgActNear(m, who, to){
+  const a = rpgActPoint(m, who), b = rpgActPoint(m, to), dx = a[0] - b[0], dy = a[1] - b[1], L = Math.hypot(dx, dy) || 1;
+  return [b[0] + dx / L - 0.5, b[1] + dy / L - 0.62];
 }
 // Moves a walker toward its next point; true when it has arrived at the last one.
 function rpgActWalk(w, dt, speed){
@@ -125,7 +138,7 @@ function rpgActTick(dt, now){
     e.t += dt;
     if (e.wait != null) e.done = e.t >= e.wait;
     else if (e.chapter){ e.done = e.t >= 3600 || (e.t > 700 && RPG.skipAct); if (e.done) RPG.chap = null; }
-    else if (e.give || e.card) e.done = !RPG.reveal;
+    else if (e.give || e.card || e.show) e.done = !RPG.reveal;
     else if (e.until != null) e.done = e.t >= e.until;
     else if (e.cam != null) e.done = rpgCamStep(e, dt);
     else if (e.fx) e.done = e.t >= (RPG.fx ? RPG.fx.ms : 0);
@@ -200,7 +213,7 @@ function rpgBumpCheck(now){
 /* ---- Routes and followers ---- */
 function rpgActorsUpdate(dt, now){
   const s = RPG.save, m = rpgMap(); if (!s || !m) return;
-  const p = rpgPos(), talking = RPG.dlg && RPG.talkNpc;
+  const p = rpgPos(), talking = RPG.dlg && RPG.talkNpc; if (!RPG.dlg) RPG.freeze = false;
   // Wren's trail, for followers
   const lp = RPG.lastP, moved = lp && lp.map === s.map ? Math.min(1, Math.hypot(lp.x - p.x, lp.y - p.y)) : 0; RPG.lastP = { x:p.x, y:p.y, map:s.map };
   if (RPG.camAt && !RPG.dlg) rpgCamStep({}, dt);   // a scene that ended without panning back: drift home
@@ -222,7 +235,7 @@ function rpgActorsUpdate(dt, now){
     const r = n.route; if (!r || !r.pts || r.pts.length < 2) continue;
     const st = n.rt || (n.rt = { i: 1, dirn: 1, wait: 0, x: n.x, y: n.y });
     n.walking = false;
-    if (talking === n || (RPG.dlg && RPG.dlg.act)) continue;
+    if (talking === n || (RPG.dlg && RPG.dlg.act) || RPG.freeze) continue;
     if (st.wait > 0){ st.wait -= dt; continue; }
     const [tx, ty] = r.pts[st.i], dx = tx - st.x, dy = ty - st.y, L = Math.hypot(dx, dy), sp = (r.speed || 1.3) * dt / 1000;
     if (L < 1e-4){   // arrived: pause, then the next point (round, or back and forth)
@@ -289,4 +302,20 @@ function rpgSpentCardHTML(state){
   const bird = `<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M8 30c8-2 14-10 22-10 6 0 9 3 13 2l9-5-4 8c2 6-3 13-12 14-10 1-18-3-28-9z" fill="#7d6a52" opacity=".55"/><path d="M26 22c-2-7 3-14 10-15-3 4-3 8 0 12z" fill="#7d6a52" opacity=".4"/><circle cx="43" cy="24" r="1.3" fill="#3b2f22" opacity=".6"/></svg>`;
   return `<div class="spent${curl ? " curl" : ""}${burnt ? " burnt" : ""}" role="img" aria-label="${burnt ? "The spent card, its top corner burned away, a brown thumbprint on it" : curl ? "The spent card, its corner curling and smoking" : "A worn practice card, soft at the corners, with a brown smudge that might have been a wing"}">
     <div class="sp-face"><div class="sp-art">${bird}<i class="sp-smudge"></i></div><b>Practice</b><span>Spent. It doesn't do anything any more.</span>${burnt ? `<i class="sp-thumb"></i>` : ""}</div>${curl && !burnt ? `<i class="sp-smoke"></i>` : ""}</div>`;
+}
+
+/* ---- Close-ups ({ show } step): Hesk's chalk tally on the hall wall, the trials notice ---- */
+function rpgShowHTML(r){
+  if (r.show === "tally"){
+    const gates = n => { let h = ""; for (let i = 0; i < n; i += 5){ const k = Math.min(5, n - i); h += `<i class="tg">${"<b></b>".repeat(Math.min(4, k))}${k === 5 ? "<s></s>" : ""}</i>`; } return h; };
+    const n = r.n || 31;
+    return `<div class="tally" role="img" aria-label="Chalk on dark stone: ${n} strokes in gates of five${r.was ? `, and above them, smaller and half rubbed out, last year's ${r.was}` : ""}">${r.was ? `<div class="tl-was">${gates(r.was)}</div>` : ""}<div class="tl-now">${gates(n)}</div></div>`;
+  }
+  if (r.show === "notice"){
+    const L = (RPG_TEXT.b1_notice || []).filter(x => typeof x === "string"), head = L[0] || "", body = L.slice(1);
+    const last = body.length ? body[body.length - 1] : "", m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(last), sig = m ? m[2] : "";
+    if (m) body[body.length - 1] = m[1];
+    return `<div class="notice" role="img" aria-label="${esc(L.join(" "))}"><b>${esc(head)}</b>${body.map(x => `<p>${esc(x)}</p>`).join("")}${sig ? `<em>${esc(sig)}</em>` : ""}<i class="nt-stamp">B.F.<br>HALL</i></div>`;
+  }
+  return "";
 }

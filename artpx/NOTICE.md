@@ -20,4 +20,6 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 
 | `furn_millstones`, `deco_sacks` | Calder Mill's millstones with the hopper and flour chute, and a stack of grain sacks (Chapter 1's morning work; the carried sack is the top of `deco_sacks`) (v0.116) | `rd_core__fantasy`, background removed |
 
+| `deco_stove`, `deco_goat` | The branch hall's pot-bellied stove with its kettle, and the goat that got through the east gate (Chapter 2) (v0.118) | `rd_core__fantasy`, background removed, trimmed (the goat mirrored to face left) |
+
 Renderer: `rpg/worldpx.js`. Collision in this view comes from the drawn silhouettes (a fine grid). Water, ground blending, wall faces, fences, decor and shadows are drawn by code there, not from images. `tools/smoke.js` fails if a referenced image is missing.

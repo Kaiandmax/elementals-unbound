@@ -132,9 +132,10 @@ let bad = 0;
   const walkSteps = (list, where) => { for (const e of S.rpgList(list)){ if (!e || typeof e !== "object") continue;
       for (const k of ["move", "face", "battle"]) if (e[k] && e[k] !== "wren" && !people[e[k]]) E(`${where}: scene step names nobody: ${e[k]}`);
       for (const k of ["pose", "on", "from", "to", "at", "cam"]) for (const v of (typeof e[k] === "string" ? [e[k]] : Array.isArray(e[k]) && typeof e[k][0] === "string" ? e[k] : []))
-        if (v !== "wren" && !people[v]) E(`${where}: scene step ${k} names nobody: ${v}`);
+        { const w = k === "to" && v[0] === "@" ? v.slice(1) : v; if (w !== "wren" && !people[w]) E(`${where}: scene step ${k} names nobody: ${v}`); }
       if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
       if (e.card && !["spent", "curl", "burnt"].includes(e.card)) E(`${where}: unknown card ${e.card}`);
+      if (e.show && !["tally", "notice"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
       if (e.give && !S.LIB[e.give]) E(`${where}: gives a missing card ${e.give}`);
       if (e.warp && (!M[e.warp.map] || !S.RPG_TILE[(M[e.warp.map].rows[e.warp.y] || "")[e.warp.x]])) E(`${where}: warps onto a solid tile`);
       for (const o of S.rpgList(e.choose)) walkSteps(o.then, where); } };

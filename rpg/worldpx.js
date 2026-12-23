@@ -40,6 +40,9 @@ const PX_HOUSE_AT = { hearthvale: {
   "74,58":"house_ruin", "78,58":"house_cottage2", "83,58":"house_thatch", "87,58":"house_cottage1" } };
 // Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
 // The burnt house was a whole house on the night of the fair (the Prologue is ten years before the rest).
+// Ch 2 (scene sheet P1): the half of Brindle Ford that burned is new timber on old, blackened stone footings; east of the river
+// the houses are weathered all the way up. [x0, y0, x1, y1] by a building's top-left tile, and the flags that show it.
+const PX_SOOT = { hearthvale: [ { rect:[53, 46, 69, 65], when:"b1_pro_done", kind:"soot" }, { rect:[73, 46, 92, 65], when:"b1_pro_done", kind:"old", not:["house_ruin"] } ] };
 const PX_HOUSE_WHEN = { hearthvale: { "74,58": [ { unless:"b1_pro_done", img:"house_cottage2" } ] } };
 const PX_HOUSE_DOOR = { house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3, house_hall:0.365, house_smithy:0.31,
   house_barn:0.4, house_ruin:0.58, house_thatch:0.2 };
@@ -61,7 +64,8 @@ const PX_DECO = {
   stall:{ img:"deco_stall", w:1.9, solid:0.4 }, stall2:{ img:"deco_stall2", w:1.9, solid:0.4 }, reeds:{ img:"deco_reeds", w:1.15, solid:0 },
   reeds2:{ img:"deco_reeds2", w:1.1, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
   tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
-  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:1.35, solid:0.5 }
+  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:1.35, solid:0.5 },
+  stove:{ img:"deco_stove", w:1.05, solid:0.22 }
 };
 // [deco, x centre, y feet] per map. Brindle Ford (v0.89): the square has the well, stalls and benches where the fire was;
 // lamps line the main street and the bridge; the landing has barrels and crates; houses have gardens, woodpiles and washing
@@ -70,7 +74,7 @@ const PX_DECO = {
 const PX_PLACE = {
   house: [ ["rug", 6, 6.4], ["dresser", 1.7, 1.95], ["plant", 1.5, 4.95], ["crates", 1.5, 6.95], ["barrels", 10.4, 7.0], ["wardrobe", 7.6, 1.95],
     ["millstones", 9.9, 4.9], ["sacks", 8.5, 6.95] ],   // Ch 1: the mill's machinery on the right wall, the grain sacks by it
-  hall_ford: [ ["rug", 7, 6.9], ["banner", 4.5, 1.05], ["banner", 9.5, 1.05], ["bench", 2.6, 8.1], ["bench", 11.4, 8.1], ["crates", 12.3, 5.9], ["plant", 1.6, 5.95] ],
+  hall_ford: [ ["stove", 6.5, 4.85], ["rug", 7, 6.9], ["banner", 4.5, 1.05], ["banner", 9.5, 1.05], ["bench", 2.6, 8.1], ["bench", 11.4, 8.1], ["crates", 12.3, 5.9], ["plant", 1.6, 5.95] ],
   inn_ford: [ ["rug", 6, 7.1], ["barrels", 1.6, 3.95], ["banner", 4.5, 1.05], ["plant", 10.5, 7.95] ],
   tanner_house: [ ["rug", 4, 4.6], ["bed", 6.3, 2.6], ["wardrobe", 1.6, 1.95], ["plant", 6.5, 5.95] ],
   hearthvale: [
@@ -111,7 +115,7 @@ const PX_NPC_PICK = { dad:"char_dad", mads:"char_mads", tilly:"char_tilly", bea:
   hattie:"char_hattie", teo:"char_teo", coll:"char_coll", ada:"char_ada", sowerby:"char_sowerby", hob:"char_folk4", ilse:"char_folk5", hesk:"char_folk2",
   keeper:"char_clerk", smith:"char_folk3", baker:"char_folk1", nan:"char_clerk", abel:"char_folk3", orla:"char_folk1" };
 // Art drawn facing left (monsters): mirrored when they face right instead.
-const PX_FACES_LEFT = { mon_stag:1, mon_hound:1 };
+const PX_FACES_LEFT = { mon_stag:1, mon_hound:1, deco_goat:1 };
 function rpgPxNpc(n){
   if (n.px) return n.px;
   const named = PX_NPC_PICK[n.id] || PX_NPC_PICK[String(n.id || "").split("_")[0]]; if (named && !n.sprite) return named;
@@ -236,7 +240,8 @@ function rpgPxAnalyse(m, id){
     let L = hs.x0 * T + fw/2 - W2/2; if (dx >= 0){ const fr = flip ? 1 - PX_HOUSE_DOOR[hid] : PX_HOUSE_DOOR[hid]; L = (dx + 0.5) * T - fr * W2; }
     const Y = (hs.y1 + 1) * T - H2 + 2;
     an.houses.push({ ...hs, id: hid, door: dx, L, Y, w: W2, h: H2, flip });
-    spr({ img: hid, L, Y, w: W2, h: H2, flip, foot: hs.y1 + 0.95, band: [hs.y0 * T + 6, (hs.y1 + 1) * T - 3] });
+    const age = (PX_SOOT[id] || []).find(a => hs.x0 >= a.rect[0] && hs.y0 >= a.rect[1] && hs.x0 <= a.rect[2] && hs.y0 <= a.rect[3] && !(a.not || []).includes(hid));
+    spr({ img: hid, L, Y, w: W2, h: H2, flip, foot: hs.y1 + 0.95, band: [hs.y0 * T + 6, (hs.y1 + 1) * T - 3], age, foot0: (hs.y1 + 1) * T - Y });
     an.shadows.push({ kind:"ell", x: L + W2/2 + 6, y: (hs.y1+1)*T - 3, rx: W2*0.5, ry: 8 });
   }
   for (const [ch, img] of Object.entries(PX_STRUCT)){ if (walls.includes(ch)) continue; const im = rpgPxImg(img); if (!im) continue;
@@ -632,7 +637,8 @@ function rpgPxDraw(now){
     if (!inView(o.x0, o.x1, o.y0, o.y1)) continue;
     if (o.kind === "spr"){ const im = rpgPxImg(o.img); if (!im) continue;
       items.push({ y: o.foot, draw: () => { const L = Math.round(o.L) - camX, Y = Math.round(o.Y) - camY, w = Math.round(o.w), h = Math.round(o.h);
-        if (o.flip){ c.save(); c.translate(L + w, Y); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); c.restore(); } else c.drawImage(im, L, Y, w, h); } }); }
+        const src = o.age && rpgOk(o.age) ? rpgPxAged(o, im, w, h) : im;
+        if (o.flip){ c.save(); c.translate(L + w, Y); c.scale(-1, 1); c.drawImage(src, 0, 0, w, h); c.restore(); } else c.drawImage(src, L, Y, w, h); } }); }
     else if (o.kind === "fence") items.push({ y: o.foot, draw: () => { const [px, py] = P(o.x, o.y); rpgPxFence(c, px, py, o); } });
   }
   const ok = o => rpgOk(o);
@@ -816,4 +822,20 @@ function rpgPxWorldFx(c, P, now){
       for (let i = 0; i < 10; i++){ const t = (k + i / 10) % 1, r = 6 + t * 16; c.globalAlpha = 0.45 * (1 - t) * (1 - k * 0.5); c.fillStyle = i % 2 ? "#3a3438" : "#5a5256";
         c.beginPath(); c.arc(x + (rpgHash(i, 1, 8) - 0.5) * 28 + Math.sin(now / 300 + i) * 4, y - 10 - t * 50, r, 0, Math.PI * 2); c.fill(); } } }
     c.restore(); }
+}
+
+// A building's picture with its age painted on (PX_SOOT), cached on the object: "soot" blackens the stone footing (the bottom of the
+// walls, with streaks rising), "old" greys and darkens the timber a little all over.
+function rpgPxAged(o, im, w, h){
+  if (o.agedC && o.agedC.width === w && o.agedC.height === h) return o.agedC;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d"); x.imageSmoothingEnabled = false;
+  x.drawImage(im, 0, 0, w, h); x.globalCompositeOperation = "source-atop";
+  if (o.age.kind === "soot"){
+    const base = Math.min(h, o.foot0 || h), band = Math.max(12, h * 0.2), top = base - band;
+    const g = x.createLinearGradient(0, top - band * 0.6, 0, base); g.addColorStop(0, "rgba(20,14,10,0)"); g.addColorStop(0.4, "rgba(24,16,12,.62)"); g.addColorStop(1, "rgba(12,8,6,.85)");
+    x.fillStyle = g; x.fillRect(0, top - band * 0.6, w, base - top + band * 0.6);
+    for (let i = 0; i < Math.round(w / 9); i++){ const sx = Math.floor(rpgHash(i, w, 71) * w), sh = band * (0.6 + rpgHash(i, h, 73) * 1.4);   // soot streaks up the wall
+      x.fillStyle = "rgba(18,12,9,.45)"; x.fillRect(sx, base - band - sh * 0.5, 2 + Math.floor(rpgHash(i, 3, 75) * 3), sh * 0.5); }
+  } else { x.fillStyle = "rgba(96,92,86,.16)"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(40,34,28,.1)"; x.fillRect(0, 0, w, h); }
+  return o.agedC = cv;
 }

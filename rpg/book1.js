@@ -11,7 +11,8 @@
      Ch 1      b1_tin · b1_dad_talk1 · chores in any order: b1_grain (a sack on Wren's shoulders) → b1_job_hopper, b1_job_sacks,
                b1_job_sluice (b1_dad_out → b1_dad_oiling) · b1_dad_in · b1_tilly_in · b1_tilly_done · b1_flour_up · b1_ate (remembered) ·
                b1_eat_ok · b1_flour
-     Ch 2      b1_signed · b1_read_notice · b1_sowerby · b1_jessa_met · b1_ch3 (set at home)
+     Ch 2      b1_goat · b1_hattie_in (the square, P2) · b1_hesk2 · b1_q1 · b1_q2 · b1_q3 (the queue, P4) · b1_signed · b1_read_notice ·
+               b1_sowerby · b1_jessa_met · b1_ch3 (set at home)
      Ch 3      b1_duel1 · b1_duel2 · b1_sprite_out · b1_sprite_gone · b1_hopefuls · b1_ch3_done · b1_ch4
      Ch 4      b1_barge_in · b1_landed · b1_inn · b1_ch5 (home)
      Ch 5      b1_rules · b1_bound · b1_ada_done (b1_helped_ada: remembered) · b1_ch5_done (dusk bell)
@@ -62,7 +63,7 @@
     { x:64, y:66, text:"b1_gate_south", unless:"b1_rules" },
     { x:64, y:66, text:"b1_gate_south_shut", when:"b1_ch5_done", unless:"b1_done" },
     { x:92, y:56, text:"b1_gate_east", unless:"b1_gate_down" }, { x:92, y:56, text:"b1_gate_east", when:"b1_pro_done", unless:"b1_done" },
-    { x:59, y:51, text:"b1_sign_tally" },
+    { x:59, y:51, text:"b1_ch2_tally" },
     { x:63, y:57, text:"b1_sign_landing" },
   );
   // The doors that open close during the fire; the rest say why they're shut.
@@ -147,13 +148,14 @@
 
   /* ---- The town after the Prologue: people with somewhere to be ---- */
   const D = (k) => "b1_" + k;
-  town({ id:"hattie_town", x:56, y:56, dir:"right", when:"b1_pro_done", unless:"b1_ch5",
-         route:{ pts:[[56,56],[68,56],[68,57],[74,57],[74,56],[56,56]], loop:true, wait:1400, speed:1.2 },
-         ambient:{ text:"b1_bark_hattie" }, talk:days([["b1_ch4", D("hattie_ch4")], ["b1_ch3", D("hattie_ch3")]], D("hattie_ch1")) });
+  for (const [id, when, unless] of [["hattie_town", "b1_pro_done", ["b1_flour", "b1_ch5"]], ["hattie_town2", "b1_signed", "b1_ch5"]])   // Ch 2: on the hall steps, then inside
+    town({ id, x:56, y:56, dir:"right", when, unless, px:"char_hattie",
+           route:{ pts:[[56,56],[68,56],[68,57],[74,57],[74,56],[56,56]], loop:true, wait:1400, speed:1.2 },
+           ambient:{ text:"b1_bark_hattie" }, talk:days([["b1_ch4", D("hattie_ch4")], ["b1_ch3", D("hattie_ch3")]], D("hattie_ch1")) });
   town({ id:"hattie_late", x:62, y:57, dir:"down", when:"b1_ch5_done", unless:"b1_ch8_done", talk:days([["b1_ch8", D("hattie_ch8")], ["b1_ch7", D("hattie_ch7")]], D("hattie_ch6")) });
   town({ id:"tilly_town", x:60, y:52, dir:"right", when:"b1_flour", unless:"b1_ch5",
          route:{ pts:[[60,52],[64,52],[64,55],[60,55]], loop:true, wait:300, speed:2.2 }, ambient:{ text:"b1_bark_tilly" }, talk:days([["b1_ch3", D("tilly_ch3")]], D("tilly_ch2")) });
-  town({ id:"hesk", x:58, y:51, dir:"down", when:"b1_pro_done", talk:days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]], D("hesk_ch2")) });
+  town({ id:"hesk", x:58, y:51, dir:"down", when:"b1_pro_done", talk:[ ...days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]]), { unless:"b1_hesk2", text:"b1_ch2_hesk", sets:"b1_hesk2" }, { text:D("hesk_ch2") } ] });
   town({ id:"carter", x:74, y:56, dir:"right", when:"b1_pro_done", route:{ pts:[[74,56],[90,56]], wait:2200, speed:1.1 },
          talk:[ { when:"b1_flour_up", unless:"b1_flour", text:"b1_carter_flour" }, ...days([["b1_ch8", D("carter_ch8")], ["b1_ch5", D("carter_ch5")], ["b1_ch4", D("carter_ch4")]], D("carter_ch1")) ] });
   const flourFirst = key => ({ when:"b1_flour_up", unless:"b1_flour", text:key });   // Ch 1 P5: a word about the flour on Wren's shoulders
@@ -273,7 +275,7 @@
   M.house.scenes.push(
     { id:"b1_ch1_wake", now:true, when:"b1_pro_done", unless:"b1_dad_talk1", text:"b1_ch1_wake" },
     { id:"b1_ch1_tilly", now:true, when:["b1_job_hopper", "b1_job_sacks", "b1_job_sluice"], unless:"b1_tilly_in", text:"b1_ch1_tilly" },
-    { id:"b1_home2", when:["b1_signed", "b1_jessa_met"], unless:"b1_ch3", text:"b1_home2" },
+    { id:"b1_home2", when:["b1_signed", "b1_jessa_met"], unless:"b1_ch3", text:"b1_ch2_supper" },
     { id:"b1_home4", when:"b1_landed", unless:"b1_ch5", text:"b1_home4" },
     { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_home6" },
     { id:"b1_home7", when:"b1_ch7_done", unless:"b1_ch8", text:"b1_home7" },
@@ -282,17 +284,39 @@
 
   /* ---- The branch hall ---- */
   const B = M.hall_ford.npcs;
-  npc(B, { id:"teo", x:3, y:2, dir:"down", when:"b1_pro_done", talk:[ { unless:"b1_signed", text:"b1_teo_sign", sets:"b1_signed" }, ...days([["b1_done", D("teo_after")], ["b1_ch7", D("teo_ch7")], ["b1_ch5", D("teo_ch5")]], D("teo_after_sign")) ] });
-  npc(B, { id:"sowerby", x:10, y:2, dir:"down", when:"b1_pro_done", talk:[ { unless:"b1_sowerby", text:"b1_sowerby", sets:"b1_sowerby" }, ...days([["b1_ch8_done", D("sowerby_after")]], D("sowerby_again")) ] });
-  npc(B, { id:"jessa_hall", x:6, y:5, dir:"left", when:"b1_flour", unless:"b1_ch3", talk:[ { unless:"b1_jessa_met", text:"b1_jessa_hall", sets:"b1_jessa_met" }, { text:"b1_jessa_hall_again" } ] });
+  npc(B, { id:"teo", x:3, y:2, dir:"down", when:"b1_pro_done", talk:[ { unless:"b1_signed", text:"b1_ch2_teo", sets:"b1_signed" }, ...days([["b1_done", D("teo_after")], ["b1_ch7", D("teo_ch7")], ["b1_ch5", D("teo_ch5")]], D("teo_after_sign")) ] });
+  npc(B, { id:"sowerby", x:10, y:2, dir:"down", when:"b1_pro_done", talk:[ { unless:"b1_sowerby", text:"b1_ch2_sowerby", sets:"b1_sowerby" }, ...days([["b1_ch8_done", D("sowerby_after")]], D("sowerby_again")) ] });
+  npc(B, { id:"jessa_hall", x:6, y:5, dir:"left", pose:"lean", when:"b1_flour", unless:["b1_jessa_met", "b1_ch3"], talk:"b1_ch2_jessa" });
   npc(B, { id:"mads_hall", x:12, y:6, dir:"left", when:"b1_landed", unless:"b1_badges", talk:"b1_mads_hall" });
   for (const [id, x, y, dir] of [["hattie_draw", 7, 4, "down"], ["jessa_draw", 5, 6, "up"], ["pell_draw", 9, 6, "up"], ["coll_draw", 4, 5, "right"], ["ada_draw", 10, 5, "left"], ["hope_draw1", 6, 7, "up"], ["hope_draw2", 8, 7, "up"]])
     npc(B, { id, x, y, dir, when:"b1_ch5_done", unless:"b1_ch7", talk:"b1_" + id });
   npc(B, { id:"pell_counter", x:9, y:4, dir:"up", when:"b1_final", unless:"b1_ch8_done", talk:"b1_pell_counter" });
   M.hall_ford.scenes.push(
-    { id:"b1_hall_first", when:"b1_flour", unless:"b1_signed", text:"b1_hall_first" },
+    { id:"b1_hall_first", when:"b1_flour", unless:"b1_signed", text:"b1_ch2_hall" },
     { id:"b1_draw", when:"b1_ch5_done", unless:"b1_drawn", text:"b1_draw" },
   );
+
+  /* ---- Chapter 2 restaged from Story's scene sheet (story/book1/scenes/02-the-notice-board.md, v0.118): P1 the town after the fire
+     (blackened footings west of the river, weathered timber east of it: PX_SOOT in worldpx.js; the well's rim, b1_well) · P2 Hattie
+     on the hall steps, the square freezes, the goat (b1_ch2_hattie) · P3 Hesk chalks a stroke (b1_ch2_hesk), the tally close up
+     (b1_ch2_tally) · P4 the queue at Teo's desk (b1_ch2_hall), Teo writes slowly (b1_ch2_teo) · P5 the notice close up (b1_ch2_notice)
+     · P6 Sowerby over his loupe (b1_ch2_sowerby), the glass case (b1_sowerby_case) · P7 Jessa off the stove, "Bring the tin" at the
+     door (b1_ch2_jessa) · P8 supper at the table (b1_ch2_supper). ---- */
+  town({ id:"hattie_steps", x:60, y:51, dir:"down", when:"b1_flour", unless:"b1_hattie_in", talk:"b1_hattie_ch1" });
+  town({ id:"goat_ch2", x:76, y:56, dir:"left", px:"deco_goat", when:"b1_goat", unless:"b1_ch3", talk:"b1_goat" });
+  HV.scenes.push({ id:"b1_ch2_hattie", area:[55,51,69,55], when:"b1_flour", unless:"b1_hattie_in", text:"b1_ch2_hattie" });
+  HV.signs.push({ x:62, y:53, hide:true, when:"b1_pro_done", text:"b1_well" });
+  town({ id:"jessa_well", x:63, y:54, dir:"left", when:"b1_jessa_met", unless:"b1_ch3", talk:"b1_jessa_hall_again" });
+  // the queue at Teo's desk (P4): three hopefuls who sign and leave while Wren waits
+  for (const [i, y] of [[1, 4], [2, 5], [3, 6]]) npc(B, { id:"hope_q" + i, x:3, y, dir:"up", when:"b1_flour", unless:"b1_q" + i, talk:"b1_queue_hopeful" });
+  M.hall_ford.signs.push({ x:11, y:1, hide:true, when:"b1_pro_done", text:"b1_sowerby_case" });
+  M.hall_ford.signs[0].text = "b1_ch2_notice";
+  HV.ambBy.push(
+    { when:"b1_pro_done", unless:"b1_ch4", loops:["market"], vel:0.5, rect:[52,46,71,58] },   // the square by day
+    { when:"b1_ch5", unless:"b1_ch5_done", loops:["market"], vel:0.4, rect:[52,46,71,58] },
+    { when:"b1_pro_done", loops:["smithy"], vel:0.5, rect:[79,51,89,58] },
+  );
+  M.hall_ford.ambBy = [ { when:"b1_pro_done", loops:["kettle"], vel:0.4 } ];
 
   /* ---- The inn ---- */
   const I = M.inn_ford.npcs;
@@ -729,6 +753,92 @@ Object.assign(RPG_TEXT, {
     "Jessa: Bring your tin."
   ],
   b1_jessa_hall_again: ["Jessa: Tomorrow. Meadow. Don't be late."],
+  // Ch 2, restaged (v0.118). Words are Story's from story/data/book1.js where they existed (moved here so steps fit between lines);
+  // b1_well, b1_queue_hopeful, b1_notice_after, b1_sowerby_case and b1_goat are drafts from the scene sheet.
+  b1_ch2_hattie: [
+    { cam:"hattie_steps", speed:7 }, { face:"hattie_steps", dir:"right" },
+    "Hattie: WHO left the east gate open?",
+    { freeze:true }, { wait:1100 },
+    { sets:"b1_goat" }, { cam:[72,56], speed:9 }, { move:"goat_ch2", to:[69,56], speed:1.3 }, { wait:400 },
+    { cam:"hattie_steps", speed:9 },
+    "Hattie: Was it the goat? If it was the goat, I'll know.",
+    { cam:[87,56], speed:14 }, { move:"watch", to:[91,56], speed:4.5 }, { face:"watch", dir:"right" }, { sfx:"door-bang" }, { wait:500 },
+    { freeze:false }, { cam:"wren", speed:14 },
+    { face:"hattie_steps", dir:"@wren" },
+    "Hattie: Calder. Notice is up. Don't block my door.",
+    { move:"hattie_steps", to:[60,50], speed:2.6 }, { sets:"b1_hattie_in" }
+  ],
+  b1_goat: ["The goat looks at you as if it knows exactly who left the gate open."],
+  b1_well: ["The well. Scratched into the rim, years ago: an H with a short row of marks under it, and an I with a much longer row."],
+  b1_ch2_hesk: [ { face:"hesk", dir:"up" }, { pose:"hesk", as:"work" }, { sfx:"chalk" }, { wait:700 }, { pose:"hesk", as:"" }, { face:"hesk", dir:"@wren" }, { text:"b1_hesk_ch2" } ],
+  b1_ch2_tally: [ { show:"tally", n:[ { when:"b1_ch7", n:36 }, { when:"b1_ch5", n:34 }, { n:31 } ], was:9 }, { text:"b1_sign_tally" } ],
+  b1_ch2_hall: [
+    { text:"b1_hall_first" },
+    { move:"wren", path:[[5,7], [3,7]], speed:2.6 }, { face:"wren", dir:"up" },
+    { pose:"teo", as:"work" }, { sfx:"pen-scratch" }, { wait:500 }, { sfx:"pen-scratch" }, { wait:500 }, { pose:"teo", as:"" },
+    { move:"hope_q1", path:[[5,4], [5,8], [6,8]], speed:2.4, nowait:true }, { wait:900 },
+    { move:"hope_q2", to:[3,4], speed:2, nowait:true }, { move:"hope_q3", to:[3,5], speed:2, nowait:true }, { move:"wren", to:[3,6], speed:2 }, { sets:"b1_q1" },
+    { face:"hope_q3", dir:"down" },
+    "Hopeful: Do you think they'll take farm kids? My mum says they'll take anyone who can hold a card. My mum's never held a card.",
+    { face:"hope_q3", dir:"up" },
+    { pose:"teo", as:"work" }, { sfx:"pen-scratch" }, { wait:450 }, { sfx:"pen-scratch" }, { wait:450 }, { pose:"teo", as:"" },
+    { move:"hope_q2", path:[[5,4], [5,8], [6,8]], speed:2.4, nowait:true }, { wait:900 },
+    { move:"hope_q3", to:[3,4], speed:2, nowait:true }, { move:"wren", to:[3,5], speed:2 }, { sets:"b1_q2" },
+    { pose:"teo", as:"work" }, { sfx:"pen-scratch" }, { wait:450 }, { sfx:"pen-scratch" }, { wait:450 }, { pose:"teo", as:"" },
+    { move:"hope_q3", path:[[5,4], [5,8], [6,8]], speed:2.6, nowait:true }, { wait:700 },
+    { move:"wren", to:[3,4], speed:2 }, { face:"wren", dir:"up" }, { sets:"b1_q3" }
+  ],
+  b1_queue_hopeful: ["Hopeful: Do you think they'll take farm kids? My mum says they'll take anyone who can hold a card. My mum's never held a card."],
+  b1_ch2_teo: [
+    "Teo: Name?",
+    "Teo: Wren Calder. I know. I have to ask. It's the rules.",
+    { pose:"teo", as:"work" },
+    { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:500 },
+    { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:240 }, { sfx:"pen-scratch" }, { wait:300 },
+    "He writes it slowly, the way people write when they're worried about getting it wrong.",
+    { pose:"teo", as:"" },
+    "Teo: I've sat the trials twice. Third time lucky, they say. Somebody says it. I'm sure somebody does.",
+    "Teo: Day one's out past the wall. It's on the notice. Hattie'll shout it all again anyway."
+  ],
+  b1_ch2_notice: [ { show:"notice" }, { unless:"b1_ch3", text:"b1_notice_after" } ],
+  b1_notice_after: ["Four places. You count the queue behind you without meaning to."],
+  b1_ch2_sowerby: [
+    { pose:"sowerby", as:"work" },
+    "Sowerby: Calder's child. I hear you've a tin of Orrin's cards up at the mill.",
+    "Sowerby: Forty for the nine.",
+    { pose:"sowerby", as:"" }, { face:"sowerby", dir:"@wren" },
+    "Sowerby: It's too low.",
+    { pose:"sowerby", as:"work" },
+    "He doesn't raise it. He goes back to his loupe."
+  ],
+  b1_sowerby_case: ["A glass case, locked. Three cards in it, each with a price on a string. None of the prices is under two hundred."],
+  b1_ch2_jessa: [
+    "Jessa Tanner's already signed. She's leaning by the stove like she pays the rent on it.",
+    "Jessa: Thought you'd be in yesterday. Thought you'd have slept on the step.",
+    { pose:"jessa_hall", as:"" }, { move:"jessa_hall", to:"@wren", speed:2.2 }, { face:"jessa_hall", dir:"@wren" }, { face:"wren", dir:"@jessa_hall" }, { wait:400 },
+    "Jessa: Practice tomorrow? The meadow under your mill. I'll bring two hall decks. Hattie owes me.",
+    { move:"jessa_hall", path:[[6,7], [6,8]], speed:2.6 }, { face:"jessa_hall", dir:"down" }, { wait:600 },
+    "Jessa: Bring the tin.",
+    { sfx:"door-bang", o:{ vel:0.4 } }, { sets:"b1_jessa_met" }
+  ],
+  b1_ch2_supper: [
+    { fx:"fadeout", ms:10 }, { music:"none" },
+    { move:"dad", to:[3.5,3.7], speed:60 }, { move:"bea", to:[6.2,3.7], speed:60 }, { face:"dad", dir:"right" }, { face:"bea", dir:"left" }, { pose:["dad", "bea"], as:"sit" },
+    { fx:"fadein", ms:700 },
+    { move:"wren", path:[[4.8,6], [4.8,4.9]], speed:2.4 }, { face:"wren", dir:"up" }, { pose:"wren", as:"sit" }, { wait:500 },
+    "Supper at the mill. Dad asks what the notice said, and you tell him.",
+    "Dad: Four places.",
+    { pose:"dad", as:"work" }, { wait:900 }, { pose:"dad", as:"sit" }, { wait:1400 },
+    "Bea: He means good luck.",
+    "Dad: I know what I mean.",
+    { face:"bea", dir:"@wren" }, { wait:700 }, { face:"bea", dir:"up" }, { wait:350 }, { face:"bea", dir:"@wren" }, { wait:500 },
+    { fx:"fadeout", ms:1200 },
+    { pose:["wren", "dad", "bea"], as:"" }, { move:"dad", to:[8,4], speed:60 }, { move:"bea", to:[6,4], speed:60 }, { move:"wren", to:[5,6], speed:60 },
+    { chapter:"Chapter 3", title:"Practice" },
+    { sets:"b1_ch3" }, { music:"map" },
+    { fx:"fadein", ms:1200 },
+    "Morning. Jessa will already be down in the river meadow, below the mill."
+  ],
   b1_home2: [
     "Supper at the mill. Dad asks what the notice said and you tell him.",
     "Dad: Four places.",
