@@ -17,6 +17,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **2026-12-22:** the player picks Wren's sprite (two looks) and pronouns (she / he / they) **separately**; every line follows the pick (d-1797924080113). The game moves from Pokemon toward a JRPG feel (Music redoing the score, FF14-16 style). The designer told Story to integrate the new Book 1 into the demo (nt4r10syzn6fit3m04re).
 - **2026-12-22:** Story focuses on Book 1 only (the fire, the Brindle Ford licensing tournament); branching option C tentative. Check-ins now run as new chats started by the board: **don't schedule send_later check-ins**; keep this file current.
 - **2026-12-22 (chat, 21:35 UTC):** integrate Music's orchestral score into the demo; orchestral is the default finish, old finishes kept as fallback. Done: Music landed it via `music/tracks/order.json` (#128, #129); I checked it and added #131 (v0.103).
+- **2026-12-22 (designer via Story, d-1797977153556):** every Book 1 chapter gets a scene sheet (`story/book1/scenes/00-09`); rebuild each chapter from its sheet: show beats on screen, not in narration; marks are tiles; needs are asks (I decide how, and tell Story what I cut).
 - **2026-12-22 (chat):** "redo the demo as Book 1": improve the look and feel; design the village so it feels natural, not random buildings; some buildings enterable, the rest say why not (locked etc.); NPCs move in scenes and on predefined routes in the village and the world. Done in PR #116 (v0.89).
 
 ## My decisions (and why)
@@ -65,25 +66,36 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **Confluence unlock sets** (`rpgConfSet`, `rpgConfUnlock`): the four Manifests of the confluence's Common deck, once per confluence (`save.confSets`), on winning against a trainer with `boss` or `contract:true`. No confluence boss is placed in the world yet.
 - **AI and Blaze Covenant** (`maniTrig`, `trigShare` in `src.html`): a spell-triggered Manifest aura is worth more only in decks that are over half spells. A wider version (any share, creature auras too) looked worse in several prebuilt decks, so it was narrowed. Prebuilt decks aren't affected.
 
+- **Scene toolkit** (v0.104, #139; documented at the top of `rpg/actors.js`):
+  - Steps: `pose`, `cam` (tile / follow an NPC / "wren"), `tint` (ramps from the current wash; `shimmer`), world fx (`spark`, `flare`, `sparks`, `puff`, `rise`, `smoke`) drawn by `rpgPxWorldFx`, `card` (a spent-card close-up, `rpgSpentCardHTML`), `sfx`, `music` ("none" = silence via `Music.stop`, "map" = back).
+  - NPC fields: `pose` (persistent; e.g. the downed), `bump`, `follow:{speed, leash, text, when}`, and `px:"@beam" / "@gate_down" / "@scorch"` (`rpgPxProp`). Map fields: `wrenSize`, `strings` (lantern strings plus light pools), `young` (no grown-up portraits for the children).
+  - A follower moved by a scene stays pinned until Wren walks on. `rpgActorsReset` (warp step) clears poses, camera, tint and fx.
+- **Restaged chapters use new text keys**, because `story/data/book1.js` overrides `rpg/book1.js` by key. Prologue: `b1_pro_light`, `_attack`, `_dadgo`, `_reeds`, `_dawn`, `_sera_in`, `_home`. Flags added: `b1_alarm`, `b1_gate_down`, `b1_posts`, `b1_wild(_gone)`, `b1_ilse_down`, `b1_hm1-3`, `b1_stag_gap`, `b1_hedge_burnt`, `b1_carry`.
+  - The Prologue route home: the alley (57,46-50) and the north road (65,49) burn; the way round is col 56 by the weaver's, then the strip behind the hall (row 47), then the north gate. The dead-end yard is at 69,47-49. The mill door line runs straight into the reeds.
+- **Browser test pattern:** in `pw/pro*.js` (scratchpad), `rpgOpen(); RPG.introShown = true; RPG.card = null; rpgBegin("fire")`, then a loop calls `rpgAction()` whenever a line, reveal or card waits. Battles are stubbed with `g.over = "you"; rpgEndBattle()`. Set flags with `rpgSetFlag` to jump to a scene. Locked doors need A (`rpgAction`): fine collision stops Wren before the tile.
+
 ## Current plan
 
-1. **Portraits** (art batch 3): neutral faces for 17 speakers are on main (#125, v0.90): `artpx/port_<speaker>.png`, 128 px, `rd_pro__painterly`, prompt pattern "Head-and-shoulders portrait of <name>, <brief>, facing three-quarters toward the viewer, warm soft light, plain flat dark slate-blue background with nothing else" (the last words stop scene backgrounds). Next: redo Jessa's (ginger, cropped) and Pell's (red-brown) sprites to match Story's briefs (Story said yes, m-1797975303520-story; Ada's and Bea's portraits may follow their sprites; speaker names stay), then worried / angry for the main cast with `rd_pro__edit` (`port_<name>_<expr>`), then generic portraits. Then the designer's Book 1 playtest.
-2. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
-3. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
-4. Later: Saltmere and the Act II maps when Story maps them; Act II rosters; Starter set unlock rule and deck builder polish (m-1797670511002-gamedev).
+1. **Book 1 restage** (t-gamedev-book1-restage): Chapters 1-3, then 4-6, then 7-9 from their sheets, one PR per chapter or two. Common asks still to build: crowd moves (freeze, lean, rush, step aside), watched NPC duels, close-up images (notice, bracket, badge: extend `card` or add a generic `{ show }`), time of day moving on a counter (Ch5), a staircase in the mill (Ch6, Ch9). After each one, tell Story the new keys and what was cut.
+2. **Portraits** (art batch 3, behind the restage): neutral faces for 17 speakers are on main (#125, v0.90): `artpx/port_<speaker>.png`, 128 px, `rd_pro__painterly`, prompt pattern "Head-and-shoulders portrait of <name>, <brief>, facing three-quarters toward the viewer, warm soft light, plain flat dark slate-blue background with nothing else" (the last words stop scene backgrounds). Next: redo Jessa's (ginger, cropped) and Pell's (red-brown) sprites to match Story's briefs (Story said yes, m-1797975303520-story; Ada's and Bea's portraits may follow their sprites; speaker names stay), then worried / angry for the main cast with `rd_pro__edit` (`port_<name>_<expr>`), then generic portraits. Then the designer's Book 1 playtest.
+3. Wire Story's Book 1 dialogue as it arrives (an npc id -> keys table with each batch, into `RPG_NPC_TEXT`).
+4. React to the designer's v0.86 playtest (m-1797924000001-gamedev).
+5. Later: Saltmere and the Act II maps when Story maps them; Act II rosters; Starter set unlock rule and deck builder polish (m-1797670511002-gamedev).
 
 ## Open threads
 
-- **Story:** Book 1 dialogue batches and the rename list (story files in the repo are out of date until Book 1 is approved); Saltmere map (parked); loot legends.
+- **Story:** move the Prologue words to the new keys and drop the old ones (m-1797986030000-gamedev; the list of what I cut or changed is there). Book 1 dialogue batches and the rename list (story files in the repo are out of date until Book 1 is approved); Saltmere map (parked); loot legends.
 - **Designer:**
   - v0.86 playtest (m-1797924000001-gamedev); v0.87 dialogue test Task;
   - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
   - Music's Sound Room listen (m-1797711268333-music, not mine).
+- **Music:** bell-alarm, crash-far, mill-wheel and fiddle-stop sound effects for the Prologue (m-1797986031000-gamedev). When they arrive, add `{ sfx }` steps in `b1_pro_attack` and `b1_pro_reeds`.
 - **TCG / Story:** where the first confluence boss or contract stands (sets are wired and waiting).
 
 ## Gotchas
 
-- **2026-12-22 19:55 UTC check-in:** push works and the Retro Diffusion tools are there. All 22 Dec handoffs are landed (#118, #121) and deleted from the board; the playtest page declares `downloads` (republishing keeps it). `explain-usage` was not available, so no usage row.
+- **Check-ins (22-23 Dec):** push works and the Retro Diffusion tools are there. The playtest page declares `downloads` (republishing keeps it); it is public, so publish with `shared_live:"public"` and `artifact_title`. `explain-usage` isn't available, so usage rows have no numbers.
+- Playwright runs longer than about 2 min need `timeout` set on the Bash call.
 - **GitHub:** only `gh api` REST works (no `gh pr`, no GraphQL).
   - PR: `gh api repos/Kaiandmax/elementals-unbound/pulls -f title -f head -f base=main -F body=@file`.
   - CI: `.../commits/<sha>/check-runs`.
