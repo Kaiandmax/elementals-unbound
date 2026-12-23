@@ -18,6 +18,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **2026-12-22:** Story focuses on Book 1 only (the fire, the Brindle Ford licensing tournament); branching option C tentative. Check-ins now run as new chats started by the board: **don't schedule send_later check-ins**; keep this file current.
 - **2026-12-22 (chat, 21:35 UTC):** integrate Music's orchestral score into the demo; orchestral is the default finish, old finishes kept as fallback. Done: Music landed it via `music/tracks/order.json` (#128, #129); I checked it and added #131 (v0.103).
 - **2026-12-22 (designer via Story, d-1797977153556):** every Book 1 chapter gets a scene sheet (`story/book1/scenes/00-09`); rebuild each chapter from its sheet: show beats on screen, not in narration; marks are tiles; needs are asks (I decide how, and tell Story what I cut).
+- **2026-12-23 (chat):** **card binders replace the Card Shop** (d-1798007430000). Cards join the collection only at binders' stores in the world: a binder infuses a hand-crafted card with the essence taken from monsters. Deck building stays anywhere. The designer picked: **Sowerby** (Ford hall) is the Ford's binder; a second binder at the **standing stones**; each binder **specialises** (Sowerby Starter+Common of the five; stones Uncommon, Rare, confluence). Done in #157 (v0.126).
 - **2026-12-22 (chat):** "redo the demo as Book 1": improve the look and feel; design the village so it feels natural, not random buildings; some buildings enterable, the rest say why not (locked etc.); NPCs move in scenes and on predefined routes in the village and the world. Done in PR #116 (v0.89).
 
 ## My decisions (and why)
@@ -62,6 +63,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - Journal > Dialogue test plays `gd_test` (placeholder words; Mads and Dad bark while `gd_dialogue_test` is set).
 - **Parallel chats:** on 2026-12-22 a board-run check-in chat built a second copy of the dialogue system that it couldn't push (handoff patch). I landed my version (#113) and ported its extras (z-index fix, d-pad and gamepad choices, `again` ending on flag changes, unknown-token check, docs). If a handoff patch appears, compare it with `main` before applying.
 
+- **Card binders** (#157): `RPG_BINDERS` in `rpg/collection.js` ({ name, where, rarities, els:"base"|"all", blurb }; els "all" also crafts confluence cards of every rarity). NPC `binder:"id" | { id, when, unless }` (checked before the talk) opens `RPG.panel = "binder"` after the words (`rpgBinderOpen`, `rpgBinderHTML`, `rpgBuy` only while that panel is open). Sowerby: `binder:{ id:"sowerby", when:"b1_sowerby" }`, default talk `b1_sowerby_bind`. Stones binder `stone_binder` at 110,44 (`char_folk2`), crates and barrel beside. smoke: every priced card has a binder; every binder has a store. New binders for later towns are one table row plus an NPC.
 - **Mads's nine** (`RPG_MADS`, `rpgMadsNine` in `rpg/collection.js`): reading the tin at home shows them (sign `show:"mads"`, `RPG.reveal = { set, title }`). They are shown, not granted: the Starter set already holds them.
 - **Confluence unlock sets** (`rpgConfSet`, `rpgConfUnlock`): the four Manifests of the confluence's Common deck, once per confluence (`save.confSets`), on winning against a trainer with `boss` or `contract:true`. No confluence boss is placed in the world yet.
 - **AI and Blaze Covenant** (`maniTrig`, `trigShare` in `src.html`): a spell-triggered Manifest aura is worth more only in decks that are over half spells. A wider version (any share, creature auras too) looked worse in several prebuilt decks, so it was narrowed. Prebuilt decks aren't affected.
@@ -100,7 +102,8 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - Music's Sound Room listen (m-1797711268333-music, not mine).
 - **Balance:** nothing open. The Starter set now includes each Starter deck's list (#151); smoke checks it.
 - **Music:** nothing open. The #150 loops are wired: `market` in the square by day, `smithy`, `kettle` in the hall. #137's cues are wired (#140). Still to do: `attack` at `setIntensity(.3)` for P4-P5.
-- **TCG:** confirm the six in-battle teaching triggers (m-1798006357254-gamedev).
+- **TCG:** confirm the six in-battle teaching triggers (m-1798006357254-gamedev); update the collection docs for the binders (m-1798007430001-gamedev).
+- **Story:** name the stones binder and rewrite b1_sowerby_bind / b1_binder_first / b1_binder_again (m-1798007430002-gamedev).
 - **TCG / Story:** where the first confluence boss or contract stands (sets are wired and waiting).
 
 ## Gotchas
