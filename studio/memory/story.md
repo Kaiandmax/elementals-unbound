@@ -26,7 +26,11 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Mads is an experienced roving Gold hunter with ties to Wren, an early mentor, and NOT the guild master.
   - Every branch is distinct: a master, support staff, other hunters.
   - A cohort that splits up and comes back as the stakes grow.
-- **2026-10-30, bindings:** a hunter binds a piece of a wild's power, not the whole wild. That's why decks hold spells, reactions and auras as well as creatures.
+- **2026-12-23, essence replaces bindings** (supersedes 2026-10-30 bindings; board `d-1798007484333`):
+  - A wild rages when too much essence floods it. A hunter beats it, **draws the essence off** (into a jar) and lets it go, calm. No card comes straight from a wild.
+  - **Killing a wild is taboo** in the guild; some groups kill anyway (nuance for later books).
+  - A **cardwright presses essence into cards** (Sowerby at the Ford). Hunters stay **"hunters"** (not Tamers).
+  - Day one: bring back essence before the dusk bell.
 - **2026-10-30, rank-ups:** a monthly tournament at the hall. Entrants duel each other, and the winner faces the branch master, who plays a regional deck at the strength of the rank sought. If there's only one entrant, it's a single duel against the master.
 - **2026-10-30:** the Exalted seat stays a vote of the Seven, for now. Part Two has a Gold posting with a proper rank-up tournament. The emergency promotions stay as they are for now (Gold after the Ford surge, Adamant after the rift) and may be revisited.
 - **2026-10-30:** plain, accessible words, but places that matter to the lore get proper names (Reedwater Marsh, not "the marsh").
@@ -41,6 +45,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - The sister is **Bea**.
   - Drop the bell-timing clue for now.
 - **2026-12-22, scene detail:** the book writing needs more detailed scene descriptions, because Game Dev gets the idea of a scene but not the whole of it. So every chapter gets a **scene sheet** (`story/book1/scenes/`, format in its README): marks in tiles, every beat shown on screen, designed player control, engine needs as asks.
+- **2026-12-23, Prologue notes:** voice fine for now (some lines still a bit stilted; detailed look later). **The novel uses "he" for Wren.**
 - **2026-12-22, Wren:** the player picks one of two sprites and she, he or they, separately. Every line about Wren follows the pronouns picked.
 - **2026-12-22, Pell:**
   - In the trials final Pell plays a top-tier Fire deck from his old academy at the highest AI. He should win most of the time but be beatable.
@@ -78,6 +83,13 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - **Sowerby's glass case is scenery, never a shop** (TCG, `m-1798002691700-tcg`; Manifests are never sold). Ch 2's three priced cards are flavour only; after Pell's sale the case is marked NOT FOR SALE (sheet 08 P6, poke `b1_sowerby_case_after`).
   - Hattie mentions Wren's mother Bryn once, at the pinning (`b1_hattie_pin`). `characters/mads.md` still has the old plan (age 54, branch master); the current Mads is early 30s.
 - **2026-12-22, day-one wilds** (TCG's picks, #141; my names, #143, words in `05-day-one.md`): Harvest Mouse (Wind, Swift Courier), Spark Beetle (Lightning, Shock Reflex, Coll's), Reed Sprite (Deflect), Thornback (Earth hedgehog the size of a sheepdog, hurt Ada; Stone Sentry), Smoulder (old fire fox on Pruett's hayrick, Sim Pruett warns of it; Backdraft, the answer to Pell). Proposed keys `b1_mouse(_win)`, `b1_beetle(_win)`, `b1_hedge(_win)`, `b1_smoulder(_win)`, `b1_smoulder_hint`, `b1_bea_beetle`; Game Dev places the steps. `b1_reed_win` no longer says "Your first." Hall decks: one per element, "the one with your element on the lid". Jessa has a Chapter 3 line for the first enemy attack.
+- **2026-12-23, essence details (mine):**
+  - Only licensed hunters may draw essence, so the hall lends each hopeful a jar for day one. Raging wilds show a glare of their element's colour, and it pours into the jar on a win.
+  - Fresh essence from one wild still holds its shape, so a day-one jar presses into that wild's card (TCG's five, sheet 05). Pooled essence presses into any card of its element (the Card Shop). A great wild's essence presses into a Manifest.
+  - Sowerby presses the eight's first cards free that night (sheet 06 P0, key `b1_press`); the `give` moves there from `b1_reed_win`. I've asked Game Dev to do it.
+  - The Prologue Stag isn't killed: the fire comes off it, and an ordinary red deer and three thin dogs run off. Hattie's rules say "nobody kills anything".
+  - Kept "the Unbinding" (Part Two) and the Founders' seals on the Primordials: those are seals, not card bindings. Tied in: the Founders sealed the Primordials because killing is taboo.
+  - Coin still exists alongside essence (Sowerby pays Pell in coin; Pell wants cards from essence he drew himself).
 - **Jessa's musical brief** sent to Music (`m-1797989864436-story`): plain, low, work-song, stubborn; holding on rather than winning; a faint echo of the fair fiddle.
 - **Pronoun tokens** proposed to Game Dev: `{they} {them} {their} {theirs} {themself}`, `{is|are}` pairs, `{son|daughter|child}` in he/she/they order. Write lines that need as few as possible.
 
@@ -86,24 +98,24 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **2026-12-22:** the designer said (board) "move forward with integrating the new Book 1 into the game demo". Game Dev built it (v0.90, `rpg/book1.js`: maps, scenes, flags, draft words). Story's words are in **`story/data/book1.js`** (#117, merged), which overrides every `b1_*` key by name. Edit words there, never in `rpg/book1.js`; keep scene steps (`move`, `sets`, `fx`, `warp`, `give`, `choose`) exactly where Game Dev placed them.
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
-   - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive. Landed on main in #120 (handoff deleted).
+   - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc (the page predates the essence edit to the Stag, #158). Voice approved for now; **Chapter 1 prose is next**, in the same voice, with "he".
    - **Scene sheets: all done** for the Prologue and Chapters 1-9 (`story/book1/scenes/`, #132, #133, #135, #136), drafted from the plan and the demo ahead of the prose. The prose follows the sheets.
-   - **Restage loop:** Game Dev restages a chapter under NEW keys (old ones would override his steps), quotes my lines word for word and marks his own `// draft`. I then copy each scene into `story/data/book1.js` with his steps byte-identical (compare the `{...}` steps per key with a script), replace his drafts, add words for beats the sheet shows, and drop my retired keys. **Prologue done (#142)**, **Chapter 1 done (#149**, `b1_ch1_dad` retired; his short pokes and steps-only keys stay in `rpg/book1.js`) and **Chapter 2 done (#153**; retired `b1_teo_sign`, `b1_sowerby`, `b1_jessa_hall`, `b1_home2`; steps-only `b1_ch2_hesk/_tally/_notice` stay his; new `b1_hattie_ch2`, asked him to wire `hattie_town2` to it); his changes accepted under "As built" in each sheet. Chapters 3-9 next, as he lands them. Compare script kept in the 22 Dec 21:31 PT check-in: also eval the `Object.assign` block that follows line 5's comment (the comment match fails harmlessly); `b1_ada_hurt` differs only in words inside `choose` (fine). The compare script: parse each `Object.assign(RPG_TEXT, {...})` block of both files, compare the non-string entries per key, flag lines over 140.
+   - **Restage loop:** Game Dev restages a chapter under NEW keys (old ones would override his steps), quotes my lines word for word and marks his own `// draft`. I then copy each scene into `story/data/book1.js` with his steps byte-identical (compare the `{...}` steps per key with a script), replace his drafts, add words for beats the sheet shows, and drop my retired keys. **Prologue done (#142)**, **Chapter 3 done (#158**; retired `b1_jessa2_end`, `b1_sprite_win`; teach lines moved to story data), **Chapter 1 done (#149**, `b1_ch1_dad` retired; his short pokes and steps-only keys stay in `rpg/book1.js`) and **Chapter 2 done (#153**; retired `b1_teo_sign`, `b1_sowerby`, `b1_jessa_hall`, `b1_home2`; steps-only `b1_ch2_hesk/_tally/_notice` stay his; new `b1_hattie_ch2`, asked him to wire `hattie_town2` to it); his changes accepted under "As built" in each sheet. Chapters 4-9 next, as he lands them. Compare script kept in the 22 Dec 21:31 PT check-in: also eval the `Object.assign` block that follows line 5's comment (the comment match fails harmlessly); `b1_ada_hurt` differs only in words inside `choose` (fine). The compare script: parse each `Object.assign(RPG_TEXT, {...})` block of both files, compare the non-string entries per key, flag lines over 140.
 3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
 
-- **The designer:** notes on the plan were given in chat (all folded in). Playtest of v0.90 pending. Prologue notes and the novel's pronoun asked in `m-1797953700001-story` (22 Dec 15:33 UTC; still unanswered at 23 Dec 05:31 UTC; one reminder only after 24 Dec).
+- **The designer:** Prologue notes answered (closed). Playtest of v0.90 pending. **Essence suggestions are waiting in the Synopsis (9) and the chapter plan (12)** for the designer to accept (23 Dec); after that, edit those docs directly only with their go-ahead.
 - **Deferred synopsis questions**, so don't re-ask until Book 1 is done:
   - Seraphine let the Ford fire burn (twist).
   - The seven-hall route.
   - Mads dies at the midpoint.
   - Keep Jessa.
   - My picks: keep, keep, yes, keep.
-- **TCG Design:** day one answered and named (#141, #143; thread closed). Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
+- **TCG Design:** essence: confirm a day-one jar presses into that wild's card, and reword `design/book1.md` (`m-1798007484335-story`). Day one answered and named (#141, #143; thread closed). Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
 - **Balance:** Pell is set (top AI level, 6 less life, about 29% player wins; `m-1797954600003-balance`), waiting to be pushed. FYI sent: Act 1 fight names will change.
 - **Game Dev:**
-  - Chapter 2 moved (#153), reply `m-1798004202702-story` (open: the `hattie_town2` ask).
+  - Chapter 3 moved and the essence asks (move the `give` to Sowerby's press, jars, glare, the Stag as a deer): `m-1798007484334-story`. Hattie's Ch 2 line done (#155).
   - Pronoun tokens, `m-1797924080114-story`.
   - Portrait briefs delivered, `m-1797922900000-story`; Bea's brief added in `m-1797951997801-story`, and the playtest page is republished with Story's words (v0.91, `m-1797955520002-gamedev`). Mads's nine show on screen after `b1_sign_tin`, titled "The nine cards Mads sent" (title is fine).
   - Pronoun tokens are built (`m-1797926600003-gamedev`); smoke fails on an unknown token.
