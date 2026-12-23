@@ -188,7 +188,7 @@ function rpgSceneHere(m, onEnter){
     if (!rpgOk(sc)) return false;
     const now = onEnter === "now"; if (now && !sc.now) return false;   // "now": a scene marked now:true, checked when any talk or scene ends
     if (sc.at) return onEnter !== true && sc.at[0]===s.x && sc.at[1]===s.y;
-    if (sc.area){ const [x0,y0,x1,y1] = sc.area; return onEnter !== true && s.x>=x0 && s.x<=x1 && s.y>=y0 && s.y<=y1; }
+    if (sc.area){ const [x0,y0,x1,y1] = sc.area; return (onEnter !== true || sc.enter) && s.x>=x0 && s.x<=x1 && s.y>=y0 && s.y<=y1; }
     return !!onEnter;
   });
 }
