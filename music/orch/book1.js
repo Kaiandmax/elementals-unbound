@@ -383,6 +383,26 @@
          { lvl: 2, role: "mel", inst: "celli", oct: -1, vel: .8 },
          { lvl: 2, role: "mel", inst: "violins", oct: 1, vel: .26 },
          { lvl: 2, role: "perc", inst: "timp", pat: "x.......x.......", vel: .32 } ] } };
+  // The wild fields (Ch 5): open and wide, a little tense. A flute on the tune over open-fifth horns and high
+  // violins; a quiet spiccato ticks in eighths under everything (the day running out). The horns and violas take the
+  // motif in the second strain over a soft timpani and a brushed snare. No roll on the last bar (seam clicks, #137).
+  H["wild-fields"] = { dyn: .85, sections: {
+    A: [ { role: "mel", inst: "flute", oct: 0, vel: .8 },
+         { role: "ost", inst: "spicc", pat: "8", shape: "root5", lo: "D4", hi: "D5", vel: .22 },
+         { role: "pad", inst: "violins", lo: "A4", hi: "E5", n: 2, vel: .2 },
+         { role: "pad", inst: "horns", lo: "D3", hi: "A3", n: 2, vel: .26 },
+         { role: "arp", inst: "harp", div: 4, lo: "D3", span: 2, vel: .32 },
+         { role: "bass", inst: "celli", pat: "whole", lo: "D2", vel: .45 } ],
+    B: [ { role: "mel", inst: "horns", oct: 0, vel: .75 },
+         { role: "mel", inst: "violas", oct: 0, vel: .4 },
+         { role: "harm", inst: "flute", int: 2, oct: 0, vel: .28 },
+         { role: "ost", inst: "spicc", pat: "8", shape: "root5", lo: "D4", hi: "D5", vel: .26 },
+         { role: "ost", inst: "lowspicc", pat: "8", shape: "root5", lo: "D2", hi: "D3", vel: .3 },
+         { role: "pad", inst: "violins", lo: "A4", hi: "E5", n: 2, vel: .22 },
+         { role: "bass", inst: "basses", pat: "half", lo: "D1", vel: .5 },
+         { role: "perc", inst: "timp", pat: "x.......x.......", vel: .22 },
+         { role: "perc", inst: "snare", pat: "....x.......x.x.", vel: .1 },
+         { role: "swell", inst: "cym", beats: 4, vel: .25 } ] } };
   // ---- the Brindle Ford theme for the times of day (tracks/book1.js) ----
   // Morning: flute over a slow harp and high, thin strings; the oboe takes the motif with a celesta above. No drums.
   H["brindle-morning"] = { dyn: .78, sections: {

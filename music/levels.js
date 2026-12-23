@@ -91,5 +91,6 @@ window.EU_LEVELS = {
   "brindle-market":{"chip":-0.4,"enhanced":-0.9},
   "brindle-night":{"chip":-2.3,"enhanced":-3.6},
   "brindle-full":{"chip":-1.8,"enhanced":-2.6},
-  "brindle-alone":{"chip":3.8,"enhanced":6.6}
+  "brindle-alone":{"chip":3.8,"enhanced":6.6},
+  "wild-fields":{"chip":-2,"enhanced":-4.4}
 };
