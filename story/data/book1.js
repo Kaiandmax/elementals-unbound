@@ -296,7 +296,7 @@ Object.assign(RPG_TEXT, {
   b1_dad_eat: ["Dad: Eat."],
   // P5: the flour
   b1_door_mill_flour: ["The baker's two sacks are still by the chute."],
-  b1_take_flour: ["You get the baker's two sacks up across your shoulders. The bakery is at the far end of the main street."],
+  b1_take_flour: ["You get the baker's two sacks up across your shoulders. The bakery is over the ford, at the end of the east bank lane."],
   b1_washer_flour: ["Calder flour, is it? Mind you don't drop it in my rinse water."],
   b1_carter_flour: ["Carter: Mind the wheel. I'll not stop for flour."],
   b1_baker_ate: ["Baker: You've had breakfast, at least? Your father would've made you."],
