@@ -394,7 +394,16 @@ Object.assign(RPG_TEXT, {
     { pose:"sowerby", as:"work" },
     "He doesn't raise it. He goes back to his loupe."
   ],
-  b1_sowerby_again: ["Sowerby: Forty. Still too low. Still my offer.", "Sowerby: Or bring me essence, once you're licensed, and I'll press you cards of your own. That's the trade."],
+  b1_sowerby_again: ["Sowerby: Forty. Still too low. Still my offer."],
+  // Sowerby's counter after Chapter 2 (a card binder, #157): his talk line, then his counter opens.
+  b1_sowerby_bind: ["Sowerby: Forty for the nine. Still too low. Still my offer.", "Sowerby: Or you've brought essence. Plain stock I'll bind for you here. The harder work's done out at the standing stones."],
+  // The binder at the standing stones (#157; Uncommons, Rares, confluence cards). Speaker stays "Binder" until named.
+  b1_binder_first: [
+    "Binder: Mind the ring. The old essence runs strong between these stones. That's why I work out here, and not in some town.",
+    "Binder: Bring me what you drew off the wilds, and I'll bind it into a card I've made by hand.",
+    "Binder: The harder cards, mind. Plain stock's Sowerby's trade."
+  ],
+  b1_binder_again: ["Binder: Back, are you? Let's see what you've brought."],
   b1_sowerby_after: ["Sowerby: Bought a whole deck tonight. Academy cards, every one. Don't ask me who from, because I won't say."],
   b1_sowerby_case: ["A glass case, locked. Three cards in it, each with a price on a string. None of the prices is under two hundred."],
   // P7: Jessa
@@ -595,15 +604,15 @@ Object.assign(RPG_TEXT, {
     "Just a reed sprite now, small and tired. It slips back into the water.",
     "The jar's warm in your hand, and you can feel a shape in it: the twist the sprite used to slip your last blow.",
     { give:"water_deflect" },
-    "That's what Sowerby will press from it. Your first card that's truly yours.",
+    "That's what Sowerby will bind it into. Your first card that's truly yours.",
     { sets:"b1_bound" },
     "The south gate's a long walk back, and the bell won't wait for you."
   ],
-  // Chapter 6 P0, Sowerby's press (new scene for Game Dev; the give goes between the lines, see 06-the-draw.md)
-  b1_press: [
-    "Sowerby's press is out on his counter, a squat iron thing with a stack of blank cards beside it. The eight queue for it, jars in hand.",
+  // Chapter 6 P0, the first binding at Sowerby's counter (new scene for Game Dev; the give goes between the lines, see 06-the-draw.md)
+  b1_first_bind: [
+    "Sowerby's cleared his counter. There's a row of blank cards on it, cut and lettered by hand. The eight queue for it, jars in hand.",
     "Sowerby: First one's on the hall. After this, you pay like everybody else.",
-    "It's still warm from the press."
+    "The card's warm. It hums, very faintly, if you hold it to your ear."
   ],
   b1_ada_hurt: [
     "Ada Quill is sitting in the bottom of the hedge, holding her ankle. Something in the hedge got her.",

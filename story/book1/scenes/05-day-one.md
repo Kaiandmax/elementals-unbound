@@ -2,7 +2,7 @@
 
 *Story, 2026-12-22; essence lore 2026-12-23 (see "The lore" below). For Game Dev (and TCG Design and Balance for the wilds and first cards). Drafted from the chapter plan and the demo (v0.90), ahead of the prose. Format: `README.md`. Shared needs: `00-prologue.md`.*
 
-Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. Hattie's rules: go out past the wall, beat a raging wild, draw its essence off into the hall's jar, let it go, and be back before the dusk bell. Mads watches from the wall and says nothing all day. Out in the fields there are Tin-rank wilds everywhere, some easy, some worth more. Wren's first essence: the reed sprite's blue glare pours into Wren's jar, and the sprite slips back into the water, calm. Fresh essence still holds its wild's shape; that night Sowerby presses it into Wren's first card of their own, the trick the sprite used to duck a blow. Ada is hurt by a wild in the hedges: stop and help her, losing time, or keep going (remembered). Pell's jar is full by ten and he's bored. Jessa is deep in the reeds and struggling. At the dusk bell, eight of twenty-three are back with essence. Jessa is the last through the gate.
+Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. Hattie's rules: go out past the wall, beat a raging wild, draw its essence off into the hall's jar, let it go, and be back before the dusk bell. Mads watches from the wall and says nothing all day. Out in the fields there are Tin-rank wilds everywhere, some easy, some worth more. Wren's first essence: the reed sprite's blue glare pours into Wren's jar, and the sprite slips back into the water, calm. Fresh essence still holds its wild's shape; that night Sowerby binds it into Wren's first card of their own, the trick the sprite used to duck a blow. Ada is hurt by a wild in the hedges: stop and help her, losing time, or keep going (remembered). Pell's jar is full by ten and he's bored. Jessa is deep in the reeds and struggling. At the dusk bell, eight of twenty-three are back with essence. Jessa is the last through the gate.
 
 **Today in the demo:** Hattie gives the rules in the square; the south gate opens; the fields hold one reed sprite (the card), Ada in the hedge (the choice), Pell, Jessa and Coll each with one line; Wren comes back and the dusk bell rings at once. **What's missing:** the day has no clock (the dusk bell comes whenever Wren walks back, so there's no pressure and the choice to help Ada costs nothing); there's one wild, so the player doesn't choose; the twenty-three hopefuls are five; nobody is seen failing; Mads on the wall can't be seen from the fields. This chapter is the book's first open map, and the sheet is mostly about **making the day a day**.
 
@@ -11,8 +11,8 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 - **Raging wilds.** A wild rages when too much essence floods it. A hunter beats it and **draws the essence off**; the wild calms and goes free. On screen: a glare of its element's colour coming off a raging wild, which pours into the jar on the win and leaves an ordinary animal behind.
 - **Killing a wild is taboo** in the guild. Hattie says so in the rules. (Some groups do kill; that's for later books.)
 - **Only licensed hunters may draw essence**, so the hall lends each hopeful a jar for the day under its licence.
-- **A cardwright presses essence into cards** (Sowerby, at the Ford). Fresh essence from one wild still holds that wild's shape, so a day-one jar presses into the card of the trick that wild used. Pooled essence is shapeless and presses into any card of its element: that's the Card Shop.
-- **No card comes straight from a wild.** The field win fills the jar; the card appears at Sowerby's press that night (`06-the-draw.md` P0).
+- **Card binders bind essence into cards they make by hand** (the designer's term, Game Dev's #157: Sowerby at the Ford for plain stock, the binder at the standing stones for harder cards). Fresh essence from one wild still holds that wild's shape, so a day-one jar binds into the card of the trick that wild used. Pooled essence is shapeless and binds into any card of its element: that's what the binders' counters sell.
+- **No card comes straight from a wild.** The field win fills the jar; the card appears at Sowerby's counter that night (`06-the-draw.md` P0).
 
 ## Cast in this chapter
 
@@ -71,14 +71,14 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 - At **afternoon**, a narration line when entering a new field area (new key `b1_sun_turns`): "The sun's past the top of the sky. The shadows are starting to lean toward the wall."
 - At **evening**, **the hall bell rings once** from the town as a warning (new key `b1_warning_bell`): "One bell from the town. Hattie's warning. An hour to dusk."
 - **Dusk** never falls before Wren is back: the book needs Wren licensed, so the dusk bell rings only when Wren reaches the gate with essence. But helping Ada (P5) moves the sun one step, so a player who helped hears the warning bell on the way back. The pressure is felt, not enforced.
-**The wilds** (*TCG Design and Balance:* which wilds, and which first card each one's essence presses into, are yours; Story's ask is that there's a real choice):
-- **Easy, near the gate:** field mice and beetles in the near fields (60-68, 68-74). A quick fight; the card it presses into is small (Coll's beetle).
-- **The reeds by the Brindle** (69-76, 72-84): the reed sprite (`b1_reed`, exists, 69,74), raging, all teeth and splash; its essence presses into the reaction card it used to duck a blow (`water_deflect`, exists). This is the one the story wants Wren to get, so it should be the obvious one to try for.
+**The wilds** (*TCG Design and Balance:* which wilds, and which first card each one's essence binds into, are yours; Story's ask is that there's a real choice):
+- **Easy, near the gate:** field mice and beetles in the near fields (60-68, 68-74). A quick fight; the card it binds into is small (Coll's beetle).
+- **The reeds by the Brindle** (69-76, 72-84): the reed sprite (`b1_reed`, exists, 69,74), raging, all teeth and splash; its essence binds into the reaction card it used to duck a blow (`water_deflect`, exists). This is the one the story wants Wren to get, so it should be the obvious one to try for.
 - **The hedgerows west** (48-56, 74-82): hedge wilds (`b1_hedge` exists in encounters), harder; Ada's hedge is here.
-- **Worth more, further out** (Pruett's Farm and beyond, 54-72 x 86-94): one tougher wild, a Tin-rank wild a step above the rest, whose essence presses into a better card, for a player who's confident and has the time. Pell is out here at noon.
-- **As picked by TCG Design (`design/book1.md`, #141), named by Story.** One wild per element. Keys are Story's proposal; Game Dev places the `sets:"b1_bound"` step on each win (the flag name can stay) and remembers which wild's essence Wren brought back; the `give` happens at Sowerby's press that night (`06-the-draw.md` P0). Story then moves the words into `story/data/book1.js`.
+- **Worth more, further out** (Pruett's Farm and beyond, 54-72 x 86-94): one tougher wild, a Tin-rank wild a step above the rest, whose essence binds into a better card, for a player who's confident and has the time. Pell is out here at noon.
+- **As picked by TCG Design (`design/book1.md`, #141), named by Story.** One wild per element. Keys are Story's proposal; Game Dev places the `sets:"b1_bound"` step on each win (the flag name can stay) and remembers which wild's essence Wren brought back; the `give` happens at Sowerby's counter that night (`06-the-draw.md` P0). Story then moves the words into `story/data/book1.js`.
 
-| Wild (name on screen) | Where | Look | Presses into | Talk key: line | Win key: lines |
+| Wild (name on screen) | Where | Look | Binds into | Talk key: line | Win key: lines |
 |---|---|---|---|---|---|
 | Harvest Mouse (Wind) | near fields | a field mouse the size of a cat, all whiskers, gone if you blink | Swift Courier | `b1_mouse`: "A harvest mouse the size of a cat. It sits up in the stubble and looks at you as if you're slow." | `b1_mouse_win`: "The mouse is beaten. The pale glare pours off it into your jar, and it streaks off into the stubble, an ordinary mouse." / "The jar's cool and restless in your hand, like the dash it made at your ankles." |
 | Spark Beetle (Lightning) | east fields, by Coll | a beetle as big as a fist, blue sparks crawling over its shell | Shock Reflex | `b1_beetle`: "A beetle as big as your fist. Little blue sparks keep running along its shell and going out." | `b1_beetle_win`: "The beetle's beaten. Its sparks crackle off into your jar, and it trundles away into the furrow, just a beetle." / "The jar snaps at your fingers when you pick it up. Like the beetle did." |
@@ -108,7 +108,7 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 **Beats** (`b1_reed_win`, staged):
 1. SEE: the sprite, beaten. The blue glare coming off it pours into Wren's jar like water into a funnel (the Prologue's spark sprite as a stream, the jar lit blue). "The sprite's beaten. The blue glare pours off it into your jar, and it goes still."
 2. SEE: the sprite, small now and ordinary, slips back into the water. "Just a reed sprite now, small and tired. It slips back into the water."
-3. "The jar's warm in your hand, and you can feel a shape in it: the twist the sprite used to slip your last blow." Then "That's what Sowerby will press from it. Your first card that's truly yours." *Ask (Game Dev):* the `{ give:"water_deflect" }` moves out of this scene to Sowerby's press (`06-the-draw.md` P0). Until it moves, the give here reads as a preview of the card.
+3. "The jar's warm in your hand, and you can feel a shape in it: the twist the sprite used to slip your last blow." Then "That's what Sowerby will bind it into. Your first card that's truly yours." *Ask (Game Dev):* the `{ give:"water_deflect" }` moves out of this scene to Sowerby's counter (`06-the-draw.md` P0). Until it moves, the give here reads as a preview of the card.
 4. SEE: Wren looks at the jar, then turns toward the wall. Far off, Mads on the wall hasn't moved.
 **Must have:** the glare leaving the wild and filling the jar; the wild going free, calm.
 **Needs:** the Prologue's spark sprite as a stream; a jar prop that glows the element's colour.
@@ -152,7 +152,7 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 
 ## For TCG Design and Balance
 
-- Three or four Tin wilds in the fields, each pressing into a different first card, and one tougher wild further out with a better one. The reed sprite and `water_deflect` stay as the obvious first choice. *Ask (TCG):* confirm that a day-one jar presses into that wild's card (the table) rather than a pick from the shop.
+- Three or four Tin wilds in the fields, each binding into a different first card, and one tougher wild further out with a better one. The reed sprite and `water_deflect` stay as the obvious first choice. *Ask (TCG):* confirm that a day-one jar binds into that wild's card (the table) rather than a pick from the shop.
 - Hall decks: every hopeful has the same weak deck. Is Wren's day-one deck a hall deck, and do Wren's nine come back for the bracket? (The plan says yes; the demo currently uses Wren's own deck all day.)
 
 ## Needs (new in this chapter)
