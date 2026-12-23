@@ -20,3 +20,14 @@ The designer found the painting too chunky next to the sprites (3 screen px per 
 2. `image_edit` with: "Redraw this close-up of a top-down village map with much finer detail and soft shading: individual roof tiles and shingles, thatch strands, wood grain, half-timbered walls, worn stones, grass texture with small tufts. Keep the same colours ... Thin dark outlines. Keep the exact same composition: every building, roof, lane and garden stays exactly where it is, same sizes and shapes." 18 calls, about 5% of the month.
 3. `assemble.py`: linear feathered blend over the overlaps.
 4. `colour2.py <assembled> <orig 3x> <out> 0.8 10`: keep the edit's fine detail, take lightness from the original blurred at sigma 10 and its blurred colour at 0.8 saturation. This removes chunk-to-chunk tone steps. Then quantize to 64 colours.
+
+## Calder Mill country (2026-12-23, `artpx/map_mill.png`)
+
+The designer chose "design new scenes" for the rest of Book 1. A 3x pass straight over a capture of the generated ground came out blockier than the tiles, so the mill country got a native-density repaint first:
+
+1. Capture the generated px view of tiles 70-95 x 30-45 with no people (scratchpad `areas/capture.js` pattern: `rpgPxDraw` with `RPG.camAt`, `m.npcs = []`, `rpgTod = () => "day"`), 834x513 px, box-downsample by 3 to 278x171, 16 colours (MAXCOVERAGE, ~10 KB).
+2. One `image_edit` at that size: "Repaint this small top-down JRPG countryside map as one cohesive hand-painted scene with soft painterly shading, like a Suikoden village map ... Keep the exact same composition ... add nothing new." The layout held, so the rows and Book 1's marks did not move.
+3. The town's 3x pass: four 168x168 crops (x 0/110, y 0/3), 16 colours, nearest x3 (Scale3x inputs were ~30 KB of base64, nearest ~15 KB), `image_edit`, feathered assembly, colour step against the 3x nearest stage-1 painting (sat 0.8, sigma 10), crop to 832x512.
+4. Outer 24 px blended back toward the capture, 96 colours. 5 RD calls, about 1.5% of the month.
+
+The mill's roof rises about 1.75 tiles above its footprint and is brown like the paths, so the PX_PAINT entry has `lift:{ RHD:1.75 }, liftAll:["RHD"]`.

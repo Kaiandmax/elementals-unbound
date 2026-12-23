@@ -44,9 +44,13 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
    houses, trees, fences and decor inside the rectangle are dropped; each building and tree group of the rows becomes a "paint"
    object (its own crop of the painting, drawn in depth order so people go behind roofs), and painted houses still burn and light
    their windows. Collision inside comes from the tiles: anything not walkable is solid. */
-// More areas can be added as further entries ({ img, x, y, w, h, k }). A 3x image_edit pass over a capture of the generated
-// ground (the mill country and the fields, 2026-12-23 test) came out blockier than the generated tiles, so those stay generated.
-const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1 } ] };
+// More areas are further entries ({ img, x, y, w, h, k, lift? }); `lift` overrides PX_PAINT_RUNS lifts for that painting (a tall
+// building whose roof reaches well above its footprint); `liftAll` lists run sets whose lift band is drawn whole (its roof is
+// brown like the paths, so the ground-colour test would let people show through it). Calder Mill country (designer, 2026-12-23, "design new scenes"): the
+// generated ground captured at 1/3, repainted as one scene by RD image_edit at native density, then the town's 3x pass.
+// (A 3x pass straight over the capture came out blockier than the tiles, so the native repaint comes first.)
+const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1 },
+  { img:"map_mill", x:70, y:30, w:26, h:16, k:1, lift:{ RHD:1.75 }, liftAll:["RHD"] } ] };
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
 const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill", "79,104":"house_cottage2" } };   // the town's own houses are in its painting; Pruett's farmhouse is a cottage, not the shop
 // Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
@@ -335,7 +339,7 @@ function rpgPxPaintObjs(an, m, id){
       for (let y = a.y; y < a.y + a.h; y++){
         if (!R.set.includes(m.rows[y][x])) continue;
         let yb = y; while (yb + 1 < a.y + a.h && R.set.includes(m.rows[yb + 1][x])) yb++;
-        const lift = Math.min(R.lift, y - a.y), wide = R.wide ? 1 : 0, run = { a, x, ya: y, yb, lift, wide };
+        const lift = Math.min((a.lift && a.lift[R.set]) || R.lift, y - a.y), wide = R.wide ? 1 : 0, run = { a, x, ya: y, yb, lift, wide, all: !!(a.liftAll && a.liftAll.includes(R.set)) };
         an.paintRuns.push(run);
         an.objs.push({ kind:"paint", img:a.img, area:a, run, x0: x - 1 - wide, x1: x + 1 + wide, y0: Math.floor(y - lift) - 1, y1: yb + 1, foot: yb + 0.95 });
         y = yb;
@@ -407,13 +411,13 @@ function rpgPxPaintOcc(an, m){
     const fill = (tx0, tx1, ty0, ty1, v) => { const x0 = Math.max(0, Math.floor((tx0 - a.x) * q)), x1 = Math.min(P.w, Math.ceil((tx1 - a.x) * q)), y0 = Math.max(0, Math.floor((ty0 - a.y) * q)), y1 = Math.min(P.h, Math.ceil((ty1 - a.y) * q));
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++){ const i = y * P.w + x;
         if (v === 1){ const cx = Math.floor((a.x + (x + 0.5) / q) * C), cy = Math.floor((a.y + (y + 0.5) / q) * C); if (an.coll[cy * CW + cx]) mask[i] = 1; }
-        else if (!mask[i]) mask[i] = 2; } };
-    for (const r of an.paintRuns.filter(r => r.a === a)){ fill(r.x, r.x + 1, r.ya, r.yb + 1, 1); if (r.lift > 0) fill(r.x - r.wide, r.x + 1 + r.wide, r.ya - r.lift, r.ya, 2); }
+        else if (!mask[i]) mask[i] = v; } };
+    for (const r of an.paintRuns.filter(r => r.a === a)){ fill(r.x, r.x + 1, r.ya, r.yb + 1, 1); if (r.lift > 0) fill(r.x - r.wide, r.x + 1 + r.wide, r.ya - r.lift, r.ya, r.all ? 3 : 2); }
     // two copies: the solid cells (drawn over a run's own tiles) and the standing-up pixels of the lift bands (drawn above it),
     // so a run's lift band never redraws another run's solid cells with the wrong feet line
     const mk = want => { const cv = document.createElement("canvas"); cv.width = P.w; cv.height = P.h; const x = cv.getContext("2d"), out = x.createImageData(P.w, P.h), o = out.data;
-      for (let i = 0; i < mask.length; i++){ if (mask[i] !== want) continue; const j = i * 4;
-        if (want === 2){ const px = i % P.w, py = (i - px) / P.w; if (g.isGround(a.x + Math.floor(px / q), a.y + Math.floor(py / q), rpgPxPaintKey(P.d, j))) continue; }
+      for (let i = 0; i < mask.length; i++){ if (mask[i] !== want && !(want === 2 && mask[i] === 3)) continue; const j = i * 4;   // 3: a band drawn whole (liftAll)
+        if (want === 2 && mask[i] === 2){ const px = i % P.w, py = (i - px) / P.w; if (g.isGround(a.x + Math.floor(px / q), a.y + Math.floor(py / q), rpgPxPaintKey(P.d, j))) continue; }
         o[j] = P.d[j]; o[j+1] = P.d[j+1]; o[j+2] = P.d[j+2]; o[j+3] = 255; }
       x.putImageData(out, 0, 0); return cv; };
     an.paintOcc[a.img] = { solid: mk(1), lift: mk(2) };
