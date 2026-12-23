@@ -48,7 +48,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 1. Playtest Pell's final with the designer once Game Dev wires it.
 2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
-3. Check each new Book 1 scene sheet (Ch6 draw, Ch7 Jessa, Ch8 final) against `design/book1.md` as Story posts asks.
+3. All Book 1 scene sheets (Ch0-9) checked once; recheck only when Story changes a battle, loot find or boss, or Game Dev restages Ch5 (day-one wiring).
 
 ## Open threads
 
@@ -57,7 +57,8 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Closed 2026-12-22 (EF card-text check):** Balance's #124 answered all of m-1797973200001-tcg. `MANI_PIN` in `cards/catalog.js` pins the eight Act I-II loot Manifests (effect, charge, stats); Blaze Covenant is 1 dmg / 1 life per spell at 2 charge (loot test 37/32/68/81, noted in `design/loot.md`); no creature ends under 1 health (Storm Crow 2/1). Non-loot Manifests still change riders with EF (Sunfire Lance, Tempest Call): accepted.
 - **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
 - **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
-- **Earth Starter swap (2026-12-23 03:15 UTC):** sent to Balance (m-1797995889525-tcg, thread m-1797990173086-balance): implement, rerun the Ancient Colossus loot test and Pell's final.
+- **Earth Starter swap: closed 2026-12-23.** Balance #148 (STARTER_SWAP, Wind 24 -> 55), Game Dev #151 (rpgStarterSet includes Quake).
+- **Sowerby's glass case (2026-12-23 05:10 UTC, m-1798002691700-tcg to Story):** Ch8/9 put Pell's academy deck (4 Manifests) in Sowerby's case with a price. Asked Story to keep it a display, not for sale (option a), since Manifests are never sold. Ch6-9 sheets otherwise match `design/book1.md`.
 - **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Story named them (#143: Harvest Mouse, Spark Beetle, Reed Sprite, Thornback, Smoulder). Next: check Game Dev's Ch5 wiring in the playtest.
 
 ## Gotchas
