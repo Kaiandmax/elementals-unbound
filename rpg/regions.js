@@ -4,30 +4,39 @@
 
 // A building for a stamp: two rows of roof, then wall with an optional door at `door` (offset from the left).
 function rpgHouse(x, y, w, door){ return { at:[x, y], rows:[ "R".repeat(w), "R".repeat(w), [...Array(w)].map((_,i)=> i===door ? "D" : "H").join("") ] }; }
-/* Brindle Ford inside the palisade (x 53-91, y 47-65), drawn by hand (v0.89, Book 1). Doors all face down onto a street:
-   the square in front of the branch hall (rebuilt where the fire was), the main street over the ford bridge to the east gate,
-   back lanes behind the houses, the river landing below the bridge, and the mill alley up to the mill gate.
-   Which doors open, and what the locked ones say: RPG_FORD_DOORS below. Building art per house: PX_HOUSE_AT (rpg/worldpx.js). */
+/* Brindle Ford (designer, 2026-12-23): the town is one Retro Diffusion painting (artpx/map_ford.png, PX_PAINT in rpg/worldpx.js)
+   covering x 48-95, y 46-72: the palisade (rows 47 and 66-67, x 53 and 91) with three gates (the mill gate 57,47, the south gate
+   64,66 and the east gate 91,56), the river and its two bridges (rows 56 and 61), the branch hall over the cobbled square, the lanes
+   (rows 51, 56, 61; x 57, 64, 81-82) and the fields south of the wall. These rows match the painting; tools/art/ford_rows.py builds
+   them. Which doors open and what the locked ones say: rpg/book1.js. */
 const RPG_FORD_ROWS = [
-    "RRR.=.......=RRR.w~w.RRRR.RRRRR.RRR...#",
-    "RRR.=RRRRRRR=RRR.w~w.RRRR.RRRRR.RRR....",
-    "DHH.=RRRRRRR=HHD.w~w.HDHH.HHDHH.DHH....",
-    "....=HHDHHHH=....w~w===================",
-    "..+++++++++++++++w~w........==.........",
-    "#.+++++++++++++++w~w.RRRRRRR==RRR.RRRR.",
-    "..+++++++++++++++w~w.RRRRRRR==RRR.RRRR#",
-    "#.+++++++++++++++w~w.HHDHHHH==HDH.HHDH.",
-    "..+++++++++++++++bbb........==.........",
-    ".======================================",
-    "...........=.....bbb...................",
-    ".RRRR.RRRR.=+++++w~w.RRR.RRRR.RRR.RRRR.",
-    ".RRRR.RRRR.=+++++w~w.RRR.RRRR.RRR.RRRR.",
-    ".HDHH.HHDH.=+++++b~w.HDH.HHDH.DHH.HDHH.",
-    ".===========+++++b~w===================",
-    "...........=+++++~~~w..................",
-    "...,.......=+++++~~~w..................",
-    "#....,.....=+++++~~~w..#.......#......#",
-    ".......,...=.....~~~w.................." ];
+    "PPPPP.................~~~...................PPPP",
+    "P.P..XXXX=XXXXXXXXXXXX~~~XXXXXXXXXXXXXXXXXXX.PPP",
+    "P....XRRR=RRRRRRRRRRRR~~~.RRRRRRRRRRRRRRR..X.PPP",
+    "P....XRRR=PRRRRRRRRRRR~~~.RRRRRRRRRRRRRRRP.X.PPP",
+    ".....XHDH=RRRRRRRRRRHD~~~.HDHDHHHDHHHHDHHP.X.PPP",
+    ".P...X====RRRRRRRRRRR=~~~==================X.PPP",
+    ".P...XRRR=RRRRRRRRRRR+~~~RRRRRRRRR=RRR|||||X.PPP",
+    ".....XRRR=RRRRRRRRRRR+~~~RRRRRRRRR=RRR|||||X.PPP",
+    ".....XRRR+RRRRRRRRRRR+~~~RRRRRRRRR=RRR.RRRRX.PPP",
+    ".....XHHH+HHHHHDHHHHH+~~~HDHDHHHDH=DHH.HDHHX.PPP",
+    ".....X===+++++++++++++bbb=======================",
+    ".....XRRR+++++++++++++~~~.RRR||||=RRR.RRRRRX.PPP",
+    ".....XRRR+++++++++++++~~~.RRRRRRR=RRR.RRRRRX.PPP",
+    ".....XRRH+++++++++++++~~~.RRRRRRR=RRR.RRRRRX.PPP",
+    "P....XDH.+++++++++++++~~~.HDHHHDH=HDH.HHDHHX.PPP",
+    "P....X================bbb==================X.PPP",
+    ".....XRR|||...||=RRRRR~~~.RRR||RRR=||.|||||X.PPP",
+    ".....XRR|||RRR||=RRRRR~~~.RRR||RRR=||.RRRRRX.PPP",
+    "PPP..XRR|||RRR||=RRRRR~~~.RRR||RRR=||.RRRRRX.PPP",
+    "PP...XHH|||HHH||=HHHHH~~~.HHH||HHH=||.HHHHHX.PPP",
+    ".....XXXXXXXXXXX=XXXXX~~~XXXXXXXXXXXXXXXXXXX.PPP",
+    ".....XXXXXXXXXXX=XXXXX~~~XXXXXXXXXXXXXXXXXXX.PPP",
+    "................=.....~~++...................PPP",
+    "P....FFFFF.FFFFF=FFFF.~~++.FFFFFFFFFFFFFF....PPP",
+    "PP...FFFFF.FFFFF=FFFF.~~++.FFFFFFFFFFFFFF..PPPPP",
+    ".....FFFFF.FFFFF=FFFF.~~++.FFFFFFFFFFFFFF....PPP",
+    "P....FFFFF.FFFFF=FFFF.~~++.FFFFFFFFFFFFFF....PPP" ];
 // Calder Mill's yard outside the north-west wall (x 53-60, y 35-45): the millpond, the race past the wheel, the mill.
 const RPG_MILL_ROWS = [
     ",ww~~w,,",
@@ -58,11 +67,11 @@ const RPG_REGIONS = {
       { rect:[136,2,157,107], biome:"vale", edge:1 },       // the River Ash country
     ],
     rivers:[
-      { pts:[[72,2],[71,14],[70,28],[72,40],[70,50],[70,60],[72,72],[74,86],[72,98],[73,107]], width:3 },   // the Brindle
+      { pts:[[72,2],[71,14],[70,28],[72,40],[69,51],[69,60],[72,72],[74,86],[72,98],[73,107]], width:3 },   // the Brindle
       { pts:[[147,2],[145,28],[147,54],[146,80],[147,107]], width:3 },                                        // the Ash
       { pts:[[69,44],[61,44]], width:1 },                                                                      // the millrace, from the wheel to the Brindle
     ],
-    clear:[ [53,47,91,65], [53,35,60,45], [62,35,69,43], [54,86,72,95], [134,48,144,64], [27,60,33,66], [106,40,118,48] ],
+    clear:[ [53,48,91,61], [53,35,60,45], [62,35,69,43], [54,86,72,95], [134,48,144,64], [27,60,33,66], [106,40,118,48] ],
     walls:[
       { pts:[[52,46],[92,46]], width:1, tile:"X" },          // the Ford's palisade
       { pts:[[52,66],[92,66]], width:1, tile:"X" },
@@ -78,11 +87,11 @@ const RPG_REGIONS = {
       { pts:[[93,66],[93,94],[146,94]], width:2, tile:"^" },
     ],
     roads:[
-      { pts:[[53,56],[92,56],[110,52],[125,57],[139,56],[147,56],[157,56]] },   // the main street, the east gate, the Toll Road to the Ash bridge
+      { pts:[[52,56],[91,56],[110,52],[125,57],[139,56],[147,56],[157,56]] },   // the main street, the east gate, the Toll Road to the Ash bridge
       { pts:[[65,56],[65,45],[65,38],[64,33],[61,26],[63,16],[60,8],[58,3]] }, // north gate, past the river meadow, the Millrace Road, up into the hills
       { pts:[[64,56],[64,67],[64,80],[61,90]] },                        // south gate to the fields and Pruett's Farm
       { pts:[[61,90],[66,100],[68,107]] },                              // the river road south (Act I)
-      { pts:[[57,50],[57,45],[55,45]], tile:"=" },                      // the mill alley, through the mill gate to Calder Mill
+      { pts:[[57,51],[57,45],[55,45]], tile:"=" },                      // the mill alley, through the mill gate to Calder Mill
       { pts:[[64,76],[41,76],[30,63]], tile:"." },                      // the field path to the Waymark Stone and on into the wood
       { pts:[[63,16],[66,13]], tile:"." },                              // the overgrown turn-off to the Old Weir
       { pts:[[61,18],[50,14],[46,10]], tile:"." },                      // a sheep track to the hill barrow
@@ -92,7 +101,7 @@ const RPG_REGIONS = {
       { pts:[[68,95],[84,101]], tile:"." },                             // a causeway into the fen
     ],
     stamps:[
-      { at:[53,47], rows:RPG_FORD_ROWS },                                                   // Brindle Ford
+      { at:[48,46], rows:RPG_FORD_ROWS },                                                   // Brindle Ford (painted)
       { at:[53,35], rows:RPG_MILL_ROWS },                                                   // Calder Mill and its pond
       { at:[61,40], rows:["."] },                                                           // the gap in the mill hedge to the river meadow
       { at:[66,37], rows:["|||"] },                                                         // the meadow rail Jessa sits on (Ch 3)
@@ -137,9 +146,9 @@ const RPG_REGIONS = {
     // Doors that open (the rest are locked; RPG_FORD_DOORS says why). Story NPCs, scenes and gates come from rpg/book1.js.
     warps:[
       { x:54, y:43, to:"house", tx:4, ty:7, dir:"up" },
-      { x:60, y:50, to:"hall_ford", tx:6, ty:8, dir:"up" },
-      { x:76, y:54, to:"inn_ford", tx:4, ty:7, dir:"up" },
-      { x:55, y:60, to:"tanner_house", tx:3, ty:6, dir:"up", when:"b1_jessa_follow" },
+      { x:63, y:55, to:"hall_ford", tx:6, ty:8, dir:"up" },
+      { x:76, y:55, to:"inn_ford", tx:4, ty:7, dir:"up" },
+      { x:54, y:60, to:"tanner_house", tx:3, ty:6, dir:"up", when:"b1_jessa_follow" },
       { x:46, y:9, to:"barrow1", dir:"down" },
     ],
     npcs:[
