@@ -1,7 +1,7 @@
 /* ---------------- RPG layer: quests (owner: Game Dev; titles and objective lines are Story's) ----------------
    A quest shows in the journal once its `start` flag is set (or always, without one). Its current step is the first
    step whose `done` flag isn't set; `at` is where the pointer and the map marker lead ({ map, x, y }, or { chest:id }).
-   kind: "main" | "contract" | "side".
+   kind: "main" | "contract" | "side". A step may take when / unless: it's skipped while they don't hold (chores done in any order).
    Book 1 (v0.89): one main quest per chapter of Story's plan (https://claude.ai/artifact/Stt5cfufji6qawxPDtDzNC). The
    objective lines are Game Dev drafts for Story to rewrite; flags are b1_* (rpg/book1.js lists them). */
 const B1_HOME = { map:"house", x:5, y:6 }, B1_HALL = { map:"hall_ford", x:6, y:7 }, B1_SQUARE = { map:"hearthvale", x:62, y:55 };
@@ -13,7 +13,13 @@ const RPG_QUESTS = [
     { done:"b1_pro_done",    text:"Stand in front of Bea.", at:{ map:"hearthvale", x:57, y:45 } },
   ] },
   { id:"b1_ch1", kind:"main", title:"Chapter 1: Spring", start:"b1_pro_done", steps:[
-    { done:"b1_dad_talk1",   text:"Morning at the mill. Talk to Dad.", at:{ map:"house", x:8, y:2 } },
+    { done:"b1_dad_talk1",   text:"Morning at the mill. Talk to Dad.", at:{ map:"house", x:8, y:4 } },
+    { done:"b1_job_hopper",  text:"Fill the hopper: a sack of grain from the stack by the wall.", at:{ map:"house", x:8, y:6 }, when:"b1_dad_talk1", unless:"b1_grain" },
+    { done:"b1_job_hopper",  text:"Tip the grain into the hopper.", at:{ map:"house", x:9, y:4 }, when:"b1_grain" },
+    { done:"b1_job_sacks",   text:"Tie off the full sacks at the chute.", at:{ map:"house", x:10, y:4 } },
+    { done:"b1_job_sluice",  text:"Free the sticking sluice gate by the pond.", at:{ map:"hearthvale", x:59, y:38 } },
+    { done:"b1_tilly_done",  text:"Back inside to Dad.", at:{ map:"house", x:8, y:4 } },
+    { done:"b1_flour_up",    text:"Pick up the baker's flour from the chute.", at:{ map:"house", x:10, y:4 } },
     { done:"b1_flour",       text:"Carry the morning's flour to the bakery.", at:{ map:"hearthvale", x:88, y:55 } },
   ] },
   { id:"b1_ch2", kind:"main", title:"Chapter 2: The Notice Board", start:"b1_flour", steps:[

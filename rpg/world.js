@@ -447,7 +447,7 @@ function rpgDraw(now){
   }
   const P = (x, y) => [Math.round((x-cx)*T), Math.round((y-cy)*T)];
   const ok = o => rpgOk(o);
-  for (const sg of (m.signs||[]).filter(ok)){ const [px,py] = P(sg.x, sg.y); c.fillStyle="#6d4a2c"; c.fillRect(px+7,py+8,2,7); c.fillRect(px+2,py+3,12,7); c.fillStyle="#a8824e"; c.fillRect(px+3,py+4,10,5); }
+  for (const sg of (m.signs||[]).filter(ok)){ if (sg.hide) continue; const [px,py] = P(sg.x, sg.y); c.fillStyle="#6d4a2c"; c.fillRect(px+7,py+8,2,7); c.fillRect(px+2,py+3,12,7); c.fillStyle="#a8824e"; c.fillRect(px+3,py+4,10,5); }
   for (const ch of (m.chests||[]).filter(ok)){ const [px,py] = P(ch.x, ch.y), open = s.opened[ch.id];
     c.fillStyle="rgba(0,0,0,.25)"; c.fillRect(px+2,py+13,12,2);
     c.fillStyle="#6a3f1e"; c.fillRect(px+2,py+5,12,9); c.fillStyle= open ? "#2a1a0e" : "#9a6430"; c.fillRect(px+3, py+(open?5:6), 10, open?3:7);

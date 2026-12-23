@@ -82,7 +82,7 @@ function rpgDlgSettle(d){
     if (typeof e === "string" || (e && e.choose && rpgChoices(e).length)) return;
     if (rpgIsAct(e)){   // scene steps (rpg/actors.js): flags and facing happen at once, the rest hold the dialogue while they run
       if (e.sets != null && !e.move && !e.wait && !e.fx && !e.chapter && !e.warp){ d.lines.splice(d.i, 1); rpgList(e.sets).forEach(rpgSetFlag); if (RPG.save) rpgMusic(RPG.cue || rpgMapMusic(), 1.4); continue; }   // a flag can change the music (musicBy)
-      if (e.face && !e.move){ d.lines.splice(d.i, 1); const n = e.face === "wren" ? null : rpgNpcById(rpgMap(), e.face); if (n) n.dir = e.dir; else if (e.face === "wren" && RPG.save) RPG.save.dir = e.dir; continue; }
+      if (e.face && !e.move){ d.lines.splice(d.i, 1); const m = rpgMap(), n = e.face === "wren" ? null : rpgNpcById(m, e.face), dir = RPG.save ? rpgFaceDir(m, e.face, e.dir) : e.dir; if (n) n.dir = dir; else if (e.face === "wren" && RPG.save) RPG.save.dir = dir; continue; }
       if (d.act !== e) e = d.lines[d.i] = Object.assign({}, e);   // a fresh copy: the step keeps its progress on it
       rpgActStart(d, e); return; }
     d.lines.splice(d.i, 1);
@@ -162,6 +162,7 @@ function rpgPlay(x, then){
     rpgStore();
     if (x.end){ rpgCard(x.end, () => { render(); then && then(); }); return; }
     render(); then && then();
+    if (RPG.save && !rpgBusy()) rpgCheckScenes("now");   // scenes marked now:true play as soon as their flags hold (Ch 1: the last chore done)
   };
   if (x.text) rpgSay(Array.isArray(x.text) ? x.text.flatMap(rpgText) : x.text, done); else done();
 }
@@ -185,8 +186,9 @@ function rpgSceneHere(m, onEnter){
   return (m.scenes || []).find(sc => {
     if (!sc.repeat && f["scene_"+sc.id]) return false;
     if (!rpgOk(sc)) return false;
-    if (sc.at) return !onEnter && sc.at[0]===s.x && sc.at[1]===s.y;
-    if (sc.area){ const [x0,y0,x1,y1] = sc.area; return !onEnter && s.x>=x0 && s.x<=x1 && s.y>=y0 && s.y<=y1; }
+    const now = onEnter === "now"; if (now && !sc.now) return false;   // "now": a scene marked now:true, checked when any talk or scene ends
+    if (sc.at) return onEnter !== true && sc.at[0]===s.x && sc.at[1]===s.y;
+    if (sc.area){ const [x0,y0,x1,y1] = sc.area; return onEnter !== true && s.x>=x0 && s.x<=x1 && s.y>=y0 && s.y<=y1; }
     return !!onEnter;
   });
 }

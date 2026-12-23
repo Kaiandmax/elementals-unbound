@@ -18,4 +18,6 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `house_hall`, `house_smithy`, `house_barn`, `house_ruin`, `house_thatch` | Brindle Ford's branch hall, smithy, hall barn, the house burnt in the fire, thatched cottages (v0.89) | `rd_pro__fantasy`, background removed |
 | `deco_stall*`, `deco_barge`, `deco_reeds*`, `deco_garden*`, `deco_tower` | Market stalls, the Hollin's Cross barge, millpond reeds, cottage gardens, the watchtower with the alarm bell (v0.89) | `rd_core__fantasy`, background removed |
 
+| `furn_millstones`, `deco_sacks` | Calder Mill's millstones with the hopper and flour chute, and a stack of grain sacks (Chapter 1's morning work; the carried sack is the top of `deco_sacks`) (v0.116) | `rd_core__fantasy`, background removed |
+
 Renderer: `rpg/worldpx.js`. Collision in this view comes from the drawn silhouettes (a fine grid). Water, ground blending, wall faces, fences, decor and shadows are drawn by code there, not from images. `tools/smoke.js` fails if a referenced image is missing.

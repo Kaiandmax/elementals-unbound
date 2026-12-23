@@ -61,14 +61,15 @@ const PX_DECO = {
   stall:{ img:"deco_stall", w:1.9, solid:0.4 }, stall2:{ img:"deco_stall2", w:1.9, solid:0.4 }, reeds:{ img:"deco_reeds", w:1.15, solid:0 },
   reeds2:{ img:"deco_reeds2", w:1.1, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
   tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
-  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }
+  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:1.35, solid:0.5 }
 };
 // [deco, x centre, y feet] per map. Brindle Ford (v0.89): the square has the well, stalls and benches where the fire was;
 // lamps line the main street and the bridge; the landing has barrels and crates; houses have gardens, woodpiles and washing
 // in their back yards; the watchtower with the alarm bell stands by the east gate. Calder Mill has reeds round its pond.
 // Kept off doors, warps, signs and people (smoke.js checks).
 const PX_PLACE = {
-  house: [ ["rug", 6, 6.4], ["dresser", 1.7, 1.95], ["plant", 10.5, 6.95], ["crates", 1.5, 6.95], ["barrels", 10.4, 4.1], ["wardrobe", 7.6, 1.95] ],
+  house: [ ["rug", 6, 6.4], ["dresser", 1.7, 1.95], ["plant", 1.5, 4.95], ["crates", 1.5, 6.95], ["barrels", 10.4, 7.0], ["wardrobe", 7.6, 1.95],
+    ["millstones", 9.9, 4.9], ["sacks", 8.5, 6.95] ],   // Ch 1: the mill's machinery on the right wall, the grain sacks by it
   hall_ford: [ ["rug", 7, 6.9], ["banner", 4.5, 1.05], ["banner", 9.5, 1.05], ["bench", 2.6, 8.1], ["bench", 11.4, 8.1], ["crates", 12.3, 5.9], ["plant", 1.6, 5.95] ],
   inn_ford: [ ["rug", 6, 7.1], ["barrels", 1.6, 3.95], ["banner", 4.5, 1.05], ["plant", 10.5, 7.95] ],
   tanner_house: [ ["rug", 4, 4.6], ["bed", 6.3, 2.6], ["wardrobe", 1.6, 1.95], ["plant", 6.5, 5.95] ],
@@ -290,7 +291,7 @@ function rpgPxAnalyse(m, id){
     an.shadows.push({ kind:"ell", x: x*T + 18, y: y*T + 28, rx: 6, ry: 2.5 });
     if (f(1, 0)) an.shadows.push({ kind:"rect", x: x*T + 18, y: y*T + 28, w: T, h: 2 });
   }
-  for (const sg of m.signs || []) an.shadows.push({ kind:"ell", x: sg.x*T + 18, y: sg.y*T + 29, rx: 9, ry: 3 });
+  for (const sg of m.signs || []) if (!sg.hide) an.shadows.push({ kind:"ell", x: sg.x*T + 18, y: sg.y*T + 29, rx: 9, ry: 3 });
   for (const ch of m.chests || []) an.shadows.push({ kind:"ell", x: ch.x*T + 17, y: ch.y*T + 28, rx: 13, ry: 4 });
   an.objs.sort((a, b) => a.y0 - b.y0);
   rpgPxCollide(an, m);
@@ -638,7 +639,7 @@ function rpgPxDraw(now){
   for (const ch of (m.chests||[]).filter(ok)){ if (!inView(ch.x, ch.x, ch.y, ch.y)) continue; const im = rpgPxImg("chest"), open = s.opened[ch.id];
     items.push({ y: ch.y + 0.85, draw: () => { const [px, py] = P(ch.x, ch.y); if (im){ c.globalAlpha = open ? 0.55 : 1; c.drawImage(im, px + 2, py + 1); c.globalAlpha = 1;
       if (!open && Math.sin(now / 320 + ch.x) > 0.86){ c.fillStyle = "#fff8d0"; c.fillRect(px + 22, py + 5, 2, 2); c.fillRect(px + 21, py + 6, 4, 1); c.fillRect(px + 22, py + 4, 1, 4); } } } }); }
-  for (const sg of (m.signs||[]).filter(ok)) if (inView(sg.x, sg.x, sg.y, sg.y)) items.push({ y: sg.y + 0.9, draw: () => { const [px, py] = P(sg.x, sg.y); rpgPxSign(c, px, py, an.indoor); } });
+  for (const sg of (m.signs||[]).filter(ok)) if (!sg.hide && inView(sg.x, sg.x, sg.y, sg.y)) items.push({ y: sg.y + 0.9, draw: () => { const [px, py] = P(sg.x, sg.y); rpgPxSign(c, px, py, an.indoor); } });
   // size: a number below 4 is a scale; otherwise the height in pixels to draw at (people come out of the generator at different heights)
   // o (scenes): { pose, alpha, rise:0..1 (coming up out of the ground), smoke:0..1 (going out) }
   const person = (x, y, id, dir, bob, size, grass, o) => { const im = rpgPxImg(id); if (!im) return; const sc = !size ? 1 : size < 4 ? size : size / im.height, w = im.width*sc, h = im.height*sc;
@@ -676,7 +677,7 @@ function rpgPxDraw(now){
     const size = n.size || n.scale || (n.sprite || fl ? (hunt || here ? 0.9 : 0.62) : 42);
     items.push({ y: ny + 0.62, draw: () => { const [px, py] = P(nx, ny - 0.28);
       if (hunt || (here && n.sprite)) glow(px, py, here ? "#ffd84a" : "#ff7a3a");
-      const o = { pose: n.posed !== undefined ? n.posed : n.pose };
+      const o = { pose: n.posed !== undefined ? n.posed : rpgNpcPose(n) };
       if (n.rise) o.rise = Math.min(1, (now - n.rise.t0) / n.rise.ms); if (n.smoke) o.smoke = Math.min(1, (now - n.smoke.t0) / n.smoke.ms);
       person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size, false, o); } });
     if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 10 : 6), here ? "goal" : "hunt"); } });
@@ -685,12 +686,13 @@ function rpgPxDraw(now){
   const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = look === "b" ? 0.72 : 0.95;
   const heroDraw = () => {
     if (!sheet) return person(fx, fy, (look === "b" ? PX_HERO_B : PX_HERO)[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
-    const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK * rpgWrenSize(), [px, py] = P(fx, fy), pose = RPG.wpose;
+    const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK * rpgWrenSize(), [px, py] = P(fx, fy), pose = RPG.wpose || rpgWrenPose();
     c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 9 * Math.min(1, k / HK + 0.2), 3.5, 0, 0, Math.PI*2); c.fill();
     if (s.dir === "left"){ c.translate(px + T/2, 0); c.scale(-1, 1); c.translate(-(px + T/2), 0); }
     rpgPxPose(c, pose, px + T/2, py + T - 1, FS*k*0.5, FEET*k);
     c.drawImage(sheet, (f % 4) * FS, Math.floor(f / 4) * FS, FS, FS, Math.round(px + T/2 - FS/2*k), Math.round(py + T - 1 - FEET*k), Math.round(FS*k), Math.round(FS*k)); c.restore();
     if (pose === "hold") rpgPxHeldCard(c, px + T/2, py + T - 1, FS*k*0.5, FEET*k, s.dir, now);
+    if (pose === "carry") rpgPxCarried(c, px + T/2, py + T - 1, FEET*k, now);
     if (inGrass(fx, fy)){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); }
   };
   items.push({ y: p.y, draw: heroDraw });
@@ -734,11 +736,18 @@ function rpgDrawBeastPx(c, px, py, o, now){
 /* ---- Scene helpers (v0.104, Story's scene sheets): poses, a held card, drawn props, lantern strings, world effects ---- */
 // A body pose, applied around the feet point (fx, fy) of a sprite w wide and h tall (the context is already flipped for "left").
 function rpgPxPose(c, pose, fx, fy, w, h){
-  if (!pose || pose === "hold") return;
+  if (!pose || pose === "hold" || pose === "carry") return;
+  if (pose === "work"){ const t = performance.now(); c.translate(fx, fy); c.scale(1, 0.94 + 0.05 * Math.abs(Math.sin(t / 260))); c.translate(-fx, -fy); return; }   // bent over the work: a slow bob
+  if (pose === "lean"){ c.translate(fx, fy); c.rotate(0.2); c.translate(-fx, -fy); return; }   // leaning on a pole
   if (pose === "kneel" || pose === "hug" || pose === "lift"){ c.translate(fx, fy); c.scale(1.05, pose === "lift" ? 0.82 : 0.72); c.translate(-fx, -fy); }
   else if (pose === "sit"){ c.translate(fx, fy); c.scale(1.08, 0.62); c.translate(-fx, -fy); }
   else if (pose === "down" || pose === "carried"){ c.translate(fx - h * 0.5, fy - w * 0.42 - (pose === "carried" ? 10 : 0)); c.rotate(Math.PI / 2); c.scale(1, 0.9); c.translate(-fx, -fy); }
   else if (pose === "tipped"){ c.translate(fx + h * 0.3, fy); c.rotate(1.25); c.translate(-fx, -fy); }
+}
+// A sack carried on the shoulders (pose "carry"): the top sack of deco_sacks, with a slight sway as Wren walks.
+function rpgPxCarried(c, fx, fy, h, now){
+  const im = rpgPxImg("deco_sacks"); if (!im) return; const sw = RPG.moving ? Math.round(Math.sin((RPG.walk || 0) * 6) * 1) : 0;
+  c.drawImage(im, 0, 0, im.width, 22, Math.round(fx - im.width * 0.42), Math.round(fy - h * 0.98 + sw), Math.round(im.width * 0.84), 18);
 }
 // A card held up at arm's length, shaking a little (Wren facing the Stag; the hunters).
 function rpgPxHeldCard(c, fx, fy, w, h, dir, now){
@@ -757,6 +766,12 @@ function rpgPxProp(c, kind, px, py, now, n){
     c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(L + 3, Y + 5, W, T * 0.6);
     for (let i = 0; i < 6; i++){ c.fillStyle = i % 2 ? "#6a4a2c" : "#7a5634"; c.fillRect(L, Y + i * 3.4, W, 3.4); }
     c.fillStyle = "#2c2a2e"; c.fillRect(L + 10, Y - 1, 5, T * 0.66); c.fillRect(L + W - 15, Y - 1, 5, T * 0.66); c.fillStyle = "#1a120a"; c.fillRect(L, Y + T * 0.6, W, 2); }
+  else if (kind === "@sluice" || kind === "@sluice_open"){   // Calder Mill's sluice gate where the race leaves the pond: two posts, a crossbar, the board
+    const up = kind === "@sluice_open", L = px + 3, R = px + T - 3, top = py - 10, b = up ? py - 2 : py + T - 8;
+    c.fillStyle = "rgba(0,0,0,.28)"; c.fillRect(L + 2, py + T - 4, R - L, 3);
+    c.fillStyle = "#3a2716"; c.fillRect(L - 2, top, 5, T + 8); c.fillRect(R - 3, top, 5, T + 8); c.fillStyle = "#5a3e24"; c.fillRect(L - 4, top - 3, R - L + 8, 5);
+    c.fillStyle = "#7a5634"; c.fillRect(L + 3, b - 12, R - L - 6, 12); c.fillStyle = "#5a3e24"; for (let i = 0; i < 3; i++) c.fillRect(L + 3, b - 12 + i * 4, R - L - 6, 1);
+    if (up){ c.fillStyle = "rgba(220,240,255,.75)"; for (let i = 0; i < 5; i++){ const y = py + 8 + ((now / 60 + i * 7) % 16); c.fillRect(L + 4 + i * 4, y, 2, 3); } } }
   else if (kind === "@scorch"){ const g = c.createRadialGradient(px + T/2, py + T/2, 2, px + T/2, py + T/2, T * 0.75); g.addColorStop(0, "rgba(16,10,8,.92)"); g.addColorStop(0.7, "rgba(40,22,12,.7)"); g.addColorStop(1, "rgba(40,22,12,0)");
     c.fillStyle = g; c.fillRect(px - T * 0.3, py - T * 0.6, T * 1.6, T * 1.9);
     for (let i = 0; i < 7; i++){ if (Math.sin(now / 160 + i * 2.3 + px) < 0.2) continue; c.fillStyle = i % 2 ? "#ff8a3a" : "#ffcf6a"; c.fillRect(px + 4 + rpgHash(i, px, 3) * 24, py - 8 + rpgHash(i, py, 4) * 34, 2, 2); } }
