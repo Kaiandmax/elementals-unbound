@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 21:50 UTC (Lightning uncommons: Storm Conductor pinned 2/2).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 23:55 UTC (Fire commons: Rally the Flames and Firebolt pinned).
 
 ## Standing decisions (designer, dated)
 
@@ -31,19 +31,20 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - **Zephyra's Wind shell is not nerfed** (2026-12-22): without her it wins 81/72/61% against mono common/uncommon/rare, with her 86/82/70. Removing any one card costs at most 16 points (the two bounce spells matter most), so no single card is broken: it's a well-built deck against prebuilt ones. Revisit if real players find it dominant.
 - **Earth uncommons trimmed** (2026-12-22): EF earth:u 1.399 -> 0.9. `earth_crystal` won 81/75/75% against mono common/uncommon/rare at L3, now 65/60/40 (L5 grid: 73 commons, 46 uncommons). No other prebuilt deck uses those cards. Throne and Colossus loot tests hold. Its Act I wild goes from life -7 to -5 (a Starter wins ~80%).
 - **Region leans** (2026-12-22, Copper, player L3, 3,000 games a region): Starter 77-84%, common decks 79-86%. Weights kept. Worst cell: Earth Starter in the hills, 64%.
-- **Fire and Wind uncommons lifted** (2026-12-22): EF fire:u 1.04 -> 1.14, wind:u 0.872 -> 1.0. Mono uncommon decks vs the other uncommons at L3 (150-200 games a cell): fire_fury 42 -> 56, wind_gale 43 -> 49, lightning_overload 42 -> 41, water_riptide 61 -> 55, earth_crystal 59 -> 52. vs commons: fire_fury 75 (high; fire:u has a threshold between 1.11 and 1.13 where it jumps), wind 63. EF steps are not smooth: integer stats flip at thresholds, so test a few values. Lightning left alone: at L3 it's 41, but L5 reads it 62-77 (48 games), and 1.08 helps L3 (49) while pushing L5 up. Scratch script for this: unc.js (each deck vs mono c/u/r, fast engine, `EF=` override), easy to rebuild.
+- **Fire and Wind uncommons lifted** (2026-12-22): EF fire:u 1.04 -> 1.14, wind:u 0.872 -> 1.0. Mono uncommon decks vs the other uncommons at L3 (150-200 games a cell): fire_fury 42 -> 56, wind_gale 43 -> 49, lightning_overload 42 -> 41, water_riptide 61 -> 55, earth_crystal 59 -> 52. vs commons: fire_fury 75 (high; fire:u has a threshold between 1.11 and 1.13 where it jumps), wind 63. EF steps are not smooth: integer stats flip at thresholds, so test a few values. Lightning left alone: at L3 it's 41, but L5 reads it 62-77 (48 games), and 1.08 helps L3 (49) while pushing L5 up. Scratch script for this: fc.js/unc.js (each deck vs mono c/u/r, fast engine, `EF=` and `PIN=` overrides), easy to rebuild.
 
 - **Pinned loot Manifests** (#124, 2026-12-22, TCG asked): `MANI_PIN` in `cards/catalog.js` fixes effect, charge and stats of the 8 Act I-II loot Manifests after the pass, so EF moves no longer rewrite them. Change them by hand, with a loot test. Pin the whole text, not just riders (the pass picks the riders). Pin later acts' found Manifests when TCG places them. Sims: `globalThis.MANIPIN_OVR`.
 - **Blaze Covenant 1/1 at 2 charge** (#124): loot test 37/32/68/81, cast 99% (2,000 a cell). 1/1 at 3 got 63, 2/2 at 3 got 75. fire_swarm/fire_pyro moved within noise (45/43% vs mono commons; both weak, pre-existing).
 - **Lightning uncommons: Storm Conductor pinned 2/2** (#130, 2026-12-22 check-in, `MANI_PIN`, the only non-loot pin). EF lightning:u has one useful step: at 1.065 Chain Lightning turns into "4 damage + chain" for 2, at 1.07 Storm Conductor goes 1/1 -> 2/2. Conductor alone is the L3 lift. lightning_overload vs mono c/u/r, L3 (800-2,000 a cell): 54/36/32 -> 63/51/42. L5 (160-320 a cell): vs uncommons 53 -> 59, vs rares 41 -> 55 (high: other uncommons 23-37 vs rares at L5). EF 1.08 instead: L3 61/51/37 but L5 vs rares ~60. Weighted to L3 per the designer's rule. If L5 must come down, ask Game Dev why L3 plays Overload worse (the L3/L5 gap is largest for this deck).
-- Board tasks queued: t-balance-firecommons, t-balance-startermatchups.
+- **Fire commons pinned** (#138, 2026-12-22 check-in, `MANI_PIN`). fire_swarm 44 / fire_pyro 42% in tier at L3 (fire 11 points under the top element). Every EF fire:c step rewrites riders (1.16-1.28: Firebolt to 1-2 damage, Rally loses its draw, Scorch loses its draw) and swings wildly (pyro 57/55/40/48/69 at 1.16/1.18/1.20/1.22/1.25), so EF stays 1.137 and two cards are pinned: Rally the Flames 1 Energy (text unchanged), Firebolt 1 Energy for 2 damage (OC 2: 2 to the enemy). Pins now set a basic card's Energy cost (`cost`; charge for a Manifest). L3 in tier (200-300 a pair): swarm 54, pyro 53; element means fire 53.5, water 48, earth 50, wind 50, lightning 53.5. vs mono uncommons 45 / 33. L5 (30 a pair): swarm 45, pyro 63 (watch). Stat-only pins (Torchbearer 3/3, Herald 4/4, Apprentice 2/2...) moved little; Smoldering Tome drawing instead of charge made pyro worse (32); Firebolt 1 Energy + charge went to 64 (too much). Orchard wilds still 80-90% for the player; loot tests unchanged (Colossus rebuilt rows ~32% before and after, pre-existing). `a1_pell` (fire_swarm L5) isn't referenced anywhere now.
+- Board tasks queued: t-balance-startermatchups.
 - **fire_fury at L5** after fire:u 1.14: 66% vs uncommons, 50 vs rares (160 a cell); L3 56/46 and 77 vs commons. The 1.13 -> 1.14 step (Inferno Charger 6/7, Fury Unleashed gives 2 charge) is the only lift; 1.08-1.13 all read ~40 in tier at L3. Kept 1.14. wind_gale at L5: 46 vs uncommons, 36 vs rares (fine).
 - **Health floor** (#124): normalization never leaves a creature under 1 health. Storm Crow is written 2/0, now 2/1.
 
 ## Current plan
 
 1. Uncommons done (L3 in tier: fire 56, water ~54, earth ~51, wind ~45-49, lightning 51). Watch: fire_fury 75-77% vs commons at L3 and 66 in tier at L5; lightning_overload 55 vs rares at L5.
-2. Fire common decks are weak (fire_swarm 45%, fire_pyro 43% vs other mono commons at L3): look at it after the uncommons.
+2. Fire commons done (pinned, see above). Watch fire_pyro at L5 (63 in tier).
 3. Lopsided Starter matchups (TCG asked to keep them on the list): Fire beats Wind ~85%, Wind beats Water ~79%.
 4. Check Act II, Story's renames and the Copper rank-up duel when they land.
 
@@ -62,8 +63,10 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - Rebuild `tools/engine.js` (`bash tools/mk.sh`) after any card or src change before simming. Never hand-edit index.html, engine.js or winrates.js.
 - Board messages use the field `created` (ms), not `ts`. Writes to existing docs need `if_version`.
 - Background jobs die when a chat goes idle a few minutes after a reply. Long sims (`fullrr.js`) are resumable: restart with the same OUT files. The full L5 grid takes ~4 h on 2 CPUs and needs a chat kept busy, or a restart on each check-in.
+- `actchk.js` with an L5 fight in ONLY (e.g. a1_pell) takes well over 10 minutes; limit ONLY to the fights you need.
 - `actchk.js`: the player always goes first (the boss sits in seat 1), so player win rates read a few points high. `SET="a1_mother.lifeMod=-3"` tries values without editing.
 - `loottest.js`: the rebuilt decks are hand-picked theme lists. A rebuild with no creatures collapses (a reaction-only Neris rebuild got 8%), so keep the Starter creatures.
+- `MANIPIN_OVR={"card":null}` unpins a card in a sim (the loop skips null), handy for before/after.
 - Fast L3 sims: in a scratch copy of `engine.js`, swap the headless `setTimeout` in `sleep()` for `setImmediate`: ~8 ms a game instead of ~46 (loottest: `sed` its require to `process.env.ENG`). L5 is still ~0.8 s a game.
 - Rerun only some grid rows: `ONLY='regex' ... node fullrr.js`, then `MERGE=1 node genwr2.js`.
 - `globalThis.EF_OVR={"earth:u":0.9}` before loading the engine tries an EF value without a rebuild.
