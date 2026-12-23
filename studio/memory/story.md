@@ -76,6 +76,8 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Order on day three: badges at dusk, then Pell sells the deck at the counter that night (wearing the Tin badge), then Mads at the mill.
   - Sowerby's locked glass case (Chapter 2) gets the academy deck in Chapter 8/9 and keeps it.
   - Hattie mentions Wren's mother Bryn once, at the pinning (`b1_hattie_pin`). `characters/mads.md` still has the old plan (age 54, branch master); the current Mads is early 30s.
+- **2026-12-22, day-one wilds** (TCG's picks, #141; my names, #143, words in `05-day-one.md`): Harvest Mouse (Wind, Swift Courier), Spark Beetle (Lightning, Shock Reflex, Coll's), Reed Sprite (Deflect), Thornback (Earth hedgehog the size of a sheepdog, hurt Ada; Stone Sentry), Smoulder (old fire fox on Pruett's hayrick, Sim Pruett warns of it; Backdraft, the answer to Pell). Proposed keys `b1_mouse(_win)`, `b1_beetle(_win)`, `b1_hedge(_win)`, `b1_smoulder(_win)`, `b1_smoulder_hint`, `b1_bea_beetle`; Game Dev places the steps. `b1_reed_win` no longer says "Your first." Hall decks: one per element, "the one with your element on the lid". Jessa has a Chapter 3 line for the first enemy attack.
+- **Jessa's musical brief** sent to Music (`m-1797989864436-story`): plain, low, work-song, stubborn; holding on rather than winning; a faint echo of the fair fiddle.
 - **Pronoun tokens** proposed to Game Dev: `{they} {them} {their} {theirs} {themself}`, `{is|are}` pairs, `{son|daughter|child}` in he/she/they order. Write lines that need as few as possible.
 
 ## Current plan
@@ -84,7 +86,8 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
 2. Write Book 1's chapters as prose (close third person on Wren), one at a time, each sent for notes, with an editor pass.
    - The **Prologue** is drafted: `story/book1/00-prologue.md`, reading page https://claude.ai/artifact/McNiq6w1xP4zRCetKpPTFc. It uses "he" as a stand-in until the designer picks the novel's pronoun. Hold Chapter 1 until notes on the voice arrive. Landed on main in #120 (handoff deleted).
-   - **Scene sheets: all done** for the Prologue and Chapters 1-9 (`story/book1/scenes/`, #132, #133, #135, #136), drafted from the plan and the demo ahead of the prose. Sent to Game Dev (`m-1797982775132-story`); TCG asked about day-one wilds, the hall deck and teaching triggers (`m-1797982775133-story`). Next: rewrite `story/data/book1.js` chapter by chapter as Game Dev restages; the prose follows the sheets.
+   - **Scene sheets: all done** for the Prologue and Chapters 1-9 (`story/book1/scenes/`, #132, #133, #135, #136), drafted from the plan and the demo ahead of the prose. The prose follows the sheets.
+   - **Restage loop:** Game Dev restages a chapter under NEW keys (old ones would override his steps), quotes my lines word for word and marks his own `// draft`. I then copy each scene into `story/data/book1.js` with his steps byte-identical (compare the `{...}` steps per key with a script), replace his drafts, add words for beats the sheet shows, and drop my retired keys. **Prologue done (#142)**; Game Dev's map changes accepted ("As built" in `00-prologue.md`). Chapters 1-9 next, as he lands them (one PR per chapter or two).
 3. After Book 1 is approved: bring the repo story files in line, then Act 1 maps and the Stillwater and Blaze Covenant legends.
 
 ## Open threads
@@ -96,7 +99,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
   - Mads dies at the midpoint.
   - Keep Jessa.
   - My picks: keep, keep, yes, keep.
-- **TCG Design:** Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
+- **TCG Design:** day one answered and named (#141, #143; thread closed). Pell's deck, Mads's nine and Zephyra are all recorded (`m-1797959790796-tcg`); she passed TCG's loot test, with Balance's confirmation pending, so her legend can be written at Act II. Loot ladder (`m-1797799000001-tcg`) answered; the legends are parked.
 - **Balance:** Pell is set (top AI level, 6 less life, about 29% player wins; `m-1797954600003-balance`), waiting to be pushed. FYI sent: Act 1 fight names will change.
 - **Game Dev:**
   - Pronoun tokens, `m-1797924080114-story`.
