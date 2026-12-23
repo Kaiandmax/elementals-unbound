@@ -67,7 +67,7 @@ function rpgDrawBarks(c, T, cam, now){
     const words = b.text.split(" "), rows = [""]; for (const w of words){ if ((rows[rows.length-1] + " " + w).trim().length > 26) rows.push(w); else rows[rows.length-1] = (rows[rows.length-1] + " " + w).trim(); }
     const fs = Math.max(9, Math.round(T * 0.36)); c.save(); c.globalAlpha = a; c.font = `600 ${fs}px Manrope, system-ui, sans-serif`; c.textAlign = "center";
     const w = Math.max(...rows.map(r => c.measureText(r).width)) + fs, h = rows.length * (fs + 3) + fs * 0.6;
-    const cx = Math.round((b.x + 0.5 - cam[0]) * T), top = Math.round((b.y - (typeof rpgPxActive === "function" && rpgPxActive() ? 1.25 : 0.75) - cam[1]) * T - h - (age < 200 ? (200 - age) / 25 : 0));
+    const cx = Math.round((b.x + 0.5 - cam[0]) * T), top = Math.round((b.y - (typeof rpgPxActive === "function" && rpgPxActive() ? 1.5 : 0.75) - cam[1]) * T - h - (age < 200 ? (200 - age) / 25 : 0));
     c.fillStyle = "rgba(250,246,236,.96)"; c.strokeStyle = "#3a2a1a"; c.lineWidth = 2;
     c.beginPath(); if (c.roundRect) c.roundRect(cx - w/2, top, w, h, 6); else c.rect(cx - w/2, top, w, h); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(cx - 5, top + h - 1); c.lineTo(cx + 5, top + h - 1); c.lineTo(cx, top + h + 6); c.closePath(); c.fill(); c.stroke();
