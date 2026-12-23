@@ -67,11 +67,11 @@ const RPG_REGIONS = {
       { rect:[136,2,157,107], biome:"vale", edge:1 },       // the River Ash country
     ],
     rivers:[
-      { pts:[[72,2],[71,14],[70,28],[72,40],[69,51],[69,60],[72,72],[74,86],[72,98],[73,107]], width:3 },   // the Brindle
+      { pts:[[72,2],[71,14],[70,28],[72,40],[70,50],[70,60],[72,72],[74,86],[72,98],[73,107]], width:3 },   // the Brindle
       { pts:[[147,2],[145,28],[147,54],[146,80],[147,107]], width:3 },                                        // the Ash
       { pts:[[69,44],[61,44]], width:1 },                                                                      // the millrace, from the wheel to the Brindle
     ],
-    clear:[ [53,48,91,61], [53,35,60,45], [62,35,69,43], [54,86,72,95], [134,48,144,64], [27,60,33,66], [106,40,118,48] ],
+    clear:[ [53,47,91,65], [53,35,60,45], [62,35,69,43], [54,86,72,95], [134,48,144,64], [27,60,33,66], [106,40,118,48] ],
     walls:[
       { pts:[[52,46],[92,46]], width:1, tile:"X" },          // the Ford's palisade
       { pts:[[52,66],[92,66]], width:1, tile:"X" },
@@ -87,7 +87,7 @@ const RPG_REGIONS = {
       { pts:[[93,66],[93,94],[146,94]], width:2, tile:"^" },
     ],
     roads:[
-      { pts:[[52,56],[91,56],[110,52],[125,57],[139,56],[147,56],[157,56]] },   // the main street, the east gate, the Toll Road to the Ash bridge
+      { pts:[[53,56],[91,56],[110,52],[125,57],[139,56],[147,56],[157,56]] },   // the main street, the east gate, the Toll Road to the Ash bridge
       { pts:[[65,56],[65,45],[65,38],[64,33],[61,26],[63,16],[60,8],[58,3]] }, // north gate, past the river meadow, the Millrace Road, up into the hills
       { pts:[[64,56],[64,67],[64,80],[61,90]] },                        // south gate to the fields and Pruett's Farm
       { pts:[[61,90],[66,100],[68,107]] },                              // the river road south (Act I)
