@@ -30,6 +30,8 @@
                                                                                         goes out as smoke (then hide them with a flag)
      { card:"spent" | "curl" | "burnt", title? }                                        shows a card as an object (not added to the collection)
      { sfx:"id" } · { music:"trackId" | "none" | "map" }                                a sound effect · a music cue, silence, or back to the map's
+   A map's ambBy:[{ when, unless, loops:[ids], vel? }] keeps Music's ambience loops running (every matching entry adds its
+     loops; music/sfx/README.md lists them); rpgAmbience starts and stops them as flags and maps change.
    NPC fields for scenes: `bump:true` (walking into it plays its talk and steps Wren back, no battle);
      follow:{ speed:3.4, leash:2.2, text } (a follower that lags; past `leash` tiles Wren slows to its pace and `text` plays);
      px:"@beam" | "@gate_down" | "@scorch" (drawn props). A map's `wrenSize:[{ when, unless, k }]` scales Wren (the Prologue child).
@@ -53,7 +55,7 @@ function rpgActorsReset(m){
     n.x = n.home[0]; n.y = n.home[1]; n.fx = n.fy = null; n.rt = null; n.walking = false;
     n.posed = n.rise = n.smoke = n.gone = n.lag = n.pin = undefined;
   }
-  RPG.trail = []; RPG.wpose = null; RPG.camAt = null; RPG.tint = null; RPG.wfx = []; RPG.cue = null;
+  RPG.trail = []; RPG.wpose = null; RPG.camAt = null; RPG.tint = null; RPG.wfx = []; RPG.cue = null; RPG.ambT = 0;
 }
 
 /* ---- Scene steps ---- */
@@ -139,6 +141,16 @@ function rpgCamStep(e, dt){
   const t = e.cto ? [e.cto[0] - 0.5, e.cto[1] - 0.9] : rpgHeroXY(), dx = t[0] - c.x, dy = t[1] - c.y, L = Math.hypot(dx, dy), sp = (e.speed || 6) * dt / 1000;
   if (L <= sp || reduceMotion()){ c.x = t[0]; c.y = t[1]; if (!e.cto) RPG.camAt = null; return !(e.cn && e.cn.walking); }
   c.x += dx / L * sp; c.y += dy / L * sp; return false;
+}
+/* ---- Ambience loops (Music.loopSfx): the set the map's ambBy asks for now, kept in step every half second ---- */
+function rpgAmbience(now){
+  if (now - (RPG.ambT || 0) < 500) return; RPG.ambT = now;
+  if (typeof Music === "undefined" || !Music.loopSfx) return;
+  const m = RPG.save && !RPG.battle ? rpgMap() : null, want = {};
+  if (m && rpgSoundOn()) for (const e of m.ambBy || []) if (rpgOk(e)) for (const id of e.loops) want[id] = e.vel != null ? e.vel : 1;
+  const have = RPG.amb || (RPG.amb = {});
+  for (const id of Object.keys(have)) if (!(id in want)){ try { Music.stopSfx(id, { fade: id === "bell-alarm" ? 0 : 0.8 }); } catch(e){} delete have[id]; }
+  for (const [id, v] of Object.entries(want)) if (have[id] !== v){ try { if (Music.loopSfx(id, { vel:v })) have[id] = v; } catch(e){} }
 }
 /* ---- Tint: a coloured wash that ramps between colours ---- */
 function rpgHex(h){ const v = parseInt(String(h).replace("#", ""), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; }

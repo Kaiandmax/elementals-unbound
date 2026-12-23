@@ -37,10 +37,12 @@
     { when:"b1_badges", unless:"b1_done", mode:"night" },
     { when:"b1_ch8_done", unless:"b1_done", mode:"dusk" },
   ];
-  HV.musicBy = [
-    { when:"b1_bell", unless:"b1_hid", music:"battle-crowned" },
+  HV.musicBy = [   // the Prologue follows Music's cue sheet (music/tracks/README.md, "Book 1 scene sheets")
+    { unless:"b1_alarm", music:"fair" },
+    { when:"b1_bell", unless:"b1_reeds", music:"attack" },
     { when:"b1_sera", unless:"b1_pro_done", music:"seraphine" },
-    { when:"b1_hid", unless:"b1_pro_done", music:"cold-open" },
+    { when:"b1_stag_gap", unless:"b1_pro_done", music:"battle-stag" },
+    { when:"b1_reeds", unless:"b1_pro_done", music:"none" },
     { when:"b1_ch8_done", unless:"b1_done", music:"homecoming", rect:[52,46,92,66] },
     { when:"b1_ch7", unless:"b1_final", music:"battle-tournament", rect:[52,46,92,66] },
   ];
@@ -78,6 +80,12 @@
      v0.104): P1 fair · P2 Mads's light (b1_pro_light) · P3 the attack (b1_pro_attack) · P4 Dad (b1_pro_dadgo) · P5 the way home
      (player) · P6 the reeds (b1_pro_reeds) · P7 dawn (b1_pro_dawn) · P8 Seraphine (b1_pro_sera_in) · P9 Dad and Mads (b1_pro_home). ---- */
   HV.wrenSize = [ { unless:"b1_pro_done", k:0.72 } ];   // Wren is seven
+  HV.ambBy = [
+    { unless:"b1_alarm", loops:["crowd"], vel:0.8 },
+    { when:"b1_alarm", unless:"scene_b1_out", loops:["bell-alarm"] },
+    { when:"b1_bell", unless:"b1_hid", loops:["fire-crackle"] },
+    { when:"b1_reeds", unless:"b1_pro_done", loops:["mill-wheel"] },
+  ];
   HV.young = [ { unless:"b1_pro_done", who:["wren", "bea"] } ];   // no grown-up faces for the children (port_<name>_young when drawn)
   HV.strings = [ { a:[60,50], b:[76,54], unless:"b1_stag_in" }, { a:[76,54], b:[63,54], unless:"b1_stag_in" }, { a:[56,51], b:[60,50], unless:"b1_stag_in" } ];
   town({ id:"bea_small", x:60, y:56, dir:"up", px:"char_bea", size:30, unless:"b1_pro_done", talk:"b1_pro_bea",
@@ -411,7 +419,7 @@ Object.assign(RPG_TEXT, {
   // P3: the bell and the attack
   b1_pro_attack: [
     { music:"none", fade:0.05 }, { fx:"shake", ms:300 },
-    "The gate bell. It rings and rings, with no gap between.",   // draft (Music: the alarm bell)
+    { sets:"b1_alarm" }, { wait:900 },
     { face:"folk_fair1", dir:"right" }, { face:"folk_fair2", dir:"right" }, { face:"folk_fair3", dir:"right" }, { face:"keeper_fair", dir:"right" }, { face:"fiddler", dir:"right" },
     { pose:"mads_fair", as:"" }, { face:"mads_fair", dir:"right" }, { move:"bea_small", to:[62,54], speed:3 },
     { cam:[84,55], speed:7 }, { tint:"#ff8a3a", a:0.14, ms:900 },
@@ -441,7 +449,7 @@ Object.assign(RPG_TEXT, {
     { sets:"b1_ilse_down" }, { wait:700 },
     { pose:"mads_fair", as:"" }, { move:"mads_fair", path:[[63,53],[62,52],[61,51]], speed:1.6, nowait:true }, { move:"stag_sq", to:[66,53], speed:1, nowait:true },
     { wait:1500 }, { face:"mads_fair", dir:"right" }, { wait:500 },
-    { fx:"shake", ms:900 }, { fx:"puff", at:[61,51], ms:600, nowait:true },
+    { fx:"shake", ms:900 }, { fx:"puff", at:[61,51], ms:600, nowait:true }, { sfx:"crash" },
     { sets:"b1_mads_down" },
     "Mads: Agh!",
     { move:"stag_sq", path:[[69,55],[72,56],[86,56]], speed:1.3, nowait:true },
@@ -482,13 +490,13 @@ Object.assign(RPG_TEXT, {
   b1_pro_scorch: ["The hedge is burned black where it came through."],   // draft
   // P6: the reeds
   b1_pro_reeds: [
-    { music:"none", fade:2 },
+    { sets:"b1_reeds" },
     { move:"wren", path:[[58,44],[58,40],[55,39],[53,38]], speed:2.4 }, { face:"wren", dir:"down" }, { wait:400 },
     { pose:["wren", "bea_small"], as:"sit" },
     "You put your coat round the both of you.",   // draft
     "The card is still in your hand. You've bent it.",
     { tint:"#ff6a20", a:0.2, ms:2600 },
-    { fx:"sparks", at:[60,44], ms:2600, nowait:true }, { sfx:"destroy" }, { fx:"shake", ms:500 }, { wait:1200 },
+    { fx:"sparks", at:[60,44], ms:2600, nowait:true }, { sfx:"crash" }, { fx:"shake", ms:500 }, { wait:1200 },
     "Bea: Was that the hall?",
     "Wren: I don't think so.",
     "Bea cries until she gets hiccups.",   // draft
@@ -512,7 +520,7 @@ Object.assign(RPG_TEXT, {
     { sets:"b1_hm3" }, { wait:600 },
     { face:"hound_m1", dir:"right" }, { face:"hound_m2", dir:"right" }, { face:"hound_m3", dir:"right" }, { wait:500 },
     "You can feel it on the back of your neck before you turn round. Like the bread oven when Dad opens it and you're standing too close.",
-    { sets:["b1_stag_gap", "b1_hedge_burnt"] }, { music:"map" }, { fx:"puff", at:[61,39], ms:600, nowait:true },
+    { sets:["b1_stag_gap", "b1_hedge_burnt"] }, { music:"map", fade:0.8 }, { fx:"puff", at:[61,39], ms:600, nowait:true },
     { face:"wren", dir:"right" }, { wait:600 },
     { move:"bea_small", to:[56,45], speed:3 }, { face:"bea_small", dir:"right" },
     "There's the pond. You think about the pond. You couldn't carry her that fast.",
@@ -528,7 +536,7 @@ Object.assign(RPG_TEXT, {
   b1_pro_sera_in: [
     { pose:"wren", as:"hold" }, { face:"wren", dir:"right" },
     "It breathes out. The hair on your arms goes. You're still here. It lifts one foot.",
-    { music:"none", fade:0.3 },
+    { music:"none", fade:0.05 },
     { tint:"#3aa86a", a:0.26, ms:1800, shimmer:true }, { tint:"#f0c860", a:0.3, ms:1800, shimmer:true },
     { music:"seraphine", fade:1.2 },
     { sets:"b1_sera" }, { move:"seraphine", path:[[57,47],[58,45]], speed:1.3 }, { face:"seraphine", dir:"right" },

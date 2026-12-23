@@ -50,7 +50,7 @@ function rpgOpen(){
   render();
 }
 function rpgIntroDone(){ RPG.introShown = true; RPG.card = null; render(); }
-function rpgQuit(){ rpgStore(); RPG.active = false; cancelAnimationFrame(RPG.raf); RPG.raf = 0; render(); }
+function rpgQuit(){ rpgStore(); RPG.active = false; RPG.amb = {}; if (typeof Music !== "undefined" && Music.stopSfx) try { Music.stopSfx(); } catch(e){} cancelAnimationFrame(RPG.raf); RPG.raf = 0; render(); }
 function rpgBegin(el){ RPG.save = rpgNewSave(el); RPG.grace = 2; rpgStore(); RPG.cam = null; render(); if (!rpgCheckScenes(true) && RPG_STORY.startText) rpgSay(RPG_STORY.startText); }
 
 /* ---- Movement: freeform. The hero has a float position (feet, in tile units) and a small box that
@@ -124,7 +124,7 @@ function rpgUpdate(dt, now){
   if (!RPG.fade && !RPG.panel) rpgMobsUpdate(dt, now);
   if (RPG.fade){ RPG.fade.t += dt; if (!RPG.fade.done && RPG.fade.t >= RPG.fade.ms/2){ RPG.fade.done = true; RPG.fade.mid && RPG.fade.mid(); } if (RPG.fade && RPG.fade.t >= RPG.fade.ms) RPG.fade = null; RPG.moving = false; return; }
   RPG.moving = false;
-  rpgBarksUpdate(now);
+  rpgBarksUpdate(now); rpgAmbience(now);
   rpgActorsUpdate(dt, now);
   if (rpgActTick(dt, now)) return;
   if (rpgBusy()) return;
