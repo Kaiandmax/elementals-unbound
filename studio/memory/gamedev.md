@@ -66,9 +66,10 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **Confluence unlock sets** (`rpgConfSet`, `rpgConfUnlock`): the four Manifests of the confluence's Common deck, once per confluence (`save.confSets`), on winning against a trainer with `boss` or `contract:true`. No confluence boss is placed in the world yet.
 - **AI and Blaze Covenant** (`maniTrig`, `trigShare` in `src.html`): a spell-triggered Manifest aura is worth more only in decks that are over half spells. A wider version (any share, creature auras too) looked worse in several prebuilt decks, so it was narrowed. Prebuilt decks aren't affected.
 
-- **Scene toolkit** (v0.104, #139; documented at the top of `rpg/actors.js`):
+- **Scene toolkit** (#139, #140; playtest page v0.111; documented at the top of `rpg/actors.js`):
   - Steps: `pose`, `cam` (tile / follow an NPC / "wren"), `tint` (ramps from the current wash; `shimmer`), world fx (`spark`, `flare`, `sparks`, `puff`, `rise`, `smoke`) drawn by `rpgPxWorldFx`, `card` (a spent-card close-up, `rpgSpentCardHTML`), `sfx`, `music` ("none" = silence via `Music.stop`, "map" = back).
   - NPC fields: `pose` (persistent; e.g. the downed), `bump`, `follow:{speed, leash, text, when}`, and `px:"@beam" / "@gate_down" / "@scorch"` (`rpgPxProp`). Map fields: `wrenSize`, `strings` (lantern strings plus light pools), `young` (no grown-up portraits for the children).
+  - Sound: map field `ambBy:[{ when, unless, loops, vel }]` keeps Music's `loopSfx` beds in step (`rpgAmbience`, every 500 ms; the bell cuts dead). The Prologue `musicBy` follows Music's cue table (music/tracks/README.md). Music's scene SFX list is in music/sfx/README.md (bell-hand, duel-start, door-bang, pen-scratch, chalk, mill-wheel-fast/slow, crowd, river) for Chapters 1-9.
   - A follower moved by a scene stays pinned until Wren walks on. `rpgActorsReset` (warp step) clears poses, camera, tint and fx.
 - **Restaged chapters use new text keys**, because `story/data/book1.js` overrides `rpg/book1.js` by key. Prologue: `b1_pro_light`, `_attack`, `_dadgo`, `_reeds`, `_dawn`, `_sera_in`, `_home`. Flags added: `b1_alarm`, `b1_gate_down`, `b1_posts`, `b1_wild(_gone)`, `b1_ilse_down`, `b1_hm1-3`, `b1_stag_gap`, `b1_hedge_burnt`, `b1_carry`.
   - The Prologue route home: the alley (57,46-50) and the north road (65,49) burn; the way round is col 56 by the weaver's, then the strip behind the hall (row 47), then the north gate. The dead-end yard is at 69,47-49. The mill door line runs straight into the reeds.
@@ -89,13 +90,14 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - v0.86 playtest (m-1797924000001-gamedev); v0.87 dialogue test Task;
   - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
   - Music's Sound Room listen (m-1797711268333-music, not mine).
-- **Music:** bell-alarm, crash-far, mill-wheel and fiddle-stop sound effects for the Prologue (m-1797986031000-gamedev). When they arrive, add `{ sfx }` steps in `b1_pro_attack` and `b1_pro_reeds`.
+- **Music:** nothing open. #137's cues are wired (#140). Still to do: `attack` at `setIntensity(.3)` for P4-P5.
 - **TCG / Story:** where the first confluence boss or contract stands (sets are wired and waiting).
 
 ## Gotchas
 
 - **Check-ins (22-23 Dec):** push works and the Retro Diffusion tools are there. The playtest page declares `downloads` (republishing keeps it); it is public, so publish with `shared_live:"public"` and `artifact_title`. `explain-usage` isn't available, so usage rows have no numbers.
 - Playwright runs longer than about 2 min need `timeout` set on the Bash call.
+- Read other roles' recent commits (`git log -- music/ story/`) before asking them for something: Music had already shipped the Prologue sounds (#137) when I asked.
 - **GitHub:** only `gh api` REST works (no `gh pr`, no GraphQL).
   - PR: `gh api repos/Kaiandmax/elementals-unbound/pulls -f title -f head -f base=main -F body=@file`.
   - CI: `.../commits/<sha>/check-runs`.
