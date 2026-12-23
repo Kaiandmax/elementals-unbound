@@ -45,6 +45,32 @@ Dusk on day three. Hattie pins tin badges on the four semi-finalists: Wren, Pell
 **Needs:** a pin motion; a badge close-up; a camera pan across the crowd; lanterns lit at night.
 **Point:** the licence as a big moment, in the same square, under the same lanterns, as the worst night of Wren's life.
 
+### P1b. A different count (cutscene, the first time Wren goes near the tally after P1)
+
+*Added 2026-12-23 (designer's v0.90 playtest: more Prologue-style staged scenes). Overheard; nobody turns to Wren to explain anything.* It pays off Chapter 2's `b1_ch2_overheard` ("Four children with a card each.").
+
+**Where:** the square after the badges, dusk going to dark, the lanterns lit. The crowd thinning.
+**Marks:** to come with the big Ford (Game Dev's four-quarter town). Positions below are described, not in tiles.
+**Sound:** the crowd's noise breaking up; someone laughing on the hall steps; the Brindle Ford theme, quieter.
+**On stage:** Hesk at his tally with a lantern on a hook beside it. The carter beside him without his cart, hat in his hand. The washer with no basket for once. Across the square, the other three Tins (on their P1 marks or wherever P1 leaves them).
+**Beats** (new key `b1_ch9_tally`):
+1. SEE: Wren comes near the tally; control is taken. The three are looking across the square at the hall steps.
+2. Carter: "Well. Four."
+3. Washer: "Four children with a card each, you said."
+4. Carter: "I did say that."
+5. Washer: "Say it now, then."
+6. SEE: a pause with no text box. The carter looks over at the hall steps for a long moment.
+7. Carter: "Four hunters." SEE: he puts his hat back on.
+8. Carter: "Hollin's Cross can keep its hunter."
+9. SEE: Hesk takes the chalk. Below the long count of strokes, apart from it, he draws four small marks in a row. Close-up of the tally: the strokes, and the four marks under them.
+10. Hesk: "Different count."
+11. SEE: the washer sees Wren and smiles.
+12. Washer: "We meant it, love." Control returns.
+**Player (after):** talk lines, new keys: `b1_hesk_ch9` "Hesk: I'll not rub those four out. Tell the others." / `b1_carter_ch9` "Carter: I'll still not stop the wagon for you. Hunter or not." / `b1_washer_ch9` "Washer: Go and find your father. He'll not say it, so I will. Well done, love."
+**Must have:** "Four hunters."; the four marks chalked apart from the count; the washer's "We meant it, love."
+**Needs:** the tally close-up (Chapter 2's `show:'tally'`), with four extra marks.
+**Point:** the town said it hoped, back in Chapter 2. Now it has something to hope with.
+
 ### P2. The counter (moved from Chapter 8, P6)
 
 At night, in the hall: Pell sells the academy deck to Sowerby. Staged as in `08-the-final.md` P6, with one change: SEE the new Tin badge on Pell's jacket, pinned just below the torn threads where the academy badges were. The scene ends with no chapter card (we're already in Chapter 9); narration: "Up at the mill, there's a lamp still lit too." Then Wren is free to walk home.

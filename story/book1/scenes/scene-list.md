@@ -58,6 +58,7 @@ The hopefuls meet in two staged scenes: on the road (Ch 3) and at the inn, where
 | P4 | The extra plate | staged | Dad and Mads, without a word |
 | **Chapter 5: Day One** ||||
 | P1 | The yard at dawn | staged, walk | twenty-three hopefuls; the jars; the rules |
+| **P1b** | **The town sees them off** | **staged, NEW** | the town on its walls; Hesk's stroke as they pass |
 | P2 | The south gate | staged | out past the wall |
 | P3 | The fields | walk, duels | choose your wilds |
 | P4 | The first essence | staged | what a hunter does |
@@ -68,9 +69,11 @@ The hopefuls meet in two staged scenes: on the road (Ch 3) and at the inn, where
 | P1 | The draw | staged | Wren draws Jessa |
 | P2 | After the draw | walk | "Don't go easy." |
 | P3 | The town at night | walk | everyone on tomorrow |
+| **P3b** | **The inn after the draw** | **staged, NEW** | Coll, Ada, Pell; Pell quiet for once |
 | P4 | The stairs | staged | Dad and the wheel |
 | **Chapter 7: Jessa** ||||
 | P1 | The square at noon | walk | the town turns out |
+| **P1b** | **Two in the crowd** | **staged, NEW** | the fire still divides the town |
 | P2 | The first duel, watched | staged | Coll v Sim |
 | P3 | Wren and Jessa | staged, duel | the duel |
 | P4 | Jessa is out | staged | what winning costs |
@@ -84,14 +87,10 @@ The hopefuls meet in two staged scenes: on the road (Ch 3) and at the inn, where
 | P5a/b | Win / lose | staged | Pell knows the cards won it |
 | **Chapter 9: Four Tins** ||||
 | P1 | The badges | staged | four new hunters; Jessa at the back |
+| **P1b** | **A different count** | **staged, NEW** | "Four hunters." |
 | P2 | The counter | staged | Pell sells the deck |
 | P3 | The mill | staged | Mads and Dad; "I might stay the season." |
 
-## Proposed next (not drafted yet)
+## The four proposed scenes (drafted 2026-12-23)
 
-These carry the same threads through the second half. I'll draft them into their sheets on later check-ins, unless the designer says otherwise.
-
-- **Ch 5, the yard at dawn:** townsfolk lining the wall walk to watch the hopefuls go out, with Hesk chalking stroke thirty-four as they pass.
-- **Ch 6, the inn after the draw:** Coll, Ada and Pell again, now with their quarter-final draws (Sim, Robin, Nell), and Pell quiet for once.
-- **Ch 7, the square:** two villagers on Hob's daughter drawing the miller's child ("the fire still dividing the town").
-- **Ch 9, after the badges:** the carter and the washer from Chapter 2, at the tally, with a payoff for "Four children with a card each": now it's four hunters.
+Drafted into their sheets: Ch 5 P1b `b1_ch5_wall`, Ch 6 P3b `b1_ch6_inn`, Ch 7 P1b `b1_ch7_overheard`, Ch 9 P1b `b1_ch9_tally`. Their marks wait for the big Ford. Game Dev stages them under these keys, and Story then moves the words into story data as usual.
