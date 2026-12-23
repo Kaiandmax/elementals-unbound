@@ -102,6 +102,37 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 **Must have:** "Bring the tin" said with her back turned (the tin, Mads's cards, is the sore point for the whole book).
 **Point:** friends, easy with each other, and one small thing already between them.
 
+### P7b. Overheard at the tally (cutscene, the first time Wren steps out of the hall after signing and meeting Jessa)
+
+*Added 2026-12-23 from the designer's v0.90 playtest: more staged scenes that show what's happening to the town. This is the chapter's world-building scene. The player overhears it. Nobody turns to Wren to explain anything.*
+
+**Where:** the square, just outside the hall door. Late morning, `tod: day`.
+**Sound:** market arrangement, lower; the carter's horse shifting; chalk on stone.
+**On stage:** Hesk at the tally (58,51), facing the wall, chalk in hand. The carter has pulled up his cart beside him (57,52), reins slack, facing Hesk. The washer stands with a basket on her hip (59,52), facing them both. Wren comes out of the hall door (60,50) behind them. None of them sees Wren yet.
+**Beats** (new key `b1_ch2_overheard`):
+1. SEE: Wren steps out and stops on the step (control is taken; Wren faces the three). Camera settles on the group, with the tally in shot behind them.
+2. Carter: "That one this morning's, Hesk?"
+3. Hesk: "Pruett's top field, first light. Sim saw it from the rick." SEE: he taps the last stroke with the chalk.
+4. Washer: "Thirty-one. My mother never saw ten in a year, and she's seventy."
+5. Carter: "Your mother never saw a lot of things."
+6. Washer: "She saw the fire."
+7. SEE: nobody says anything for a beat (a pause with no text box). The carter looks across the square at the blackened footings of the houses. Then back.
+8. Carter: "Who goes out for them, then? Hattie can't be out in the fields and in that hall both."
+9. Hesk: "Hollin's Cross sends a hunter when they've one to spare. Last one came in the snow. Gone before the thaw."
+10. Washer: "So it's us and the wall."
+11. Hesk: "Four Tins by the end of the week. Four's not nothing."
+12. Carter: "Four children with a card each."
+13. SEE: the washer catches sight of Wren on the step and nods toward the hall door. All three turn round together.
+14. Washer: "One of them's right behind you."
+15. SEE: the carter clears his throat, flicks the reins, and the cart moves off toward the bridge (a short route, then he's on his usual loop).
+16. Washer: "Good luck, love. We mean it." SEE: she goes back to her line.
+17. SEE: Hesk turns back to the wall and draws nothing. He just looks at the count. Control returns.
+**Must have:** the pause after "She saw the fire"; Hesk's line about Hollin's Cross (the town has had no hunters of its own since the fire); all three turning to look at Wren.
+**Needs:** nothing new. It uses the Chapter 2 town cast, `freeze`-style holds and scripted moves.
+**Point:** the wilds are a town problem with no one to fix it, the four new Tins are what the Ford is pinning its hopes on, and Wren is one of the four.
+
+*World fact (Story, 2026-12-23):* since the fire, Brindle Ford has had **no hunters of its own**. Hob and Ilse died, and Mads left. Hattie runs the hall (a retired Steel, with a knee that keeps her out of the fields). Hollin's Cross lends a roving hunter now and then. The four Tins will be the Ford's first in ten years, which is why the town turns out for the trials.
+
 ### P8. Supper (cutscene, on returning to the mill after signing and meeting Jessa)
 
 **Where:** Calder Mill. Evening, lamplit.
@@ -123,7 +154,9 @@ The same morning. Wren walks into Brindle Ford with the town waking around them:
 
 ## Lines to add to `story/data/book1.js`
 
-`b1_well`, `b1_queue_hopeful`, `b1_notice_after`, `b1_sowerby_case`, Hattie's "Calder. Notice is up. Don't block my door." (into a new `b1_hattie_steps` scene key). Draft wording above.
+New 2026-12-23: `b1_ch2_overheard` (P7b; Game Dev stages it under that key, and Story then moves the words into story data as usual).
+
+Original list: `b1_well`, `b1_queue_hopeful`, `b1_notice_after`, `b1_sowerby_case`, Hattie's "Calder. Notice is up. Don't block my door." (into a new `b1_hattie_steps` scene key). Draft wording above.
 
 ## Needs (new in this chapter)
 

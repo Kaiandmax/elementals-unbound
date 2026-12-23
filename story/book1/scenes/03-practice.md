@@ -22,6 +22,32 @@ The next morning, in the river meadow below the mill. Jessa brings two of the ha
 
 ---
 
+### P0. Pruett at the mill gate (cutscene, the first time Wren steps out of the mill in Chapter 3)
+
+*Added 2026-12-23 from the designer's v0.90 playtest: more staged scenes that show what the wilds are doing to the land round the town. The player overhears it from the doorway.*
+
+**Where:** the mill yard, early morning (`tod: dawn`), mist on the pond.
+**Sound:** the wheel; a horse snorting; sacks thumping onto a cart bed. No music, or the morning arrangement very low.
+**On stage:** a farm cart by the yard's alley end (56,44), facing the alley. **Pruett** (Sim's father: broad, weathered, a farmer's hat; new NPC, speaker "Pruett") holds the horse's head at 56,45. Dad lifts sacks of seed grain from beside the mill door onto the cart (55,43 to the cart and back). Wren comes out of the mill door (54,43).
+**Beats** (new key `b1_ch3_pruett`):
+1. SEE: Wren steps out; control is taken. Dad's carrying a sack and doesn't look round. Pruett's mid-complaint.
+2. Pruett: "Four hens Tuesday. Four. Left the feathers on my step like it was paying me for them."
+3. Dad: "The fox."
+4. Pruett: "The fox. Had my hens since before the fire, that fox. Now it smokes. Sim says its tail smokes."
+5. SEE: Dad puts the sack down on the cart and straightens slowly, a hand at his back.
+6. Pruett: "I wrote to Hollin's Cross for a hunter. They wrote back. Lovely letter. Good paper."
+7. Dad: "Hattie's doing what she can."
+8. Pruett: "Hattie's one woman with a bad knee and a bell."
+9. SEE: Pruett notices Wren in the doorway. He nods at Wren, then looks at Dad.
+10. Pruett: "That's yours sitting the trials? Sim's sitting too. Somebody had better get through."
+11. SEE: Dad lifts the last sack onto the cart and doesn't answer. Pruett climbs up and flicks the reins, and the cart rattles off down the mill alley (57,45 to 57,50, then gone).
+12. SEE: Dad turns and sees Wren. Dad: "Meadow's wet. Mind your boots." (`b1_dad_ch3`'s line, used here first). He goes inside. Control returns, and the hedge gap (61,40) is the way on.
+**Must have:** the feathers on the step; "Lovely letter. Good paper."; Dad not answering "Somebody had better get through."
+**Needs:** a farm cart that leaves down the alley (the Chapter 2 carter's cart, if it can be reused); a sack carried (or Dad just walking to and from the cart).
+**Point:** the wilds aren't a story to these people. They're hens, a fox that's started to smoke, and a letter with no hunter in it. And Dad won't say out loud that he wants Wren to win.
+
+*Plants:* Smoulder, the fox on Pruett's hayrick (sheet 05), and Sim Pruett (the quarter-final against Coll, sheet 06). Sim's day-one warning (`b1_smoulder_hint`) now lands on something the player has already heard about.
+
 ### P1. The meadow (cutscene, on stepping through the hedge gap)
 
 **Where:** the river meadow, early morning (`tod: dawn` turning to day). Mist on the grass.
@@ -101,6 +127,8 @@ Draft for Duel 2:
 ## Lines to add to `story/data/book1.js`
 
 The in-battle teaching lines (when the hook exists), and no new talk keys otherwise. Coll's and Ada's walk-on lines stay.
+
+New 2026-12-23: `b1_ch3_pruett` (P0; Game Dev stages it, Story then moves the words into story data). Pruett is a new speaker, so he needs a sprite (a farmer: broad, a hat). A portrait is optional, since he's a tier 3 NPC.
 
 ## Needs (new in this chapter)
 
