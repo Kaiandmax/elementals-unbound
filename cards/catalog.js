@@ -241,9 +241,14 @@ const MANI_PIN = Object.assign({
   // Not loot: Storm Conductor is pinned at 2/2 (the pass makes it 1/1) to lift lightning_overload at AI level 3
   // (in-tier 36 -> 51%) without the jump EF lightning:u gives Chain Lightning, which made the deck beat rares at level 5.
   lightning_storm_conductor:         { atk:2, hp:2 },
+  // Not loot: Fire commons (Balance, 2026-12-22). fire_swarm and fire_pyro won 44% and 42% in tier at AI level 3. Every EF
+  // fire:c step that lifts them also rewrites riders (Firebolt to 1 damage, Rally loses its draw), so two cards are pinned:
+  // Rally the Flames at 1 Energy (text unchanged) and Firebolt at 1 Energy for 2 damage. In tier now 54% and 53%.
+  fire_rally_the_flames:             { cost:1 },
+  fire_firebolt:                     { cost:1, fx:"play: dmg t 2 |  oc2: dmg face 2" },
 }, globalThis.MANIPIN_OVR||{});
 for (const [id, p] of Object.entries(MANI_PIN)){ const d = LIB[id]; if (!d || !p) continue;
-  if (p.cost != null) d.mcost[d.el] = p.cost;
+  if (p.cost != null){ if (d.manifest) d.mcost[d.el] = p.cost; else d.cost = p.cost; }   // charge for a Manifest, Energy for a basic
   if (p.atk != null) d.atk = p.atk; if (p.hp != null) d.hp = p.hp;
   if (p.fx != null && p.fx !== d.fx) respecCard(d, p.fx); }
 // Last check on the whole pass: no creature, basic or Manifest, of any tier ends with less than 1 health.
