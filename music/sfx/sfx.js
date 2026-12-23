@@ -74,7 +74,16 @@
         p.o && p.o.type === "sine" ? "celesta" : "harp"));
       degs.forEach((d, i) => tone(Object.assign({ type: "triangle", f0: hz(deg(d)), at: (p.at || 0) + i * step, dur: p.dur || .18, gain: p.gain || .16 }, p.o || {}))); };
     const mainHz = (d) => hz(scaleOf("main")(d));
-    return { tone, noise, notes, pluck, mainHz };
+    // a timpani stroke: a pitched drum that sags a little in pitch, two inharmonic partials and a felt mallet thump
+    const timp = (f, at, dur, gain) => {
+      [[1, 1], [1.5, .3], [1.98, .16]].forEach(([r, gg], j) =>
+        tone({ type: "sine", f0: f * r, f1: f * r * .985, at, dur: dur / (1 + j * .7), gain: gain * gg, atk: .004 }));
+      noise({ type: "lowpass", f0: 500, q: .5, at, dur: .05, gain: gain * .35 });
+    };
+    // a bowed low-string note (celli and basses): two detuned saws through a lowpass, f1 for a slide
+    const bowed = (f, at, dur, gain, p = {}) => [1.003, .997].forEach((d) =>
+      tone({ type: "sawtooth", f0: f * d, f1: p.f1 ? p.f1 * d : 0, sweep: p.sweep, at, dur, gain: gain * .5, atk: p.atk || .02, hold: p.hold || 0, lp: p.lp || 900 }));
+    return { tone, noise, notes, pluck, mainHz, timp, bowed };
   }
 
   // recipes: (k) => length in seconds
@@ -98,14 +107,26 @@
       orch: (k) => { k.noise({ type: "bandpass", f0: 800, f1: 3000, q: .8, dur: .16, gain: .06 }); k.notes([-2, 1, 3, 5, 8], .028, { gain: .09, dur: .12 }); k.notes([10], 0, { at: .15, gain: .08, dur: .2, o: { type: "sine" } }); return .5; } }, // harp glissando up into a celesta note
     "card-reveal": { group: "card", desc: "A card turned face up (loot, drops, the shop): a shimmer.", play: (k) => { k.noise({ type: "highpass", f0: 6000, q: .7, dur: .35, gain: .06, atk: .08 }); k.notes([5, 8, 10, 12], .05, { gain: .09, dur: .3, o: { type: "sine" } }); return .6; } },
     "charge":     { group: "card", desc: "Charge gained: one small chime on the element's tonic (pass el).", play: (k) => { k.notes([8], 0, { gain: .1, dur: .25, o: { type: "sine" } }); return .3; } },
-    "manifest":   { group: "card", desc: "A Manifest arrives: a low boom and a rising swell (the sting-manifest music cue can play over it).", play: (k) => { k.tone({ type: "sine", f0: 110, f1: 38, dur: .7, gain: .45, sweep: .6 }); k.noise({ type: "lowpass", f0: 300, f1: 4000, q: .7, dur: .9, gain: .12, atk: .5 }); k.notes([1, 5, 8], .09, { at: .35, gain: .12, dur: .5 }); return 1.4; } },
+    "manifest":   { group: "card", desc: "A Manifest arrives: a low boom and a rising swell (the sting-manifest music cue can play over it).", play: (k) => { k.tone({ type: "sine", f0: 110, f1: 38, dur: .7, gain: .45, sweep: .6 }); k.noise({ type: "lowpass", f0: 300, f1: 4000, q: .7, dur: .9, gain: .12, atk: .5 }); k.notes([1, 5, 8], .09, { at: .35, gain: .12, dur: .5 }); return 1.4; },
+      orch: (k) => { const D2 = k.mainHz(1) / 8; // a timpani roll swelling under a cymbal, then the full low strings on the downbeat with a harp sweep in the element's mode
+        for (let i = 0; i < 11; i++) k.timp(D2, i * .044, .18, .1 + i * .022);
+        k.noise({ type: "highpass", f0: 2500, f1: 6000, q: .5, dur: .3, gain: .05, atk: .42 });
+        k.timp(D2, .5, 1.1, .5); k.timp(D2 * 1.5, .5, .8, .18);
+        [[1, .2], [1.5, .14], [2, .12], [3, .06]].forEach(([r, gg]) => k.bowed(D2 * r, .5, .7, gg, { atk: .03, hold: .35, lp: 1300 }));
+        k.notes([1, 3, 5, 8, 10, 12], .035, { at: .56, gain: .1, dur: .3 }); return 1.4; } },
     // ---- combat ----
     "attack":     { group: "combat", desc: "A creature attacks: a fast whoosh.", play: (k) => { k.noise({ type: "bandpass", f0: 600, f1: 2400, q: 1.4, dur: .16, gain: .16 }); return .2; } },
-    "hit":        { group: "combat", desc: "Damage to a creature: a thud.", play: (k) => { k.tone({ type: "sine", f0: 180, f1: 70, dur: .14, gain: .4 }); k.noise({ type: "lowpass", f0: 1200, q: .7, dur: .06, gain: .16 }); return .2; } },
-    "hit-face":   { group: "combat", desc: "Damage to a player: a heavier impact with a low drop.", play: (k) => { k.tone({ type: "sine", f0: 140, f1: 45, dur: .28, gain: .5 }); k.noise({ type: "lowpass", f0: 2000, f1: 400, q: .7, dur: .18, gain: .2 }); return .35; } },
+    "hit":        { group: "combat", desc: "Damage to a creature: a thud.", play: (k) => { k.tone({ type: "sine", f0: 180, f1: 70, dur: .14, gain: .4 }); k.noise({ type: "lowpass", f0: 1200, q: .7, dur: .06, gain: .16 }); return .2; },
+      orch: (k) => { k.timp(k.mainHz(5) / 8, 0, .35, .34); k.bowed(k.mainHz(1) / 4, 0, .09, .12, { atk: .006, lp: 1500 }); return .3; } }, // a timpani stroke and a short cello stab
+    "hit-face":   { group: "combat", desc: "Damage to a player: a heavier impact with a low drop.", play: (k) => { k.tone({ type: "sine", f0: 140, f1: 45, dur: .28, gain: .5 }); k.noise({ type: "lowpass", f0: 2000, f1: 400, q: .7, dur: .18, gain: .2 }); return .35; },
+      orch: (k) => { const D2 = k.mainHz(1) / 8; k.timp(D2, 0, .7, .46); // low timpani and a celli+basses sforzando sagging a semitone
+        k.bowed(D2, 0, .42, .2, { f1: D2 * .944, atk: .008, lp: 700 }); k.bowed(D2 * 2, 0, .36, .12, { f1: D2 * 2 * .944, atk: .008, lp: 1100 });
+        k.noise({ type: "highpass", f0: 4000, q: .6, dur: .2, gain: .035 }); return .55; } },
     "block":      { group: "combat", desc: "A blocker steps in: a dull metallic clang.", play: (k) => { [520, 787, 1213].forEach((f, i) => k.tone({ type: "triangle", f0: f, dur: .3, gain: .09 - i * .02 })); k.noise({ type: "bandpass", f0: 3000, q: 2, dur: .05, gain: .12 }); return .35; } },
     "barrier":    { group: "combat", desc: "A Barrier breaks: glassy crack.", play: (k) => { k.noise({ type: "highpass", f0: 4000, q: .8, dur: .12, gain: .14 }); [2200, 3100].forEach((f, i) => k.tone({ type: "sine", f0: f, f1: f * .8, at: i * .02, dur: .18, gain: .06 })); return .25; } },
-    "destroy":    { group: "combat", desc: "A creature is destroyed: a falling crumble.", play: (k) => { k.tone({ type: "triangle", f0: 400, f1: 90, dur: .4, gain: .16 }); k.noise({ type: "lowpass", f0: 1500, f1: 200, q: .6, dur: .4, gain: .16 }); return .5; } },
+    "destroy":    { group: "combat", desc: "A creature is destroyed: a falling crumble.", play: (k) => { k.tone({ type: "triangle", f0: 400, f1: 90, dur: .4, gain: .16 }); k.noise({ type: "lowpass", f0: 1500, f1: 200, q: .6, dur: .4, gain: .16 }); return .5; },
+      orch: (k) => { [8, 5, 3, 1].forEach((d, i) => k.pluck(k.mainHz(d) / 4, i * .07, .4, .15)); // a falling low harp, a cello sliding down, a soft timpani to close
+        k.bowed(k.mainHz(1) / 4, 0, .45, .09, { f1: k.mainHz(1) / 6, atk: .04, lp: 900 }); k.timp(k.mainHz(1) / 8, .24, .5, .22); return .65; } },
     "heal":       { group: "combat", desc: "Life or health restored: a bright rising arpeggio.", play: (k) => { k.notes([1, 3, 5, 8], .05, { gain: .1, dur: .22, o: { type: "sine" } }); return .45; } },
     "buff":       { group: "combat", desc: "A creature grows stronger: two rising notes.", play: (k) => { k.notes([5, 8], .07, { gain: .11, dur: .18 }); return .3; } },
     "freeze":     { group: "combat", desc: "Frozen: an icy glass glint.", play: (k) => { [2637, 3136, 3951].forEach((f, i) => k.tone({ type: "sine", f0: f, at: i * .03, dur: .35, gain: .05 })); k.noise({ type: "highpass", f0: 5000, q: .6, dur: .25, gain: .05 }); return .45; } },
