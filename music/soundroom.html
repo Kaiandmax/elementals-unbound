@@ -164,6 +164,7 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
 <script src="tracks/act1.js"></script>
 <script src="tracks/story.js"></script>
 <script src="tracks/wilds.js"></script>
+<script src="tracks/book1.js"></script>
 <script src="orch/orch.js"></script>
 <script src="orch/themes.js"></script>
 <script src="orch/book1.js"></script>
@@ -180,7 +181,7 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
     ["element", "Element themes", "The title theme and the five elements. Each opens with the motif in its element's mode, then plays its own tune."],
     ["dual", "Dual confluences", "Ten themes braided from two elements each. The dots show the parents, lead first."],
     ["triple", "Triple confluences", "Ten themes braided from three elements: lead, harmony, rhythm."],
-    ["scene", "Scenes and characters", "Leitmotifs and story moments: Seraphine's theme, the cold open, the homecoming, Mads's and Dove's deaths."],
+    ["scene", "Scenes and characters", "Leitmotifs and story moments: Seraphine's theme, the cold open, the homecoming, Mads's and Dove's deaths, and Book 1's Prologue (the harvest fair, the attack on the Ford)."],
     ["zone", "Zones", "Backing music for each place: home, the roads, each nation's seat, the war front, the vaults and camp, plus the Act I demo's places (tagged Act I) and the open world's wilderness (tagged Wilds)."],
     ["battle", "Important battles", "Layered battle music, including the Act I bosses. Use the intensity slider above to hear the parts build (element and confluence themes are layered too, so they can score a duel against that element)."],
     ["stinger", "Stingers", "One-shots over the music: victory, defeat, a card found, a promotion, battle moments (a Manifest called, a boss phase breaking, a crown naming its rule, companion side fights) and story cues."],
@@ -283,7 +284,7 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
     try { localStorage.setItem("sr-finish", f); } catch (e) {} }));
   document.getElementById("tag").textContent = `Soundtrack v0.9 · orchestral · ${EU_TRACKS.length} pieces · ${Music.sfxList().length} sound effects`;
   // ---- sound effects ----
-  const SFXG = { ui: "Interface and deck builder", card: "Cards", combat: "Combat", turn: "Turns" };
+  const SFXG = { ui: "Interface and deck builder", card: "Cards", combat: "Combat", turn: "Turns", scene: "Book 1 scenes (bells, crashes, foley)", ambience: "Ambience beds (click to loop, click again to stop)" };
   const sfxRoot = document.getElementById("sfx-groups"), list = Music.sfxList();
   document.getElementById("sfx-n").textContent = list.length;
   Object.entries(SFXG).forEach(([gk, title]) => {
@@ -292,7 +293,11 @@ select { font: inherit; color: var(--ink); background: var(--panel); border: 1px
     d.innerHTML = `<h3>${title}</h3><div class="chips"></div>`;
     items.forEach((x) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = x.id; b.title = x.desc;
       b.setAttribute("aria-label", "Play sound effect " + x.id + ": " + x.desc);
-      b.addEventListener("click", () => { Music.unlock(); const len = Music.sfx(x.id, { el: document.getElementById("sfx-el").value });
+      if (x.loop) { b.setAttribute("aria-pressed", "false"); b.textContent = x.id + " ⟳";
+        b.addEventListener("click", () => { Music.unlock(); const on = Music.loopingSfx().includes(x.id);
+          if (on) Music.stopSfx(x.id, { fade: x.group === "scene" ? 0 : .6 }); else Music.loopSfx(x.id);
+          b.setAttribute("aria-pressed", String(!on)); b.classList.toggle("hit", !on); }); }
+      else b.addEventListener("click", () => { Music.unlock(); const len = Music.sfx(x.id, { el: document.getElementById("sfx-el").value });
         b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), Math.max(150, len * 1000)); });
       d.querySelector(".chips").appendChild(b); });
     sfxRoot.appendChild(d); });

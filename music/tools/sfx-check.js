@@ -31,14 +31,14 @@ const root = path.join(__dirname, "..");
       const buf = await ctx.startRendering(); let pk = 0, s = 0, nan = 0, tail = 0; const n = buf.length;
       for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c);
         for (let i = 0; i < n; i++) { const x = d[i]; if (!isFinite(x)) { nan++; continue; } pk = Math.max(pk, Math.abs(x)); if (i < len * sr) s += x * x; if (i > n - 441) tail = Math.max(tail, Math.abs(x)); } }
-      out.push({ finish, id: id + (el ? ":" + el : ""), len, peak: db(pk), rms: db(Math.sqrt(s / (2 * len * sr))), tail: db(tail), nan });
+      out.push({ finish, id: id + (el ? ":" + el : ""), len, loop: !!EU_SFX.SFX[id].loop, peak: db(pk), rms: db(Math.sqrt(s / (2 * len * sr))), tail: db(tail), nan });
     }
     return out;
   });
   await b.close();
   let bad = 0;
   for (const r of rows) { const f = [];
-    if (r.peak > -3) f.push("LOUD"); if (r.peak < -20) f.push("QUIET"); if (r.tail > -50) f.push("TAIL"); if (r.nan) f.push("NaN");
+    if (r.peak > -3) f.push("LOUD"); if (r.peak < -20) f.push("QUIET"); if (r.tail > -50 && !r.loop) f.push("TAIL"); // loops overlap the next pass on purpose if (r.nan) f.push("NaN");
     if (f.length) bad++;
     console.log(`${r.finish.padEnd(9)} ${r.id.padEnd(22)} ${String(r.len).padStart(5)}s  peak ${String(r.peak).padStart(6)}  rms ${String(r.rms).padStart(6)}  tail ${String(r.tail).padStart(7)}  ${f.join(" ") || "ok"}`); }
   console.log(`${rows.length} renders, ${bad} flagged`);

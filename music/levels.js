@@ -82,5 +82,8 @@ window.EU_LEVELS = {
   "wild-moor":{"chip":-1,"enhanced":-2},
   "wild-volcano":{"chip":1.4,"enhanced":2.9},
   "wild-sky":{"chip":0.4,"enhanced":-1.2},
-  "wild-reef":{"chip":-2.4,"enhanced":-4.4}
+  "wild-reef":{"chip":-2.4,"enhanced":-4.4},
+  "fair":{"chip":-1.8,"enhanced":-2.9},
+  "attack":{"chip":1.6,"enhanced":2.9},
+  "battle-stag":{"chip":0.1,"enhanced":3.1}
 };

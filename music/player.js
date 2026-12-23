@@ -20,6 +20,9 @@
      Music.ready(id)                 true once the orchestral version of id is rendered
      Music.sfx(id, {el, pan, vel})   a card-game sound effect (ids in music/sfx/README.md); el = element key for
                                      effects that take their element's colour (card-play, spell-cast, charge)
+     Music.loopSfx(id, {vel, pan})   loop a scene sound or ambience bed (bell-alarm, mill-wheel, crowd...) until stopped;
+                                     calling it again for the same id just changes vel; one loop per id
+     Music.stopSfx(id?, {fade})      stop one loop (fade 0 cuts it dead, e.g. the bell stopping mid-ring), or all of them
      Music.setSfxVolume(v)           0..1, separate from the music volume
      Music.tracks(group?)            [{id, name, group, desc, parents?}]  groups: element dual triple zone battle stinger
      Music.current()                 {id, beat, bar} or null (beat counts from the start of the loop)
@@ -32,7 +35,7 @@
   const oget = (id) => { if (!(id in ocompiled)) { const t = O() && OLIST().find((x) => x.id === id); ocompiled[id] = t ? O().compile(t) : null; } return ocompiled[id]; };
   let ctx = null, vol = null, sfxBus = null, orchIn = null, cur = null, timer = null, volume = .8, sfxVolume = .8, intensity = 1;
   let orch = !!g.EUOrch; // the orchestral finish is on
-  const lastSfx = {};
+  const lastSfx = {}, loops = {};
 
   function ensure() {
     if (ctx) return ctx;
@@ -151,8 +154,28 @@
       q.push(now); if (ctx.state !== "running") ctx.resume();
       try { return g.EU_SFX.play(ctx, sfxBus, id, now + .01 + q.length * .025, Object.assign({ finish: S().finish }, opts)); } catch (e) { return 0; }
     },
+    loopSfx(id, opts = {}) {
+      if (!g.EU_SFX || !g.EU_SFX.SFX[id] || !ensure()) return false;
+      if (ctx.state !== "running") ctx.resume();
+      const L = loops[id]; if (L) { if (opts.vel != null) L.gn.gain.setTargetAtTime(opts.vel, ctx.currentTime, .3); return true; }
+      const gn = ctx.createGain(); gn.gain.value = opts.vel == null ? 1 : opts.vel; gn.connect(sfxBus);
+      const lp = loops[id] = { gn, next: ctx.currentTime + .02, timer: 0 };
+      const o = Object.assign({ finish: S().finish }, opts, { vel: 1 });
+      const tick = () => { if (loops[id] !== lp) return; if (lp.next < ctx.currentTime) lp.next = ctx.currentTime + .02; // after a throttled tab
+        while (lp.next < ctx.currentTime + .6) { let len = 0; try { len = g.EU_SFX.play(ctx, gn, id, lp.next, o); } catch (e) {} lp.next += Math.max(.2, len || 1); }
+        lp.timer = setTimeout(tick, 200); };
+      tick(); return true;
+    },
+    stopSfx(id, opts = {}) {
+      const ids = id ? [id] : Object.keys(loops), fade = opts.fade == null ? .4 : opts.fade;
+      ids.forEach((k) => { const L = loops[k]; if (!L) return; delete loops[k]; clearTimeout(L.timer);
+        const t = ctx.currentTime; L.gn.gain.cancelScheduledValues(t); L.gn.gain.setValueAtTime(L.gn.gain.value, t);
+        if (fade > 0) L.gn.gain.setTargetAtTime(0, t, fade / 3); else L.gn.gain.linearRampToValueAtTime(0, t + .015);
+        setTimeout(() => L.gn.disconnect(), (fade + .5) * 1000 + 3000); });
+    },
+    loopingSfx() { return Object.keys(loops); },
     setSfxVolume(v) { sfxVolume = Math.max(0, Math.min(1, +v)); if (sfxBus) sfxBus.gain.setTargetAtTime(sfxVolume, ctx.currentTime, .05); },
-    sfxList() { return g.EU_SFX ? Object.entries(g.EU_SFX.SFX).map(([id, x]) => ({ id, group: x.group, desc: x.desc })) : []; },
+    sfxList() { return g.EU_SFX ? Object.entries(g.EU_SFX.SFX).map(([id, x]) => ({ id, group: x.group, desc: x.desc, loop: !!x.loop })) : []; },
     setIntensity(x) {
       intensity = Math.max(0, Math.min(1, +x || 0));
       if (cur && cur.kind === "buf" && cur.srcs.length > 1) { const top = layerOf(cur.C), t = ctx.currentTime;

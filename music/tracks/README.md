@@ -10,6 +10,7 @@ Every piece of music is a score in data, pushed onto `EU_TRACKS`. Load order is 
 | `battles.js` | Important-battle themes (layered) and the stingers |
 | `act1.js` | Music for the Act I demo: its places, bosses, scenes and stingers |
 | `wilds.js` | Wilderness tracks for the open world's biomes |
+| `book1.js` | New cues from Book 1's scene sheets (`story/book1/scenes/`): the fair, the attack, the Stag |
 | `story.js` | Cues for Acts II-V from Story's outline (deaths, Highcourt tournament, Thunderhold cathedral and Vol, council hall, Founding Vault, loyalty fights) |
 
 ## Track ids
@@ -20,8 +21,8 @@ Every piece of music is a score in data, pushed onto `EU_TRACKS`. Load order is 
 | dual | `volcano` `wildfire` `plasma` `steam` `swamp` `ice` `storm` `sand` `metal` `tempest` |
 | triple | `geyser` `mirage` `aurora` `ash` `forge` `solar` `glacier` `quicksilver` `hurricane` `glass` |
 | zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
-| scene | `seraphine` `cold-open` `homecoming` `mads` `dove` |
-| battle | `battle-wild` `battle-contract` `battle-rival` `battle-crowned` `battle-vexis` `battle-exalted` `battle-primordial` `battle-seraphine` `battle-gullet` `battle-cinder-mother` `battle-sluicewarden` `battle-tournament` `battle-davor` `battle-kes` `battle-vol` |
+| scene | `seraphine` `cold-open` `homecoming` `mads` `dove` `fair` `attack` |
+| battle | `battle-wild` `battle-contract` `battle-rival` `battle-crowned` `battle-vexis` `battle-exalted` `battle-primordial` `battle-seraphine` `battle-gullet` `battle-cinder-mother` `battle-sluicewarden` `battle-tournament` `battle-davor` `battle-kes` `battle-vol` `battle-stag` |
 | stinger | `sting-victory` `sting-defeat` `sting-card` `sting-rankup` `sting-exalted` `sting-pyrrhen` `sting-slackwater` `sting-hollow` `sting-manifest` `sting-phase` `sting-crown` `sting-crew-win` `sting-crew-lose` |
 
 Element and confluence ids match the element keys used in `cards/` (`EL_LIFE`), so the game can pick a theme straight from a deck's element.
@@ -85,6 +86,26 @@ Rows marked * need the cue patch for Game Dev (board m-1797954900001-music) befo
 | The bracket in the square, Jessa and Coll | `battle-tournament` |
 | Pell, the final | `battle-rival` |
 | The badges at dusk; Mads at the mill that night | `homecoming`*, with `sting-rankup` on the badge |
+
+### Book 1 scene sheets (story/book1/scenes/, 2026-12-22)
+
+The sheets replace the table above as Game Dev restages each chapter. Sounds and ambience: `../sfx/README.md`.
+
+| Scene | Music |
+|---|---|
+| P1-P2 the harvest fair | `fair` (cut it dead for one beat at Bea's scream: `Music.stop({fade: .05})` then `play` again) |
+| P3 the bell | `fair` stops at beat 1 (`stop({fade: .05})`); `bell-alarm` loop; `attack` from beat 4 |
+| P4-P5 Dad, the way home | `attack` with `setIntensity(.3)` (drums, bass and drone only) |
+| P6 the reeds | no music: `mill-wheel` loop, `fire-crackle`, one `crash` |
+| P7 dawn | the wheel only, then `battle-stag` when the Stag appears |
+| P8 Seraphine | `battle-stag` cuts (`stop({fade: .05})`), `seraphine` enters with the light |
+| Ch 1-4 the Ford by day | `brindle-ford` (morning/dusk/night arrangements still to come) |
+| Ch 2 the hall; Ch 5 morning | `branch-hall` |
+| Ch 5 the fields | a wild-fields theme (to come; `battle-wild` for the fights) |
+| Ch 6 the draw | `branch-hall` stops for the draw (`stop`), silence, then back |
+| Ch 7 the duelling ground | `battle-tournament`; `duel-start` per duel |
+| Ch 8 the final | `battle-rival` from beat 5 |
+| Ch 9 the badges; the mill | Brindle Ford's fullest arrangement and the melody alone (to come; `homecoming` meanwhile) |
 
 ### Act I demo cue sheet (story/demo/act1.md)
 
