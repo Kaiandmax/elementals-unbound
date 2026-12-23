@@ -39,12 +39,12 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
 // a place: the branch hall on the square, the inn, the smithy and the bakery on the main street, the hall's barn, thatched
 // cottages by the gates, the house burnt in the fire and never rebuilt, and Calder Mill outside the wall.
 /* Painted areas (designer, 2026-12-23): one Retro Diffusion painting covers a whole area (Brindle Ford: artpx/map_ford_big.png,
-   912x464 drawn at k = 3, so 85x43 tiles of 32 px from tile x, y). Inside it the painting is the ground and everything standing;
+   2720x1376 drawn at k = 1, so 85x43 tiles of 32 px from tile x, y; repainted at 3x with RD image_edit on 2026-12-23, recipe in tools/art/bigtown/README.md). Inside it the painting is the ground and everything standing;
    the map's rows (built to match it by tools/art/fordbig_rows.py) still say what's solid, where doors are, and so on. Generated
    houses, trees, fences and decor inside the rectangle are dropped; each building and tree group of the rows becomes a "paint"
    object (its own crop of the painting, drawn in depth order so people go behind roofs), and painted houses still burn and light
    their windows. Collision inside comes from the tiles: anything not walkable is solid. */
-const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:3 } ] };
+const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1 } ] };
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
 const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill" } };   // the town's own houses are in its painting
 // Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
