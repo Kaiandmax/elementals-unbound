@@ -51,6 +51,28 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 **Needs:** a crowd big enough to read as twenty-three; a crowd rush on short paths; Teo's hand-out walk.
 **Point:** a real test, with a lot of people about to fail it.
 
+### P1b. The town sees them off (cutscene, straight after P1's rush)
+
+*Added 2026-12-23 (designer's v0.90 playtest: more Prologue-style staged scenes). Overheard; nobody turns to Wren to explain anything.*
+
+**Where:** the street from the square to the south gate, and the wall walk either side of the gate. Dawn, mist lifting.
+**Marks:** to come with the big Ford (Game Dev's four-quarter town). Positions below are described, not in tiles.
+**Sound:** the rush of feet; doors opening; a few shouts from the wall. The cockerel again, further off.
+**On stage:** Hesk at his tally with the chalk already in his hand. The washer at her door with a shawl over her nightdress. The baker in her doorway with a basket of yesterday's heels. Along the wall walk either side of the gate, eight or so townsfolk with coats over their nightclothes. Mads at the far end of the wall walk, with a clear space round him that nobody steps into.
+**Beats** (new key `b1_ch5_wall`):
+1. SEE: the camera runs ahead of the rush, down the street. Doors open as it passes; people stand in them.
+2. SEE: the rush streams past the tally. Hesk draws one stroke without looking round.
+3. Washer: "Is that another one?"
+4. Hesk: "Pruett's again, in the night. The fox."
+5. SEE: the baker holds out a heel of bread. Coll takes it at a run without slowing.
+6. Coll: "Thank you! I'll pay you back! I won't, but thank you!"
+7. SEE: shouts from the wall walk as the hopefuls reach the gate, as short barks over the moving crowd: "Go on, then!" / "Bring something back!" / "Mind Pruett's fox!"
+8. SEE: Wren passes the tally (Pell is still walking, well behind). Hesk looks at Wren and lifts the chalk an inch. No line.
+9. SEE: the camera tilts up to the wall walk: the townsfolk leaning out, and Mads at the end, not leaning, not shouting. Into P2.
+**Must have:** the whole town up at dawn to watch; Hesk's stroke as they pass (thirty-four, see `b1_hesk_ch5`); Mads apart from the others on the wall.
+**Needs:** townsfolk drawn on the wall walk (P2 already asks this for Mads); a crowd rush down the street (P1's).
+**Point:** the town is out on its walls because it has nobody else to send. The tally keeps going up while they watch.
+
 ### P2. The south gate (cutscene, first time through)
 
 **Where:** the south gate (64,66).

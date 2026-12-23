@@ -94,6 +94,37 @@ Eight who came back with essence. Three are new names (Story's; Game Dev can use
 **Must have:** a few lines about tomorrow; Jessa seen or heard of but not met.
 **Point:** the whole town is thinking about the same duel.
 
+### P3b. The inn after the draw (cutscene, the first time Wren passes the inn door in P3; then back to the walk)
+
+*Added 2026-12-23 (designer's v0.90 playtest: more Prologue-style staged scenes). Overheard; nobody turns to Wren to explain anything.*
+
+**Where:** the inn (`inn_ford`), late, the fire low. Half the tables empty now.
+**Marks:** to come with the big Ford (Game Dev's four-quarter town). Positions below are described, not in tiles. Same table as Chapter 4's `b1_ch4_inn`.
+**Sound:** the hearth; a cup set down; the river outside when the door swings.
+**On stage:** Coll, Ada and Pell at the table where Pell joined them in Chapter 4. Coll with a bowl. Ada with her little ledger. Pell with the academy deck face down on the table and his hand flat on it, not shuffling. The innkeeper wiping the bar.
+**Beats** (new key `b1_ch6_inn`):
+1. SEE: Wren comes to the inn door (or in, if the trigger is inside); control is taken. The three haven't seen Wren yet.
+2. Coll: "Sim Pruett. I don't know anything about Sim Pruett."
+3. Ada: "He counts his charge on his fingers under the table. He thinks nobody sees."
+4. Coll: "How do you know that?"
+5. Ada: "I watched him all afternoon. You were eating."
+6. Coll: "Who's Robin Carse, then?"
+7. Ada: "Robin Carse is my problem. Eat your stew."
+8. SEE: Coll turns to Pell, spoon up.
+9. Coll: "You've got Nell Ashby. She's nice. She lent me a pencil."
+10. SEE: Pell doesn't answer. A pause with no text box. His thumb moves on the edge of the deck.
+11. Ada: "He's been like that since the draw."
+12. Pell: "I'm thinking."
+13. Coll: "About Nell?"
+14. Pell: "No."
+15. SEE: Pell puts the deck back inside his jacket. He looks up and sees Wren at the door. For once he has nothing to say. He looks back at the table.
+16. Coll (seeing Wren): "Jessa Tanner. That's rotten luck. Really rotten."
+17. Ada: "Go to bed, Wren. We're all about to." Control returns.
+**Player (after):** talk lines, new keys: `b1_coll_inn6` "Coll: Ada says I'll beat Sim if I don't rush. I always rush. That's my whole plan." / `b1_ada_inn6` "Ada: I'm not worried about Robin. I'm worried about my ankle, and I'm not talking about my ankle." / `b1_pell_inn6` "Pell: Not tonight, Calder."
+**Must have:** Pell's hand on the deck and his silence (he's already weighing it: the plant pays off when he sells it in Chapter 9); the three still at one table.
+**Needs:** nothing new: Chapter 4's inn staging and the deck prop. Pell's silhouette shuffling at the inn window (P3) shows only after this scene has played, so it doesn't contradict it.
+**Point:** the three have become a sort of group without deciding to, and Pell is quiet for the first time.
+
 ### P4. The stairs (cutscene, on entering the mill)
 
 **Where:** Calder Mill, after midnight. One candle.

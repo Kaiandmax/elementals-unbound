@@ -38,6 +38,35 @@ Day two, noon. The market square is a duelling ground and the whole town comes; 
 **Needs:** a combined Dad-with-Tilly-on-shoulders sprite (or Tilly drawn above Dad); the rope/chalk ground; benches.
 **Point:** this is the biggest day the Ford has had since the fire, and the player is in the middle of it.
 
+### P1b. Two in the crowd (cutscene, the first time Wren walks along the crowd's edge in P1)
+
+*Added 2026-12-23 (designer's v0.90 playtest: more Prologue-style staged scenes). Overheard; nobody turns to Wren to explain anything.* It shows that the fire still divides the town.
+
+**Where:** the edge of the crowd round the duelling ground, noon.
+**Marks:** to come with the big Ford (Game Dev's four-quarter town). Positions below are described, not in tiles.
+**Sound:** the crowd, loud; it drops under the two voices while they talk and rises for the shouts in beat 9.
+**On stage:** the thatcher (new NPC, an older man with a straw-burr on his sleeve) and the netmaker (new NPC, a woman with a half-mended net over her arm), standing together at the back of the crowd, facing the ground, their backs to Wren.
+**Beats** (new key `b1_ch7_overheard`):
+1. SEE: Wren comes up behind them; control is taken. Neither looks round.
+2. Thatcher: "Hob's girl and the miller's. In the first round."
+3. Netmaker: "Hattie drew them out of her own hat. I watched her do it."
+4. Thatcher: "I didn't say she didn't."
+5. SEE: a pause with no text box.
+6. Thatcher: "I put the Tanners' roof back on, after. Nobody asked me to. Nobody paid me."
+7. Netmaker: "And Calder carried flour up their lane every week that winter. I know. I saw him."
+8. Thatcher: "Nobody's taking sides."
+9. SEE: two shouts from the crowd at once, over each other: "Go on, the miller's!" / "Come on, Jessa!" The two of them look at each other.
+10. Netmaker: "Half this square is."
+11. Thatcher: "Hob went into the square that night. So did Calder. One of them came home."
+12. Netmaker: "That's not Wren's fault."
+13. Thatcher: "I know it isn't. I'd just rather it wasn't those two out there."
+14. SEE: the netmaker turns, sees Wren, and puts a hand on the thatcher's arm. He turns too.
+15. Thatcher: "Good luck, Wren. I mean that." SEE: he means it, and he doesn't look at Wren while he says it. Control returns.
+**Player (after):** talk lines, new keys: `b1_thatcher_ch7` "Thatcher: I've known that girl since she could walk. I've known you as long. Go on." / `b1_netmaker_ch7` "Netmaker: Don't mind him. He's said the same to her."
+**Must have:** the pause; the two shouts over each other; "One of them came home."; the thatcher wishing Wren luck anyway.
+**Needs:** two new NPC sprites (or reuse two town folk sprites with new speaker names).
+**Point:** the town is cheering for both of them, and the fire is still in it. The duel isn't only Wren's and Jessa's.
+
 ### P2. The first duel, watched (cutscene, plays once when Wren first steps near the ground)
 
 **Where:** the duelling ground.
