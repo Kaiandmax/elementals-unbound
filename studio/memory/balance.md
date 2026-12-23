@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-22 23:55 UTC (Fire commons: Rally the Flames and Firebolt pinned).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 01:50 UTC (Starter matchups: Surge 5, Sovereign of Gales 6; stag fight back to L2).
 
 ## Standing decisions (designer, dated)
 
@@ -37,7 +37,8 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - **Blaze Covenant 1/1 at 2 charge** (#124): loot test 37/32/68/81, cast 99% (2,000 a cell). 1/1 at 3 got 63, 2/2 at 3 got 75. fire_swarm/fire_pyro moved within noise (45/43% vs mono commons; both weak, pre-existing).
 - **Lightning uncommons: Storm Conductor pinned 2/2** (#130, 2026-12-22 check-in, `MANI_PIN`, the only non-loot pin). EF lightning:u has one useful step: at 1.065 Chain Lightning turns into "4 damage + chain" for 2, at 1.07 Storm Conductor goes 1/1 -> 2/2. Conductor alone is the L3 lift. lightning_overload vs mono c/u/r, L3 (800-2,000 a cell): 54/36/32 -> 63/51/42. L5 (160-320 a cell): vs uncommons 53 -> 59, vs rares 41 -> 55 (high: other uncommons 23-37 vs rares at L5). EF 1.08 instead: L3 61/51/37 but L5 vs rares ~60. Weighted to L3 per the designer's rule. If L5 must come down, ask Game Dev why L3 plays Overload worse (the L3/L5 gap is largest for this deck).
 - **Fire commons pinned** (#138, 2026-12-22 check-in, `MANI_PIN`). fire_swarm 44 / fire_pyro 42% in tier at L3 (fire 11 points under the top element). Every EF fire:c step rewrites riders (1.16-1.28: Firebolt to 1-2 damage, Rally loses its draw, Scorch loses its draw) and swings wildly (pyro 57/55/40/48/69 at 1.16/1.18/1.20/1.22/1.25), so EF stays 1.137 and two cards are pinned: Rally the Flames 1 Energy (text unchanged), Firebolt 1 Energy for 2 damage (OC 2: 2 to the enemy). Pins now set a basic card's Energy cost (`cost`; charge for a Manifest). L3 in tier (200-300 a pair): swarm 54, pyro 53; element means fire 53.5, water 48, earth 50, wind 50, lightning 53.5. vs mono uncommons 45 / 33. L5 (30 a pair): swarm 45, pyro 63 (watch). Stat-only pins (Torchbearer 3/3, Herald 4/4, Apprentice 2/2...) moved little; Smoldering Tome drawing instead of charge made pyro worse (32); Firebolt 1 Energy + charge went to 64 (too much). Orchard wilds still 80-90% for the player; loot tests unchanged (Colossus rebuilt rows ~32% before and after, pre-existing). `a1_pell` (fire_swarm L5) isn't referenced anywhere now.
-- Board tasks queued: t-balance-startermatchups.
+- **Starter matchups, first step** (2026-12-23 check-in, `MANI_PIN`): Pyroclastic Surge 4 -> 5 charge, Sovereign of Gales 5 -> 6 (each only in its Starter). Ablation (each card swapped out, scratch abl.js): Fire beats Wind through Surge (without it 35%); Wind beats Water through Sovereign of Gales (without it 51%) and cheap evasive creatures; Gust Sprite (1/1 Airborne Haste for 1) is the best card in the Wind Starter. L3, 600 a pair: Fire-Wind 83 -> 68, Lightning-Fire 70 -> 67, Wind-Water 76 -> 69, Wind-Earth 72 -> 73 (unchanged); element means 50/46/48/55/52. L5 (40 a pair) moved the same way; Earth Starter is the L5 outlier (34-40, Wind beats it ~88% at L5). Tried and rejected: Surge at 2 damage (Fire-Wind still 82), Wind creatures 1/3 for 2/2 (no change), Sovereign 4/4 or 3/5 (no change). Wind vs Earth needs a deck change (Earth has no answer to flyers): TCG's call. Loot tests hold (Blaze 76, Zephyra 83, Cloud Palace 82 rebuilt). Note `fx` pins: `spell:` is a "whenever you cast a spell" trigger; a spell Manifest's own effect is `play:`.
+- **The Burning Stag** (`b1_stag`, Prologue survive-3, lossOk) at level 2 (was 3): the fire:u lift (#123) dropped survival from 79% to ~50%; level 2 gives 78% on a Starter. Any EF change to fire:u, recheck it.
 - **fire_fury at L5** after fire:u 1.14: 66% vs uncommons, 50 vs rares (160 a cell); L3 56/46 and 77 vs commons. The 1.13 -> 1.14 step (Inferno Charger 6/7, Fury Unleashed gives 2 charge) is the only lift; 1.08-1.13 all read ~40 in tier at L3. Kept 1.14. wind_gale at L5: 46 vs uncommons, 36 vs rares (fine).
 - **Health floor** (#124): normalization never leaves a creature under 1 health. Storm Crow is written 2/0, now 2/1.
 
@@ -45,8 +46,9 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 
 1. Uncommons done (L3 in tier: fire 56, water ~54, earth ~51, wind ~45-49, lightning 51). Watch: fire_fury 75-77% vs commons at L3 and 66 in tier at L5; lightning_overload 55 vs rares at L5.
 2. Fire commons done (pinned, see above). Watch fire_pyro at L5 (63 in tier).
-3. Lopsided Starter matchups (TCG asked to keep them on the list): Fire beats Wind ~85%, Wind beats Water ~79%.
-4. Check Act II, Story's renames and the Copper rank-up duel when they land.
+3. Lopsided Starter matchups: first step done (see above). Left: Wind beats Earth ~73% at L3 and ~88% at L5; asked TCG about an anti-air card for the Earth Starter.
+4. TCG's day-one wilds and hall decks (design/book1.md, #141) carry TCG's own sim numbers; recheck with actchk once Game Dev wires them into rpg/encounters.js.
+5. Check Act II, Story's renames and the Copper rank-up duel when they land.
 
 ## Open threads (board ids)
 
