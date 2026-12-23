@@ -1,6 +1,6 @@
 # Big Brindle Ford (four Retro Diffusion quarters)
 
-`artpx/map_ford_big.png` (912x464 art px; drawn at 3x it is about 85x43 tiles of 32 px) replaces `artpx/map_ford.png` (512x288) once the town rows and Book 1 marks are rebuilt for it.
+`artpx/map_ford_big.png` (912x464 art px; drawn at 3x it is about 85x43 tiles of 32 px) replaced `artpx/map_ford.png` (512x288) in the big-Ford rebuild; its tile rows come from `tools/art/fordbig_rows.py`.
 
 How it was made (2026-12-23, designer's request "split the town into 4 chunks and have Retro Diffusion build each so they come together"):
 

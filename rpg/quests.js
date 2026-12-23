@@ -4,23 +4,23 @@
    kind: "main" | "contract" | "side". A step may take when / unless: it's skipped while they don't hold (chores done in any order).
    Book 1 (v0.89): one main quest per chapter of Story's plan (https://claude.ai/artifact/Stt5cfufji6qawxPDtDzNC). The
    objective lines are Game Dev drafts for Story to rewrite; flags are b1_* (rpg/book1.js lists them). */
-const B1_HOME = { map:"house", x:5, y:6 }, B1_HALL = { map:"hall_ford", x:6, y:7 }, B1_SQUARE = { map:"hearthvale", x:62, y:60 };
+const B1_HOME = { map:"house", x:5, y:6 }, B1_HALL = { map:"hall_ford", x:6, y:7 }, B1_SQUARE = { map:"hearthvale", x:70, y:63 };
 const RPG_QUESTS = [
   { id:"b1_pro", kind:"main", title:"Prologue: The Fire", steps:[
-    { done:"b1_card",        text:"Find Mads at the fair. He said he'd show Bea something.", at:{ map:"hearthvale", x:64, y:58 } },
-    { done:"scene_b1_out",   text:"The mill alley is burning. Find another way to the north gate.", at:{ map:"hearthvale", x:65, y:45 } },
-    { done:"b1_hid",         text:"Get Bea home to the mill, round by the meadow.", at:{ map:"hearthvale", x:54, y:44 } },
-    { done:"b1_pro_done",    text:"Stand in front of Bea.", at:{ map:"hearthvale", x:57, y:45 } },
+    { done:"b1_card",        text:"Find Mads at the fair. He said he'd show Bea something.", at:{ map:"hearthvale", x:72, y:61 } },
+    { done:"scene_b1_out",   text:"The mill alley is burning. Find another way to the north gate.", at:{ map:"hearthvale", x:87, y:45 } },
+    { done:"b1_hid",         text:"Get Bea home to the mill, round by the meadow.", at:{ map:"hearthvale", x:76, y:44 } },
+    { done:"b1_pro_done",    text:"Stand in front of Bea.", at:{ map:"hearthvale", x:79, y:45 } },
   ] },
   { id:"b1_ch1", kind:"main", title:"Chapter 1: Spring", start:"b1_pro_done", steps:[
     { done:"b1_dad_talk1",   text:"Morning at the mill. Talk to Dad.", at:{ map:"house", x:8, y:4 } },
     { done:"b1_job_hopper",  text:"Fill the hopper: a sack of grain from the stack by the wall.", at:{ map:"house", x:8, y:6 }, when:"b1_dad_talk1", unless:"b1_grain" },
     { done:"b1_job_hopper",  text:"Tip the grain into the hopper.", at:{ map:"house", x:9, y:4 }, when:"b1_grain" },
     { done:"b1_job_sacks",   text:"Tie off the full sacks at the chute.", at:{ map:"house", x:10, y:4 } },
-    { done:"b1_job_sluice",  text:"Free the sticking sluice gate by the pond.", at:{ map:"hearthvale", x:59, y:38 } },
+    { done:"b1_job_sluice",  text:"Free the sticking sluice gate by the pond.", at:{ map:"hearthvale", x:81, y:38 } },
     { done:"b1_tilly_done",  text:"Back inside to Dad.", at:{ map:"house", x:8, y:4 } },
     { done:"b1_flour_up",    text:"Pick up the baker's flour from the chute.", at:{ map:"house", x:10, y:4 } },
-    { done:"b1_flour",       text:"Carry the morning's flour to the bakery.", at:{ map:"hearthvale", x:88, y:56 } },
+    { done:"b1_flour",       text:"Carry the morning's flour to the bakery.", at:{ map:"hearthvale", x:108, y:66 } },
   ] },
   { id:"b1_ch2", kind:"main", title:"Chapter 2: The Notice Board", start:"b1_flour", steps:[
     { done:"b1_signed",      text:"Sign up for the trials at the branch hall.", at:{ map:"hall_ford", x:3, y:2 } },
@@ -28,31 +28,31 @@ const RPG_QUESTS = [
     { done:"b1_ch3",         text:"Go home.", at:B1_HOME },
   ] },
   { id:"b1_ch3", kind:"main", title:"Chapter 3: Practice", start:"b1_ch3", steps:[
-    { done:"b1_duel1",       text:"Meet Jessa in the river meadow below the mill.", at:{ map:"hearthvale", x:66, y:39 } },
-    { done:"b1_duel2",       text:"Again. This time, build around Mads's cards.", at:{ map:"hearthvale", x:66, y:39 } },
-    { done:"b1_ch3_done",    text:"A wild in the reeds. Drive it off.", at:{ map:"hearthvale", x:63, y:41 } },
+    { done:"b1_duel1",       text:"Meet Jessa in the river meadow below the mill.", at:{ map:"hearthvale", x:88, y:39 } },
+    { done:"b1_duel2",       text:"Again. This time, build around Mads's cards.", at:{ map:"hearthvale", x:88, y:39 } },
+    { done:"b1_ch3_done",    text:"A wild in the reeds. Drive it off.", at:{ map:"hearthvale", x:85, y:41 } },
   ] },
   { id:"b1_ch4", kind:"main", title:"Chapter 4: The Examiner", start:"b1_ch4", steps:[
-    { done:"b1_landed",      text:"Half the town is at the landing to see the barge come in.", at:{ map:"hearthvale", x:69, y:59 } },
+    { done:"b1_landed",      text:"Half the town is at the landing to see the barge come in.", at:{ map:"hearthvale", x:89, y:63 } },
     { done:"b1_ch5",         text:"Go home for supper.", at:B1_HOME },
   ] },
   { id:"b1_ch5", kind:"main", title:"Chapter 5: Day One", start:"b1_ch5", steps:[
     { done:"b1_rules",       text:"Be in the hall yard at dawn.", at:B1_SQUARE },
-    { done:"b1_bound",       text:"Go out through the south gate, beat a wild and bind something from it.", at:{ map:"hearthvale", x:69, y:74 } },
-    { done:"b1_ch5_done",    text:"Back through the south gate before the dusk bell.", at:{ map:"hearthvale", x:63, y:61 } },
+    { done:"b1_bound",       text:"Go out through the south gate, beat a wild and bind something from it.", at:{ map:"hearthvale", x:84, y:89 } },
+    { done:"b1_ch5_done",    text:"Back through the south gate before the dusk bell.", at:{ map:"hearthvale", x:71, y:64 } },
   ] },
   { id:"b1_ch6", kind:"main", title:"Chapter 6: The Draw", start:"b1_ch5_done", steps:[
     { done:"b1_drawn",       text:"The draw is at the hall tonight.", at:B1_HALL },
     { done:"b1_ch7",         text:"Go home. Try to sleep.", at:B1_HOME },
   ] },
   { id:"b1_ch7", kind:"main", title:"Chapter 7: Jessa", start:"b1_ch7", steps:[
-    { done:"b1_jessa_beaten", text:"The square is a duelling ground today. Jessa's waiting.", at:{ map:"hearthvale", x:63, y:59 } },
-    { done:"b1_ch7_done",    text:"Jessa went home. Go after her.", at:{ map:"hearthvale", x:54, y:61 } },
+    { done:"b1_jessa_beaten", text:"The square is a duelling ground today. Jessa's waiting.", at:{ map:"hearthvale", x:71, y:62 } },
+    { done:"b1_ch7_done",    text:"Jessa went home. Go after her.", at:{ map:"hearthvale", x:55, y:75 } },
     { done:"b1_ch8",         text:"Go home.", at:B1_HOME },
   ] },
   { id:"b1_ch8", kind:"main", title:"Chapter 8: The Final", start:"b1_ch8", steps:[
-    { done:"b1_coll_beaten", text:"Semi-final: Coll, in the square.", at:{ map:"hearthvale", x:61, y:60 } },
-    { done:"b1_final",       text:"The final: Pell.", at:{ map:"hearthvale", x:63, y:60 } },
+    { done:"b1_coll_beaten", text:"Semi-final: Coll, in the square.", at:{ map:"hearthvale", x:69, y:63 } },
+    { done:"b1_final",       text:"The final: Pell.", at:{ map:"hearthvale", x:71, y:63 } },
     { done:"b1_ch8_done",    text:"That night, the hall.", at:{ map:"hall_ford", x:9, y:4 } },
   ] },
   { id:"b1_ch9", kind:"main", title:"Chapter 9: Four Tins", start:"b1_ch8_done", steps:[

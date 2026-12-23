@@ -34,24 +34,21 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
 // Named buildings (top-left of the footprint). Brindle Ford (v0.89): every building is picked by hand so the town reads as
 // a place: the branch hall on the square, the inn, the smithy and the bakery on the main street, the hall's barn, thatched
 // cottages by the gates, the house burnt in the fire and never rebuilt, and Calder Mill outside the wall.
-/* Painted areas (designer, 2026-12-23): one Retro Diffusion painting covers a whole area (Brindle Ford: artpx/map_ford.png,
-   512x288 drawn at k = 3, so 48x27 tiles of 32 px from tile x, y). Inside it the painting is the ground and everything standing;
-   the map's rows (built to match it by tools/art/ford_rows.py) still say what's solid, where doors are, and so on. Generated
+/* Painted areas (designer, 2026-12-23): one Retro Diffusion painting covers a whole area (Brindle Ford: artpx/map_ford_big.png,
+   912x464 drawn at k = 3, so 85x43 tiles of 32 px from tile x, y). Inside it the painting is the ground and everything standing;
+   the map's rows (built to match it by tools/art/fordbig_rows.py) still say what's solid, where doors are, and so on. Generated
    houses, trees, fences and decor inside the rectangle are dropped; each building and tree group of the rows becomes a "paint"
    object (its own crop of the painting, drawn in depth order so people go behind roofs), and painted houses still burn and light
    their windows. Collision inside comes from the tiles: anything not walkable is solid. */
-const PX_PAINT = { hearthvale: [ { img:"map_ford", x:48, y:46, w:48, h:27, k:3 } ] };
+const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:3 } ] };
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
-const PX_HOUSE_AT = { hearthvale: {
-  "53,41":"house_mill", "58,48":"house_hall", "53,47":"house_thatch", "66,47":"house_thatch", "74,47":"house_cottage1", "79,47":"house_barn",
-  "85,47":"house_thatch", "74,52":"house_tavern", "83,52":"house_smithy", "87,52":"house_shop", "54,58":"house_cottage2", "59,58":"house_cottage1",
-  "74,58":"house_ruin", "78,58":"house_cottage2", "83,58":"house_thatch", "87,58":"house_cottage1" } };
+const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill" } };   // the town's own houses are in its painting
 // Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
 // The burnt house was a whole house on the night of the fair (the Prologue is ten years before the rest).
 // Ch 2 (scene sheet P1): the half of Brindle Ford that burned is new timber on old, blackened stone footings; east of the river
 // the houses are weathered all the way up. [x0, y0, x1, y1] by a building's top-left tile, and the flags that show it.
-const PX_SOOT = { hearthvale: [ { rect:[53, 46, 69, 65], when:"b1_pro_done", kind:"soot" }, { rect:[73, 46, 92, 65], when:"b1_pro_done", kind:"old", not:["house_ruin"] } ] };
-const PX_HOUSE_WHEN = { hearthvale: { "74,58": [ { unless:"b1_pro_done", img:"house_cottage2" } ] } };
+const PX_SOOT = { hearthvale: [ { rect:[53, 48, 90, 84], when:"b1_pro_done", kind:"soot" }, { rect:[98, 48, 132, 84], when:"b1_pro_done", kind:"old", not:["house_ruin"] } ] };
+const PX_HOUSE_WHEN = { hearthvale: {} };
 const PX_HOUSE_DOOR = { house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3, house_hall:0.365, house_smithy:0.31,
   house_barn:0.4, house_ruin:0.58, house_thatch:0.2 };
 // Furniture for groups of table tiles ("t"): by the group's shape. Wall pieces stand against a back wall.
@@ -87,13 +84,13 @@ const PX_PLACE = {
   tanner_house: [ ["rug", 4, 4.6], ["bed", 6.3, 2.6], ["wardrobe", 1.6, 1.95], ["plant", 6.5, 5.95] ],
   hearthvale: [
     // Calder Mill
-    ["reeds", 53.5, 36.6], ["reeds2", 53.4, 38.3], ["reeds", 59.6, 36.0], ["reeds2", 60.4, 37.9], ["reeds", 54.2, 35.1], 
-    ["crates", 109.4, 44.9], ["barrel", 109.3, 43.7],   // the binder's things at the standing stones
-    ["barrels", 58.3, 44.4], ["cart", 53.6, 45.6], ["reeds2", 63.0, 43.3], ["reeds", 64.0, 43.5], ["reeds2", 62.2, 43.6], ["reeds", 68.6, 42.6], ["reeds2", 69.2, 37.5]
+    ["reeds", 75.5, 36.6], ["reeds2", 75.4, 38.3], ["reeds", 81.6, 36.0], ["reeds2", 82.4, 37.9], ["reeds", 76.2, 35.1], 
+    ["crates", 149.4, 44.9], ["barrel", 149.3, 43.7],   // the binder's things at the standing stones
+    ["barrels", 80.3, 44.4], ["cart", 75.6, 45.6], ["reeds2", 85.0, 43.3], ["reeds", 86.0, 43.5], ["reeds2", 84.2, 43.6], ["reeds", 90.6, 42.6], ["reeds2", 91.2, 37.5]
   ]
 };
 // Town streets: path tiles inside these rectangles are cobbled; "all" also cobbles open ground (a square).
-const PX_COBBLE = { hearthvale: [ [52, 46, 92, 66] ] };
+const PX_COBBLE = { hearthvale: [ [53, 48, 132, 84] ] };
 const PX_MOBS = { fire:["mon_fire1","mon_fire2","mon_fire3"], water:["mon_water1","mon_water2","mon_water3"], earth:["mon_earth1","mon_earth2","mon_earth3"],
   wind:["mon_wind1","mon_wind2","mon_wind3"], lightning:["mon_lightning1","mon_lightning2","mon_lightning3"] };
 // Townsfolk: grey-haired NPCs get an older face; guards get the guard. Creature NPCs use a monster sprite.
