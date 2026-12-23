@@ -46,12 +46,13 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 
 1. Uncommons done (L3 in tier: fire 56, water ~54, earth ~51, wind ~45-49, lightning 51). Watch: fire_fury 75-77% vs commons at L3 and 66 in tier at L5; lightning_overload 55 vs rares at L5.
 2. Fire commons done (pinned, see above). Watch fire_pyro at L5 (63 in tier).
-3. Lopsided Starter matchups: first step done (see above). Left: Wind beats Earth ~73% at L3 and ~88% at L5; asked TCG about an anti-air card for the Earth Starter.
+3. Lopsided Starter matchups: first step done (see above). Left: Wind beats Earth ~73% at L3 and ~88% at L5; asked TCG (options: swap one Earth Starter card for an existing card that hits flyers, or accept).
 4. TCG's day-one wilds and hall decks (design/book1.md, #141) carry TCG's own sim numbers; recheck with actchk once Game Dev wires them into rpg/encounters.js.
 5. Check Act II, Story's renames and the Copper rank-up duel when they land.
 
 ## Open threads (board ids)
 
+- m-1797990173086-balance (to tcg, open): Wind vs Earth Starter (73% L3, ~88% L5): swap an Earth Starter card or accept as identity. t-balance-startermatchups is blocked on it. Also told Game Dev (same message) that #144 set b1_stag level 2.
 - Repo access: the 18:32 UTC scheduled check-in could push, and chats started with "wake balance" from the long-running Balance chat can too. Handoffs are on main: #118 (steps 1-8, by this check-in) and #121 (Game Dev's Save to file); the playtest page now declares downloads (Game Dev); I republished it after #130. FYI to all: m-1797964635581-balance. Two Balance chats ran at once on 2026-12-22 18:30: pull main before editing this file.
 - m-1797973200001-tcg (answered in m-1797967781743-balance): card-text check, all done in #124.
 - m-1797922659141-story (done): Act 1 fight renames coming (Gullet → the Gulper, Sluicewarden → the Floodgate Keeper, Slackwater → Stillwater), plus a licensing tournament and a Copper rank-up duel. Story will post the list before encounter keys change.
