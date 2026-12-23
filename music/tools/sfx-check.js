@@ -12,9 +12,9 @@ const root = path.join(__dirname, "..");
   if (!measureOnly && fs.existsSync(lvPath)) await p.addScriptTag({ content: fs.readFileSync(lvPath, "utf8") });
   if (measureOnly) {
     const lv = await p.evaluate(async () => { const out = {};
-      for (const finish of ["enhanced", "chip"]) for (const id of EU_SFX.ids()) {
+      for (const finish of ["orchestral", "enhanced", "chip"]) for (const id of EU_SFX.ids()) {
         const sr = 44100, probe = new OfflineAudioContext(2, sr, sr), len = EU_SFX.play(probe, probe.destination, id, 0, { finish, el: "fire", trim: 0 });
-        const ctx = new OfflineAudioContext(2, Math.ceil((len + .3) * sr), sr); EU_SFX.play(ctx, ctx.destination, id, 0, { finish, el: "fire", trim: 0 });
+        const ctx = new OfflineAudioContext(2, Math.ceil((len + .7) * sr), sr); EU_SFX.play(ctx, ctx.destination, id, 0, { finish, el: "fire", trim: 0 });
         const buf = await ctx.startRendering(); let pk = 0; for (let c = 0; c < 2; c++) for (const x of buf.getChannelData(c)) pk = Math.max(pk, Math.abs(x));
         (out[id] = out[id] || {})[finish] = +(EU_SFX.SFX[id].peak - 20 * Math.log10(pk)).toFixed(1); }
       return out; });
@@ -24,9 +24,9 @@ const root = path.join(__dirname, "..");
   }
   const rows = await p.evaluate(async () => {
     const out = [], db = (v) => +(20 * Math.log10(v || 1e-9)).toFixed(1);
-    for (const finish of ["enhanced", "chip"]) for (const id of EU_SFX.ids()) for (const el of id.match(/card-play|spell-cast|charge/) ? ["fire", "water", "earth", "wind", "lightning"] : [null]) {
+    for (const finish of ["orchestral", "enhanced", "chip"]) for (const id of EU_SFX.ids()) for (const el of id.match(/card-play|spell-cast|charge/) ? ["fire", "water", "earth", "wind", "lightning"] : [null]) {
       const sr = 44100, probe = new OfflineAudioContext(2, sr, sr), len = EU_SFX.play(probe, probe.destination, id, 0, { finish, el });
-      const ctx = new OfflineAudioContext(2, Math.ceil((len + .5) * sr), sr);
+      const ctx = new OfflineAudioContext(2, Math.ceil((len + .5 + (finish === "orchestral" ? .35 : 0)) * sr), sr); // the hall rings on
       EU_SFX.play(ctx, ctx.destination, id, 0, { finish, el });
       const buf = await ctx.startRendering(); let pk = 0, s = 0, nan = 0, tail = 0; const n = buf.length;
       for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c);
@@ -40,7 +40,7 @@ const root = path.join(__dirname, "..");
   for (const r of rows) { const f = [];
     if (r.peak > -3) f.push("LOUD"); if (r.peak < -20) f.push("QUIET"); if (r.tail > -50 && !r.loop) f.push("TAIL"); // loops overlap the next pass on purpose if (r.nan) f.push("NaN");
     if (f.length) bad++;
-    console.log(`${r.finish.padEnd(9)} ${r.id.padEnd(22)} ${String(r.len).padStart(5)}s  peak ${String(r.peak).padStart(6)}  rms ${String(r.rms).padStart(6)}  tail ${String(r.tail).padStart(7)}  ${f.join(" ") || "ok"}`); }
+    console.log(`${r.finish.padEnd(10)} ${r.id.padEnd(22)} ${String(r.len).padStart(5)}s  peak ${String(r.peak).padStart(6)}  rms ${String(r.rms).padStart(6)}  tail ${String(r.tail).padStart(7)}  ${f.join(" ") || "ok"}`); }
   console.log(`${rows.length} renders, ${bad} flagged`);
   process.exit(bad ? 1 : 0);
 })();
