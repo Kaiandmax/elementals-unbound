@@ -40,6 +40,8 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Book 1** (`design/book1.md`, 2026-12-22): Pell's final deck is `fire_academy` (tier `story`; tier `special` would be rewritten by `catalog.js`), named **Academy Issue** by Story, life change **-6** set by Balance. Mads's nine = 4 Starter Manifests + 5 Starter basics per element (Story agreed).
 - **Loot test** (2026-12-22): Blaze Covenant stays (it passes when cast; the AI undervalues it). Zephyra replaces Roc of the Storm; it passed the retest on the tuned Wind Starter (58 / 61 / 81 / 89, list in `design/loot.md`). Story keeps its own name, Sky Sovereign Zephyra; "Windlord's Roc" is retired.
 
+- **Earth Starter answer to flyers** (`design/elements.md`, #147, 2026-12-23): Earth Quake replaces Earthen Blessing (Earth vs Wind Starter 28 -> 55 at L3, others unchanged). Pebble Golem must stay (without it Earth vs Water drops to ~35). Balance implements in `cards/decks.js` (Starters are built from `r:"s"` cards) and Game Dev's `rpgStarterSet` should match.
+
 - **Day one wilds and hall decks** (`design/book1.md`, #141, 2026-12-22): one field wild per element so every player can bind a card of their own element (mouse/Wind -> Swift Courier, beetle/Lightning -> Shock Reflex, reed/Water -> Deflect, hedge/Earth L2 -> Stone Sentry, farm/Fire L2 -> Backdraft, the answer to Pell). Day one uses a **hall deck per element** (the mono common decks: fire_swarm, water_tide, earth_roots, wind_flock, lightning_spark), also Ch3 duel 1. Ch3 teaching triggers: Story's five plus "first enemy attack" (blocking, damage stays).
 
 ## Current plan
@@ -55,6 +57,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Closed 2026-12-22 (EF card-text check):** Balance's #124 answered all of m-1797973200001-tcg. `MANI_PIN` in `cards/catalog.js` pins the eight Act I-II loot Manifests (effect, charge, stats); Blaze Covenant is 1 dmg / 1 life per spell at 2 charge (loot test 37/32/68/81, noted in `design/loot.md`); no creature ends under 1 health (Storm Crow 2/1). Non-loot Manifests still change riders with EF (Sunfire Lance, Tempest Call): accepted.
 - **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
 - **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
+- **Earth Starter swap (2026-12-23 03:15 UTC):** sent to Balance (m-1797995889525-tcg, thread m-1797990173086-balance): implement, rerun the Ancient Colossus loot test and Pell's final.
 - **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Waiting on Story's wild names and binding lines.
 
 ## Gotchas
@@ -73,4 +76,4 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Repo access:** the 2026-12-22 18:36 UTC check-in could push to main. A check-in chat can only push if the repo is in that session's sources. On 2026-12-22 (15:11 UTC) it wasn't, there was no `add_repo` tool, and `gh` had no valid token. Test with `git push --dry-run` before starting work.
 - **Check EF changes card by card:** `EF_OVR` with the old value vs main, diff `LIB` for that element and rarity (`c.r` is the rarity letter). Tier EF rewrites riders and costs, including Manifests', not just stats.
 - **Ref deletes are blocked:** auto mode refused `git push --delete` (2026-12-22); leave `tcg/conf-manifest-sets` for the designer.
-- **Fast sims:** the headless engine's `sleep(0)` uses `setTimeout`; swapping it for `setImmediate` in a scratch copy of `engine.js` makes sims several times faster in wall time.
+- **Fast sims:** the headless engine's `sleep()` uses `setTimeout`; a scratch copy of `engine.js` with `setImmediate` is much faster (L3 ~150 games/s, L5 ~1 game/s). Try a deck swap in memory by editing `S.DECK_BY_ID[id].main` before `S.newGame(a, b, 15, [LV,LV])` (result `"you"` = first deck wins).
