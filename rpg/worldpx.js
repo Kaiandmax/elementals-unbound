@@ -12,6 +12,10 @@
    Each map tile is 32 px here; ground textures are 64 px. */
 const RPGPX = { ready:false, loading:false, failed:false, img:{}, canvas:null, ctx:null, mapId:null, an:null, chunks:new Map(), fx:null };
 const PX_T = 32, PX_CH = 16, PX_CHUNK_MAX = 48;
+// Sprite sizes (designer, 2026-12-23: "sprites are too small"): people (char_*, Wren) draw about 56 px tall on 32 px tiles,
+// monsters (mon_*) 1.4x their old scale. Every explicit size (an NPC's size, wrenSize, a mob's scale) is multiplied by these.
+const PX_PEOPLE_K = 4 / 3, PX_MON_K = 1.4;
+function rpgPxSizeK(id){ return id && id.startsWith("mon_") ? PX_MON_K : id && (id.startsWith("char_") || id.startsWith("walk_")) ? PX_PEOPLE_K : 1; }
 // Ground texture per tile, with an optional tint (multiply) for variants that reuse a texture.
 const PX_GROUND = {
   ".":["grass"], "f":["grass"], ",":["grass",[0.82,0.9,0.78]], "s":["grass"], "h":["grass",[0.98,0.9,0.78]], "F":["field"],
@@ -306,7 +310,12 @@ function rpgPxAlpha(id){
 // Walking collision on a fine grid (4 cells per tile, 8 px each). Built from the tiles, then from what's drawn:
 // buildings, furniture, props and decorations block where their silhouette is within their `band`; doors and warps stay open.
 const PX_FINE = 4;
-// Inside a painted area: drop what the generator placed, add the painting's own buildings and trees as depth-sorted crops.
+// Inside a painted area: drop what the generator placed; everything that stands in the painting (buildings, trees, rocks,
+// walls and fences, by their tiles) becomes depth-sorted occluders, one per tile column and run of solid tiles, each with
+// its own feet line. They draw from a masked copy of the painting (rpgPxPaintOcc) that holds only solid cells and, above
+// each run, the non-ground pixels that stand up out of it (roofs, canopies, stakes): never ground a person can stand on.
+const PX_PAINT_RUNS = [ { set:"RHD", lift:0.55 }, { set:"P#QT", lift:1.8, wide:true }, { set:"oB", lift:0.4 }, { set:"I", lift:1.2 },
+  { set:"n", lift:0.8 }, { set:"V", lift:1 }, { set:"|X", lift:0.75 } ];
 function rpgPxPaintObjs(an, m, id){
   const areas = PX_PAINT[id]; if (!areas) return; const T = PX_T;
   const inside = (tx, ty) => !!rpgPxPaintAt(id, Math.floor(tx), Math.floor(ty));
@@ -316,13 +325,96 @@ function rpgPxPaintObjs(an, m, id){
   an.houses = an.houses.filter(h => !inside(h.x0, h.y0));
   an.lights = an.lights.filter(l => !inside(l.x / T, l.y / T));
   an.shadows = an.shadows.filter(s => !inside(s.x / T, s.y / T));
+  an.paintRuns = [];
   for (const a of areas){
-    const add = (gp, kind) => { if (gp.x0 < a.x || gp.y0 < a.y || gp.x1 >= a.x + a.w || gp.y1 >= a.y + a.h) return;
-      const lift = kind === "house" ? 0.45 : 0.6, L = gp.x0 * T, Y = (gp.y0 - lift) * T, w = (gp.x1 - gp.x0 + 1) * T, h = (gp.y1 - gp.y0 + 1 + lift) * T;
-      const o = { kind:"paint", img:a.img, area:a, x0: gp.x0 - 1, x1: gp.x1 + 1, y0: gp.y0 - 2, y1: gp.y1 + 1, L, Y, w, h, foot: gp.y1 + 0.95 };
-      an.objs.push(o); if (kind === "house") an.houses.push({ ...gp, id:"paint", door: -1, L, Y, w, h }); };
-    for (const gp of rpgPxGroups(m, "RHD")) add(gp, "house");
-    for (const gp of rpgPxGroups(m, "P")) add(gp, "tree");
+    for (const gp of rpgPxGroups(m, "RHD")){ if (gp.x0 < a.x || gp.y0 < a.y || gp.x1 >= a.x + a.w || gp.y1 >= a.y + a.h) continue;   // for lights and fire
+      const L = gp.x0 * T, Y = (gp.y0 - 0.55) * T, w = (gp.x1 - gp.x0 + 1) * T, h = (gp.y1 - gp.y0 + 1.55) * T; an.houses.push({ ...gp, id:"paint", door: -1, L, Y, w, h }); }
+    for (const R of PX_PAINT_RUNS) for (let x = a.x; x < a.x + a.w; x++){
+      for (let y = a.y; y < a.y + a.h; y++){
+        if (!R.set.includes(m.rows[y][x])) continue;
+        let yb = y; while (yb + 1 < a.y + a.h && R.set.includes(m.rows[yb + 1][x])) yb++;
+        const lift = Math.min(R.lift, y - a.y), wide = R.wide ? 1 : 0, run = { a, x, ya: y, yb, lift, wide };
+        an.paintRuns.push(run);
+        an.objs.push({ kind:"paint", img:a.img, area:a, run, x0: x - 1 - wide, x1: x + 1 + wide, y0: Math.floor(y - lift) - 1, y1: yb + 1, foot: yb + 0.95 });
+        y = yb;
+      }
+    }
+  }
+}
+// The painting's pixels, read once per image.
+function rpgPxPaintPix(img){
+  const e = RPGPX.img[img]; if (!e || !e.im) return null; if (e.pix) return e.pix;
+  const cv = document.createElement("canvas"); cv.width = e.im.width; cv.height = e.im.height; const x = cv.getContext("2d"); x.drawImage(e.im, 0, 0);
+  return e.pix = { d: x.getImageData(0, 0, cv.width, cv.height).data, w: cv.width, h: cv.height };
+}
+const rpgPxPaintKey = (d, i) => ((d[i] >> 4) << 8) | ((d[i+1] >> 4) << 4) | (d[i+2] >> 4);
+// Which colours are ground near a tile (4 bits a channel): a colour common in the walkable tiles within two tiles of it
+// (at least 1.2% of their pixels), and not one found mostly on solid tiles across the painting (roofs that spill onto a
+// walkable tile's edge stay roofs). Local, so grass by a house matches the grass of the lane beside it.
+function rpgPxPaintGround(an, m, a){
+  an.paintGround = an.paintGround || {}; if (an.paintGround[a.img]) return an.paintGround[a.img];
+  const P = rpgPxPaintPix(a.img); if (!P) return null;
+  const q = PX_T / a.k, st = Math.max(1, Math.floor(q / 12)), own = new Map(), local = new Map(), cw = new Float64Array(4096), cb = new Float64Array(4096);
+  const tileCounts = (tx, ty) => { const cnt = new Map(); let n = 0;
+    for (let py = Math.floor((ty - a.y) * q) + 1; py < Math.floor((ty + 1 - a.y) * q) - 1; py += st) for (let px = Math.floor((tx - a.x) * q) + 1; px < Math.floor((tx + 1 - a.x) * q) - 1; px += st){
+      if (px >= P.w || py >= P.h) continue; const key = rpgPxPaintKey(P.d, (py * P.w + px) * 4); cnt.set(key, (cnt.get(key) || 0) + 1); n++; }
+    return { cnt, n }; };
+  let nw = 0, nb = 0;
+  for (let ty = a.y; ty < a.y + a.h; ty++) for (let tx = a.x; tx < a.x + a.w; tx++){
+    const t = tileCounts(tx, ty), walk = !!RPG_TILE[m.rows[ty][tx]], arr = walk ? cw : cb;
+    for (const [key, n] of t.cnt) arr[key] += n; if (walk){ nw += t.n; own.set((ty - a.y) * a.w + (tx - a.x), t); } else nb += t.n; }
+  const okKey = new Uint8Array(4096); for (let k = 0; k < 4096; k++) okKey[k] = (cw[k] + 0.5) / (nw || 1) > 0.6 * (cb[k] + 0.5) / (nb || 1) ? 1 : 0;
+  const near = (tx, ty) => { const k = (ty - a.y) * a.w + (tx - a.x); if (local.has(k)) return local.get(k);
+    const sum = new Map(); let n = 0;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++){ const x = tx + dx, y = ty + dy; if (x < a.x || y < a.y || x >= a.x + a.w || y >= a.y + a.h) continue;
+      const o = own.get((y - a.y) * a.w + (x - a.x)); if (!o) continue; n += o.n; for (const [key, c] of o.cnt) sum.set(key, (sum.get(key) || 0) + c); }
+    const bm = new Uint32Array(128); for (const [key, c] of sum) if (okKey[key] && c >= n * 0.012) bm[key >> 5] |= 1 << (key & 31);
+    local.set(k, bm); return bm; };
+  const isGround = (tx, ty, key) => (near(tx, ty)[key >> 5] >>> (key & 31)) & 1;
+  return an.paintGround[a.img] = { near, isGround };
+}
+// Open the fine cells of solid tiles that the painting shows as ground, flooding in from where people can already walk:
+// up to a tile deep into buildings, two tiles into everything else. Water, walls, fences and cliffs never open.
+function rpgPxPaintOpen(an, m, c, CW, CH){
+  const C = PX_FINE, noOpen = PX_WATER + PX_FENCE + "W^GV";
+  for (const a of PX_PAINT[an.id] || []){
+    const P = rpgPxPaintPix(a.img), g = rpgPxPaintGround(an, m, a); if (!P || !g) continue;
+    const q = PX_T / a.k, cq = q / C, cx0 = a.x * C, cy0 = a.y * C, cx1 = (a.x + a.w) * C, cy1 = (a.y + a.h) * C;
+    const groundFrac = (cx, cy) => { let n = 0, gn = 0; const x0 = Math.floor((cx - cx0) * cq), x1 = Math.ceil((cx - cx0 + 1) * cq), y0 = Math.floor((cy - cy0) * cq), y1 = Math.ceil((cy - cy0 + 1) * cq);
+      const bm = g.near(Math.floor(cx / C), Math.floor(cy / C));
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++){ if (x >= P.w || y >= P.h) continue; n++; const key = rpgPxPaintKey(P.d, (y * P.w + x) * 4); if ((bm[key >> 5] >>> (key & 31)) & 1) gn++; } return n ? gn / n : 0; };
+    const lim = new Int8Array(CW * CH).fill(-1);   // depth allowed into each candidate cell (-1: not a candidate)
+    for (let cy = cy0; cy < cy1; cy++) for (let cx = cx0; cx < cx1; cx++){
+      const i = cy * CW + cx; if (!c[i]) continue; const ch = m.rows[Math.floor(cy / C)][Math.floor(cx / C)];
+      if (RPG_TILE[ch] || noOpen.includes(ch)) continue;
+      const house = "RHD".includes(ch); if (groundFrac(cx, cy) >= (house ? 0.9 : 0.8)) lim[i] = house ? C / 2 + 1 : 2 * C;
+    }
+    const dist = new Int16Array(CW * CH).fill(-1), qu = [];
+    for (let cy = cy0; cy < cy1; cy++) for (let cx = cx0; cx < cx1; cx++){ const i = cy * CW + cx; if (!c[i]){ dist[i] = 0; qu.push(i); } }
+    for (let h = 0; h < qu.length; h++){ const i = qu[h], cx = i % CW, cy = (i - cx) / CW, d = dist[i];
+      for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx = cx + dx, ny = cy + dy; if (nx < cx0 || ny < cy0 || nx >= cx1 || ny >= cy1) continue;
+        const j = ny * CW + nx; if (dist[j] >= 0 || lim[j] < 0 || d + 1 > lim[j]) continue; dist[j] = d + 1; c[j] = 0; qu.push(j); } }
+  }
+}
+// The occluder copy of each painting: solid cells of standing things, plus non-ground pixels in the lift band above each run.
+function rpgPxPaintOcc(an, m){
+  an.paintOcc = {};
+  for (const a of PX_PAINT[an.id] || []){
+    const P = rpgPxPaintPix(a.img), g = rpgPxPaintGround(an, m, a); if (!P || !g) continue;
+    const q = PX_T / a.k, C = PX_FINE, CW = an.W * C, mask = new Uint8Array(P.w * P.h);
+    const fill = (tx0, tx1, ty0, ty1, v) => { const x0 = Math.max(0, Math.floor((tx0 - a.x) * q)), x1 = Math.min(P.w, Math.ceil((tx1 - a.x) * q)), y0 = Math.max(0, Math.floor((ty0 - a.y) * q)), y1 = Math.min(P.h, Math.ceil((ty1 - a.y) * q));
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++){ const i = y * P.w + x;
+        if (v === 1){ const cx = Math.floor((a.x + (x + 0.5) / q) * C), cy = Math.floor((a.y + (y + 0.5) / q) * C); if (an.coll[cy * CW + cx]) mask[i] = 1; }
+        else if (!mask[i]) mask[i] = 2; } };
+    for (const r of an.paintRuns.filter(r => r.a === a)){ fill(r.x, r.x + 1, r.ya, r.yb + 1, 1); if (r.lift > 0) fill(r.x - r.wide, r.x + 1 + r.wide, r.ya - r.lift, r.ya, 2); }
+    // two copies: the solid cells (drawn over a run's own tiles) and the standing-up pixels of the lift bands (drawn above it),
+    // so a run's lift band never redraws another run's solid cells with the wrong feet line
+    const mk = want => { const cv = document.createElement("canvas"); cv.width = P.w; cv.height = P.h; const x = cv.getContext("2d"), out = x.createImageData(P.w, P.h), o = out.data;
+      for (let i = 0; i < mask.length; i++){ if (mask[i] !== want) continue; const j = i * 4;
+        if (want === 2){ const px = i % P.w, py = (i - px) / P.w; if (g.isGround(a.x + Math.floor(px / q), a.y + Math.floor(py / q), rpgPxPaintKey(P.d, j))) continue; }
+        o[j] = P.d[j]; o[j+1] = P.d[j+1]; o[j+2] = P.d[j+2]; o[j+3] = 255; }
+      x.putImageData(out, 0, 0); return cv; };
+    an.paintOcc[a.img] = { solid: mk(1), lift: mk(2) };
   }
 }
 function rpgPxCollide(an, m){
@@ -372,7 +464,9 @@ function rpgPxCollide(an, m){
   }
   for (let y = 0; y < an.H; y++) for (let x = 0; x < an.W; x++) if (m.rows[y][x] === "D"){ set(x, y, 0, 3, 0, 3, 0); set(x, y + 1, 0, 3, 0, 3, 0); }
   for (const w of m.warps || []){ set(w.x, w.y, 0, 3, 0, 3, 0); }
+  if (PX_PAINT[an.id]) rpgPxPaintOpen(an, m, c, CW, CH);
   an.coll = c;
+  if (PX_PAINT[an.id]) rpgPxPaintOcc(an, m);
 }
 // For world.js: the fine collision grid of the current map in the pixel view, else null (tiles are used).
 function rpgPxColl(m){
@@ -646,7 +740,7 @@ function rpgPxDraw(now){
   }
   // painted areas: the painting is the ground and everything standing (its buildings are redrawn below in depth order)
   for (const a of PX_PAINT[an.id] || []){ const im = rpgPxImg(a.img); if (!im) continue; const L = a.x * T - camX, Y = a.y * T - camY;
-    if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; c.drawImage(im, 0, 0, im.width, im.height, L, Y, a.w * T, a.h * T); }
+    if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; c.drawImage(im, 0, 0, a.w * T / a.k, a.h * T / a.k, L, Y, a.w * T, a.h * T); }
   for (const f of an.flat || []){ const im = rpgPxImg(f.img); if (im) c.drawImage(im, Math.round(f.L) - camX, Math.round(f.Y) - camY, Math.round(f.w), Math.round(f.h)); }
   // standing things, back to front by their feet
   const items = [], inView = (x0t, x1t, y0t, y1t) => x1t >= cx - 1 && x0t <= cx + RPG_VW + 1 && y1t >= cy - 1 && y0t <= cy + RPG_VH + 1;
@@ -657,8 +751,11 @@ function rpgPxDraw(now){
         const src = o.age && rpgOk(o.age) ? rpgPxAged(o, im, w, h) : im;
         if (o.flip){ c.save(); c.translate(L + w, Y); c.scale(-1, 1); c.drawImage(src, 0, 0, w, h); c.restore(); } else c.drawImage(src, L, Y, w, h); } }); }
     else if (o.kind === "fence") items.push({ y: o.foot, draw: () => { const [px, py] = P(o.x, o.y); rpgPxFence(c, px, py, o); } });
-    else if (o.kind === "paint"){ const im = rpgPxImg(o.img); if (!im) continue; const a = o.area, q = T / a.k;   // the painting's own crop
-      items.push({ y: o.foot, draw: () => c.drawImage(im, (o.L / T - a.x) * q, (o.Y / T - a.y) * q, o.w / a.k, o.h / a.k, Math.round(o.L) - camX, Math.round(o.Y) - camY, Math.round(o.w), Math.round(o.h)) }); }
+    else if (o.kind === "paint"){ const oc = an.paintOcc && an.paintOcc[o.img]; if (!oc) continue; const a = o.area, q = T / a.k, r = o.run;   // masked strips of the painting
+      const x0 = r.x - r.wide, top = r.ya - r.lift, w = 1 + 2 * r.wide, n = r.yb + 1 - r.ya;
+      items.push({ y: o.foot, draw: () => {
+        c.drawImage(oc.solid, (r.x - a.x) * q, (r.ya - a.y) * q, q, n * q, r.x * T - camX, r.ya * T - camY, T, n * T);
+        if (r.lift > 0) c.drawImage(oc.lift, (x0 - a.x) * q, (top - a.y) * q, w * q, r.lift * q, x0 * T - camX, Math.round(top * T) - camY, w * T, r.ya * T - Math.round(top * T)); } }); }
   }
   const ok = o => rpgOk(o);
   for (const ch of (m.chests||[]).filter(ok)){ if (!inView(ch.x, ch.x, ch.y, ch.y)) continue; const im = rpgPxImg("chest"), open = s.opened[ch.id];
@@ -667,7 +764,7 @@ function rpgPxDraw(now){
   for (const sg of (m.signs||[]).filter(ok)) if (!sg.hide && inView(sg.x, sg.x, sg.y, sg.y)) items.push({ y: sg.y + 0.9, draw: () => { const [px, py] = P(sg.x, sg.y); rpgPxSign(c, px, py, an.indoor); } });
   // size: a number below 4 is a scale; otherwise the height in pixels to draw at (people come out of the generator at different heights)
   // o (scenes): { pose, alpha, rise:0..1 (coming up out of the ground), smoke:0..1 (going out) }
-  const person = (x, y, id, dir, bob, size, grass, o) => { const im = rpgPxImg(id); if (!im) return; const sc = !size ? 1 : size < 4 ? size : size / im.height, w = im.width*sc, h = im.height*sc;
+  const person = (x, y, id, dir, bob, size, grass, o) => { const im = rpgPxImg(id); if (!im) return; const sc = (!size ? 1 : size < 4 ? size : size / im.height) * rpgPxSizeK(id), w = im.width*sc, h = im.height*sc;
     o = o || {}; const [px, py] = P(x, y), footX = px + T/2, footY = py + T - 1, lying = o.pose === "down" || o.pose === "carried";
     c.save(); if (o.smoke) c.globalAlpha = Math.max(0, 1 - o.smoke);
     if (o.pose === "carried"){ c.fillStyle = "#5a3e24"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 14), Math.round(h*1.24), 9); c.fillStyle = "#3a2716"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 6), Math.round(h*1.24), 2); }
@@ -706,14 +803,14 @@ function rpgPxDraw(now){
       const o = { pose: n.posed !== undefined ? n.posed : rpgNpcPose(n) };
       if (n.rise) o.rise = Math.min(1, (now - n.rise.t0) / n.rise.ms); if (n.smoke) o.smoke = Math.min(1, (now - n.smoke.t0) / n.smoke.ms);
       person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size, false, o); } });
-    if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 10 : 6), here ? "goal" : "hunt"); } });
+    if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 26 : 20), here ? "goal" : "hunt"); } });
   }
   const step = rpgStepFrame(), p = rpgPos();
-  const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = look === "b" ? 0.72 : 0.95;
+  const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = (look === "b" ? 0.72 : 0.95) * PX_PEOPLE_K;
   const heroDraw = () => {
     if (!sheet) return person(fx, fy, (look === "b" ? PX_HERO_B : PX_HERO)[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
     const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK * rpgWrenSize(), [px, py] = P(fx, fy), pose = RPG.wpose || rpgWrenPose();
-    c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 9 * Math.min(1, k / HK + 0.2), 3.5, 0, 0, Math.PI*2); c.fill();
+    c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 11 * Math.min(1, k / HK + 0.2), 4, 0, 0, Math.PI*2); c.fill();
     if (s.dir === "left"){ c.translate(px + T/2, 0); c.scale(-1, 1); c.translate(-(px + T/2), 0); }
     rpgPxPose(c, pose, px + T/2, py + T - 1, FS*k*0.5, FEET*k);
     c.drawImage(sheet, (f % 4) * FS, Math.floor(f / 4) * FS, FS, FS, Math.round(px + T/2 - FS/2*k), Math.round(py + T - 1 - FEET*k), Math.round(FS*k), Math.round(FS*k)); c.restore();
@@ -729,8 +826,8 @@ function rpgPxDraw(now){
     items.push({ y: o.py != null ? o.py : y + 0.9, draw: () => {
       if (id) person(x, y, id, o.dir === "right" ? "left" : "down", (o.moving ? Math.sin(now/110 + o.id) > 0 : Math.sin(now/300 + o.id) > 0) ? 1 : 0, (o.elite ? 0.85 : 0.62), inGrass(x, y));
       else { const [px, py] = P(x, y); rpgDrawBeastPx(c, px, py, o, now); }
-      if (o.elite){ const [px, py] = P(x, y); c.fillStyle = "#2a1a08"; c.fillRect(px+11, py-15, 10, 7); c.fillStyle = "#ffd84a"; c.fillRect(px+12, py-11, 8, 3); c.fillRect(px+12, py-14, 2, 3); c.fillRect(px+15, py-14, 2, 3); c.fillRect(px+18, py-14, 2, 3); }
-      if (o.chase){ const [px, py] = P(x, y), b = Math.round(Math.sin(now / 90) * 1.5); c.fillStyle = "#2a1a08"; c.fillRect(px+14, py-9+b, 5, 10); c.fillStyle = "#ffd84a"; c.fillRect(px+15, py-8+b, 3, 5); c.fillRect(px+15, py-2+b, 3, 2); } } });
+      if (o.elite){ const [px, py] = P(x, y); c.fillStyle = "#2a1a08"; c.fillRect(px+11, py-35, 10, 7); c.fillStyle = "#ffd84a"; c.fillRect(px+12, py-31, 8, 3); c.fillRect(px+12, py-34, 2, 3); c.fillRect(px+15, py-34, 2, 3); c.fillRect(px+18, py-34, 2, 3); }
+      if (o.chase){ const [px, py] = P(x, y), b = Math.round(Math.sin(now / 90) * 1.5); c.fillStyle = "#2a1a08"; c.fillRect(px+14, py-27+b, 5, 10); c.fillStyle = "#ffd84a"; c.fillRect(px+15, py-26+b, 3, 5); c.fillRect(px+15, py-20+b, 3, 2); } } });
   }
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
   for (const st of (m.strings || []).filter(ok)) rpgPxString(c, st, camX, camY, now);
