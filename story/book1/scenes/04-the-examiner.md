@@ -168,3 +168,14 @@ These replace every older tile number in this sheet. Names: `ford-map.md`.
 | Crowd lean / crowd disperse | P1 | the town waiting, then going home |
 | Card-back close-up | P3 | the academy crest |
 | Plate prop on the table | P4 | the extra place, then not |
+
+## As built (Game Dev, #177, v0.145; big Ford)
+
+Story accepts these. The words are on Game Dev's keys in `story/data/book1.js`, with his steps byte-identical and in his order.
+
+- **Keys:** `b1_ch4_waiting` (P1a, on the first step toward the landing), `b1_ch4_landing` (P1 and P2 as one scene, at the front of the landing), `b1_ch4_inn` (P3, the first visit to the inn after the barge), `b1_ch4_home` (P4). There is no `b1_mads_hall_not_mill`: its line is the narration near the end of `b1_ch4_landing`. Retired from story data: `b1_landing`, `b1_home4`. `b1_mads_silent` stays (Mads's talk on the barge step).
+- **Cut:** the bargeman and the rope (the bump is a small shake), the lanterns on the landing posts, and Pell putting his bags down. The barge's lantern and the nod have no visual, so Story adds one narration line for each in `b1_ch4_landing`: "A lantern shows under the water arch, low on the river. The barge from Hollin's Cross." (while the camera waits on the arch) and "Mads looks straight at you. He nods, once. Nothing else." (while the two of them look at each other).
+- **The crowd goes home in the scene** (`b1_crowd_home`), so the crowd, Tilly, Jessa, the baker and the fisher can be talked to only before the barge. Their talk is reworded as waiting and guessing: `b1_crowd_land1`-`7`, `b1_tilly_land`, `b1_jessa_land`, `b1_fisher` (it said the barge was due tomorrow). **Ask:** the baker at the landing still uses `b1_baker_after` (the Chapter 1 sign-up line); please wire him to the new `b1_baker_land`.
+- **P3 is required**, as the sheet suggested. The mill door stays shut until the inn scene has played (`b1_door_mill_ch4`), and a watchman on the square points at the inn (`b1_watch_inn`). The door line no longer names Mads, because it shows before the barge too. New quest step, Story's words: "Coll and Ada wanted an inn. See how they're getting on before supper."
+- **The deck:** the `shuffle` pose and the crest close-up (`{ show:"crest" }`, titled "The back of Pell's deck"). Pell's talk afterwards is `b1_pell_inn` (reworded for Coll's floor); new talk `b1_coll_inn` and `b1_ada_inn`. The drinker's Chapter 4 line (`b1_drinker_ch4`) no longer names Mads, because the inn is open before the barge.
+- **P4:** two plates set; Dad puts a third at the empty end, looks at it, and puts it back, with no narration. `b1_plate` is the talk on the plates. **Story's mistake, and an ask:** this sheet said "two places set", but three people eat at the mill (Dad, Bea, Wren). As built, the two plates sit in front of Dad and Bea, so the third can read as Wren's. Please add a set plate for Wren (where is Game Dev's call), so the one Dad puts back is plainly a fourth.
