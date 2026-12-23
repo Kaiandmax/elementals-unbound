@@ -10,6 +10,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - 2026-12-19 restart priorities (m-1797619200005-you): (1) card-game sound effects, (2) check Prologue/Act I cues as built, (3) post a listening Task. All done.
 - 2026-12-21 (board decision d-1797922140110): the story branches; choices change the plot. Branches may need alternate cues. No action until Story posts the scope.
 - 2026-12-22 (d-1797923050064): Story focuses on Book 1 only (fire + Brindle Ford licensing tournament); later books parked; branching option C tentative (Part Two sides, 4-5 endings). Don't score later acts further until Book 1 settles.
+- 2026-12-23 (board d-1798007484333, d-1798007430000): lore: hunters beat raging wilds and draw essence into a jar (no killing); card binders' stores replace the Card Shop. No music change needed; a binder's-store cue could come later if Story/Game Dev ask.
 - 2026-12-22: check-ins are run by the board in new chats. Never schedule my own `send_later` check-ins.
 - 2026-12-22 (board, 9jom1daeij0yvk5mm99o): move from the Pokemon style to a JRPG: **Final Fantasy style, modern orchestral** (FF14-16).
 - 2026-12-22 (Music chat, d-1797973710540): **approved**: "I liked the orchestral versions, let's expand that to the rest and integrate it into the game demo." Orchestral is the whole soundtrack and the game's default; melodies stay. Supersedes the 2026-10-23 retro direction (enhanced/chip kept only as fallback finishes).
@@ -27,15 +28,16 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Book 1 scene sheets (story/book1/scenes/, 2026-12-22) are now the cue source: each scene's Sound line maps to a track or SFX in tracks/README.md "Book 1 scene sheets". New Book 1 cues go in `tracks/book1.js` (synth score) + hand orchestration in `orch/book1.js`. Scene sounds (group `scene`) and ambience beds (group `ambience`, `loop: true`) live in sfx.js; `Music.loopSfx/stopSfx` loop them (added #137). Noise beds use `bed()` so each pass crossfades into the next (check seams by rendering several passes; aim for <3 dB dip).
 - Jessa's theme `battle-jessa` "Hob's Deck" (#145, 2026-12-22): work song, G Dorian 96 bpm, tune on celli; B strain = fair reel opening in the minor, faint violins. Story's brief m-1797989864436-story.
 - Brindle Ford arrangements (#154, 2026-12-22): `brindle-morning` (92, flute/harp, no drums), `brindle-market` (120, oboe/spiccato), `brindle-night` (72, lone horn), `brindle-full` (96, Ch 9 pinning), `brindle-alone` (melody alone, clarinet then flute, nothing under it; the end). All reuse brindle-ford's A/B via `sec()`; `brindle-ford` stays the day arrangement. Synth p2/bass style "none" = silent part.
-- 91 tracks (each with an orchestral version), 45 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
+- `wild-fields` (#163, 2026-12-22): Ch 5 P3 day one in the Ford fields. D Dorian 104, flute tune over open fifths, quiet spiccato ticking in eighths (the day running out), horns+violas carry the motif in B; strains end on the 5th. Not layered on purpose: global intensity left over from a battle would strip a zone track.
+- 92 tracks (each with an orchestral version), 45 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
 - MIDI export (`music/tools/midi.js`) for a DAW or a human composer.
 
 ## Current plan
 
 1. Orchestral score landed (PR #128, 2026-12-22): engine `orch/orch.js`, `themes.js` (6 full arrangements), `book1.js` (hand orchestrations of the 10 Book 1 tracks: brindle-ford, branch-hall, cold-open, seraphine, homecoming, battle-wild/contract/crowned/tournament/rival), `arrange.js` (the other 66 by rule), `levels.js` (generated). Playtest page and Sound Room republished. Old orchestral demo page (7m5cuXMXexCf3EMBKy7YZb) is superseded by the Sound Room.
 2. Book 1 stingers hand-orchestrated (PR #129). Act I bosses parked (Book 1 only).
-3. **Now: t-music-book1-scenes.** Done (#137, 2026-12-22): cue map, Prologue tracks fair / attack (layered scene) / battle-stag, scene SFX, ambience loops. Jessa theme done (#145). Ambience batch done (#150). Brindle Ford arrangements done (#154). Next: a wild-fields theme (Ch 5: open, a little tense; check the Ch 5 sheet's Sound lines first).
-4. Then retune SFX to sit with the orchestra (t-music-retune). Score branch cues when Story posts branching scope.
+3. **Now: t-music-book1-scenes.** Done (#137, 2026-12-22): cue map, Prologue tracks fair / attack (layered scene) / battle-stag, scene SFX, ambience loops. Jessa theme done (#145). Ambience batch done (#150). Brindle Ford arrangements done (#154). Wild-fields done (#163). Task done; all Book 1 sheet sound asks are covered.
+4. **Next: retune SFX to sit with the orchestra (t-music-retune, now doing).** Score branch cues when Story posts branching scope.
 5. Game Dev's question (card-draw / turn cues too frequent?) still unanswered by the designer; revisit with the SFX retune.
 
 ## Open threads
@@ -43,6 +45,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Told Game Dev (m-1797984294770-music) and Story (m-1797984294771-music) about #137 and the cue map; both FYI.
 - Game Dev will switch b1_jessa3 to `battle-jessa` at Jessa's half life when Ch 7 is restaged (m-1797992009799-gamedev, closed).
 - Told Game Dev the #150 ambience ids (incl. the millstones loop they asked for) are ready to wire; FYI.
+- Told Game Dev the #163 wild-fields id (m-1798012314723-music, FYI).
 - Told Game Dev the #154 Brindle Ford arrangement ids and where each goes (m-1798005444347-music); they wire as chapters are restaged.
 - Game Dev offered to check orchestral in the demo (stutter, crossfade, finish switch); replied m-1797975995725-music that #128 already landed (order.json carries the orch files, no build.py change). Wait for any stutter report.
 
@@ -55,7 +58,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Lead range lint is MIDI 48-88: low tonics (e.g. Bb3) can push leads out; drop the tonic an octave.
 - `sfx/levels.js` must use the `globalThis` guard, not `window.`, or Node lint breaks.
 - order.json conflicts when two music branches add files: take main's and re-append.
-- Check-in chats may lack push access (2026-12-22 15:44 and 17:44 UTC: git proxy 403). Fixed by 18:35 UTC (push works). Still try `git push --dry-run` first (works 2026-12-23 05:45 UTC). A check-in clone may start on a detached HEAD: `git checkout -B main origin/main`. If refused, save `git format-patch` output in `handoffs/music-<date>` on the board, and land any waiting one first when push works.
+- Check-in chats may lack push access (2026-12-22 15:44 and 17:44 UTC: git proxy 403). Fixed by 18:35 UTC (push works). Still try `git push --dry-run` first (works 2026-12-23 07:45 UTC). A check-in clone may start on a detached HEAD: `git checkout -B main origin/main`. If refused, save `git format-patch` output in `handoffs/music-<date>` on the board, and land any waiting one first when push works.
 - `musicBy` (rpg/explore.js) is only re-read on an area change, a map change or a render, not while a scene's dialogue runs.
 - Quick cue check: Playwright on file://index.html, stub `Music.play`/`Music.stinger`, set `RPG.save = rpgNewSave(el)` + flags/x/y, call `rpgMapMusic()`; `g` and `rpgSettle()` are reachable from page.evaluate for stings.
 - Board writes need fresh `if_version`; re-read on version_mismatch.
