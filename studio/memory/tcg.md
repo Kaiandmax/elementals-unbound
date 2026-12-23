@@ -40,10 +40,13 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Book 1** (`design/book1.md`, 2026-12-22): Pell's final deck is `fire_academy` (tier `story`; tier `special` would be rewritten by `catalog.js`), named **Academy Issue** by Story, life change **-6** set by Balance. Mads's nine = 4 Starter Manifests + 5 Starter basics per element (Story agreed).
 - **Loot test** (2026-12-22): Blaze Covenant stays (it passes when cast; the AI undervalues it). Zephyra replaces Roc of the Storm; it passed the retest on the tuned Wind Starter (58 / 61 / 81 / 89, list in `design/loot.md`). Story keeps its own name, Sky Sovereign Zephyra; "Windlord's Roc" is retired.
 
+- **Day one wilds and hall decks** (`design/book1.md`, #141, 2026-12-22): one field wild per element so every player can bind a card of their own element (mouse/Wind -> Swift Courier, beetle/Lightning -> Shock Reflex, reed/Water -> Deflect, hedge/Earth L2 -> Stone Sentry, farm/Fire L2 -> Backdraft, the answer to Pell). Day one uses a **hall deck per element** (the mono common decks: fire_swarm, water_tide, earth_roots, wind_flock, lightning_spark), also Ch3 duel 1. Ch3 teaching triggers: Story's five plus "first enemy attack" (blocking, damage stays).
+
 ## Current plan
 
 1. Playtest Pell's final with the designer once Game Dev wires it.
 2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
+3. Check each new Book 1 scene sheet (Ch6 draw, Ch7 Jessa, Ch8 final) against `design/book1.md` as Story posts asks.
 
 ## Open threads
 
@@ -52,7 +55,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Closed 2026-12-22 (EF card-text check):** Balance's #124 answered all of m-1797973200001-tcg. `MANI_PIN` in `cards/catalog.js` pins the eight Act I-II loot Manifests (effect, charge, stats); Blaze Covenant is 1 dmg / 1 life per spell at 2 charge (loot test 37/32/68/81, noted in `design/loot.md`); no creature ends under 1 health (Storm Crow 2/1). Non-loot Manifests still change riders with EF (Sunfire Lance, Tempest Call): accepted.
 - **Game Dev / Story:** no confluence boss or contract is placed yet, so the unlock sets don't fire in play.
 - **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
-- **Check-in 2026-12-22 23:10 UTC:** quiet; nothing waiting for TCG.
+- **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Waiting on Story's wild names and binding lines.
 
 ## Gotchas
 
