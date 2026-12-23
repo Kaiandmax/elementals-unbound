@@ -20,9 +20,17 @@ function deck(id, el, name, tier, desc, main, manis){
 }
 // Each Starter deck leaves out its 6-charge (or most situational) Starter Manifest to keep 4.
 const STARTER_CUT = ["inferno_lord", "maelstrom", "titan", "gale_force", "thunderstorm"];
+// Starter basic swaps (TCG Design #147): out -> in. Earth Quake answers Wind's flyers; Earthen Blessing was redundant.
+// The RPG's Starter set (rpgStarterSet, rpg/collection.js) should include each Starter deck's main list so the two match.
+const STARTER_SWAP = { earth: { earthen_blessing: "Quake" } };
+function starterBasics(el){
+  const sw = STARTER_SWAP[el] || {};
+  return Object.values(LIB).filter(c=>c.el===el && c.r==="s" && !c.manifest).map(c=>c.id)
+    .map(id => !sw[id] ? id : LIB[sw[id]] ? sw[id] : el+"_"+slug(sw[id]));
+}
 for (const el of BASE_ELS){
   deck(el+"_starter", el, `${ELS[el]} Starter`, "starter", EL_STYLE[el],
-    Object.values(LIB).filter(c=>c.el===el && c.r==="s" && !c.manifest).map(c=>c.id),
+    starterBasics(el),
     Object.values(LIB).filter(c=>c.el===el && c.r==="s" && c.manifest && !STARTER_CUT.includes(c.id)).map(c=>c.id));
 }
 
