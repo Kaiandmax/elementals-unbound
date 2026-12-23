@@ -57,7 +57,7 @@
     { x:65, y:46, text:"b1_gate_north", when:"b1_pro_done", unless:"b1_done" },
     { x:64, y:66, text:"b1_gate_south", unless:"b1_rules" },
     { x:64, y:66, text:"b1_gate_south_shut", when:"b1_ch5_done", unless:"b1_done" },
-    { x:92, y:56, text:"b1_gate_east", unless:"b1_done" },
+    { x:92, y:56, text:"b1_gate_east", unless:"b1_gate_down" }, { x:92, y:56, text:"b1_gate_east", when:"b1_pro_done", unless:"b1_done" },
     { x:59, y:51, text:"b1_sign_tally" },
     { x:63, y:57, text:"b1_sign_landing" },
   );
@@ -65,44 +65,72 @@
   for (const w of HV.warps) if (["house", "hall_ford", "inn_ford"].includes(w.to)) w.when = "b1_pro_done";
   const fire = [ { unless:"b1_bell", text:"b1_door_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_door_fire" } ];
   HV.doors = {
-    "54,43": [ { unless:"b1_bell", text:"b1_door_mill_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_door_mill_fire" } ],
+    "54,43": [ { unless:"b1_bell", text:"b1_door_mill_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_pro_milldoor" } ],
     "60,50": fire, "76,54": fire,
-    "53,49": [ ...fire, "b1_door_weaver" ], "68,49": [ ...fire, "b1_door_gatehouse" ], "75,49": [ ...fire, "b1_door_singer" ],
+    "53,49": [ { unless:"b1_bell", text:"b1_door_fair" }, { when:"b1_bell", unless:"b1_pro_done", text:"b1_pro_knock" }, "b1_door_weaver" ], "68,49": [ ...fire, "b1_door_gatehouse" ], "75,49": [ ...fire, "b1_door_singer" ],
     "81,49": [ ...fire, "b1_door_barn" ], "85,49": [ ...fire, "b1_door_cat" ], "84,54": [ ...fire, "b1_door_smithy" ],
     "89,54": [ ...fire, "b1_door_bakery" ], "55,60": [ ...fire, "b1_door_tanner" ], "61,60": [ ...fire, "b1_door_washing" ],
     "75,60": [ ...fire, "b1_door_burnt" ], "80,60": [ ...fire, "b1_door_notbuying" ], "83,60": [ ...fire, "b1_door_snoring" ],
     "88,60": [ ...fire, "b1_door_boots" ],
   };
 
-  /* ---- Prologue: the harvest fair, the fire, the reeds, dawn ---- */
-  town({ id:"bea_small", x:60, y:56, dir:"up", px:"char_bea", size:30, follow:true, unless:"b1_pro_done", talk:"b1_pro_bea" });
+  /* ---- Prologue: the harvest fair, the fire, the reeds, dawn. Restaged from Story's scene sheet (story/book1/scenes/00-prologue.md,
+     v0.104): P1 fair · P2 Mads's light (b1_pro_light) · P3 the attack (b1_pro_attack) · P4 Dad (b1_pro_dadgo) · P5 the way home
+     (player) · P6 the reeds (b1_pro_reeds) · P7 dawn (b1_pro_dawn) · P8 Seraphine (b1_pro_sera_in) · P9 Dad and Mads (b1_pro_home). ---- */
+  HV.wrenSize = [ { unless:"b1_pro_done", k:0.72 } ];   // Wren is seven
+  HV.young = [ { unless:"b1_pro_done", who:["wren", "bea"] } ];   // no grown-up faces for the children (port_<name>_young when drawn)
+  HV.strings = [ { a:[60,50], b:[76,54], unless:"b1_stag_in" }, { a:[76,54], b:[63,54], unless:"b1_stag_in" }, { a:[56,51], b:[60,50], unless:"b1_stag_in" } ];
+  town({ id:"bea_small", x:60, y:56, dir:"up", px:"char_bea", size:30, unless:"b1_pro_done", talk:"b1_pro_bea",
+         follow:{ speed:3.3, leash:2.3, text:"b1_pro_wait", when:"b1_dad_gone" }, ambient:{ text:"b1_pro_bea_bark", unless:"b1_card" } });
+  // P1: the fair
   town({ id:"dad_fair", x:59, y:53, dir:"right", unless:"b1_dad_gone", talk:"b1_pro_dad" });
-  town({ id:"mads_fair", x:64, y:53, dir:"left", unless:"b1_mads_down", talk:[ { when:"b1_card", text:"b1_pro_mads_after" }, { text:"b1_pro_mads", sets:"b1_card" } ] });
+  town({ id:"mads_fair", x:63, y:53, dir:"down", pose:"sit", unless:"b1_mads_down", talk:[ { when:"b1_card", text:"b1_pro_mads_after" }, { text:"b1_pro_light" } ] });
   town({ id:"hob_fair", x:67, y:53, dir:"down", unless:"b1_hob_down", talk:"b1_pro_hob" });
-  town({ id:"ilse_fair", x:68, y:54, dir:"left", unless:"b1_hob_down", talk:"b1_pro_ilse" });
+  town({ id:"ilse_fair", x:68, y:54, dir:"left", unless:"b1_ilse_down", talk:"b1_pro_ilse" });
   town({ id:"folk_fair1", x:59, y:52, dir:"right", unless:"b1_bell", route:{ pts:[[59,52],[64,52]], wait:1800, speed:1 }, talk:"b1_pro_folk1" });
   town({ id:"folk_fair2", x:55, y:56, dir:"right", unless:"b1_bell", route:{ pts:[[55,56],[68,56]], wait:1200 }, talk:"b1_pro_folk2" });
-  town({ id:"folk_fair3", x:56, y:53, dir:"up", unless:"b1_bell", talk:"b1_pro_folk3" });
+  town({ id:"folk_fair3", x:58, y:57, dir:"up", unless:"b1_bell", talk:"b1_pro_folk3" });
   town({ id:"folk_fair4", x:66, y:61, dir:"right", unless:"b1_bell", talk:"b1_pro_folk4" });
   town({ id:"keeper_fair", x:75, y:55, dir:"down", unless:"b1_bell", talk:"b1_pro_folk5" });
-  // the attack
-  town({ id:"stag_walk", x:89, y:56, dir:"left", px:"mon_stag", size:0.95, when:"b1_bell", unless:"b1_stag_in", talk:"b1_hound_growl" });
-  town({ id:"stag_sq", x:67, y:55, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_in", unless:"b1_hid", talk:"b1_stag_look" });
-  for (const [i, x, y] of [[1, 71, 55], [2, 71, 56], [3, 71, 57], [7, 69, 51], ...[62,63,64,65,66,67,68,69].map((x, i) => [10 + i, x, 36])])
-    town({ id:"hound_t" + i, x, y, dir:"left", px:"mon_hound", size:0.6, when:"b1_bell", unless:"b1_hid", talk:"b1_hound_growl" });
-  for (const [i, x, y] of [[1, 57, 50], [2, 57, 49], [3, 64, 55], [4, 54, 56], [5, 69, 52]])
-    town({ id:"fire_" + i, x, y, px:"fx_fire", when:"b1_bell", unless:"b1_hid", talk:"b1_fire_lane" });
-  // dawn at the mill
-  for (const [i, x, y] of [[1, 55, 45], [2, 53, 44], [3, 59, 45]])
-    town({ id:"hound_m" + i, x, y, dir:"right", px:"mon_hound", size:0.6, when:"b1_hid", unless:"b1_stag_gone", talk:"b1_hound_growl" });
-  town({ id:"stag_mill", x:57, y:46, dir:"left", px:"mon_stag", size:0.95, when:"b1_hid", unless:"b1_stag_gone",
-        talk:"b1_pro_stag", trainer:"b1_stag", flag:"b1_stag_held", win:"b1_pro_saved", lose:"b1_pro_saved" });
-  town({ id:"seraphine", x:60, y:45, dir:"left", when:"b1_sera", unless:"b1_pro_done", talk:"b1_pro_sera" });
-  town({ id:"dad_dawn", x:57, y:47, dir:"up", when:"b1_dad_back", unless:"b1_pro_done", talk:"b1_pro_dad_dawn" });
+  town({ id:"fiddler", x:59, y:57, dir:"up", px:"char_folk2", unless:"b1_bell", talk:"b1_pro_fiddler" });
+  town({ id:"apples", x:57, y:57, px:"deco_stall", size:0.85, unless:"b1_bell", talk:"b1_pro_folk3" });
+  town({ id:"apples_down", x:57, y:57, px:"deco_stall", size:0.85, pose:"tipped", when:"b1_bell", unless:"b1_pro_done", talk:"b1_pro_apples_down" });
+  for (const [i, x, y, d] of [[1, 71, 55, "right"], [2, 70, 56, "left"], [3, 72, 56, "left"], [4, 71, 57, "up"]])   // a crowd on the bridge
+    town({ id:"bridge_crowd" + i, x, y, dir:d, unless:"b1_bell", look:{ hair: i % 2 ? "#ddd" : "#333" }, talk:"b1_pro_bridge_fair" });
+  // P3: the attack. Hounds pour in from the east gate, then hold the square and the street (touching one turns Wren back).
+  for (const [i, x, y, tx, ty] of [[1, 89, 55, 72, 55], [2, 91, 56, 74, 57], [3, 90, 57, 71, 57], [4, 91, 55, 78, 55], [5, 90, 56, 69, 53], [6, 91, 57, 82, 57]])
+    town({ id:"hound_p" + i, x, y, dir:"left", px:"mon_hound", size:0.6, when:"b1_bell", unless:"b1_posts", talk:"b1_hound_growl", go:[tx, ty] });
+  for (const [i, x, y, pts] of [[1, 68, 52, [[68,52],[68,55]]], [2, 74, 56, [[74,56],[81,56]]], [3, 66, 51, [[66,51],[69,51]]], [4, 72, 57, [[72,57],[78,57]]]])
+    town({ id:"hound_r" + i, x, y, dir:"left", px:"mon_hound", size:0.6, when:"b1_posts", unless:"b1_hid", bump:true, talk:"b1_hound_growl", route:{ pts, speed:1.1, wait:1400 } });
+  town({ id:"hound_yard", x:69, y:48, dir:"down", px:"mon_hound", size:0.6, when:"b1_posts", unless:"b1_hid", bump:true, talk:"b1_hound_yard" });
+  town({ id:"gate_down", x:92, y:56, px:"@gate_down", when:"b1_gate_down", unless:"b1_pro_done", talk:"b1_pro_gate_down" });
+  town({ id:"stag_walk", x:94, y:56, dir:"left", px:"mon_stag", size:0.95, when:"b1_gate_down", unless:"b1_stag_in", talk:"b1_stag_look" });
+  town({ id:"stag_sq", x:68, y:55, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_in", unless:"b1_dad_gone", talk:"b1_stag_look" });
+  town({ id:"hob_wild", x:66, y:55, dir:"right", px:"mon_earth3", size:1.1, when:"b1_wild", unless:"b1_wild_gone", talk:"b1_stag_look" });
+  town({ id:"hob_down", x:64, y:55, dir:"right", pose:"down", when:"b1_hob_down", unless:"b1_hid", talk:"b1_pro_hob_down" });
+  town({ id:"ilse_down", x:65, y:54, dir:"right", pose:"down", when:"b1_ilse_down", unless:"b1_hid", talk:"b1_pro_ilse_down" });
+  town({ id:"mads_beam", x:61, y:51, dir:"left", pose:"down", px:"char_mads", when:"b1_mads_down", unless:"b1_hid", talk:"b1_pro_mads_beam" });
+  town({ id:"beam", x:61, y:51, px:"@beam", layer:0.1, when:"b1_mads_down", unless:"b1_hid", talk:"b1_pro_mads_beam" });
+  town({ id:"dad_beam", x:62, y:51, dir:"left", pose:"lift", px:"char_dad", when:"b1_dad_gone", unless:"b1_hid", talk:"b1_pro_dad_beam" });
+  // P5: the way home. The mill alley and the north road burn; the way round is past the weaver's, behind the hall, out of the north gate.
+  for (const [i, x, y, t, u] of [[1, 57, 50, "b1_pro_alley", "b1_hid"], [2, 57, 49, "b1_pro_alley", "b1_hid"], [3, 57, 46, "b1_pro_alley", "b1_hid"], [4, 65, 49, "b1_pro_road", "b1_stag_gone"],
+                                  [5, 54, 56, "b1_fire_lane", "b1_stag_gone"], [6, 69, 52, "b1_fire_lane", "b1_stag_gone"], [7, 76, 57, "b1_fire_lane", "b1_stag_gone"], [8, 60, 58, "b1_fire_lane", "b1_stag_gone"]])
+    town({ id:"fire_" + i, x, y, px:"fx_fire", when:"b1_bell", unless:u, talk:t });
+  // P7: dawn at the mill
+  for (const [i, x, y] of [[1, 55, 45], [2, 53, 44], [3, 54, 44]])
+    town({ id:"hound_m" + i, x, y, dir:"right", px:"mon_hound", size:0.6, when:"b1_hm" + i, unless:"b1_stag_gone", talk:"b1_hound_growl" });
+  town({ id:"stag_mill", x:61, y:40, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_gap", unless:"b1_stag_gone",
+        talk:"b1_stag_look", trainer:"b1_stag", flag:"b1_stag_held", win:"b1_pro_sera_in", lose:"b1_pro_sera_in" });
+  for (const [i, y] of [[1, 39], [2, 41]]) town({ id:"scorch_" + i, x:61, y, px:"@scorch", when:"b1_hedge_burnt", unless:"b1_pro_done", talk:"b1_pro_scorch" });
+  // P8, P9
+  town({ id:"seraphine", x:57, y:50, dir:"up", when:"b1_sera", unless:"b1_pro_done", talk:"b1_pro_sera" });
+  town({ id:"dad_dawn", x:57, y:50, dir:"up", px:"char_dad", when:"b1_dad_back", unless:"b1_pro_done", talk:"b1_pro_dad_dawn" });
+  town({ id:"carrier_a", x:57, y:49, dir:"up", px:"char_folk1", when:"b1_carry", unless:"b1_pro_done", talk:"b1_pro_carriers" });
+  town({ id:"mads_door", x:57, y:50, dir:"right", px:"char_mads", pose:"carried", when:"b1_carry", unless:"b1_pro_done", talk:"b1_pro_mads_door" });
+  town({ id:"carrier_b", x:57, y:51, dir:"up", px:"char_folk3", when:"b1_carry", unless:"b1_pro_done", talk:"b1_pro_carriers" });
   HV.scenes.push(
     { id:"b1_open", unless:"b1_card", text:"b1_pro_open" },
-    { id:"b1_out", area:[62,34,69,45], when:"b1_bell", text:"b1_pro_meadow" },
-    { id:"b1_hide", area:[52,35,61,40], when:"b1_bell", unless:"b1_hid", text:"b1_pro_hide" },
+    { id:"b1_out", area:[62,34,69,45], when:"b1_dad_gone", text:"b1_pro_shoe" },
   );
 
   /* ---- The town after the Prologue: people with somewhere to be ---- */
@@ -350,6 +378,199 @@ Object.assign(RPG_TEXT, {
   ],
   b1_pro_sera: ["Seraphine: It's over."],
   b1_pro_dad_dawn: ["Dad doesn't say anything. He just holds on to both of you."],
+
+  /* ---- Prologue, restaged from Story's scene sheet (story/book1/scenes/00-prologue.md). Lines the sheet quotes are Story's,
+     word for word; lines marked "draft" are Game Dev's where the sheet shows a beat with no words. Story moves them all into
+     story/data/book1.js under these keys. ---- */
+  b1_pro_bea_bark: ["Bea: The well! Mads is at the well!", "Bea: Come ON."],   // draft
+  b1_pro_fiddler: ["The fiddler doesn't stop to talk. He nods at you over the bow and plays faster."],   // draft
+  b1_pro_bridge_fair: ["Too many people on the bridge. Bea would get trodden on."],
+  b1_pro_apples_down: ["Apples all over the cobbles. Nobody's picking them up."],   // draft
+  // P2: Mads's light and the card
+  b1_pro_light: [
+    { move:"wren", to:[62,55], speed:2.6 }, { face:"wren", dir:"up" }, { face:"mads_fair", dir:"down" },
+    "Mads: There she is. Come here, then. Watch my hands. No, closer. You'll miss it.",
+    { move:"bea_small", to:[63,54], speed:2.4 }, { face:"bea_small", dir:"up" },
+    { fx:"spark", at:"mads_fair", ms:1300 },
+    { fx:"spark", from:"mads_fair", to:"bea_small", ms:900 },
+    { music:"none", fade:0.05 }, { fx:"puff", at:"bea_small", ms:400, nowait:true }, { fx:"spark", at:"bea_small", ms:1500, nowait:true },
+    "Bea shrieks.",   // draft
+    { music:"map", fade:0.4 },
+    "It isn't hot. It feels like a moth.",
+    { fx:"spark", from:"bea_small", to:"mads_fair", ms:900 },
+    "Bea: Again.",
+    "Mads: That's your lot. It's tired.",
+    { face:"mads_fair", dir:"left" }, { wait:450 }, { face:"mads_fair", dir:"right" }, { wait:450 }, { face:"mads_fair", dir:"down" }, { wait:300 },
+    { card:"spent", title:"Mads's card" },
+    "Mads: It's a practice card. It's spent. Doesn't do anything any more. Don't tell people I'm giving you rubbish.",
+    "Wren: What was it?",
+    "Mads: A finch. Bad-tempered. I was about your age, and I—",
+    { sets:"b1_card" },
+    { text:"b1_pro_attack" }
+  ],
+  // P3: the bell and the attack
+  b1_pro_attack: [
+    { music:"none", fade:0.05 }, { fx:"shake", ms:300 },
+    "The gate bell. It rings and rings, with no gap between.",   // draft (Music: the alarm bell)
+    { face:"folk_fair1", dir:"right" }, { face:"folk_fair2", dir:"right" }, { face:"folk_fair3", dir:"right" }, { face:"keeper_fair", dir:"right" }, { face:"fiddler", dir:"right" },
+    { pose:"mads_fair", as:"" }, { face:"mads_fair", dir:"right" }, { move:"bea_small", to:[62,54], speed:3 },
+    { cam:[84,55], speed:7 }, { tint:"#ff8a3a", a:0.14, ms:900 },
+    "It's like the sun coming up. But the sun went down an hour ago.",
+    { sets:"b1_bell" }, { music:"map", fade:0.6 }, { move:"dad_fair", to:[53,53], speed:3, nowait:true }, { tint:"none", ms:600, nowait:true },
+    ...[[1, 72, 55], [2, 74, 57], [3, 71, 57], [4, 78, 55], [5, 69, 53], [6, 82, 57]].map(([i, x, y]) => ({ move:"hound_p" + i, to:[x, y], speed:3.6 + i * 0.2, nowait:true })),
+    { wait:900 },
+    { cam:[89,56], speed:6 }, { fx:"shake", ms:500 }, { wait:500 }, { fx:"shake", ms:700 },
+    { sets:"b1_gate_down" }, { fx:"puff", at:[91,56], ms:700 }, { wait:400 },
+    { move:"stag_walk", path:[[88,56],[78,56],[70,56],[68,55]], speed:1.5, nowait:true }, { cam:"stag_walk", speed:3 },
+    { sets:["b1_stag_in", "b1_posts"] },
+    { move:"hob_fair", to:[64,54], speed:4.5, nowait:true },
+    "Hob: Crowned! Ilse! Mads! On me!",
+    { move:"ilse_fair", to:[65,53], speed:4.5, nowait:true }, { move:"mads_fair", to:[63,54], speed:4.5 }, { wait:300 },
+    { face:"mads_fair", dir:"left" },
+    "Mads: Find your dad.",
+    { face:"mads_fair", dir:"right" }, { face:"hob_fair", dir:"right" }, { face:"ilse_fair", dir:"right" },
+    { pose:["hob_fair", "ilse_fair", "mads_fair"], as:"hold" }, { fx:"flare", on:["hob_fair", "ilse_fair", "mads_fair"], ms:800 },
+    { sets:"b1_wild" }, { fx:"rise", on:"hob_wild", ms:1200 }, { fx:"shake", ms:400 },
+    "The Stag stops. Somebody behind the stalls cheers.",   // draft
+    { wait:500 }, { fx:"flash", ms:500 }, { fx:"shake", ms:800 }, { fx:"smoke", on:"hob_wild", ms:700 },
+    { sets:["b1_wild_gone", "b1_hob_down"] }, { wait:700 },
+    { move:"ilse_fair", to:[65,54], speed:4 }, { face:"ilse_fair", dir:"left" },
+    "Ilse: Hob! Hob, get up!",
+    "Ilse: Hob!",
+    { face:"ilse_fair", dir:"right" }, { fx:"flash", ms:500 }, { fx:"shake", ms:800 },
+    { sets:"b1_ilse_down" }, { wait:700 },
+    { pose:"mads_fair", as:"" }, { move:"mads_fair", path:[[63,53],[62,52],[61,51]], speed:1.6, nowait:true }, { move:"stag_sq", to:[66,53], speed:1, nowait:true },
+    { wait:1500 }, { face:"mads_fair", dir:"right" }, { wait:500 },
+    { fx:"shake", ms:900 }, { fx:"puff", at:[61,51], ms:600, nowait:true },
+    { sets:"b1_mads_down" },
+    "Mads: Agh!",
+    { move:"stag_sq", path:[[69,55],[72,56],[86,56]], speed:1.3, nowait:true },
+    { text:"b1_pro_dadgo" }
+  ],
+  // P4: Dad
+  b1_pro_dadgo: [
+    { cam:"wren", speed:7 }, { move:"wren", to:[60,55], speed:3 }, { face:"wren", dir:"left" },
+    "Dad: Wren! Wren!",
+    { move:"dad_fair", path:[[57,54],[60,54]], speed:4 }, { face:"dad_fair", dir:"down" }, { face:"wren", dir:"up" },
+    { pose:"dad_fair", as:"kneel" }, { wait:400 }, { face:"wren", dir:"down" }, { wait:350 }, { face:"wren", dir:"up" }, { wait:250 },
+    "Dad: Take Bea home. Up the mill alley. Hold her hand and don't let go of it. Doesn't matter what you see.",
+    "Wren: Where are you going?",
+    "Dad: Look after your sister. Go on, love. Now.",
+    { pose:"dad_fair", as:"" }, { move:"dad_fair", path:[[61,54],[62,52]], speed:4.5 },
+    { sets:"b1_dad_gone" }, { wait:500 },
+    "Bea pulls at your hand."   // draft
+  ],
+  // P5: the way home
+  b1_pro_wait: ["Bea can't keep up. You go back for her."],
+  b1_pro_alley: ["The thatch has caught on both sides. Bits of it are coming down in the road."],
+  b1_pro_road: ["The gatehouse roof is down across the road, burning."],   // draft
+  b1_pro_knock: ["You knock. Someone is crying behind the door.", "The crying stops. Nobody comes."],   // draft from the sheet
+  b1_hound_yard: ["A cinder hound at the end of the yard. It turns its head and shows you its teeth.", "There's no way out down here. You back away."],   // draft
+  b1_pro_gate_down: ["The east gate, flat on the road. Something walked in over it."],   // draft
+  b1_pro_hob_down: ["Hob. His hat's still on. He doesn't move."],   // draft
+  b1_pro_ilse_down: ["Ilse is lying next to Hob. You can't look."],   // draft
+  b1_pro_mads_beam: ["Mads is under the beam. Dad's there. Dad said go home."],   // draft
+  b1_pro_dad_beam: ["Dad has the beam in both hands. He doesn't see you. He told you to go."],   // draft
+  b1_pro_shoe: [
+    "Bea has lost a shoe. She didn't say until now.",
+    "Bea: Is Dad coming?",
+    "Wren: Mind the step."
+  ],
+  b1_pro_milldoor: ["Smoke is rolling out under the mill door.", "You thought as far as the mill. You didn't think any further.", { text:"b1_pro_reeds" }],
+  b1_pro_carriers: ["They don't stop. They've carried him all the way from the square."],   // draft
+  b1_pro_mads_door: ["Mads: Don't look at the leg. Look at the tablecloth. It's Hattie's best."],   // draft
+  b1_pro_scorch: ["The hedge is burned black where it came through."],   // draft
+  // P6: the reeds
+  b1_pro_reeds: [
+    { music:"none", fade:2 },
+    { move:"wren", path:[[58,44],[58,40],[55,39],[53,38]], speed:2.4 }, { face:"wren", dir:"down" }, { wait:400 },
+    { pose:["wren", "bea_small"], as:"sit" },
+    "You put your coat round the both of you.",   // draft
+    "The card is still in your hand. You've bent it.",
+    { tint:"#ff6a20", a:0.2, ms:2600 },
+    { fx:"sparks", at:[60,44], ms:2600, nowait:true }, { sfx:"destroy" }, { fx:"shake", ms:500 }, { wait:1200 },
+    "Bea: Was that the hall?",
+    "Wren: I don't think so.",
+    "Bea cries until she gets hiccups.",   // draft
+    "Bea: Hic.", { wait:700 }, "Bea: Hic.",
+    "Then she's asleep against you, with her hand wound in your sleeve.",   // draft
+    "You count the turns of the mill wheel. You get to four hundred and lose your place, and start again.",
+    { tint:"#b0281a", a:0.26, ms:3200 }, { tint:"#5a6078", a:0.3, ms:3200 },
+    { sets:"b1_hid" }, { tint:"#7a8098", a:0.2, ms:2200 },
+    { text:"b1_pro_dawn" }
+  ],
+  // P7: dawn, the Stag
+  b1_pro_dawn: [
+    "By the time the sky goes grey you can't feel your feet. The smoke has stopped coming from under the mill door.",
+    "Twenty steps. There's a stove in there and dry stockings.",
+    "Wren: Bea. We're going in.",
+    "Bea: I'm not asleep.",
+    { pose:["wren", "bea_small"], as:"" },
+    { move:"wren", path:[[55,39],[58,40],[58,44],[57,44]], speed:2 }, { face:"wren", dir:"left" },
+    { sets:"b1_hm1" }, { fx:"puff", at:[55,45], ms:500 }, { wait:700 },
+    { sets:"b1_hm2" }, { wait:600 },
+    { sets:"b1_hm3" }, { wait:600 },
+    { face:"hound_m1", dir:"right" }, { face:"hound_m2", dir:"right" }, { face:"hound_m3", dir:"right" }, { wait:500 },
+    "You can feel it on the back of your neck before you turn round. Like the bread oven when Dad opens it and you're standing too close.",
+    { sets:["b1_stag_gap", "b1_hedge_burnt"] }, { music:"map" }, { fx:"puff", at:[61,39], ms:600, nowait:true },
+    { face:"wren", dir:"right" }, { wait:600 },
+    { move:"bea_small", to:[56,45], speed:3 }, { face:"bea_small", dir:"right" },
+    "There's the pond. You think about the pond. You couldn't carry her that fast.",
+    { pose:"wren", as:"hold" },
+    "Wren: Go away.",
+    { move:"stag_mill", to:[60,41], speed:0.7 },
+    { card:"curl" },
+    "It lowers its head until all you can see is fire.",
+    "You can't win this. Keep your eyes open. If you shut them, you'll run.",
+    { battle:"stag_mill" }
+  ],
+  // P8: Seraphine (after the battle, win or lose)
+  b1_pro_sera_in: [
+    { pose:"wren", as:"hold" }, { face:"wren", dir:"right" },
+    "It breathes out. The hair on your arms goes. You're still here. It lifts one foot.",
+    { music:"none", fade:0.3 },
+    { tint:"#3aa86a", a:0.26, ms:1800, shimmer:true }, { tint:"#f0c860", a:0.3, ms:1800, shimmer:true },
+    { music:"seraphine", fade:1.2 },
+    { sets:"b1_sera" }, { move:"seraphine", path:[[57,47],[58,45]], speed:1.3 }, { face:"seraphine", dir:"right" },
+    { fx:"flare", on:["seraphine"], ms:700 }, { wait:400 },
+    { fx:"smoke", on:"stag_mill", ms:1500 }, { wait:500 },
+    { fx:"smoke", on:"hound_m1", ms:800 }, { wait:450 }, { fx:"smoke", on:"hound_m2", ms:800 }, { wait:450 }, { fx:"smoke", on:"hound_m3", ms:800 }, { wait:700 },
+    { cam:[64,53], speed:9 }, { wait:500 }, { sets:"b1_stag_gone" }, { fx:"flash", ms:700 }, { wait:1000 }, { cam:"wren", speed:9 },
+    { tint:"none", ms:2500, nowait:true }, { wait:1400 },
+    { face:"seraphine", dir:"left" }, { move:"seraphine", to:[58,44], speed:1.2 }, { face:"seraphine", dir:"left" }, { pose:"seraphine", as:"kneel" },
+    "Seraphine: Did you stand in front of her the whole time?",
+    "You nod.",   // draft
+    "Seraphine: Good. You can put your arms down now. It's over.",
+    { wait:1100 },
+    "Your arms don't move. She takes your wrists and brings them down, one and then the other, and holds on until they stop shaking.",   // draft
+    { pose:"wren", as:"" }, { wait:600 },
+    "Seraphine: I've seen grown hunters run from less than that. What's your name?",
+    "Wren: Wren. Calder. That's Bea. She's lost her shoe.",
+    "Seraphine: Wren Calder. Hello, Bea.",
+    "Bea: Are you a real one?",
+    "Seraphine laughs, as if it surprised her.",   // draft
+    { pose:"seraphine", as:"" },
+    { text:"b1_pro_home" }
+  ],
+  // P9: Dad and Mads
+  b1_pro_home: [
+    "Dad: Wren! Bea!",
+    { sets:"b1_dad_back" }, { move:"dad_dawn", path:[[57,46],[57,45]], speed:4 }, { face:"dad_dawn", dir:"up" }, { face:"wren", dir:"down" },
+    { pose:"dad_dawn", as:"hug" }, { wait:1300 },
+    "It hurts, and he smells of smoke, and you find that now you're crying.",
+    { sets:"b1_carry" },
+    { move:"carrier_a", path:[[57,46],[58,45]], speed:1.4, nowait:true }, { move:"mads_door", to:[57,46], speed:1.3, nowait:true }, { move:"carrier_b", to:[57,47], speed:1.3 },
+    "Mads: If you hit one more rut you can put the bloody door down and I'll walk.",
+    { pose:"dad_dawn", as:"" }, { face:"wren", dir:"down" }, { wait:400 },
+    { card:"burnt", title:"Mads's card" },
+    { fx:"fadeout", ms:1600 },
+    { sets:"b1_pro_done" },
+    { warp:{ map:"house", x:5, y:6, dir:"up" } },
+    { chapter:"Chapter 1", title:"Spring" },
+    { fx:"fadein", ms:1400 },
+    "Ten years later.",
+    "Morning at Calder Mill. The wheel's turning, the sluice is sticking, and there's flour in everything."
+  ],
 
   /* ---- Chapter 1: Spring ---- */
   b1_sign_tin: [
