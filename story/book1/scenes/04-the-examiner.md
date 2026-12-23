@@ -13,18 +13,29 @@ The evening of the same day. Half the town is at the river landing to see which 
 | Mads Orrin, early 30s (young at the fire; `characters/mads.md` still has the old plan) | the barge, then the square, then the hall | Gold hunter, roving. Walks with a stick since the beam (left leg); the leg aches before rain. Dry humour, aimed at other people or at the leg. Travel coat, a Gold badge he doesn't polish |
 | Pell Varrane, 19 | the barge, then the inn | crimson Cindergate academy jacket, badges torn off (loose threads where they were); red-brown hair (portrait brief); one bag too many |
 | Hattie | the landing, clearing it | `b1_hattie_ch4` |
-| Tilly | the front of the crowd (67,59) | `b1_tilly_land`: going to be a Gold |
-| Jessa | the back of the crowd (66,63) | doesn't take her eyes off Mads |
-| The crowd | the landing (64-68, 58-62) | five townsfolk, as now |
+| Tilly | the front of the crowd | `b1_tilly_land`: going to be a Gold |
+| Jessa | the back of the crowd | doesn't take her eyes off Mads |
+| The crowd | the landing | five townsfolk, as now |
 | Dad | not at the landing | he stays at the mill |
 | Bea | the mill | at supper |
 | The innkeeper | the inn (6,2 inside) | trials week, every bed taken |
 
 ## The places
 
-- **The river landing** below the bridge (sign at 63,57; landing 64-69, 57-64), where the barge ties up (71,63). The Brindle runs north-south at 70-72.
-- **The square** (55-69, 51-55) and **the hall** (door 60,50); **the mill alley** turning off at 57,50.
-- **The inn** (door 76,54; inside `inn_ford`).
+- **The landing** at the square's river edge (x 89-90, rows 59-64; sign 89,63), where the barge ties up (91,62). The Brindle comes into the town under the north wall and runs south past the landing to the ford (rows 66-67), so the barge comes **down** the river from the north, under the water arch in the wall.
+- **The square** and **the hall** (door 71,58); the lane up to the north gate (and the mill) leaves from the square's north-west corner (63,59).
+- **The inn** (door 87,59, beside the landing; inside `inn_ford`).
+
+## Marks on the big Ford (#169)
+
+These replace every older tile number in this sheet. Names: `ford-map.md`.
+
+- **P1** the crowd on the landing and the square's east end (x 84-90, rows 59-65), facing the river (east). As built is right: crowd 86-89,60-63, Tilly at the front (88,62), Jessa at the back (87,64). Extra bodies welcome on the inn step (87,60) and along the square's edge (84,65).
+- **P1a** the baker (87,61) and the fisher (88,61) in the middle of the crowd; Hattie walks the front edge (x 89, rows 59-64) behind them. Her look goes up to the north wall where the river comes in (camera on 93,48, the walkway over the water arch), then back.
+- **P1** the barge comes down the river from the water arch (94,48) to the landing (91,62).
+- **P1, beat 5** Mads walks up off the landing to 82,63 and stops. Camera goes past him **west across the whole square**: the well, the hall rebuilt, the porch (69,59) where the beam fell. The square is twenty tiles wide now, so the look is long; hold three seconds.
+- **P2** Mads limps across the square to its north-west corner (63,59), where the lane goes up to the north gate and the mill. Stops. Looks up the lane. Turns back east to the hall door (71,58) and goes in. The walk there and back is the point: let it be slow.
+- **P3** into the inn at 87,59 (inside as now).
 
 ---
 
@@ -35,14 +46,14 @@ The evening of the same day. Half the town is at the river landing to see which 
 **On stage:** the crowd at the landing, all facing the river (south-east). Tilly at the front on tiptoe. Jessa at the back, arms folded. Hattie walking the front edge telling people to get back.
 **Player:** free to work the crowd before the barge comes. The crowd's lines (exist) are guesses about which Gold it'll be. Add two guesses so the question builds (new keys): `b1_crowd_land6` "It'll be a Silver, you watch. They never send a real Gold to a town this size." `b1_crowd_land7` "I heard Seraphine Vael herself. My cousin's friend heard it at Hollin's Cross." The barge comes when Wren reaches the front of the crowd (the current area trigger).
 **P1a. Waiting for the barge** (cutscene, the first time Wren steps onto the landing; added 2026-12-23 from the designer's playtest: the town's hope in the four, shown and overheard). New key `b1_ch4_waiting`.
-- On stage: the baker (65,60) and the fisher (66,60) at the middle of the crowd, side by side, facing the river. Hattie walks the front edge (64-68,58) behind them.
+- On stage: the baker and the fisher at the middle of the crowd, side by side, facing the river. Hattie walks the front edge behind them.
 1. SEE: Wren reaches the crowd; control is taken. Camera on the baker and the fisher.
 2. Fisher: "A Gold could clear every wild between here and Hollin's Cross in a week."
 3. Baker: "And be gone in a fortnight. They always go."
 4. Fisher: "So what's he for, then?"
 5. SEE: Hattie stops behind them. They don't know she's there until she speaks.
 6. Hattie: "He's for picking four. Four who stay."
-7. SEE: the baker and the fisher both turn. Hattie isn't looking at them. She's looking back up at the town wall, at the lanterns along the walkway (camera follows her look for a beat: the wall, the bell tower).
+7. SEE: the baker and the fisher both turn. Hattie isn't looking at them. She's looking back up at the town wall, at the lanterns along the walkway (camera follows her look for a beat: the wall where the river comes in).
 8. Hattie: "Ten years I've had a wall and a bell, and nobody to send out past either of them."
 9. SEE: she looks back down. Hattie: "Off the edge, you two. You'll be in the river, and I'm not fishing you out."
 10. SEE: they shuffle back a step. Hattie walks on along the front. Control returns. The crowd's guesses (below) are there to hear before Wren pushes to the front.
@@ -50,12 +61,12 @@ The evening of the same day. Half the town is at the river landing to see which 
 - Point: a Gold is a visit, but the four Tins are the Ford's answer to ten years without hunters, and Hattie has been carrying that alone.
 
 **Beats** (`b1_landing`, staged):
-1. SEE: the barge's lantern appears round the bend to the south and comes slowly upriver (current move). The crowd leans forward together (a one-step shuffle forward for every crowd NPC).
+1. SEE: the barge's lantern appears under the water arch in the north wall and comes slowly down the river to the landing. The crowd leans forward together (a one-step shuffle forward for every crowd NPC).
 2. SEE: the barge bumps the landing (a small shake). A bargeman throws a rope; it's tied off.
 3. SEE: Mads stands up on the deck. He steps off onto the landing, leaning on his stick: two steps, then the bad leg, then the stick (a limp in the walk cycle, or a slow move with a pause on every second step).
 4. The crowd goes quiet. Narration: "It's Mads. Ten years, and he's home."
-5. SEE: Mads walks up from the landing to where the square opens out (64,56) and stops. Camera moves past him to show what he's looking at: the square, the hall rebuilt, the well, the scorched footings (Chapter 2's dressing). Hold on that view for three seconds with no text.
-6. SEE: back to Mads. He looks down at the cobbles in front of the hall, where the beam fell (60,51), for one more beat. Then he looks away.
+5. SEE: Mads walks up off the landing into the square and stops. Camera moves past him to show what he's looking at: the square, the hall rebuilt, the well, the scorched footings (Chapter 2's dressing). Hold on that view for three seconds with no text.
+6. SEE: back to Mads. He looks down at the cobbles in front of the hall, where the beam fell, for one more beat. Then he looks away.
 7. SEE: Pell comes off the barge behind him with two bags, sees the crowd, and puts the bags down.
 8. Pell: "Which inn has hot water? There is an inn? Somebody nod." (As now.)
 9. Tilly: "Is that the Gold? Is HE the Gold?" (As now.)
@@ -69,13 +80,13 @@ The evening of the same day. Half the town is at the river landing to see which 
 
 ### P2. The hall, not the mill (cutscene)
 
-**Where:** the square at the mill-alley turning (57,50).
+**Where:** the square, to its north-west corner where the lane goes up to the north gate.
 **Beats:**
-1. SEE: as the crowd clears, Mads walks across the square (slowly, the limp). He reaches the place where the mill alley turns off north (57,50).
-2. SEE: he stops there. He looks up the alley toward the mill. Hold.
-3. SEE: he turns away and goes on to the hall door (60,50) and in.
+1. SEE: as the crowd clears, Mads walks across the square (slowly, the limp). He reaches the corner where the lane goes up to the north gate and the mill.
+2. SEE: he stops there. He looks up the lane toward the gate and the mill beyond it. Hold.
+3. SEE: he turns away and goes on to the hall door and in.
 4. Narration (new key `b1_mads_hall_not_mill`): "He's sleeping at the hall. So nobody can say he favoured anyone." (One line, after the player has seen it.)
-**Must have:** the stop at the alley and the turn away.
+**Must have:** the stop at the corner and the turn away.
 **Point:** the rule is fair, and it costs him.
 
 ### P3. Three hopefuls at the inn (cutscene the first time Wren walks into the inn in Chapter 4, then player control; the deck plant)

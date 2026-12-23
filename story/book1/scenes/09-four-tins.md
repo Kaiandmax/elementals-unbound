@@ -12,13 +12,30 @@ Dusk on day three. Hattie pins tin badges on the four semi-finalists: Wren, Pell
 
 | Who | Where | Notes |
 |---|---|---|
-| Hattie | the hall steps (61,51) | a small tin box of badges |
-| Wren, Pell, Coll, Ada | a line below the steps (60-65, 52) | Pell's jacket with the torn threads; Ada's ankle |
+| Hattie | the hall steps | a small tin box of badges |
+| Wren, Pell, Coll, Ada | a line below the steps | Pell's jacket with the torn threads; Ada's ankle |
 | Mads | the hall porch, then gone before the end (`b1_crowd_badge3`: "Where's Mads got to?") | |
-| Dad, Tilly, Bea | the crowd's front (64,54) | *Bea comes for this one*, the only time in the book she leaves the mill for the trials |
-| Jessa | the very back of the crowd (55,57) | |
+| Dad, Tilly, Bea | the crowd's front | *Bea comes for this one*, the only time in the book she leaves the mill for the trials |
+| Jessa | the very back of the crowd | |
 | Teo | beside Hattie, with the ledger | writes each name as she pins |
 | The crowd | the whole square | lanterns lit along the bunting, the fair's lanterns again, the first time since the fire they've been lit at night |
+
+
+## Marks on the big Ford (#169)
+
+These replace every older tile number in this sheet. Names: `ford-map.md`. The rope and benches from the duels are gone; the whole square is the crowd's.
+
+| Who or what | Mark |
+|---|---|
+| Hattie on the hall steps with the tin box; Teo beside her | 71,59; 72,59 |
+| Mads on the porch (gone before the end) | 68,59 |
+| The four in a line below the steps, facing up | 72,61 Pell, 73,61 Ada, 74,61 Coll, 75,61 Wren (east of the well, 70,61). For each name, that one walks up to 71,60, in front of Hattie, is pinned, and walks back. |
+| Dad, Tilly and Bea at the front of the crowd | 71,63, 72,63, 73,63 |
+| The crowd | the square, rows 62-69, x 64-86; the inn step and the landing too |
+| Lanterns (the fair's strings, lit) | as in the Prologue: hall door to inn door, inn door to the well, 65,59 to the hall door |
+| Jessa at the very back, beat 10 | the mouth of the west lane (62,67), arms folded; the camera's pan crosses the whole square to find her |
+| P1b Hesk at his tally post, lantern on a hook | 66,61 (the post 67,61) |
+| P1b the carter and the washer beside him | 65,61 and 66,62 |
 
 ---
 
@@ -37,7 +54,7 @@ Dusk on day three. Hattie pins tin badges on the four semi-finalists: Wren, Pell
 7. SEE: Hattie, quietly, so only Wren hears (no crowd sound under it): new key `b1_hattie_pin`: "Hattie: Your mother would have had something to say about this. She'd have said it loud." (Hattie knew Bryn; the only time anyone mentions her in the book.)
 8. SEE: Wren turns to the crowd. Dad, at the front: he doesn't cheer. He nods, once (the same nod Mads gave at the landing). Tilly on his shoulders is screaming. Bea, beside him, is clapping with her hands over her head.
 9. Narration: "You look for Jessa in the crowd. She isn't there."
-10. SEE: camera searches the crowd (a slow pan across it), finds nothing, and comes back. Then it finds her: at the very back, by the corner of the back lane (55,57), arms folded. She's looking at Wren.
+10. SEE: camera searches the crowd (a slow pan across it), finds nothing, and comes back. Then it finds her: at the very back, in the mouth of the west lane, arms folded. She's looking at Wren.
 11. Narration: "Then you see her, right at the back."
 12. SEE: she doesn't wave. She doesn't leave either. Control returns.
 **Player:** the four's lines (exist: `b1_hattie_badge`, `b1_pell_badge`, `b1_coll_badge`, `b1_ada_badge` / `b1_ada_badge_helped`). Jessa at the back (`b1_jessa_back` / `b1_jessa_back_warm`): if Wren walks over, she says her line and leaves (cold) or stays a moment (warm). The crowd (`b1_crowd_badge1`-`4`); `b1_crowd_badge4` (the woman who saw Wren stand in front of Bea) should be placed near Seraphine's spot from the Prologue's lane, if any of the crowd can be.

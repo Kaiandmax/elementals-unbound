@@ -31,7 +31,7 @@ Object.assign(RPG_TEXT, {
   b1_pro_folk5: ["The inn's full to the rafters. Every farm for three miles has come in."],
   b1_pro_bea_bark: ["Bea: The well! He said by the well!", "Bea: Come on. Come on."],
   b1_pro_fiddler: ["The fiddler doesn't stop to talk. He winks at Bea over the bow and plays faster."],
-  b1_pro_bridge_fair: ["Too many people on the bridge. Bea would get trodden on."],
+  b1_pro_bridge_fair: ["Too many people on the stepping stones. Bea would get trodden on."],
   b1_pro_apples_down: ["Apples all over the cobbles. Nobody's picking them up."],
   b1_pro_mads_after: ["Mads: Go on, the pair of you. Fair's not over yet."],
   b1_hound_growl: ["A cinder hound, lit from the inside like a coal in a grate. It shows you its teeth. Not this way."],
@@ -108,7 +108,7 @@ Object.assign(RPG_TEXT, {
     "Dad: Wren! Wren!",
     { move:"dad_fair", path:[[65,62],[68,62]], speed:4 }, { face:"dad_fair", dir:"down" }, { face:"wren", dir:"up" },
     { pose:"dad_fair", as:"kneel" }, { wait:400 }, { face:"wren", dir:"down" }, { wait:350 }, { face:"wren", dir:"up" }, { wait:250 },
-    "Dad: Take Bea home. Up the mill alley. Hold her hand and don't let go of it. Doesn't matter what you see.",
+    "Dad: Take Bea home. Out the north gate. Hold her hand and don't let go of it. Doesn't matter what you see.",
     "Wren: Where are you going?",
     "Dad: Look after your sister. Go on, love. Now.",
     { pose:"dad_fair", as:"" }, { move:"dad_fair", path:[[69,62],[70,60]], speed:4.5 },
@@ -119,6 +119,7 @@ Object.assign(RPG_TEXT, {
   b1_pro_wait: ["Bea can't keep up. You go back for her."],
   b1_pro_alley: ["The thatch has caught on both sides. Bits of it are coming down in the road."],
   b1_pro_road: ["A roof has come down across the road. It's burning."],
+  b1_pro_meadow: ["Bea has lost a shoe. She didn't say until now.", "Bea: Is Dad coming?", "Wren: Mind the step."],   // big Ford: on the strip outside the north wall
   b1_pro_knock: ["You knock. Someone's crying on the other side.", "The crying stops. Nobody comes."],
   b1_hound_yard: ["A cinder hound at the end of the yard. It's smaller than they looked from the square.", "It turns round and shows you its teeth. You back out the way you came."],
   b1_pro_gate_down: ["The east gate, flat on the road. Something walked in over it."],
@@ -339,7 +340,7 @@ Object.assign(RPG_TEXT, {
   b1_goat: ["The goat looks at you as if it knows exactly who left the gate open."],
   // P3: Hesk's tally (the count follows the chapter: 31, 34 at Ch 5, 36 at Ch 7; see b1_hesk_ch5/ch7)
   b1_sign_tally: [
-    "Chalked on the hall wall in Hesk's square hand: wild sightings inside a mile of the wall, since the thaw.",
+    "Chalked on the post by the hall in Hesk's square hand: wild sightings inside a mile of the wall, since the thaw.",
     "Thirty-one. Last year, by this time, it was nine."
   ],
   // P4: the hall, the queue, Teo
@@ -736,12 +737,12 @@ Object.assign(RPG_TEXT, {
     { move:"jessa_duel", path:[[71,59],[65,59],[65,61]], speed:3 },
     "She gathers up her father's cards one at a time, and walks off without a word.",
     { choose:[
-      { label:"Go after her.", sets:"b1_jessa_follow", then:[ "She's gone down the back lane, toward the Tanners' house." ] },
+      { label:"Go after her.", sets:"b1_jessa_follow", then:[ "She's gone down the west lane, toward the Tanners' house." ] },
       { label:"Let her be.", sets:["b1_jessa_letbe", "b1_ch7_done"], then:"b1_jessa_letbe" } ] }
   ],
   b1_jessa_letbe: [
     "You let her go.",
-    "Later she passes you on the bridge, and stops.",
+    "Later, at the north gate, she's coming in as you're going out. She stops in the gateway.",
     "Jessa: You had his cards. I had my dad's.",
     "She walks on before you can answer.",
     { text:"b1_qf_results" }

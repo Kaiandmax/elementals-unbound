@@ -29,9 +29,42 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 
 ## The places
 
-- **The hall yard / the square** (55-69, 51-55) at dawn.
-- **The south gate** (64,66) in the palisade, and the wall walk above it (62,65).
-- **The Ford fields** (44-93 x 67-94): the south road (64,67 to 61,90), the field path west to the Waymark Stone (64,76 to 41,76), hedgerows, the Brindle along the east side (70-74) with reeds, Pruett's Farm (54-72 x 86-96).
+- **The square** at dawn (the hall steps 70-72,59).
+- **The south lane** (x 79-81, from the square's south edge at 80,70 down between the cottages) and **the south gate road** (row 83), past the burnt house (84,81) to **the south gate** (84,84) and the wall walk either side of it (the wall, row 84, x 78-90).
+- **The Ford fields** (x 44-132, rows 85-110): the south road (84,85 to 84,96 to 83,106); the field path west along row 92 to the Waymark Stone (43,92); hedgerows along it; the Brindle, which leaves the town by the water gate (121,86) and runs south-west (112,98; 96,104) with reeds along it; Pruett's Farm (x 76-94, rows 102-112; the farmhouse door 81,106, the well 88,106, the hayrick 90,104). Names: `ford-map.md`.
+
+## Marks on the big Ford (#169)
+
+These replace every older tile number in this sheet. The fields are big now (90 tiles across): the day should feel like a day out, with the wall and Mads on it always in sight behind.
+
+| Scene | Who or what | Mark |
+|---|---|---|
+| P1 | Hattie on the hall steps; Teo beside her with the crate | 71,59; 72,59 |
+| P1 | The hopefuls, three loose rows facing the steps | rows 62, 63 and 64, x 66-76 (at least twelve bodies). Jessa 67,63, Pell 75,64 (a little apart), Coll 70,62, Ada 73,63. The rules start when Wren steps into the rows. |
+| P1 | Teo's hand-out walk | along row 62 from 66 to 76 and back along row 64 |
+| P1 | The rush | from the rows past the tally post (67,61) side, across the square to the south lane mouth (80,70), down the lane, east along row 83 and out at 84,84 |
+| P1b | Hesk at his tally post | 66,61, chalk up; the rush streams past him as it starts |
+| P1b | The washer, shawl over her nightdress (she's come across from the west lane) | at the lane mouth, 79,71 |
+| P1b | The baker with a basket of heels (she's come over the ford to watch) | 81,72, so Coll can take a heel at a run going down the lane |
+| P1b | Doors opening along the south lane | notbuying 84,76 and snoring 88,76 (facing the gate road), the burnt house stays shut |
+| P1b | Townsfolk on the wall walk | about eight along row 84, x 78-82 and 86-89 (or row 83 inside the wall if actors can't stand on it) |
+| P1b | Mads at the far end of the wall walk, a clear space round him | 90,84 |
+| P2 | Hattie at the gate with her ledger | 84,83 |
+| P2 | Mads above the gate as Wren looks back | 90,84 (he doesn't move all day) |
+| P3 | Near fields (the harvest mouse) | either side of the south road, x 78-92, rows 86-92 |
+| P3 | Pell on a field gate, morning, full jar | 86,88; at noon by Pruett's rick (91,104) |
+| P3 | East fields (the spark beetle) and Coll | x 98-110, rows 86-94; Coll 104,90 |
+| P3 | The reeds by the Brindle (the reed sprite) | along the river south of the water gate, x 110-120, rows 88-98; the sprite 116,93 |
+| P3 | Jessa in the reeds, further down | 104,101 (later 101,103, further in) |
+| P3 | The west hedgerows (the thornback) and Ada | along the field path, x 52-64, rows 93-98; the thornback 56,94; Ada 60,95 |
+| P3 | Pruett's Farm (Smoulder on the hayrick) | 90,104; Sim Pruett by the farmhouse (82,107) with `b1_smoulder_hint` |
+| P3 | Hopefuls failing: the runner, the stile, the argument | the runner comes up the south road (84,94 to the gate); the stile on the field path (70,92); the argument in the east fields (98,95) |
+| P5 | Ada walked back to the field path | 60,92 |
+| P6 | Hattie at the gate with her ledger and hand bell | 84,83 |
+| P6 | The hopefuls back, sitting against the inside of the wall | row 83, x 78-82 and 86-90 |
+| P6 | Mads walks off along the wall walk toward the town | from 90,84 west along the wall, out of sight past 78 |
+
+*As built (#169):* the reed sprite (88,92), Ada (74,95), Pell (68,87), Jessa (98,99) and Coll (108,86) are placed already; the marks above move the sprite and Jessa to the river reeds and Ada to the west hedge, so the three choices sit in three directions from the gate.
 
 ---
 
@@ -39,14 +72,14 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 
 **Where:** the square, dawn (`tod: dawn`), mist.
 **Sound:** quiet; the branch-hall theme, sparse. A cockerel.
-**On stage:** the hopefuls in loose rows facing the hall steps, as many as the map can hold: *Ask:* at least twelve bodies, so the yard reads as a crowd (the narration says twenty-three; twelve on screen is enough). Hattie on the hall steps (61,51). Teo beside her with a crate of decks. Jessa, Pell, Coll and Ada among the hopefuls (current marks).
+**On stage:** the hopefuls in loose rows facing the hall steps, as many as the map can hold: *Ask:* at least twelve bodies, so the yard reads as a crowd (the narration says twenty-three; twelve on screen is enough). Hattie on the hall steps. Teo beside her with a crate of decks. Jessa, Pell, Coll and Ada among the hopefuls (current marks).
 **Player:** free to talk to the hopefuls before the rules (exists: `b1_hopeful1`-`4`, `b1_jessa_rules`, `b1_pell_rules`, `b1_coll_rules`, `b1_ada_rules`). The rules start when Wren steps into the rows (current area).
 **Beats** (`b1_rules`, staged):
 1. SEE: Teo walks along the front row handing each hopeful a deck from the crate (Teo walks a path along the row; each hopeful raises a hand as he passes). He hands Wren one. Narration: "Twenty-three hopefuls in the hall yard, every one of them holding the same tired hall deck and an empty glass jar." *Ask:* Teo hands out a jar with each deck (a small prop in each hopeful's other hand).
 2. Hattie's lines as now. SEE: on "Out past the wall," she points south.
 3. SEE: on "That means you too, Teo," Teo, who has nothing to do with it, steps back a pace.
 4. Hattie: "South gate's open. Well? Go!"
-5. SEE: the hopefuls break and run south down the street toward the gate, all at once (a crowd rush). Pell walks.
+5. SEE: the hopefuls break and run for the south lane and the gate, all at once (a crowd rush). Pell walks.
 **Must have:** the crowd of hopefuls; every one handed the same deck and a jar; the rush. Hattie's last rule ("nobody kills anything") said to the whole yard, with a pause after it.
 **Needs:** a crowd big enough to read as twenty-three; a crowd rush on short paths; Teo's hand-out walk.
 **Point:** a real test, with a lot of people about to fail it.
@@ -55,12 +88,12 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 
 *Added 2026-12-23 (designer's v0.90 playtest: more Prologue-style staged scenes). Overheard; nobody turns to Wren to explain anything.*
 
-**Where:** the street from the square to the south gate, and the wall walk either side of the gate. Dawn, mist lifting.
-**Marks:** to come with the big Ford (Game Dev's four-quarter town). Positions below are described, not in tiles.
+**Where:** the south lane from the square to the south gate, and the wall walk either side of the gate. Dawn, mist lifting.
+**Marks:** in the table at the top of the sheet.
 **Sound:** the rush of feet; doors opening; a few shouts from the wall. The cockerel again, further off.
-**On stage:** Hesk at his tally with the chalk already in his hand. The washer at her door with a shawl over her nightdress. The baker in her doorway with a basket of yesterday's heels. Along the wall walk either side of the gate, eight or so townsfolk with coats over their nightclothes. Mads at the far end of the wall walk, with a clear space round him that nobody steps into.
+**On stage:** Hesk at his tally with the chalk already in his hand. The washer at the lane mouth with a shawl over her nightdress. The baker beside her with a basket of yesterday's heels. Along the wall walk either side of the gate, eight or so townsfolk with coats over their nightclothes. Mads at the far end of the wall walk, with a clear space round him that nobody steps into.
 **Beats** (new key `b1_ch5_wall`):
-1. SEE: the camera runs ahead of the rush, down the street. Doors open as it passes; people stand in them.
+1. SEE: the camera runs ahead of the rush, down the south lane. Doors open as it passes; people stand in them.
 2. SEE: the rush streams past the tally. Hesk draws one stroke without looking round.
 3. Washer: "Is that another one?"
 4. Hesk: "Pruett's again, in the night. The fox."
@@ -70,12 +103,12 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 8. SEE: Wren passes the tally (Pell is still walking, well behind). Hesk looks at Wren and lifts the chalk an inch. No line.
 9. SEE: the camera tilts up to the wall walk: the townsfolk leaning out, and Mads at the end, not leaning, not shouting. Into P2.
 **Must have:** the whole town up at dawn to watch; Hesk's stroke as they pass (thirty-four, see `b1_hesk_ch5`); Mads apart from the others on the wall.
-**Needs:** townsfolk drawn on the wall walk (P2 already asks this for Mads); a crowd rush down the street (P1's).
+**Needs:** townsfolk drawn on the wall walk (P2 already asks this for Mads); a crowd rush down the south lane (P1's).
 **Point:** the town is out on its walls because it has nobody else to send. The tally keeps going up while they watch.
 
 ### P2. The south gate (cutscene, first time through)
 
-**Where:** the south gate (64,66).
+**Where:** the south gate.
 **Beats:**
 1. SEE: Hattie is already at the gate (she's taken the back lane) with her ledger. Each hopeful going through calls their name and she ticks it.
 2. Wren goes through. Hattie: "Calder. Tick." (new key `b1_hattie_tick`).
@@ -94,9 +127,9 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 - At **evening**, **the hall bell rings once** from the town as a warning (new key `b1_warning_bell`): "One bell from the town. Hattie's warning. An hour to dusk."
 - **Dusk** never falls before Wren is back: the book needs Wren licensed, so the dusk bell rings only when Wren reaches the gate with essence. But helping Ada (P5) moves the sun one step, so a player who helped hears the warning bell on the way back. The pressure is felt, not enforced.
 **The wilds** (*TCG Design and Balance:* which wilds, and which first card each one's essence binds into, are yours; Story's ask is that there's a real choice):
-- **Easy, near the gate:** field mice and beetles in the near fields (60-68, 68-74). A quick fight; the card it binds into is small (Coll's beetle).
-- **The reeds by the Brindle** (69-76, 72-84): the reed sprite (`b1_reed`, exists, 69,74), raging, all teeth and splash; its essence binds into the reaction card it used to duck a blow (`water_deflect`, exists). This is the one the story wants Wren to get, so it should be the obvious one to try for.
-- **The hedgerows west** (48-56, 74-82): hedge wilds (`b1_hedge` exists in encounters), harder; Ada's hedge is here.
+- **Easy, near the gate:** field mice and beetles in the near fields. A quick fight; the card it binds into is small (Coll's beetle).
+- **The reeds by the Brindle**: the reed sprite (`b1_reed`, exists), raging, all teeth and splash; its essence binds into the reaction card it used to duck a blow (`water_deflect`, exists). This is the one the story wants Wren to get, so it should be the obvious one to try for.
+- **The hedgerows west**: hedge wilds (`b1_hedge` exists in encounters), harder; Ada's hedge is here.
 - **Worth more, further out** (Pruett's Farm and beyond, 54-72 x 86-94): one tougher wild, a Tin-rank wild a step above the rest, whose essence binds into a better card, for a player who's confident and has the time. Pell is out here at noon.
 - **As picked by TCG Design (`design/book1.md`, #141), named by Story.** One wild per element. Keys are Story's proposal; Game Dev places the `sets:"b1_bound"` step on each win (the flag name can stay) and remembers which wild's essence Wren brought back; the `give` happens at Sowerby's counter that night (`06-the-draw.md` P0). Story then moves the words into `story/data/book1.js`.
 
@@ -117,9 +150,9 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 - A hopeful sitting on a stile with their hall deck in their lap, not moving (new key `b1_hopeful_quit`): "I beat it. I beat it, and the glare came off it, and I didn't get the lid off in time. It just went. Into the air." SEE: an empty jar beside them on the stile.
 - Two hopefuls arguing over who beat a wild first (new key `b1_hopeful_argue`), both jars empty.
 **The cohort in the fields** (as now, with staging):
-- **Pell** (60,70 in the morning; out by Pruett's at noon): SEE: he's sitting on a gate with his full jar beside him, red light in it, watching the others. `b1_pell_field`.
-- **Coll** (83,71): SEE: he's holding his jar up to the sky like a trophy, yellow light crackling in it. `b1_coll_field`.
-- **Jessa** (76,83, in the reeds): SEE: soaked to the knee, a wild just slipping away from her as Wren arrives (a sprite darting off). `b1_jessa_field`. If Wren goes back later, she's further in and her jar's still empty.
+- **Pell** (on a gate in the near fields in the morning; out by Pruett's at noon): SEE: he's sitting on a gate with his full jar beside him, red light in it, watching the others. `b1_pell_field`.
+- **Coll**: SEE: he's holding his jar up to the sky like a trophy, yellow light crackling in it. `b1_coll_field`.
+- **Jessa** (in the reeds): SEE: soaked to the knee, a wild just slipping away from her as Wren arrives (a sprite darting off). `b1_jessa_field`. If Wren goes back later, she's further in and her jar's still empty.
 **Must have:** the light moving; more than one wild to choose from; the reed sprite as the clear first choice; at least two hopefuls seen failing; Mads on the wall visible from the fields.
 **Needs:** time of day advancing on a counter; a warning-bell sound; area-triggered mini-scenes; wilds on short chase paths.
 **Point:** the fields are dangerous and most people fail; Wren has to choose what to try for and how to spend the day.
@@ -138,12 +171,12 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 
 ### P5. Ada (choice, remembered)
 
-**Where:** the hedge (52,79).
+**Where:** the hedge.
 **Beats** (`b1_ada_hurt`, staged):
 1. SEE: as Wren comes along the hedge, a hedge wild crashes out of it and away (a short path, gone).
 2. SEE: Ada is sitting at the bottom of the hedge holding her ankle, her deck scattered in the grass (card props round her).
 3. Ada's lines and the choice, as now.
-4. **Stop and help her:** SEE: Wren kneels, picks up her cards and gives them back, straps the ankle with a scarf, and walks her back to the track one hop at a time (Ada as a follower for a short distance, slow, to the field path at 56,76). The sun moves one step (P3's clock). Ada's lines as now.
+4. **Stop and help her:** SEE: Wren kneels, picks up her cards and gives them back, straps the ankle with a scarf, and walks her back to the track one hop at a time (Ada as a follower for a short distance, slow, to the field path). The sun moves one step (P3's clock). Ada's lines as now.
 5. **Keep going:** SEE: Wren walks on. After a few steps, Wren turns back (a face step); Ada waves Wren on. Lines as now.
 **Must have:** helping costs time the player can feel (the sun moves; the warning bell may be ringing on the way back).
 **Needs:** a slow follower for a short stretch; the sun step.
@@ -151,7 +184,7 @@ Dawn in the hall yard. Twenty-three hopefuls each get the same weak hall deck. H
 
 ### P6. The dusk bell (cutscene, at the gate with essence)
 
-**Where:** the south gate (64,66). Evening light turning to dusk.
+**Where:** the south gate. Evening light turning to dusk.
 **On stage:** Hattie at the gate with her ledger and hand bell. A few hopefuls back already, sitting against the inside of the wall, a few with glowing jars, most with empty ones. Mads on the wall.
 **Beats** (`b1_hattie_back`, staged):
 1. SEE: Hattie holds out her hand. Wren gives her the jar. She holds it up to the light (the jar glowing in her hand), then looks at Wren for longer than Wren would like.

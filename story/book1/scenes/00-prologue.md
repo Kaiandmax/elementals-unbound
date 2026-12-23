@@ -20,11 +20,37 @@ The demo already plays this end to end (`rpg/book1.js`, v0.90). This sheet is wh
 | The Burning Stag | `mon_stag` | taller than the inn door; antlers on fire |
 | Cinder hounds | `mon_hound` | dog-shaped, light showing between the ribs like a grate; in P7 their light has burned down low and red |
 
-## The route (Brindle Ford and Calder Mill, `rpg/regions.js`)
+## Places and marks (the big Ford, #169)
 
-The square sits in front of the branch hall (hall door 60,50). The well where Mads waits is at about 64,53. The east gate is at the end of the main street (92,56), past the bridge. The mill alley (57,50 to the mill gate at 57,45) goes north to Calder Mill (door 54,43). The reeds and the pond fill the mill yard (52-61, 35-40), and the gap in the mill hedge (61,40) opens onto the river meadow (62-69, 34-45).
+Names and tiles: `ford-map.md`. These marks replace every older tile number in this sheet (the "As built" notes at the end record the earlier layouts).
 
-On fire night the mill alley is burning, so the way home is the long way round: the back lane behind the north row of houses, out through the north gate (65,45), across the river meadow, and in through the hedge gap.
+The fair fills the square and spills to the landing and the ford: the town is bigger than it was, and on fair night it should look full. Calder Mill is outside the north wall, so the way home is always out of the north gate (62,48) and east along the strip (rows 46-47) to the mill yard.
+
+| Scene | Who or what | Mark |
+|---|---|---|
+| P1 | Wren and Bea, start | 72,69, the square's south edge |
+| P1 | Dad at the end of the cider table | 67,63 (table 66-68,63) |
+| P1 | Mads on the well rim | 71,61 (well 70,61) |
+| P1 | Hob and Ilse (lantern between the hall and the smithy) | Hob 76,60, Ilse 77,61 |
+| P1 | Apple stall and fiddler (as built) | 65,60 and 67,60 |
+| P1 | Fair-goers | spread out: two on the square's south side (68,67 and 76,68), one at the inn door (87,60), one on the landing (89,63), the stall-keeper by the bakery (as built, 100,66) |
+| P1 | Lantern strings (as built) | hall door to inn door; inn door to the well; 65,59 to the hall door |
+| P1 | The crowd blocking the ford (as built) | 93-95,66-67 |
+| P3 | The glow | over the east quarter (the round houses, x 118-122), seen from the square over the river |
+| P3 | Camera beat at the east gate (as built) | the gate falls at 124,47; the Stag walks in down the lane x 124 |
+| P3 | The hounds | come over the ford (as built), then up the square's east side |
+| P3 | The Stag's walk into the square | cut to it coming over the ford (98,66 to 91,66), then up the long square to its stop (as built, 76,63): fifteen tiles of it walking toward them |
+| P3 | The three hunters' marks, facing east | Hob 73,63, Ilse 73,62, Mads 72,64 |
+| P3 | Hob down, Ilse down in front of him | 72,63 and 73,62 (as built) |
+| P3 | Mads draws it off west along the hall front; the beam falls | Mads under the beam at the porch, 69,59 (as built) |
+| P4 | Dad, Wren and Bea | Dad comes out of the smoke from the west lane (62,62) to the children at 68,62 |
+| P4 | Dad at the beam | 70,59 (as built) |
+| P5 | See P5 below | |
+| P6 | The reeds by the millpond, the willow root | 76,38 |
+| P7 | The three hounds | one round the mill's east corner (80,42), one by the mill door (76,44), one on the step (77,44) |
+| P7 | The Stag in the hedge gap (as built) | 83,40; scorch on the hedge 83,39 and 83,41 |
+| P8 | Seraphine | walks east along the strip from the north gate (63,46) and into the yard (78,44) |
+| P9 | Dad, then the two carriers with Mads on the door | the same way: along the strip from the north gate into the yard |
 
 ---
 
@@ -32,7 +58,7 @@ On fire night the mill alley is burning, so the way home is the long way round: 
 
 **Where:** Brindle Ford square, dusk (`tod: dusk`). Lanterns strung from the hall to the inn and from the inn to the well, not quite straight.
 **Sound:** the Brindle Ford theme played as a fair: a fiddle tune (Music). The crowd's murmur under it.
-**On stage:** Wren at the square's south edge (60,56) with Bea holding two fingers (Bea follows). Dad at the end of the cider table (59,53), facing the baker. Hob up a ladder tying a lantern (67,53). Ilse holding the ladder (68,54). Mads sitting on the edge of the well (64,53), boots out. Five fair-goers on the routes they have now. An overturned-able apple stall (about 66,55), a cider table, a fiddler behind the apple stall.
+**On stage:** Wren at the square's south edge with Bea holding two fingers (Bea follows). Dad at the end of the cider table, facing the baker. Hob up a ladder tying a lantern. Ilse holding the ladder. Mads sitting on the edge of the well, boots out. Five fair-goers on the routes they have now. An overturned-able apple stall, a cider table, a fiddler behind the apple stall.
 **Beats:**
 1. Fade in on the square. Opening narration over the first frame (`b1_pro_open`): Bea has cider on her chin.
 2. Control to the player. Bea tugs toward the well every few seconds if Wren stands still (a small pull animation or a step toward the well, then back).
@@ -41,14 +67,14 @@ On fire night the mill alley is burning, so the way home is the long way round: 
 - Hob and Ilse (`b1_pro_hob`, `b1_pro_ilse`): the wall bet. Plant both, because the player watches them die in P3.
 - The fair-goers (`b1_pro_folk1`-`5`).
 - Bea (`b1_pro_bea`).
-Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the bridge east is crowded ("Too many people on the bridge. Bea would get trodden on." new key `b1_pro_bridge_fair`).
+Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the ford east is crowded (`b1_pro_bridge_fair`: "Too many people on the stepping stones. Bea would get trodden on.").
 **Must have:** Hob and Ilse are talkable and likeable. Dad keeps checking on them.
 **Needs:** a fiddler NPC (or just the sound). A lantern string between buildings, if the pixel view can draw one.
 **Point:** this is a good place on a good night, and these are people the player will miss.
 
 ### P2. Mads's light and the card (cutscene, starts when Wren talks to Mads)
 
-**Where:** the well (64,53).
+**Where:** the well.
 **On stage:** Mads sitting; Wren and Bea in front of him.
 **Beats** (`b1_pro_mads`, first half):
 1. Mads: "There she is. Come here, then. Watch my hands. No, closer. You'll miss it." Bea steps right up to him.
@@ -65,16 +91,16 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 ### P3. The bell and the attack (cutscene)
 
-**Where:** the square, the main street to the east gate. Light changes from dusk to fire (`tod: fire`) at beat 4.
+**Where:** the square; a camera beat at the east gate; the ford. Light changes from dusk to fire (`tod: fire`) at beat 4.
 **Sound:** the gate bell: a continuous alarm ring with no gaps, different from any bell heard so far (Music, sfx). Fair music stops at beat 1. Attack music from beat 4.
 **On stage:** as P2. The Stag and hounds offscreen beyond the east gate.
 **Beats** (`b1_pro_mads`, second half, rewritten):
 1. SEE: the bell rings. The fair-goers stop and turn east. The fiddle stops.
 2. SEE: Mads stands up. Without looking, he puts out one arm and moves Bea behind him.
-3. SEE: a glow along the top of the east wall. Wren's thought: "It's like the sun coming up. But the sun went down an hour ago."
-4. SEE: the camera pans east along the main street to the gate. The hounds come over the wall head first, ten, then too many to count, and pour down the street. Fair-goers scatter (each fair-goer runs off screen or into a doorway). The apple stall goes over.
-5. SEE: the gate. Something leans on it from outside. The gate falls flat. The Stag walks in across the planks, not hurrying. As it passes under Hob's lanterns they light up one after another and drop. Camera follows it back to the square, where it stops (67,55).
-6. Hob comes off the ladder: "Crowned! Ilse! Mads! On me!" The three run to their marks facing the Stag (Hob 64,54; Ilse 65,53; Mads 63,54).
+3. SEE: a glow over the roofs across the river, in the east quarter. Wren's thought: "It's like the sun coming up. But the sun went down an hour ago."
+4. SEE: the camera goes east to the gate (a cut or a fast pan). Back at the ford, the hounds come splashing over the stepping stones, ten, then too many to count, and pour up into the square. Fair-goers scatter (each fair-goer runs off screen or into a doorway). The apple stall goes over.
+5. SEE: the gate. Something leans on it from outside. The gate falls flat. The Stag walks in across the planks, not hurrying. As it passes under Hob's lanterns they light up one after another and drop. Cut to the ford: it walks over the stepping stones and up the square, where it stops.
+6. Hob comes off the ladder: "Crowned! Ilse! Mads! On me!" The three run to their marks facing the Stag.
 7. Mads to Wren, over his shoulder: "Find your dad." (He doesn't say anything else.)
 8. SEE: the three hunters stand with their feet apart, cards up. Three lights go up together (three flashes above their heads).
 9. SEE: a big grey earth wild rises out of the cobbles in front of Hob (Hob's card) and puts its shoulder down. The Stag stops. The townspeople who are left cheer. One beat of hope.
@@ -88,12 +114,12 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 ### P4. Dad (cutscene)
 
-**Where:** the square, by the cider table (60,54). Fire light.
-**On stage:** Wren holding Bea's wrist (60,55). Dad offscreen west in the smoke.
+**Where:** the square, by the cider table. Fire light.
+**On stage:** Wren holding Bea's wrist. Dad offscreen west in the smoke.
 **Beats:**
 1. Dad (offscreen): "Wren! Wren!"
 2. SEE: Dad comes through the smoke bent double and gets down on his knees in front of them. He checks them over, one hand on each, front and back (a kneel pose; a turn of each child).
-3. Dad: "Take Bea home. Up the mill alley. Hold her hand and don't let go of it. Doesn't matter what you see."
+3. Dad: "Take Bea home. Out the north gate. Hold her hand and don't let go of it. Doesn't matter what you see."
 4. Wren: "Where are you going?"
 5. Dad: "Look after your sister. Go on, love. Now."
 6. SEE: Dad gets up and runs the wrong way, toward the hall. He pulls his sleeves down over his hands as he runs, reaches the beam, takes hold of it.
@@ -102,26 +128,29 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 **Needs:** a kneel pose; Dad's "lift the beam" pose at the porch (can be a still).
 **Point:** Wren has been given a job by the person they trust most, and it's to leave.
 
-### P5. The way home (player control)
+### P5. The way home (player control) — restaged for the big Ford, 2026-12-23
 
-**Where:** from the square, round by the back lane behind the north row of houses, out of the north gate (65,45), across the river meadow, in through the hedge gap (61,40). Fire light. Fires block streets (`fx_fire` tiles).
-**Sound:** attack music, lower; crackle; distant shouting; the bell still going until the player reaches the meadow, then it stops mid-ring.
-**On stage:** fires across the mill alley (57,49-50) and the main street east; hounds roaming the main street and the square's east side; Hob, Ilse down; Dad at the beam; Mads under it.
-**Player:** the goal is home with Bea. Bea follows close; she can't be left behind (if Wren gets more than a few tiles ahead, Wren stops and waits: "Bea can't keep up. You go back for her." new key `b1_pro_wait`).
-- The mill alley, the obvious way, is burning (`b1_door_mill_fire` / `b1_fire_lane`): "The thatch has caught on both sides. Bits of it are coming down in the road."
-- The back lane behind the north houses, through someone's bean rows (bean-pole props), is the way through.
-- A barred door on the back lane (optional poke, new key `b1_pro_knock`): Wren knocks. Someone is crying behind it. The crying stops. Nobody comes.
-- A hound stands at the end of a back yard (Weaver's Yard). It turns and shows its teeth. Walking toward it ends with Wren stepping back (`b1_hound_growl`); the yard is a dead end the player has to back out of, around another way.
-- Hounds roam (on short routes); touching one isn't a battle, it's a stop: Wren and Bea back away (`b1_hound_growl`).
-- At the north gate or on the meadow (`b1_pro_meadow`): "Bea has lost a shoe. She didn't say until now." Bea: "Is Dad coming?" Wren: "Mind the step." The meadow is dark; the noise is behind them.
-- At the mill yard: the mill door has smoke rolling under it (`b1_door_mill_fire`): "You thought as far as the mill. You didn't think any further."
-**Must have:** the obvious way blocked; at least one detour forced by a hound; Bea following and slowing you; the lost shoe; the smoke under the mill door.
-**Needs:** bean-row props; NPC "stop and back off" on touch without a battle; a follower that holds the leader back; the bell sound stopping on a flag.
-**Point:** the player feels small and responsible: they can't fight, only get her there.
+**Where:** from the square to the north gate (62,48), then east along the strip outside the wall (rows 46-47) to the mill yard. Fire light. The way home is the way Wren walks every day, and tonight the short way is burning.
+**Sound:** attack music, lower; crackle; distant shouting; the bell still going until Wren steps out of the north gate, then it stops mid-ring.
+**On stage:** Hob and Ilse down; Dad at the beam; Mads under it. Hounds hold the square's east side and the ford (as built: the roaming hounds on short routes). The hall's east end and the thatch across the lane are burning.
+**The way through** (Dad's line now says "Out the north gate", `b1_pro_dadgo`):
+1. **The obvious way is the lane past the hall** (x 62, from the square's north-west corner up to the gate). It's on fire at rows 53-55: the weaver's thatch has caught and burning straw is falling across the lane from the weaver's house (x 55-59) to the hall's west wall (x 67). Fire across 60-66,54 (`b1_pro_alley`). Wren can walk up to it and no further.
+2. **Weaver's Yard** (x 54, rows 50-55, the gap behind the weaver's house against the west wall) looks as if it goes round. It's a dead end, and a hound is lying at the top of it (54,51); walking toward it, it gets up and shows its teeth, and Wren backs out (`b1_hound_yard`).
+3. **The weaver's door** (56,55, on row 56 just below the fire): optional poke, the crying behind the door (`b1_pro_knock`, as built).
+4. **The alley by the inn** (x 82, between the smithy and the inn): a hound stands in it (82,55) and won't move (`b1_hound_growl`). Wren backs off.
+5. **The alley beside the hall** (x 76-77, between the hall and the smithy) is the way. Its mouth on the square (77,60) has a hound on a short route crossing in front of it (as built, hound_r1 76,60 to 76,63): Wren waits until it turns away, then goes. Sparks come off the hall's east end on the left all the way up (fx only; the alley stays walkable). Remove the fire at 77,60 that blocks it now.
+6. **The back strip behind the hall** (row 50): west from 77,50 to the lane at 62,50, two tiles above the fire. Quiet back here, the noise on the other side of the hall. Then up the lane to the gate.
+7. **Out of the north gate** (62,48): the bell stops mid-ring as Wren steps onto the strip (flag, sound). The strip is dark and nothing is burning out here (drop the strip fires at 61,47 and 66,47).
+8. **On the strip** (about 67,47): Bea stops. `b1_pro_meadow`, reworded for the strip (the key stays): "Bea has lost a shoe. She didn't say until now." / "Bea: Is Dad coming?" / "Wren: Mind the step."
+9. **The mill yard** (in at 78,45): the mill door (76,43) has smoke rolling under it (`b1_door_mill_fire`): "You thought as far as the mill. You didn't think any further." Then Wren leads Bea into the reeds (P6).
+**Player:** the goal is home with Bea. Bea follows close (as built, `b1_pro_wait` when Wren gets ahead). Hounds touched turn Wren back without a battle (`b1_hound_growl`). The gates and doors that aren't on the way: as built.
+**Must have:** the obvious way blocked by fire; at least one detour forced by a hound; the narrow way past the burning hall; Bea following and slowing you; the bell stopping at the gate; the lost shoe; the smoke under the mill door.
+**Needs:** the fire line across the lane (tiles or a row of `fx_fire` with walls); sparks along the alley beside the hall; the bell stopping on a flag (exists?).
+**Point:** the player feels small and responsible: they can't fight, only get her there, and the only way out is past the place where Dad is.
 
 ### P6. The reeds (cutscene, time passing)
 
-**Where:** the reeds by the mill pond (53,38), under the old willow. Night, the sky orange over the reeds.
+**Where:** the reeds by the mill pond, under the old willow. Night, the sky orange over the reeds.
 **Sound:** the mill wheel turning, close, steady, through the whole scene, with nobody minding it. Fire distant. One long crash with sparks (the hall roof, offscreen). No music, or a very low drone (Music decides).
 **Beats** (`b1_pro_hide`, rewritten):
 1. Wren walks Bea into the reeds until the water is over their ankles (current move path). They sit on the willow root. SEE: Wren puts their coat round both of them.
@@ -136,13 +165,13 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 ### P7. Dawn: the Stag (cutscene into battle)
 
-**Where:** the mill lane outside the mill door (57,44-46). Dawn, grey (`tod: dawn`).
+**Where:** the mill yard outside the mill door. Dawn, grey (`tod: dawn`).
 **Sound:** no music to start; only the wheel. Then a low, heavy Stag theme when it appears.
-**On stage:** three hounds hidden: one behind the cart shed (55,45), one by the mill door (53,44), one lying on the step (54,44) where the cat usually lies. The Stag offscreen, at the gap in the mill hedge (61,40).
+**On stage:** three hounds hidden: one round the mill's east corner, one by the mill door, one lying on the step where the cat usually lies. The Stag offscreen, at the gap in the mill hedge.
 **Beats:**
 1. "By the time the sky goes grey you can't feel your feet. The smoke has stopped coming from under the mill door. Twenty steps. There's a stove in there and dry stockings." Wren: "Bea. We're going in." Bea: "I'm not asleep."
-2. SEE: Wren leads Bea out of the reeds onto the lane (current move). Six steps.
-3. SEE: the first hound walks out from behind the cart shed. The second gets up by the door. The third gets up off the step. Their light is low and red. They don't bark. All three look at Wren, then past Wren.
+2. SEE: Wren leads Bea out of the reeds into the yard (current move). Six steps.
+3. SEE: the first hound walks out from round the corner of the mill. The second gets up by the door. The third gets up off the step. Their light is low and red. They don't bark. All three look at Wren, then past Wren.
 4. "You can feel it on the back of your neck before you turn round. Like the bread oven when Dad opens it and you're standing too close."
 5. SEE: Wren turns. The Stag is in the hedge gap, turning its head to fit the antlers through. The hedge either side goes brown, then black (tiles change).
 6. SEE: Wren pushes Bea behind them. Bea grabs the back of Wren's shirt.
@@ -157,12 +186,12 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 ### P8. Seraphine (cutscene, after the battle, win or lose)
 
-**Where:** the mill lane. Dawn turning green and gold.
+**Where:** the mill yard. Dawn turning green and gold.
 **Sound:** the Stag theme cuts. Seraphine's theme enters with the light.
 **Beats** (`b1_pro_saved`, rewritten):
 1. "It breathes out. The hair on your arms goes. You're still here. It lifts one foot."
 2. SEE: the light changes. The screen goes green, then gold comes into it, coming down over the whole town at once, silently, like a curtain being let down (a slow tint and a soft vertical shimmer, not a white flash).
-3. SEE: a woman walks up the lane under it (from the south, 57,50, to 58,45), not running. Long pale coat, filthy hem. She has a card between two fingers. She turns it over.
+3. SEE: a woman walks along the wall under it, from the north gate into the yard, not running. Long pale coat, filthy hem. She has a card between two fingers. She turns it over.
 4. SEE: the Stag goes out: the fire comes off it as a Stag-shaped piece of smoke, which comes apart, and under it is an ordinary red deer, singed and shaking, which bolts out through the hedge gap. The three hounds go the same way, one, two, three (a beat between each), and come out of their smoke as thin brown dogs that run after it. *Essence lore, 2026-12-23:* Seraphine draws the surge off; she doesn't kill (killing a wild is taboo in the guild). Narration after "It's very quiet": "Down past the burnt hedge, a stag is running for the trees. Just a stag, singed and shaking." / "Three thin dogs go after it. None of them looks back." *Ask (Game Dev):* if a sprite swap is cheap, a plain deer and three dogs running off through the gap after the smoke; the narration covers it if not.
 5. SEE: camera lifts or pans over the town: the red goes out of the streets, all over the Ford (the fire tiles go out together).
 6. Silence. The wheel still turning.
@@ -176,12 +205,12 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 ### P9. Dad and Mads (cutscene, then the warp home)
 
-**Where:** the mill lane. Morning.
+**Where:** the mill yard. Morning.
 **Beats** (`b1_pro_dad_dawn` and the end of `b1_pro_saved`):
-1. Shouting from down the lane, two names, over and over, in a voice that's nearly gone: "Wren! Bea!"
-2. SEE: Dad runs up the lane, black to the eyes, rags round both hands. He doesn't say anything. He goes down on his knees and gets one arm round each of them and holds on. Hold for a beat.
+1. Shouting from along the wall, two names, over and over, in a voice that's nearly gone: "Wren! Bea!"
+2. SEE: Dad runs along the strip and into the yard, black to the eyes, rags round both hands. He doesn't say anything. He goes down on his knees and gets one arm round each of them and holds on. Hold for a beat.
 3. "It hurts, and he smells of smoke, and you find that now you're crying."
-4. SEE: two men come up the lane in step, carrying a door between them. Mads lies on it under someone's best tablecloth, grey.
+4. SEE: two men come along the strip in step, carrying a door between them. Mads lies on it under someone's best tablecloth, grey.
 5. Mads: "If you hit one more rut you can put the bloody door down and I'll walk."
 6. SEE: Wren looks down at the card. Close-up: the top corner burned away, a brown thumbprint where Wren held on.
 7. Fade to black. Warp home (current warp). Chapter 1 card.
@@ -209,16 +238,14 @@ Walls: the gates and the house doors (`b1_door_fair`, `b1_door_mill_fair`); the 
 
 Music: the fair fiddle (P1), the alarm bell (P3), attack music (P3-P5), the reeds' quiet with the mill wheel (P6), the Stag theme (P7), Seraphine's entrance (P8).
 
-## As built (Game Dev, #139, v0.104)
+## As built (Game Dev, #139, v0.104; old town)
 
-Story accepts these map changes; the prose follows them when it's revised.
+Story accepted these; the old town's tile numbers are dropped. The big Ford's marks are at the top of the sheet, and P5 is restaged above.
 
-- The way round is past the weaver's house (col 56, beside the burning alley), along the strip behind the hall (row 47) and out of the north gate. The north road (65,49) burns too. The weaver's door (53,49) is the barred door with the crying. No bean rows.
-- Weaver's Yard is the gap east of the gatehouse (69,47-49).
-- Four fair-goers block the bridge instead of a sign.
-- Marks: Hob down at 64,55, Ilse in front of him at 65,54, Mads under the beam at 61,51. The Stag stops at 68,55 and walks back out east after the beam falls.
+- No bean rows. Four fair-goers block the crossing instead of a sign (on the ford now).
+- The Stag walks back out east after the beam falls.
 - Simplified: the lanterns go out together; Hob has no ladder; Bea barks "The well!" instead of tugging; the lost shoe is in the words only.
 
 ## Prose to bring in line with the map
 
-- Dad says "Up the mill alley", not "Down the lane, over the bridge": the mill is north of the square, not over the river. The walk home goes out the north gate and across the meadow, not round by the wash-house and over the bridge.
+- Dad says "Out the north gate" (big Ford, 2026-12-23; before that "Up the mill alley"). The mill is outside the north wall, so the walk home goes out of the north gate and along the wall, past the burning hall by the alley beside it. The Stag comes in by the east gate and over the ford, and the attack starts with a glow over the east quarter. Seraphine, Dad and the carriers come along the wall to the mill yard.

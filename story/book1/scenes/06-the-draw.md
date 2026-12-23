@@ -39,6 +39,14 @@ Eight who came back with essence. Three are new names (Story's; Game Dev can use
 - **The town at night** (`tod: night`): lamps in a few windows, the inn bright, the square empty.
 - **Calder Mill** at night. *Ask:* stairs. The mill needs a staircase up to the bedrooms (for this chapter and Chapter 9, where Wren listens from the stairs). The room is 12x9; a stair against the left wall (1-2, 2-6) going up out of the room would do, even if the upstairs isn't a map.
 
+
+## Marks on the big Ford (#169)
+
+Names and tiles: `ford-map.md`. The hall, the inn and the mill are inside maps and keep their marks.
+
+- **P3** the walk home at night: out of the hall door (71,58), across the square, up the lane from its north-west corner (63,59) to the north gate (62,48), and east along the strip to the mill yard (78,45). The inn (87,59) is lit and loud at the square's east end; Pell's silhouette in the inn window just west of the door (85,58). The fisher at the landing (89,62) with `b1_night_fisher`. The night watch at the east gate (124,49) with `b1_night_watch`, for a player who wanders over the ford and the canal bridge: a long way for one line, so add a second watchman on the north gate (62,49) with the same line if the east gate's too far off the way home. A few lit windows: the smithy (79,60), the singer's over the river (108,54).
+- **P3b** starts the first time Wren comes within a few tiles of the inn door (87,59) in P3: the inn is at the far end of the square from the way home, so the player has to choose to walk over. If that's too easy to miss, the fisher's line at the landing (next door) points at the inn: Story can add "Your lot's still up in there. You can hear the big one from here."
+
 ---
 
 ### P0. The first binding (cutscene, on entering the hall after day one, before the draw)

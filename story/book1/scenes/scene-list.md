@@ -93,4 +93,4 @@ The hopefuls meet in two staged scenes: on the road (Ch 3) and at the inn, where
 
 ## The four proposed scenes (drafted 2026-12-23)
 
-Drafted into their sheets: Ch 5 P1b `b1_ch5_wall`, Ch 6 P3b `b1_ch6_inn`, Ch 7 P1b `b1_ch7_overheard`, Ch 9 P1b `b1_ch9_tally`. Their marks wait for the big Ford. Game Dev stages them under these keys, and Story then moves the words into story data as usual.
+Drafted into their sheets: Ch 5 P1b `b1_ch5_wall`, Ch 6 P3b `b1_ch6_inn`, Ch 7 P1b `b1_ch7_overheard`, Ch 9 P1b `b1_ch9_tally`. Their marks are in the sheets, on the big Ford (`ford-map.md`, 23 Dec). Game Dev stages them under these keys, and Story then moves the words into story data as usual.
