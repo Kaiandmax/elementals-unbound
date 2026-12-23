@@ -61,7 +61,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
 - **Earth Starter swap: closed 2026-12-23.** Balance #148 (STARTER_SWAP, Wind 24 -> 55), Game Dev #151 (rpgStarterSet includes Quake).
 - **Closed 2026-12-23:** Story made Sowerby's case NOT FOR SALE (#153). #160 put binders and essence into `design/`, plus a Collection paragraph on the design doc page. I confirmed Game Dev's six teaching triggers (`teach:{turn,creature,attack,hit,charge,manifest}`, #156) and kept Balance's day-one pre-check as written (Water stalls vs the hedge wild at 6.6 turns, Wind 40% at the farm: both optional; the lever is the Water hall deck).
-- **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Story named them (#143: Harvest Mouse, Spark Beetle, Reed Sprite, Thornback, Smoulder). Next: check Game Dev's Ch5 wiring in the playtest.
+- **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Story named them (#143: Harvest Mouse, Spark Beetle, Reed Sprite, Thornback, Smoulder). Next: check Game Dev's Ch5 wiring in the playtest. As of 07:10 UTC Ch5 in `rpg/book1.js` still has only the reed sprite (no five wilds, no hall deck): not restaged yet.
 
 ## Gotchas
 
