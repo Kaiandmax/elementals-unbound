@@ -6,7 +6,7 @@
    (text, choices, NPC states) and rpg/actors.js (routes, followers, scene steps, doors, time of day).
 
    Flags, in story order:
-     Prologue  b1_card (Mads gives the card) · b1_bell · b1_stag_in · b1_hob_down · b1_mads_down · b1_dad_gone · b1_hid (reeds;
+     Prologue  b1_card (Mads gives the card) · b1_bell · b1_stag_in · b1_hob_down · b1_mads_down · b1_dad_gone · b1_gate_out (out of the north gate: the bell stops) · b1_hid (reeds;
                dawn) · b1_sera · b1_stag_gone · b1_dad_back · b1_pro_done
      Ch 1      b1_tin · b1_dad_talk1 · chores in any order: b1_grain (a sack on Wren's shoulders) → b1_job_hopper, b1_job_sacks,
                b1_job_sluice (b1_dad_out → b1_dad_oiling) · b1_dad_in · b1_tilly_in · b1_tilly_done · b1_flour_up · b1_ate (remembered) ·
@@ -90,7 +90,7 @@
   HV.wrenSize = [ { unless:"b1_pro_done", k:0.72 } ];   // Wren is seven
   HV.ambBy = [
     { unless:"b1_alarm", loops:["crowd"], vel:0.8 },
-    { when:"b1_alarm", unless:"scene_b1_out", loops:["bell-alarm"] },
+    { when:"b1_alarm", unless:"b1_gate_out", loops:["bell-alarm"] },   // the bell stops as Wren steps out of the north gate (P5)
     { when:"b1_bell", unless:"b1_hid", loops:["fire-crackle"] },
     { when:"b1_reeds", unless:"b1_pro_done", loops:["mill-wheel"] },
     { when:"b1_pro_done", unless:"b1_job_sluice", loops:["mill-wheel"], vel:0.7, rect:[72,33,84,47] },   // Ch 1: the wheel, heard in the yard;
@@ -118,9 +118,11 @@
   // P3: the attack. Hounds pour in from the east gate, then hold the square and the street (touching one turns Wren back).
   for (const [i, x, y, tx, ty] of [[1, 104, 66, 95, 66], [2, 108, 66, 99, 66], [3, 106, 67, 94, 66], [4, 108, 67, 103, 66], [5, 106, 66, 77, 61], [6, 105, 67, 107, 66]])
     town({ id:"hound_p" + i, x, y, dir:"left", px:"mon_hound", size:0.6, when:"b1_bell", unless:"b1_posts", talk:"b1_hound_growl", go:[tx, ty] });
-  for (const [i, x, y, pts] of [[1, 76, 60, [[76,60],[76,63]]], [2, 99, 66, [[99,66],[106,66]]], [3, 74, 59, [[74,59],[77,59]]], [4, 95, 66, [[95,66],[103,66]]]])
+  for (const [i, x, y, pts] of [[1, 76, 60, [[76,60],[76,63]]], [2, 99, 66, [[99,66],[106,66]]], [3, 85, 60, [[85,60],[85,64]]], [4, 95, 66, [[95,66],[103,66]]]])
     town({ id:"hound_r" + i, x, y, dir:"left", px:"mon_hound", size:0.6, when:"b1_posts", unless:"b1_hid", bump:true, talk:"b1_hound_growl", route:{ pts, speed:1.1, wait:1400 } });
-  town({ id:"hound_yard", x:77, y:55, dir:"down", px:"mon_hound", size:0.6, when:"b1_posts", unless:"b1_hid", bump:true, talk:"b1_hound_yard" });
+  // P5 (Story #170): a hound lies at the top of Weaver's Yard (a dead end) and one stands in the inn alley; the alley beside the hall is the way.
+  town({ id:"hound_yard", x:54, y:51, dir:"down", px:"mon_hound", size:0.6, when:"b1_posts", unless:"b1_hid", bump:true, talk:"b1_hound_yard" });
+  town({ id:"hound_inn", x:82, y:55, dir:"down", px:"mon_hound", size:0.6, when:"b1_posts", unless:"b1_hid", bump:true, talk:"b1_hound_growl" });
   town({ id:"gate_down", x:124, y:47, px:"@gate_down", when:"b1_gate_down", unless:"b1_pro_done", talk:"b1_pro_gate_down" });
   town({ id:"stag_walk", x:124, y:45, dir:"left", px:"mon_stag", size:0.95, when:"b1_gate_down", unless:"b1_stag_in", talk:"b1_stag_look" });
   town({ id:"stag_sq", x:76, y:63, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_in", unless:"b1_dad_gone", talk:"b1_stag_look" });
@@ -130,13 +132,18 @@
   town({ id:"mads_beam", x:69, y:59, dir:"left", pose:"down", px:"char_mads", when:"b1_mads_down", unless:"b1_hid", talk:"b1_pro_mads_beam" });
   town({ id:"beam", x:69, y:59, px:"@beam", layer:0.1, when:"b1_mads_down", unless:"b1_hid", talk:"b1_pro_mads_beam" });
   town({ id:"dad_beam", x:70, y:59, dir:"left", pose:"lift", px:"char_dad", when:"b1_dad_gone", unless:"b1_hid", talk:"b1_pro_dad_beam" });
-  // P5: the way home (painted town, 2026-12-23): the lane past the hall (x 62) is the only way from the square to the north
-  // gate; the fires burn beside it and on the strip outside the wall. Story to re-stage the way home for the new town.
-  for (const [i, x, y, t, u] of [[1, 61, 54, "b1_pro_alley", "b1_hid"], [2, 63, 54, "b1_pro_alley", "b1_hid"], [3, 61, 47, "b1_pro_alley", "b1_hid"], [4, 66, 47, "b1_pro_road", "b1_stag_gone"],
-                                  [5, 62, 59, "b1_fire_lane", "b1_stag_gone"], [6, 77, 60, "b1_fire_lane", "b1_stag_gone"], [7, 87, 61, "b1_fire_lane", "b1_stag_gone"], [8, 68, 61, "b1_fire_lane", "b1_stag_gone"]])
+  // P5: the way home, restaged by Story for the big Ford (#170). The lane past the hall (x 62) burns across 59-66,54 (the weaver's
+  // thatch to the hall's west wall); the alley beside the hall (x 76-77) is open, with the hall's east end burning beside it
+  // (fires on the hall's own tiles, fx only); then the back strip (row 50) west to the lane above the fire and out of the gate.
+  // Nothing burns on the strip outside the wall.
+  for (const [i, x, y, t, u] of [[15, 59, 54, "b1_pro_alley", "b1_hid"], [1, 60, 54, "b1_pro_alley", "b1_hid"], [2, 61, 54, "b1_pro_alley", "b1_hid"], [3, 62, 54, "b1_pro_alley", "b1_hid"], [4, 63, 54, "b1_pro_alley", "b1_hid"],
+                                  [9, 64, 54, "b1_pro_alley", "b1_hid"], [10, 65, 54, "b1_pro_alley", "b1_hid"], [11, 66, 54, "b1_pro_alley", "b1_hid"],
+                                  [5, 62, 59, "b1_fire_lane", "b1_stag_gone"], [7, 87, 61, "b1_fire_lane", "b1_stag_gone"], [8, 68, 61, "b1_fire_lane", "b1_stag_gone"],
+                                  [16, 90, 51, "b1_fire_lane", "b1_hid"], [17, 91, 51, "b1_fire_lane", "b1_hid"], [18, 92, 51, "b1_fire_lane", "b1_hid"],   // the inn's back, on the bank
+                                  [12, 75, 52, "b1_fire_lane", "b1_hid"], [13, 75, 55, "b1_fire_lane", "b1_hid"], [14, 75, 57, "b1_fire_lane", "b1_hid"]])
     town({ id:"fire_" + i, x, y, px:"fx_fire", when:"b1_bell", unless:u, talk:t });
   // P7: dawn at the mill
-  for (const [i, x, y] of [[1, 77, 45], [2, 75, 44], [3, 76, 44]])
+  for (const [i, x, y] of [[1, 80, 42], [2, 76, 44], [3, 77, 44]])   // round the mill's east corner, by the door, on the step
     town({ id:"hound_m" + i, x, y, dir:"right", px:"mon_hound", size:0.6, when:"b1_hm" + i, unless:"b1_stag_gone", talk:"b1_hound_growl" });
   town({ id:"stag_mill", x:83, y:40, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_gap", unless:"b1_stag_gone",
         talk:"b1_stag_look", trainer:"b1_stag", flag:"b1_stag_held", win:"b1_pro_sera_in", lose:"b1_pro_sera_in" });
@@ -149,7 +156,8 @@
   town({ id:"carrier_b", x:63, y:47, dir:"up", px:"char_folk3", when:"b1_carry", unless:"b1_pro_done", talk:"b1_pro_carriers" });
   HV.scenes.push(
     { id:"b1_open", unless:"b1_card", text:"b1_pro_open" },
-    { id:"b1_out", area:[84,34,91,45], when:"b1_dad_gone", text:"b1_pro_shoe" },
+    { id:"b1_gate", area:[59,46,64,47], when:"b1_dad_gone", unless:"b1_hid", sets:"b1_gate_out" },   // out of the north gate: the bell stops
+    { id:"b1_out", area:[66,46,69,47], when:"b1_dad_gone", unless:"b1_hid", text:"b1_pro_meadow" },   // on the strip: the lost shoe
   );
 
   /* ---- The town after the Prologue: people with somewhere to be ---- */
@@ -967,7 +975,7 @@ Object.assign(RPG_TEXT, {
     { face:"washer_tally", dir:"@wren" },
     "Washer: Good luck, love. We mean it.",
     { face:"hesk", dir:"up" },
-    { move:"washer_tally", path:[[65,63], [61,63], [61,75], [55,75], [55,74]], speed:2.2 }, { wait:1400 },
+    { move:"washer_tally", path:[[65,63], [56,63], [56,62]], speed:2.2 }, { wait:1400 },
     { cam:"wren", speed:9 }, { sets:"b1_ch2_heard" }
   ],
   // Ch 3 P0 (sheet 03): words quoted from Story's sheet; Dad's last line is b1_dad_ch3's, said here first.
