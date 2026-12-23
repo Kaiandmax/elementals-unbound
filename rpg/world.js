@@ -128,10 +128,11 @@ function rpgUpdate(dt, now){
   rpgActorsUpdate(dt, now);
   if (rpgActTick(dt, now)) return;
   if (rpgBusy()) return;
+  rpgBumpCheck(now); if (rpgBusy()) return;
   const v = rpgInputVec(); if (!v) return;
   const m = rpgMap(), p = rpgPos(), [vx, vy, last] = v;
   s.dir = rpgFaceOf(vx, vy, last);
-  let left = RPG_SPEED * dt / 1000, moved = 0;
+  let left = RPG_SPEED * rpgLeadSlow(now) * dt / 1000, moved = 0; if (rpgBusy()) return;
   const stuck = !rpgBoxFree(m, p.x, p.y, RPG_HIT, rpgWalkable), walk = stuck ? () => true : rpgWalkable;   // never trap the hero inside something solid
   while (left > 1e-6){ const st = Math.min(left, 0.12); moved += rpgSlide(m, p, vx*st, vy*st, RPG_HIT, walk); left -= st; }
   if (moved > 1e-4){ RPG.moving = true; RPG.walk = (RPG.walk || 0) + moved; } else RPG.bump = now;
@@ -434,7 +435,7 @@ function rpgDraw(now){
   const c = RPG.ctx, s = RPG.save; if (!c || !s) return;
   if ((rpgPxActive() && rpgPxDraw(now)) || (rpg3dActive() && rpg3dDraw(now))){ c.clearRect(0, 0, RPG_VW*RPG_T, RPG_VH*RPG_T); rpgDrawOverlays(c, now); return; }
   const m = rpgMap(), T = RPG_T, W = m.rows[0].length, H = m.rows.length;
-  const [fx, fy] = rpgHeroXY();
+  const [fx, fy] = rpgCamFocus();
   const clampC = (v, size, view) => size <= view ? (size - view)/2 : Math.max(0, Math.min(size - view, v));
   const cx = clampC(fx - (RPG_VW-1)/2, W, RPG_VW), cy = clampC(fy - (RPG_VH-1)/2, H, RPG_VH);
   RPG.cam = [cx, cy];
@@ -451,18 +452,18 @@ function rpgDraw(now){
     c.fillStyle="rgba(0,0,0,.25)"; c.fillRect(px+2,py+13,12,2);
     c.fillStyle="#6a3f1e"; c.fillRect(px+2,py+5,12,9); c.fillStyle= open ? "#2a1a0e" : "#9a6430"; c.fillRect(px+3, py+(open?5:6), 10, open?3:7);
     c.fillStyle="#e2c46a"; c.fillRect(px+2,py+8,12,1); if (!open){ c.fillRect(px+7,py+8,2,3); const glint = Math.sin(now/300) > 0.7; if (glint){ c.fillStyle="#fff6c8"; c.fillRect(px+11,py+4,1,1); } } }
-  const npcs = (m.npcs||[]).filter(ok);
+  const npcs = (m.npcs||[]).filter(n => ok(n) && !n.gone && !(n.px && n.px[0] === "@"));
   const people = npcs.map(n=>{ const [nx, ny] = rpgNpcXY(n); return { y:ny, draw:()=>{ const [px,py] = P(nx, ny); if (n.px === "fx_fire"){ c.fillStyle = Math.sin(now/90 + nx) > 0 ? "#ff8a2a" : "#ffd04a"; c.fillRect(px+3, py+4, 10, 11); return; } n.sprite ? rpgDrawBeast(c, px, py, n.look || {}, n.sprite, now) : rpgDrawPerson(c, px, py, n.dir, n.look || { shirt:"#777", hair:"#333" }, n.walking ? 1 + (Math.floor(now/160) % 2) : 0); } }; });
   const shirt = getComputedStyle(document.documentElement).getPropertyValue("--"+s.starter).trim() || "#cda54d";
   const step = rpgStepFrame();
-  people.push({ y:fy, draw:()=>{ const [px,py] = P(fx, fy); rpgDrawPerson(c, px, py, s.dir, { shirt, hair:"#3b2a1e" }, step); } });
+  const [hx, hy] = rpgHeroXY(); people.push({ y:hy, draw:()=>{ const [px,py] = P(hx, hy); rpgDrawPerson(c, px, py, s.dir, { shirt, hair:"#3b2a1e" }, step); } });
   people.sort((a,b)=>a.y-b.y).forEach(p=>p.draw());
   rpgDrawMobs(c, P, now);
   rpgDrawBarks(c, T, RPG.cam, now);
   { // tall grass covers the lower half of anyone standing in it
     const tod = rpgTod(m), TINT = { dusk:"rgba(255,150,80,.18)", night:"rgba(20,30,80,.45)", dawn:"rgba(120,110,170,.22)", fire:"rgba(140,30,10,.35)", lamplit:"rgba(60,30,10,.25)" };
     if (TINT[tod]){ c.fillStyle = TINT[tod]; c.fillRect(0, 0, RPG_VW*T, RPG_VH*T); }
-    for (const who of [{x:fx,y:fy}, ...npcs]){ const tx = Math.round(who.x), ty = Math.round(who.y); if (rpgTile(m,tx,ty)!==",") continue; const [px,py] = P(tx,ty); c.fillStyle="#3f7a34"; c.fillRect(px+1,py+11,14,5); c.fillStyle="#5fa34c"; for (let i=1;i<15;i+=3) c.fillRect(px+i,py+10,1,4); }
+    for (const who of [{x:rpgHeroXY()[0],y:rpgHeroXY()[1]}, ...npcs]){ const tx = Math.round(who.x), ty = Math.round(who.y); if (rpgTile(m,tx,ty)!==",") continue; const [px,py] = P(tx,ty); c.fillStyle="#3f7a34"; c.fillRect(px+1,py+11,14,5); c.fillStyle="#5fa34c"; for (let i=1;i<15;i+=3) c.fillRect(px+i,py+10,1,4); }
   }
   rpgDrawOverlays(c, now);
 }
@@ -518,6 +519,8 @@ function rpgUI(){
       h += `<div class="rpg-dlg${port ? " has-port" : ""}" data-rpgnext role="status" aria-live="polite">${port}<div class="dl-body">${who ? `<b>${esc(who)}</b>` : ""}<span>${esc(txt)}</span></div><i aria-hidden="true">▼</i></div>`; } }
   if (RPG.reveal && RPG.reveal.set){
     h += `<div class="rpg-reveal" data-rpgnext role="dialog" aria-label="${esc(RPG.reveal.title)}"><div class="rv-in rv-set"><span class="lbl">${esc(RPG.reveal.title)}</span><div class="dk-grid">${RPG.reveal.set.map(id => cardHTML(LIB[id])).join("")}</div><span class="muted">In your collection (B). Press Enter or tap to continue.</span></div></div>`; }
+  else if (RPG.reveal && RPG.reveal.prop){ const r = RPG.reveal;
+    h += `<div class="rpg-reveal rv-prop" data-rpgnext role="dialog" aria-label="${esc(r.title || "A card")}"><div class="rv-in">${r.title ? `<span class="lbl">${esc(r.title)}</span>` : ""}${rpgSpentCardHTML(r.prop)}<span class="muted">Press Enter or tap to continue.</span></div></div>`; }
   else if (RPG.reveal){ const d = RPG.reveal.card;
     h += `<div class="rpg-reveal" data-rpgnext role="dialog" aria-label="New card"><div class="rays el-${d.el}"></div><div class="rv-in"><span class="lbl">You found a card</span>${cardHTML(d,{cls:"bigcard"})}<span class="muted">Added to your collection. Press Enter or tap to continue.</span>${rpgDeckable(d) ? `<button class="btn primary" data-build="${esc(d.id)}">Build around it</button>` : ""}</div></div>`; }
   if (RPG.save && !RPG.card && !RPG.panel) h = rpgObjectiveHTML() + h;

@@ -581,6 +581,8 @@ function rpgPxLight(c, an, m, camX, camY, VW, VH, now, tod, p){
   const burning = L.fire && !an.indoor ? rpgPxBurning(an) : [];
   for (const h of burning) pool(h.L + h.w / 2, h.Y + h.h * 0.45, h.w * 0.95 * flick, "255,120,40", 0.95);
   for (const n of m.npcs || []) if (n.px === "fx_fire" && rpgOk(n)) pool(n.x * T + T/2, n.y * T + T/2, 90 * flick, "255,120,40", 0.9);
+  for (const n of m.npcs || []) if (n.px === "@beam" && rpgOk(n)) pool(n.x * T + T/2, n.y * T + T/2, 60 * flick, "255,120,40", 0.8);
+  for (const st of m.strings || []) if (rpgOk(st)) for (const [lx, ly] of rpgPxStringPts(st)) pool(lx, ly + 4, 30, "255,190,110", 0.75 * Math.max(0.6, L.lamp));
   if (L.hero) pool(p.x * T, p.y * T - 10, 80, "255,220,170", L.hero);
   c.save(); c.globalCompositeOperation = "multiply"; c.drawImage(cv, 0, 0); c.restore();
   // a soft bloom over the brightest sources
@@ -600,9 +602,9 @@ function rpgPxLight(c, an, m, camX, camY, VW, VH, now, tod, p){
 function rpgPxDraw(now){
   const c = RPGPX.ctx, s = RPG.save; if (!c || !RPGPX.canvas.isConnected) return false;
   const m = rpgMap(), an = rpgPxMapData(), T = PX_T, W = an.W, H = an.H, VW = RPG_VW * T, VH = RPG_VH * T;
-  const [fx, fy] = rpgHeroXY();
+  const [fx, fy] = rpgHeroXY(), [qx, qy] = rpgCamFocus();
   const clampC = (v, size, view) => size <= view ? (size - view)/2 : Math.max(0, Math.min(size - view, v));
-  const cx = clampC(fx - (RPG_VW-1)/2, W, RPG_VW), cy = clampC(fy - (RPG_VH-1)/2, H, RPG_VH);
+  const cx = clampC(qx - (RPG_VW-1)/2, W, RPG_VW), cy = clampC(qy - (RPG_VH-1)/2, H, RPG_VH);
   RPG.cam = [cx, cy];
   const sh = rpgShake(now), camX = Math.round(cx * T) + sh[0], camY = Math.round(cy * T) + sh[1];   // whole pixels, so nothing shimmers
   const P = (x, y) => [Math.round(x * T) - camX, Math.round(y * T) - camY];
@@ -638,10 +640,18 @@ function rpgPxDraw(now){
       if (!open && Math.sin(now / 320 + ch.x) > 0.86){ c.fillStyle = "#fff8d0"; c.fillRect(px + 22, py + 5, 2, 2); c.fillRect(px + 21, py + 6, 4, 1); c.fillRect(px + 22, py + 4, 1, 4); } } } }); }
   for (const sg of (m.signs||[]).filter(ok)) if (inView(sg.x, sg.x, sg.y, sg.y)) items.push({ y: sg.y + 0.9, draw: () => { const [px, py] = P(sg.x, sg.y); rpgPxSign(c, px, py, an.indoor); } });
   // size: a number below 4 is a scale; otherwise the height in pixels to draw at (people come out of the generator at different heights)
-  const person = (x, y, id, dir, bob, size, grass) => { const im = rpgPxImg(id); if (!im) return; const sc = !size ? 1 : size < 4 ? size : size / im.height, w = im.width*sc, h = im.height*sc;
-    const [px, py] = P(x, y); c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, Math.max(7, w*0.3), 3.5, 0, 0, Math.PI*2); c.fill();
-    if (dir === "left"){ c.translate(px + T/2, 0); c.scale(-1, 1); c.translate(-(px + T/2), 0); }
+  // o (scenes): { pose, alpha, rise:0..1 (coming up out of the ground), smoke:0..1 (going out) }
+  const person = (x, y, id, dir, bob, size, grass, o) => { const im = rpgPxImg(id); if (!im) return; const sc = !size ? 1 : size < 4 ? size : size / im.height, w = im.width*sc, h = im.height*sc;
+    o = o || {}; const [px, py] = P(x, y), footX = px + T/2, footY = py + T - 1, lying = o.pose === "down" || o.pose === "carried";
+    c.save(); if (o.smoke) c.globalAlpha = Math.max(0, 1 - o.smoke);
+    if (o.pose === "carried"){ c.fillStyle = "#5a3e24"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 14), Math.round(h*1.24), 9); c.fillStyle = "#3a2716"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 6), Math.round(h*1.24), 2); }
+    if (o.rise == null || o.rise > 0.3){ c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(footX, footY - 2, lying ? h*0.5 : Math.max(7, w*0.3), 3.5, 0, 0, Math.PI*2); c.fill(); }
+    if (dir === "left"){ c.translate(footX, 0); c.scale(-1, 1); c.translate(-footX, 0); }
+    if (o.rise != null && o.rise < 1){ c.beginPath(); c.rect(footX - w, footY - h*2, w*2, h*2 + 1); c.clip(); c.translate(0, Math.round((1 - o.rise) * h)); }
+    rpgPxPose(c, o.pose, footX, footY, w, h);
+    if (o.smoke) c.filter = `grayscale(${o.smoke.toFixed(2)}) brightness(${(1 - o.smoke * 0.6).toFixed(2)})`;
     c.drawImage(im, Math.round(px + T/2 - w/2), Math.round(py + T - h - 1 - bob), Math.round(w), Math.round(h)); c.restore();
+    if (o.pose === "hold") rpgPxHeldCard(c, footX, footY, w, h, dir, now);
     if (grass){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); } };
   const inGrass = (x, y) => rpgTile(m, Math.floor(x + 0.5), Math.floor(y + 0.9)) === ",";
   // quest markers: the tracked step's target gets a bobbing arrow; unbeaten monster contracts get a glow, a badge and a bigger sprite
@@ -657,23 +667,30 @@ function rpgPxDraw(now){
     items.push({ y: -0.5, draw: () => { const [px, py] = P(goal.x, goal.y), k = 0.5 + 0.5 * Math.sin(now / 300); c.save(); c.strokeStyle = "#ffd84a"; c.globalAlpha = 0.5 + 0.4 * k; c.lineWidth = 2; c.beginPath(); c.ellipse(px + T/2, py + T/2 + 6, 12 + 4*k, 6 + 2*k, 0, 0, Math.PI*2); c.stroke(); c.restore(); } });
     items.push({ y: 999, draw: () => { const [px, py] = P(goal.x, goal.y); marker(px, py + 8, "goal"); } }); }
   for (const n of (m.npcs||[]).filter(ok)){ const [nx, ny] = rpgNpcXY(n); if (!inView(nx, nx, ny, ny)) continue;
+    if (n.smoke && now - n.smoke.t0 >= n.smoke.ms) n.gone = true;
+    if (n.gone) continue;
+    if (n.px && n.px[0] === "@"){ items.push({ y: ny + 0.7 + (n.layer || 0), draw: () => { const [px, py] = P(nx, ny); rpgPxProp(c, n.px, px, py, now, n); } }); continue; }
     if (n.px === "fx_fire"){ items.push({ y: ny + 0.7, draw: () => { const [px, py] = P(nx, ny); rpgPxFlames(c, px + T/2, py + T - 2, T * 0.9, now, n.x * 7 + n.y); } }); continue; }
     const hunt = n.sprite && n.trainer && !(n.flag && s.flags[n.flag]) && !quiet, here = !quiet && npcGoal === n, id = rpgPxNpc(n), fl = PX_FACES_LEFT[id];
     const bob = n.walking ? (Math.sin(now / 85 + nx * 3) > 0 ? 2 : 0) : hunt ? (Math.sin(now / 200 + nx) > 0 ? 1 : 0) : 0;
     const size = n.size || n.scale || (n.sprite || fl ? (hunt || here ? 0.9 : 0.62) : 42);
     items.push({ y: ny + 0.62, draw: () => { const [px, py] = P(nx, ny - 0.28);
       if (hunt || (here && n.sprite)) glow(px, py, here ? "#ffd84a" : "#ff7a3a");
-      person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size); } });
+      const o = { pose: n.posed !== undefined ? n.posed : n.pose };
+      if (n.rise) o.rise = Math.min(1, (now - n.rise.t0) / n.rise.ms); if (n.smoke) o.smoke = Math.min(1, (now - n.smoke.t0) / n.smoke.ms);
+      person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size, false, o); } });
     if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 10 : 6), here ? "goal" : "hunt"); } });
   }
   const step = rpgStepFrame(), p = rpgPos();
   const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = look === "b" ? 0.72 : 0.95;
   const heroDraw = () => {
     if (!sheet) return person(fx, fy, (look === "b" ? PX_HERO_B : PX_HERO)[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
-    const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK, [px, py] = P(fx, fy);
-    c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 9, 3.5, 0, 0, Math.PI*2); c.fill();
+    const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK * rpgWrenSize(), [px, py] = P(fx, fy), pose = RPG.wpose;
+    c.save(); c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(px + T/2, py + T - 3, 9 * Math.min(1, k / HK + 0.2), 3.5, 0, 0, Math.PI*2); c.fill();
     if (s.dir === "left"){ c.translate(px + T/2, 0); c.scale(-1, 1); c.translate(-(px + T/2), 0); }
+    rpgPxPose(c, pose, px + T/2, py + T - 1, FS*k*0.5, FEET*k);
     c.drawImage(sheet, (f % 4) * FS, Math.floor(f / 4) * FS, FS, FS, Math.round(px + T/2 - FS/2*k), Math.round(py + T - 1 - FEET*k), Math.round(FS*k), Math.round(FS*k)); c.restore();
+    if (pose === "hold") rpgPxHeldCard(c, px + T/2, py + T - 1, FS*k*0.5, FEET*k, s.dir, now);
     if (inGrass(fx, fy)){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); }
   };
   items.push({ y: p.y, draw: heroDraw });
@@ -687,6 +704,7 @@ function rpgPxDraw(now){
       if (o.chase){ const [px, py] = P(x, y), b = Math.round(Math.sin(now / 90) * 1.5); c.fillStyle = "#2a1a08"; c.fillRect(px+14, py-9+b, 5, 10); c.fillStyle = "#ffd84a"; c.fillRect(px+15, py-8+b, 3, 5); c.fillRect(px+15, py-2+b, 3, 2); } } });
   }
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
+  for (const st of (m.strings || []).filter(ok)) rpgPxString(c, st, camX, camY, now);
   // behind a building or a big tree: show the hero as a faint ghost on top, so you never lose them
   { const hx = (p.x - 0.4) * T, hy = (p.y - 1.25) * T, hw = 0.8 * T, hh = 1.3 * T;
     const hidden = an.objs.some(o => o.kind === "spr" && o.foot > p.y && o.h > T * 1.2 && o.L < hx + hw && o.L + o.w > hx && o.Y < hy + hh && o.Y + o.h > hy + hh * 0.4);
@@ -695,6 +713,7 @@ function rpgPxDraw(now){
     for (let y = Math.max(0, Math.floor(camY / S)); y < Math.min(H * C, (camY + VH) / S); y++) for (let x = Math.max(0, Math.floor(camX / S)); x < Math.min(CW, (camX + VW) / S); x++) if (an.coll[y*CW + x]) c.fillRect(x*S - camX, y*S - camY, S, S); }
   const tod = rpgTod(m);
   if (tod !== "day") rpgPxLight(c, an, m, camX, camY, VW, VH, now, tod, p);
+  rpgPxWorldFx(c, P, now);
   // light: drifting cloud shadows outdoors (by day), then a soft vignette
   const fxo = rpgPxFx();
   if (tod === "day" && !an.isCave && !m.rows.some(r => r.includes("W"))){ c.save(); c.globalAlpha = 0.22; c.globalCompositeOperation = "multiply";
@@ -710,4 +729,76 @@ function rpgDrawBeastPx(c, px, py, o, now){
   c.save(); c.translate(px, py); c.scale(2, 2);
   rpgDrawBeast(c, 0, 0, { shirt: RPG_MOB_LOOK[o.el] || "#888", hair: o.elite ? "#ff5a3a" : "#fff3c4" }, o.kind === "golem" ? "golem" : o.kind, now);
   c.restore();
+}
+
+/* ---- Scene helpers (v0.104, Story's scene sheets): poses, a held card, drawn props, lantern strings, world effects ---- */
+// A body pose, applied around the feet point (fx, fy) of a sprite w wide and h tall (the context is already flipped for "left").
+function rpgPxPose(c, pose, fx, fy, w, h){
+  if (!pose || pose === "hold") return;
+  if (pose === "kneel" || pose === "hug" || pose === "lift"){ c.translate(fx, fy); c.scale(1.05, pose === "lift" ? 0.82 : 0.72); c.translate(-fx, -fy); }
+  else if (pose === "sit"){ c.translate(fx, fy); c.scale(1.08, 0.62); c.translate(-fx, -fy); }
+  else if (pose === "down" || pose === "carried"){ c.translate(fx - h * 0.5, fy - w * 0.42 - (pose === "carried" ? 10 : 0)); c.rotate(Math.PI / 2); c.scale(1, 0.9); c.translate(-fx, -fy); }
+  else if (pose === "tipped"){ c.translate(fx + h * 0.3, fy); c.rotate(1.25); c.translate(-fx, -fy); }
+}
+// A card held up at arm's length, shaking a little (Wren facing the Stag; the hunters).
+function rpgPxHeldCard(c, fx, fy, w, h, dir, now){
+  if (dir === "up") return; const side = dir === "left" ? -1 : dir === "right" ? 1 : 0, sh = Math.round(Math.sin(now / 38) * 1);
+  const x = Math.round(fx + side * w * 0.55 - 4 + sh), y = Math.round(fy - h * 0.7);
+  c.fillStyle = "#2a1e14"; c.fillRect(x - 1, y - 1, 9, 12); c.fillStyle = "#e9dcc0"; c.fillRect(x, y, 7, 10); c.fillStyle = "#9a8462"; c.fillRect(x + 1, y + 2, 5, 4);
+}
+// Props drawn in code (NPC px "@..."): the burning porch beam, the fallen east gate, a scorched hedge.
+function rpgPxProp(c, kind, px, py, now, n){
+  const T = PX_T; c.save();
+  if (kind === "@beam"){ c.translate(px + T/2 + 12, py + T - 12); c.rotate(-0.95);   // across the legs of whoever lies here, head to the left
+    c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(-24, 2, 48, 6); c.fillStyle = "#24160c"; c.fillRect(-26, -5, 52, 10); c.fillStyle = "#4a2e18"; c.fillRect(-26, -5, 52, 4); c.fillStyle = "#ff7a2a";
+    for (let i = 0; i < 4; i++) c.fillRect(-20 + i * 12, -1 + (i % 2) * 2, 4, 2);
+    c.restore(); c.save(); rpgPxFlames(c, px + T/2 + 22, py + T - 24, 12, now, 3); }
+  else if (kind === "@gate_down"){ const L = px - 2 * T, Y = py + T * 0.35, W = T * 3;
+    c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(L + 3, Y + 5, W, T * 0.6);
+    for (let i = 0; i < 6; i++){ c.fillStyle = i % 2 ? "#6a4a2c" : "#7a5634"; c.fillRect(L, Y + i * 3.4, W, 3.4); }
+    c.fillStyle = "#2c2a2e"; c.fillRect(L + 10, Y - 1, 5, T * 0.66); c.fillRect(L + W - 15, Y - 1, 5, T * 0.66); c.fillStyle = "#1a120a"; c.fillRect(L, Y + T * 0.6, W, 2); }
+  else if (kind === "@scorch"){ const g = c.createRadialGradient(px + T/2, py + T/2, 2, px + T/2, py + T/2, T * 0.75); g.addColorStop(0, "rgba(16,10,8,.92)"); g.addColorStop(0.7, "rgba(40,22,12,.7)"); g.addColorStop(1, "rgba(40,22,12,0)");
+    c.fillStyle = g; c.fillRect(px - T * 0.3, py - T * 0.6, T * 1.6, T * 1.9);
+    for (let i = 0; i < 7; i++){ if (Math.sin(now / 160 + i * 2.3 + px) < 0.2) continue; c.fillStyle = i % 2 ? "#ff8a3a" : "#ffcf6a"; c.fillRect(px + 4 + rpgHash(i, px, 3) * 24, py - 8 + rpgHash(i, py, 4) * 34, 2, 2); } }
+  c.restore();
+}
+// Lantern strings between two points (a map's `strings`): the sagging line and its lanterns, in world pixels.
+function rpgPxStringPts(st){
+  const T = PX_T, ax = st.a[0] * T + T/2, ay = st.a[1] * T - T * 0.9, bx = st.b[0] * T + T/2, by = st.b[1] * T - T * 0.9;
+  const L = Math.hypot(bx - ax, by - ay), n = Math.max(2, Math.round(L / 26)), sag = Math.min(26, L * 0.12), out = [];
+  for (let i = 1; i < n; i++){ const t = i / n; out.push([ax + (bx - ax) * t, ay + (by - ay) * t + Math.sin(t * Math.PI) * sag]); }
+  return out;
+}
+function rpgPxString(c, st, camX, camY, now){
+  const T = PX_T, ax = st.a[0] * T + T/2 - camX, ay = st.a[1] * T - T * 0.9 - camY, bx = st.b[0] * T + T/2 - camX, by = st.b[1] * T - T * 0.9 - camY;
+  const sag = Math.min(26, Math.hypot(bx - ax, by - ay) * 0.12);
+  c.save(); c.strokeStyle = "rgba(30,20,14,.85)"; c.lineWidth = 1; c.beginPath(); c.moveTo(ax, ay); c.quadraticCurveTo((ax + bx) / 2, (ay + by) / 2 + sag * 2, bx, by); c.stroke();
+  const cols = ["#ffcf6a", "#ff8a4a", "#ffe9a0", "#ff6a5a"];
+  rpgPxStringPts(st).forEach(([x, y], i) => { const sx = Math.round(x - camX), sy = Math.round(y - camY), sw = Math.round(Math.sin(now / 700 + i) * 1);
+    c.fillStyle = "#2a1e14"; c.fillRect(sx - 2 + sw, sy, 5, 7); c.fillStyle = cols[i % cols.length]; c.fillRect(sx - 1 + sw, sy + 1, 3, 5); });
+  c.restore();
+}
+// World-space scene effects (RPG.wfx, started by the `fx` step): sparks, flares, dust, smoke.
+function rpgPxWorldFx(c, P, now){
+  if (!RPG.wfx || !RPG.wfx.length) return;
+  RPG.wfx = RPG.wfx.filter(f => now - f.t0 < f.ms + 200);
+  const m = rpgMap(), glow = (x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+  const feet = who => who === "wren" ? (() => { const p = rpgPos(); return [p.x, p.y]; })() : (() => { const [x, y] = rpgNpcXY(who); return [x + 0.5, y + 0.62]; })();
+  for (const f of RPG.wfx){ const k = Math.min(1, (now - f.t0) / f.ms); c.save();
+    if (f.kind === "spark"){ let pt = f.at || f.from;
+      if (f.from && f.to){ const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; pt = [f.from[0] + (f.to[0] - f.from[0]) * e, f.from[1] + (f.to[1] - f.from[1]) * e - Math.sin(k * Math.PI) * 0.6]; }
+      if (pt){ const [x, y] = P(pt[0], pt[1]), fl = 0.8 + 0.2 * Math.sin(now / 45); c.globalCompositeOperation = "lighter"; glow(x, y, 16 * fl, "255,226,140", 0.85); c.fillStyle = "#fffbe0"; c.fillRect(Math.round(x) - 1, Math.round(y) - 1, 3, 3); } }
+    else if (f.kind === "flare"){ c.globalCompositeOperation = "lighter";
+      for (const n of f.on){ const [fx, fy] = feet(n), [x, y] = P(fx, fy - 1.35); glow(x, y, 8 + 34 * k, "255,236,170", 0.95 * (1 - k)); c.fillStyle = `rgba(255,255,230,${(1 - k).toFixed(2)})`; c.fillRect(Math.round(x) - 1, Math.round(y) - 6, 2, 12); c.fillRect(Math.round(x) - 6, Math.round(y) - 1, 12, 2); } }
+    else if (f.kind === "sparks" && f.at){ const [x, y] = P(f.at[0], f.at[1]); c.globalCompositeOperation = "lighter";
+      glow(x, y - 20, 60 * (1 - k * 0.5), "255,140,50", 0.55 * (1 - k));
+      for (let i = 0; i < 46; i++){ const t = (k * 1.3 + rpgHash(i, 7, 5) * 0.5) % 1, sx = x + (rpgHash(i, 3, 5) - 0.5) * 40 + Math.sin(now / 200 + i) * 6, sy = y - t * 150;
+        c.globalAlpha = (1 - t) * (1 - k * 0.6); c.fillStyle = i % 3 ? "#ffb347" : "#fff0a0"; c.fillRect(Math.round(sx), Math.round(sy), 2, 2); } }
+    else if (f.kind === "puff" || f.kind === "rise"){ const pts = f.on.length ? f.on.map(feet) : f.at ? [f.at] : [];
+      for (const pt of pts){ const [x, y] = P(pt[0], pt[1]); for (let i = 0; i < 9; i++){ const a = i / 9 * Math.PI * 2, r = 6 + k * 22;
+        c.globalAlpha = 0.5 * (1 - k); c.fillStyle = "#8a7a62"; c.beginPath(); c.arc(x + Math.cos(a) * r, y - 2 + Math.sin(a) * r * 0.35, 4 + k * 4, 0, Math.PI * 2); c.fill(); } } }
+    else if (f.kind === "smoke"){ for (const n of f.on){ if (n === "wren") continue; const [fx, fy] = feet(n), [x, y] = P(fx, fy);
+      for (let i = 0; i < 10; i++){ const t = (k + i / 10) % 1, r = 6 + t * 16; c.globalAlpha = 0.45 * (1 - t) * (1 - k * 0.5); c.fillStyle = i % 2 ? "#3a3438" : "#5a5256";
+        c.beginPath(); c.arc(x + (rpgHash(i, 1, 8) - 0.5) * 28 + Math.sin(now / 300 + i) * 4, y - 10 - t * 50, r, 0, Math.PI * 2); c.fill(); } } }
+    c.restore(); }
 }

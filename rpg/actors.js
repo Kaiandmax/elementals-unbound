@@ -17,12 +17,30 @@
      { give:"cardId" }                                                                  a card for the collection, shown like a chest's
      { battle:"npcId" }                                                                 ends the scene and starts that NPC's duel (its win /
                                                                                         lose text carries the story on)
+   Since v0.104 (Story's scene sheets, story/book1/scenes/):
+     { pose:"npcId" | "wren" | [ids], as:"down"|"kneel"|"sit"|"hold"|"hug"|"lift"|"carried"|"tipped"|"" }   a body pose until changed
+                                                                                        ("" stands them up); an NPC's own `pose` field is
+                                                                                        its pose whenever it's shown (people left lying down)
+     { cam:[x,y] | "npcId" | "wren", speed?:6, nowait?:true }                           pan the camera there and hold; "wren" pans back
+     { tint:"#rrggbb" | "none", a?:0.35, ms?:1500, shimmer?:true, nowait?:true }        a coloured wash over the screen that ramps from the
+                                                                                        current one (the night passing; Seraphine's light)
+     { fx:"spark", from:who, to:who, ms? }                                              a small light hopping from one person to another
+     { fx:"flare", on:[ids] } · { fx:"sparks", at:[x,y] } · { fx:"puff", at:[x,y] }     light over their heads · a column of sparks · dust
+     { fx:"rise", on:"npcId" } · { fx:"smoke", on:"npcId" | [ids] }                     a summoned creature rises from the ground · someone
+                                                                                        goes out as smoke (then hide them with a flag)
+     { card:"spent" | "curl" | "burnt", title? }                                        shows a card as an object (not added to the collection)
+     { sfx:"id" } · { music:"trackId" | "none" | "map" }                                a sound effect · a music cue, silence, or back to the map's
+   NPC fields for scenes: `bump:true` (walking into it plays its talk and steps Wren back, no battle);
+     follow:{ speed:3.4, leash:2.2, text } (a follower that lags; past `leash` tiles Wren slows to its pace and `text` plays);
+     px:"@beam" | "@gate_down" | "@scorch" (drawn props). A map's `wrenSize:[{ when, unless, k }]` scales Wren (the Prologue child).
+     A map's strings:[{ a:[x,y], b:[x,y], when, unless }] hangs a string of lanterns between two points (pixel view).
    Doors: a door tile ("D") with no open warp is locked; walking into it or pressing A at it plays the map's
      doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back.
    Time of day: a map's tod:[{ when, unless, mode }] (first match) picks "day" | "dawn" | "dusk" | "night" | "fire";
      interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js). */
 
-const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give"];
+const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music"];
+const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300 };   // world-space effects and their default length (ms)
 function rpgIsAct(e){ return !!e && typeof e === "object" && !e.choose && e.text == null && RPG_ACT_KEYS.some(k => e[k] != null); }
 
 /* ---- Where an NPC stands, in tiles (top-left of its tile box, like n.x / n.y) ---- */
@@ -33,8 +51,9 @@ function rpgActorsReset(m){
   for (const n of m.npcs || []){
     if (n.home == null) n.home = [n.x, n.y];
     n.x = n.home[0]; n.y = n.home[1]; n.fx = n.fy = null; n.rt = null; n.walking = false;
+    n.posed = n.rise = n.smoke = n.gone = n.lag = n.pin = undefined;
   }
-  RPG.trail = [];
+  RPG.trail = []; RPG.wpose = null; RPG.camAt = null; RPG.tint = null; RPG.wfx = []; RPG.cue = null;
 }
 
 /* ---- Scene steps ---- */
@@ -47,6 +66,19 @@ function rpgActStart(d, e){
   if (e.chapter){ RPG.chap = { title: e.chapter, sub: e.title || "" }; setTimeout(rpgUI, 0); return; }
   if (e.give){ const c = LIB[e.give]; if (!c){ e.done = true; return; } RPG.save.collection.push(c.id); rpgStore(); rpgSting("sting-card"); RPG.reveal = { card:c, t:Date.now() }; setTimeout(rpgUI, 0); return; }
   if (e.battle){ const n = rpgNpcById(m, e.battle); setTimeout(() => { RPG.dlg = null; rpgUI(); if (n) rpgTrainer(n); }, 0); e.done = "battle"; return; }
+  if (e.pose != null){ for (const id of rpgList(e.pose)){ if (id === "wren") RPG.wpose = e.as || null; else { const n = rpgNpcById(m, id); if (n) n.posed = e.as || null; } } e.done = true; return; }
+  if (e.sfx){ rpgSfx(e.sfx, e.o); e.done = true; return; }
+  if (e.music != null){ RPG.cue = e.music === "map" ? null : e.music; rpgMusic(RPG.cue || rpgMapMusic(), e.fade != null ? e.fade : e.music === "none" ? 0.15 : 1.2); e.done = true; return; }
+  if (e.card){ RPG.reveal = { prop:e.card, title:e.title, t:Date.now() }; rpgSfx("card-reveal"); setTimeout(rpgUI, 0); return; }
+  if (e.cam != null){ const f = rpgCamFocus(); RPG.camAt = { x:f[0], y:f[1] };
+    e.cn = typeof e.cam === "string" && e.cam !== "wren" ? rpgNpcById(m, e.cam) : null; e.cto = e.cam === "wren" ? null : rpgActPoint(m, e.cam); if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; } return; }
+  if (e.tint != null){ const now = performance.now(), cur = rpgTintNow(now), to = e.tint === "none" ? [cur[0], cur[1], cur[2], 0] : [...rpgHex(e.tint), e.a != null ? e.a : 0.35];
+    RPG.tint = { from:cur, to, t0:now, ms: e.ms != null ? e.ms : 1500, shimmer: !!e.shimmer }; e.until = RPG.tint.ms; if (e.nowait) e.done = true; return; }
+  if (e.fx && RPG_WORLD_FX[e.fx]){ const now = performance.now(), ms = e.ms || RPG_WORLD_FX[e.fx], f = { kind:e.fx, t0:now, ms };
+    if (e.from != null) f.from = rpgActPoint(m, e.from, 0.55); if (e.to != null) f.to = rpgActPoint(m, e.to, 0.55); if (e.at != null) f.at = rpgActPoint(m, e.at, 0.55);
+    f.on = rpgList(e.on).map(id => id === "wren" ? "wren" : rpgNpcById(m, id)).filter(Boolean);
+    for (const n of f.on) if (n !== "wren"){ if (e.fx === "rise") n.rise = { t0:now, ms }; if (e.fx === "smoke") n.smoke = { t0:now, ms }; }
+    (RPG.wfx = RPG.wfx || []).push(f); e.until = ms; if (e.nowait) e.done = true; return; }
   if (e.fx){ RPG.fx = { kind: e.fx, t: performance.now(), ms: e.ms || (e.fx === "shake" ? 600 : e.fx === "flash" ? 500 : 900) }; if (e.fx === "fadeout") RPG.black = true; if (e.fx === "fadein") RPG.black = false; return; }
   if (e.warp){ const w = e.warp, s = RPG.save; rpgFade(() => { s.map = w.map; s.x = w.x; s.y = w.y; s.dir = w.dir || s.dir; RPG.cam = null; rpgActorsReset(RPG_MAPS[w.map]); rpgStore(); render(); }); return; }
   if (e.move){
@@ -66,18 +98,21 @@ function rpgActWalk(w, dt, speed){
   }
   const s = RPG.save;
   if (w.wren){ const p = rpgPos(); p.x = w.x + 0.5; p.y = w.y + 0.62; s.x = p.tx = Math.floor(p.x); s.y = p.ty = Math.floor(p.y); if (w.dir) s.dir = w.dir; RPG.moving = w.i < w.pts.length; RPG.walk = (RPG.walk || 0) + speed * dt / 1000; }
-  else { const n = w.n; n.fx = w.x; n.fy = w.y; n.x = Math.round(w.x); n.y = Math.round(w.y); if (w.dir) n.dir = w.dir; n.walking = w.i < w.pts.length; if (!n.walking) n.scripted = false; }
+  else { const n = w.n; n.fx = w.x; n.fy = w.y; n.x = Math.round(w.x); n.y = Math.round(w.y); if (w.dir) n.dir = w.dir; n.walking = w.i < w.pts.length;
+    if (!n.walking){ n.scripted = false; if (n.follow) n.pin = true; } }   // a follower placed by a scene stays there until Wren walks on
   return w.i >= w.pts.length;
 }
 // Runs background moves and the current step; returns true while a step is holding the dialogue.
 function rpgActTick(dt, now){
-  if (RPG.bg && RPG.bg.length) RPG.bg = RPG.bg.filter(e => !rpgActWalk(e.who, dt, e.speed || 3));
+  if (RPG.bg && RPG.bg.length) RPG.bg = RPG.bg.filter(e => e.cam != null ? !rpgCamStep(e, dt) : !rpgActWalk(e.who, dt, e.speed || 3));
   const d = RPG.dlg, e = d && d.act; if (!e) return false;
   if (!e.done){
     e.t += dt;
     if (e.wait != null) e.done = e.t >= e.wait;
     else if (e.chapter){ e.done = e.t >= 3600 || (e.t > 700 && RPG.skipAct); if (e.done) RPG.chap = null; }
-    else if (e.give) e.done = !RPG.reveal;
+    else if (e.give || e.card) e.done = !RPG.reveal;
+    else if (e.until != null) e.done = e.t >= e.until;
+    else if (e.cam != null) e.done = rpgCamStep(e, dt);
     else if (e.fx) e.done = e.t >= (RPG.fx ? RPG.fx.ms : 0);
     else if (e.warp) e.done = !RPG.fade;
     else if (e.move) e.done = rpgActWalk(e.who, dt, e.speed || 3);
@@ -88,18 +123,68 @@ function rpgActTick(dt, now){
   return true;
 }
 
+// A point for a step: [x, y] (a tile), "wren", or an NPC id; `up` lifts it from the feet toward the hands or head (tiles).
+function rpgActPoint(m, v, up){
+  up = up || 0;
+  if (Array.isArray(v)) return [v[0] + 0.5, v[1] + 0.62 - up];
+  if (v === "wren"){ const p = rpgPos(); return [p.x, p.y - up * rpgWrenSize()]; }
+  const n = rpgNpcById(m, v); if (!n) return [0, 0]; const [x, y] = rpgNpcXY(n); return [x + 0.5, y + 0.62 - up];
+}
+/* ---- Camera: the view follows Wren unless a scene has panned it (RPG.camAt, in the same units as rpgHeroXY) ---- */
+function rpgCamFocus(){ return RPG.camAt ? [RPG.camAt.x, RPG.camAt.y] : rpgHeroXY(); }
+// Moves the camera toward the step's target (a feet point) or back to Wren; true when it has arrived.
+function rpgCamStep(e, dt){
+  const c = RPG.camAt; if (!c) return true;
+  if (e.cn){ const [x, y] = rpgNpcXY(e.cn); e.cto = [x + 0.5, y + 0.62]; }   // following someone who is walking
+  const t = e.cto ? [e.cto[0] - 0.5, e.cto[1] - 0.9] : rpgHeroXY(), dx = t[0] - c.x, dy = t[1] - c.y, L = Math.hypot(dx, dy), sp = (e.speed || 6) * dt / 1000;
+  if (L <= sp || reduceMotion()){ c.x = t[0]; c.y = t[1]; if (!e.cto) RPG.camAt = null; return !(e.cn && e.cn.walking); }
+  c.x += dx / L * sp; c.y += dy / L * sp; return false;
+}
+/* ---- Tint: a coloured wash that ramps between colours ---- */
+function rpgHex(h){ const v = parseInt(String(h).replace("#", ""), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; }
+function rpgTintNow(now){
+  const t = RPG.tint; if (!t) return [0, 0, 0, 0];
+  const k = t.ms ? Math.min(1, (now - t.t0) / t.ms) : 1; return t.from.map((v, i) => v + (t.to[i] - v) * k);
+}
+// Wren's drawn size (1 = grown); the Prologue makes Wren a child.
+function rpgWrenSize(){ const m = RPG.save && rpgMap(); const e = m && (m.wrenSize || []).find(rpgOk); return e ? e.k : 1; }
+// How fast Wren may walk (a fraction of RPG_SPEED): a lagging follower past its leash holds Wren to its own pace.
+function rpgLeadSlow(now){
+  const m = rpgMap(); let k = 1;
+  for (const n of m.npcs || []){ const f = n.follow; if (!f || typeof f !== "object" || !rpgOk(n) || !rpgOk(f) || n.lag == null) continue;
+    if (n.lag >= (f.leash || 2.2)){ k = Math.min(k, (f.speed || 3.4) / RPG_SPEED);
+      if (f.text && !RPG.dlg && (!RPG.leashT || now - RPG.leashT > 30000)){ RPG.leashT = now; RPG.held = []; rpgPlay(f.text); } } }
+  return k;
+}
+// A `bump` NPC (a cinder hound in the Prologue): walking into it plays its talk and steps Wren back. No battle.
+function rpgBumpCheck(now){
+  if (rpgBusy() || (RPG.bumpT && now < RPG.bumpT)) return;
+  const m = rpgMap(), p = rpgPos();
+  for (const n of m.npcs || []){ if (!n.bump || !rpgOk(n) || n.gone) continue;
+    const [x, y] = rpgNpcXY(n), dx = p.x - (x + 0.5), dy = p.y - (y + 0.62), L = Math.hypot(dx, dy); if (L > 1.3) continue;
+    for (let i = 0; i < 8; i++) rpgSlide(m, p, dx / (L || 1) * 0.09, dy / (L || 1) * 0.09, RPG_HIT, rpgWalkable);
+    const s = RPG.save, tx = Math.floor(p.x), ty = Math.floor(p.y); s.x = p.tx = tx; s.y = p.ty = ty;
+    n.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+    RPG.bumpT = now + 1500; RPG.held = []; rpgSfx("ui-error"); rpgPlay(n.talk || "b1_hound_growl"); return; }
+}
+
 /* ---- Routes and followers ---- */
 function rpgActorsUpdate(dt, now){
   const s = RPG.save, m = rpgMap(); if (!s || !m) return;
   const p = rpgPos(), talking = RPG.dlg && RPG.talkNpc;
   // Wren's trail, for followers
+  const lp = RPG.lastP, moved = lp && lp.map === s.map ? Math.min(1, Math.hypot(lp.x - p.x, lp.y - p.y)) : 0; RPG.lastP = { x:p.x, y:p.y, map:s.map };
+  if (RPG.camAt && !RPG.dlg) rpgCamStep({}, dt);   // a scene that ended without panning back: drift home
   const tr = RPG.trail || (RPG.trail = []), last = tr[tr.length - 1];
   if (!last || Math.hypot(last[0] - p.x, last[1] - p.y) > 0.08){ tr.push([p.x, p.y]); if (tr.length > 60) tr.shift(); }
   for (const n of m.npcs || []){
     if (!rpgOk(n) || n.scripted) continue;
+    if (n.follow && n.pin){ if (moved < 1e-4) continue; n.pin = false; const [bx, by] = rpgNpcXY(n); RPG.trail = [[bx + 0.5, by + 0.62], [p.x, p.y]]; n.lag = undefined; }
     if (n.follow){
       // the point about 0.95 tiles back along the trail
-      let need = 0.95, q = [p.x, p.y + 0.01];
+      const f = typeof n.follow === "object" && rpgOk(n.follow) ? n.follow : null; if (!f) n.lag = undefined;
+      if (f){ n.lag = (n.lag == null ? 0.95 : n.lag) + moved; n.lag -= Math.min((f.speed || 3.4) * dt / 1000, Math.max(0, n.lag - 0.95)); n.lag = Math.min(n.lag, 4.2); }
+      let need = f ? n.lag : 0.95, q = [p.x, p.y + 0.01];
       for (let i = tr.length - 1; i > 0 && need > 0; i--){ const a = tr[i], b = tr[i - 1], L = Math.hypot(a[0] - b[0], a[1] - b[1]); if (L >= need){ q = [a[0] + (b[0] - a[0]) * need / L, a[1] + (b[1] - a[1]) * need / L]; need = 0; } else { need -= L; q = b; } }
       const ox = n.fx != null ? n.fx : n.x, oy = n.fy != null ? n.fy : n.y, nx = q[0] - 0.5, ny = q[1] - 0.62;
       n.walking = Math.hypot(nx - ox, ny - oy) > 0.01; if (n.walking) n.dir = Math.abs(nx - ox) > Math.abs(ny - oy) ? (nx > ox ? "right" : "left") : (ny > oy ? "down" : "up");
@@ -151,6 +236,14 @@ function rpgTod(m){
 /* ---- Overlays drawn on the map canvas in both views: flash, fades, black. The chapter card is HTML (rpgChapHTML). ---- */
 function rpgChapHTML(){ const c = RPG.chap; return c ? `<div class="rpg-chap" aria-live="polite"><span>${esc(c.title)}</span><b>${esc(c.sub)}</b></div>` : ""; }
 function rpgDrawActFx(c, W, H, now){
+  if (RPG.tint){ const [r, g, b, a] = rpgTintNow(now);
+    if (a > 0.003){ c.save(); c.fillStyle = `rgba(${r|0},${g|0},${b|0},${a.toFixed(3)})`; c.fillRect(0, 0, W, H);
+      if (RPG.tint.shimmer){ c.globalCompositeOperation = "lighter";   // soft bands of light coming down, like a curtain let down
+        for (let i = 0; i < 9; i++){ const x = (i + 0.5) * W / 9 + Math.sin(now / 900 + i * 1.7) * 14, y = ((now / 9 + i * 97) % (H * 1.6)) - H * 0.6;
+          const gr = c.createLinearGradient(0, y, 0, y + H * 0.6); gr.addColorStop(0, `rgba(${r|0},${g|0},${b|0},0)`); gr.addColorStop(0.5, `rgba(${r|0},${g|0},${b|0},${(a * 0.7).toFixed(3)})`); gr.addColorStop(1, `rgba(${r|0},${g|0},${b|0},0)`);
+          c.fillStyle = gr; c.fillRect(x - W / 22, y, W / 11, H * 0.6); } }
+      c.restore(); }
+    else if (RPG.tint.to[3] === 0 && now - RPG.tint.t0 > RPG.tint.ms) RPG.tint = null; }
   if (RPG.fx){ const f = RPG.fx, k = Math.min(1, (now - f.t) / f.ms);
     if (f.kind === "flash"){ c.fillStyle = `rgba(255,250,230,${(1 - k).toFixed(3)})`; c.fillRect(0, 0, W, H); }
     if (f.kind === "fadeout"){ c.fillStyle = `rgba(6,6,10,${k.toFixed(3)})`; c.fillRect(0, 0, W, H); }
@@ -160,3 +253,11 @@ function rpgDrawActFx(c, W, H, now){
 }
 // Camera shake offset in pixels (the pixel view shifts its camera by this).
 function rpgShake(now){ const f = RPG.fx; if (!f || f.kind !== "shake") return [0, 0]; const k = 1 - Math.min(1, (now - f.t) / f.ms), a = 5 * k; return [Math.round(Math.sin(now / 23) * a), Math.round(Math.cos(now / 31) * a)]; }
+
+/* ---- A card shown as an object ({ card } step): Mads's spent practice card, whole, curling in the heat, then burned ---- */
+function rpgSpentCardHTML(state){
+  const burnt = state === "burnt", curl = state === "curl" || burnt;
+  const bird = `<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M8 30c8-2 14-10 22-10 6 0 9 3 13 2l9-5-4 8c2 6-3 13-12 14-10 1-18-3-28-9z" fill="#7d6a52" opacity=".55"/><path d="M26 22c-2-7 3-14 10-15-3 4-3 8 0 12z" fill="#7d6a52" opacity=".4"/><circle cx="43" cy="24" r="1.3" fill="#3b2f22" opacity=".6"/></svg>`;
+  return `<div class="spent${curl ? " curl" : ""}${burnt ? " burnt" : ""}" role="img" aria-label="${burnt ? "The spent card, its top corner burned away, a brown thumbprint on it" : curl ? "The spent card, its corner curling and smoking" : "A worn practice card, soft at the corners, with a brown smudge that might have been a wing"}">
+    <div class="sp-face"><div class="sp-art">${bird}<i class="sp-smudge"></i></div><b>Practice</b><span>Spent. It doesn't do anything any more.</span>${burnt ? `<i class="sp-thumb"></i>` : ""}</div>${curl && !burnt ? `<i class="sp-smoke"></i>` : ""}</div>`;
+}

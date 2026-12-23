@@ -44,6 +44,9 @@ function rpgSubst(text){
 function rpgPortrait(who, expr){
   if (!who || typeof RPG_PX_IMG === "undefined") return "";
   let slug = who.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); if (slug === "wren") slug += "_" + rpgWren().look;
+  // a map's young:[{ when, unless, who:[slugs] }] (the Prologue, ten years back): those faces use port_<slug>_young, or none
+  const yg = RPG.save && RPG_MAPS[RPG.save.map] && (RPG_MAPS[RPG.save.map].young || []).find(rpgOk);
+  if (yg && yg.who.includes(slug.replace(/_[ab]$/, ""))){ const y = "port_" + slug + "_young"; return RPG_PX_IMG[y] ? `<img class="dl-port" alt="" src="data:image/png;base64,${RPG_PX_IMG[y]}">` : ""; }
   const ex = (expr || "neutral").toLowerCase().replace(/[^a-z0-9]+/g, "_"), id = ["port_" + slug + "_" + ex, "port_" + slug + "_neutral", "port_" + slug].find(k => RPG_PX_IMG[k]);
   return id ? `<img class="dl-port" alt="" src="data:image/png;base64,${RPG_PX_IMG[id]}">` : "";
 }
@@ -196,7 +199,7 @@ function rpgCheckScenes(onEnter){ const sc = rpgSceneHere(rpgMap(), onEnter); if
 /* ---- Music (music/player.js, loaded in its own script block; absent in headless sims) ---- */
 const rpgHasMusic = () => typeof Music !== "undefined";
 // fade: seconds of crossfade (the player fades the old track out over it and the new one in over half of it).
-function rpgMusic(id, fade){ if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.play(id, { fade: fade == null ? 1.6 : fade }); } catch(e){} }
+function rpgMusic(id, fade){ if (id === "none"){ if (rpgHasMusic()) try { Music.stop({ fade: fade == null ? 0.4 : fade }); } catch(e){} return; } if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.play(id, { fade: fade == null ? 1.6 : fade }); } catch(e){} }
 // A boss's side fight held by the crew (src.html calls this): Music's crew-win stinger.
 globalThis.onCrewWin = () => rpgSting("sting-crew-win");
 // Orchestral tracks render in the background the first time they're asked for (Music.prepare); start a trainer's battle

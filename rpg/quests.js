@@ -8,8 +8,8 @@ const B1_HOME = { map:"house", x:5, y:6 }, B1_HALL = { map:"hall_ford", x:6, y:7
 const RPG_QUESTS = [
   { id:"b1_pro", kind:"main", title:"Prologue: The Fire", steps:[
     { done:"b1_card",        text:"Find Mads at the fair. He said he'd show Bea something.", at:{ map:"hearthvale", x:64, y:53 } },
-    { done:"scene_b1_out",   text:"The mill lane is burning. Get out by the north gate.", at:{ map:"hearthvale", x:65, y:45 } },
-    { done:"b1_hid",         text:"Get Bea to the mill, round by the meadow.", at:{ map:"hearthvale", x:56, y:38 } },
+    { done:"scene_b1_out",   text:"The mill alley is burning. Find another way to the north gate.", at:{ map:"hearthvale", x:65, y:45 } },
+    { done:"b1_hid",         text:"Get Bea home to the mill, round by the meadow.", at:{ map:"hearthvale", x:54, y:44 } },
     { done:"b1_pro_done",    text:"Stand in front of Bea.", at:{ map:"hearthvale", x:57, y:45 } },
   ] },
   { id:"b1_ch1", kind:"main", title:"Chapter 1: Spring", start:"b1_pro_done", steps:[
