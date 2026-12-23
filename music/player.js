@@ -152,7 +152,7 @@
       while (q.length && q[0] < now - .08) q.shift();
       if (q.length >= 3) return 0; // a sweeper hitting eight creatures plays three hits, not a wall of them
       q.push(now); if (ctx.state !== "running") ctx.resume();
-      try { return g.EU_SFX.play(ctx, sfxBus, id, now + .01 + q.length * .025, Object.assign({ finish: S().finish }, opts)); } catch (e) { return 0; }
+      try { return g.EU_SFX.play(ctx, sfxBus, id, now + .01 + q.length * .025, Object.assign({ finish: orch ? "orchestral" : S().finish }, opts)); } catch (e) { return 0; }
     },
     loopSfx(id, opts = {}) {
       if (!g.EU_SFX || !g.EU_SFX.SFX[id] || !ensure()) return false;
@@ -160,7 +160,7 @@
       const L = loops[id]; if (L) { if (opts.vel != null) L.gn.gain.setTargetAtTime(opts.vel, ctx.currentTime, .3); return true; }
       const gn = ctx.createGain(); gn.gain.value = opts.vel == null ? 1 : opts.vel; gn.connect(sfxBus);
       const lp = loops[id] = { gn, next: ctx.currentTime + .02, timer: 0 };
-      const o = Object.assign({ finish: S().finish }, opts, { vel: 1 });
+      const o = Object.assign({ finish: orch ? "orchestral" : S().finish }, opts, { vel: 1 });
       const tick = () => { if (loops[id] !== lp) return; if (lp.next < ctx.currentTime) lp.next = ctx.currentTime + .02; // after a throttled tab
         while (lp.next < ctx.currentTime + .6) { let len = 0; try { len = g.EU_SFX.play(ctx, gn, id, lp.next, o); } catch (e) {} lp.next += Math.max(.2, len || 1); }
         lp.timer = setTimeout(tick, 200); };

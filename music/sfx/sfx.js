@@ -2,7 +2,10 @@
    Each effect is a short recipe built from three primitives: tone (an oscillator with a pitch sweep), noise
    (filtered white noise with a sweep) and notes (a quick run of pitched blips in an element's mode).
    Played through Music.sfx(id, {el, pan, vel}); see music/sfx/README.md for the ids and where they go.
-   In the "chip" finish the same recipes use square/triangle waves and no filter sweeps, to match the music. */
+   In the "chip" finish the same recipes use square/triangle waves and no filter sweeps, to match the music.
+   In the "orchestral" finish (the game's default) the musical blips become plucked harp and celesta notes, the
+   interface clicks and turn bells get orchestral versions (recipe field `orch`), and everything but the ambience
+   beds goes through a short hall so it sits in the same room as the score. */
 (function (g) {
   const P = () => g.EU_PALETTE;
   const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -14,6 +17,16 @@
     b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = b.getChannelData(0);
     let s = 4242; for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = s / 1073741823.5 - 1; }
     cache.set(ctx, b); return b; }
+  // one small hall per output bus (orchestral finish): a 0.9 s decaying stereo noise impulse, mixed in low
+  const halls = new WeakMap();
+  function hallOf(ctx, out) { let h = halls.get(out); if (h) return h;
+    const sr = ctx.sampleRate, n = Math.ceil(sr * .9), ir = ctx.createBuffer(2, n, sr);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let s = 977 + c * 131;
+      for (let i = 0; i < n; i++) { s = (s * 16807) % 2147483647; const t = i / sr;
+        d[i] = (s / 1073741823.5 - 1) * Math.exp(-t * 7.7) * Math.min(1, t / .012); } }
+    const cv = ctx.createConvolver(), lp = ctx.createBiquadFilter(), wet = ctx.createGain();
+    cv.buffer = ir; lp.type = "lowpass"; lp.frequency.value = 5000; wet.gain.value = .22;
+    cv.connect(lp); lp.connect(wet); wet.connect(out); h = cv; halls.set(out, h); return h; }
 
   // the element's home scale (palette.js), used so card plays and charge chimes sound like their element
   const BASE = { fire: 1, water: 1, earth: 1, wind: 1, lightning: 1 };
@@ -27,8 +40,9 @@
   }
 
   function make(ctx, out, t, o) {
-    const chip = o.finish === "chip", vel = o.vel == null ? 1 : o.vel;
+    const chip = o.finish === "chip", orch = o.finish === "orchestral", vel = o.vel == null ? 1 : o.vel;
     const trim = ctx.createGain(); trim.gain.value = Math.pow(10, (o.trim || 0) / 20); trim.connect(out); // loudness trim (sfx/levels.js)
+    if (orch && o.hall) trim.connect(hallOf(ctx, out));
     const pan = ctx.createStereoPanner(); pan.pan.value = Math.max(-1, Math.min(1, o.pan || 0)); pan.connect(trim);
     const tone = (p) => { // {type, f0, f1, at, dur, gain, atk, lp}
       const s = t + (p.at || 0), osc = ctx.createOscillator(), a = ctx.createGain();
@@ -51,25 +65,37 @@
       a.gain.setValueAtTime(0, s); a.gain.linearRampToValueAtTime(pk, s + atk); a.gain.setTargetAtTime(0, s + atk + (p.hold || 0), Math.max(.005, (p.dur - atk) / 4));
       src.connect(f); f.connect(a); a.connect(pan); src.start(s, (s * 5.3 + (p.seed || 0)) % .9); src.stop(s + (p.hold || 0) + p.dur * 1.6 + .05);
     };
+    // a plucked or struck orchestral note: harp (warm, a few partials) or celesta (bell-like, bright)
+    const KIND = { harp: [[1, 1], [2, .32], [3, .1], [4, .04]], celesta: [[1, 1], [2, .12], [4.02, .22], [6.1, .05]] };
+    const pluck = (f, at, dur, gain, kind = "harp") => KIND[kind].forEach(([r, gg], j) =>
+      tone({ type: "sine", f0: f * r, at, dur: dur / (1 + j * .6), gain: gain * gg, atk: kind === "harp" ? .003 : .0015 }));
     const notes = (degs, step, p = {}) => { const deg = scaleOf(o.el || "main");
+      if (orch) return degs.forEach((d, i) => pluck(hz(deg(d)), (p.at || 0) + i * step, (p.dur || .18) * 2.2, (p.gain || .16) * .9,
+        p.o && p.o.type === "sine" ? "celesta" : "harp"));
       degs.forEach((d, i) => tone(Object.assign({ type: "triangle", f0: hz(deg(d)), at: (p.at || 0) + i * step, dur: p.dur || .18, gain: p.gain || .16 }, p.o || {}))); };
-    return { tone, noise, notes };
+    const mainHz = (d) => hz(scaleOf("main")(d));
+    return { tone, noise, notes, pluck, mainHz };
   }
 
   // recipes: (k) => length in seconds
   const SFX = {
     // ---- interface and deck builder ----
-    "ui-move":    { group: "ui", desc: "Cursor moves between options.", play: (k) => { k.tone({ type: "triangle", f0: 1400, dur: .035, gain: .08 }); return .06; } },
-    "ui-select":  { group: "ui", desc: "Confirm a choice.", play: (k) => { k.tone({ type: "square", f0: 880, dur: .06, gain: .07, lp: 3000 }); k.tone({ type: "square", f0: 1320, at: .05, dur: .08, gain: .07, lp: 3000 }); return .16; } },
-    "ui-back":    { group: "ui", desc: "Cancel or close.", play: (k) => { k.tone({ type: "square", f0: 990, f1: 620, dur: .09, gain: .07, lp: 2500 }); return .12; } },
-    "ui-error":   { group: "ui", desc: "Can't do that (not enough Energy, deck rule broken).", play: (k) => { k.tone({ type: "square", f0: 220, dur: .09, gain: .08, lp: 1500 }); k.tone({ type: "square", f0: 196, at: .1, dur: .12, gain: .08, lp: 1500 }); return .25; } },
+    "ui-move":    { group: "ui", desc: "Cursor moves between options.", play: (k) => { k.tone({ type: "triangle", f0: 1400, dur: .035, gain: .08 }); return .06; },
+      orch: (k) => { k.pluck(k.mainHz(12), 0, .09, .07, "celesta"); return .1; } },
+    "ui-select":  { group: "ui", desc: "Confirm a choice.", play: (k) => { k.tone({ type: "square", f0: 880, dur: .06, gain: .07, lp: 3000 }); k.tone({ type: "square", f0: 1320, at: .05, dur: .08, gain: .07, lp: 3000 }); return .16; },
+      orch: (k) => { k.pluck(k.mainHz(5), 0, .3, .1); k.pluck(k.mainHz(8), .055, .4, .1); return .3; } },
+    "ui-back":    { group: "ui", desc: "Cancel or close.", play: (k) => { k.tone({ type: "square", f0: 990, f1: 620, dur: .09, gain: .07, lp: 2500 }); return .12; },
+      orch: (k) => { k.pluck(k.mainHz(8), 0, .25, .09); k.pluck(k.mainHz(4), .06, .35, .09); return .3; } },
+    "ui-error":   { group: "ui", desc: "Can't do that (not enough Energy, deck rule broken).", play: (k) => { k.tone({ type: "square", f0: 220, dur: .09, gain: .08, lp: 1500 }); k.tone({ type: "square", f0: 196, at: .1, dur: .12, gain: .08, lp: 1500 }); return .25; },
+      orch: (k) => { [[0, 110], [.11, 103.8]].forEach(([at, f]) => { k.pluck(f, at, .3, .25); k.noise({ type: "bandpass", f0: 600, q: 2, at, dur: .02, gain: .05 }); }); return .4; } }, // low pizzicato, a semitone down
     "deck-add":   { group: "ui", desc: "Card added to a deck: a quick slide and a soft click.", play: (k) => { k.noise({ type: "bandpass", f0: 1800, f1: 3600, q: 1.2, dur: .07, gain: .12 }); k.tone({ type: "triangle", f0: 1047, at: .05, dur: .07, gain: .1 }); return .14; } },
     "deck-remove": { group: "ui", desc: "Card taken out of a deck.", play: (k) => { k.noise({ type: "bandpass", f0: 3200, f1: 1500, q: 1.2, dur: .07, gain: .12 }); k.tone({ type: "triangle", f0: 784, at: .05, dur: .07, gain: .09 }); return .14; } },
     "deck-save":  { group: "ui", desc: "Deck saved: three rising notes.", play: (k) => { k.notes([1, 3, 5], .06, { gain: .12, dur: .14 }); return .32; } },
     // ---- cards ----
     "card-draw":  { group: "card", desc: "A card drawn: a paper swish.", play: (k) => { k.noise({ type: "bandpass", f0: 2500, f1: 5000, q: .9, dur: .12, gain: .13 }); return .16; } },
     "card-play":  { group: "card", desc: "A card played to the board: a whoosh and a two-note figure in its element's mode (pass el).", play: (k) => { k.noise({ type: "lowpass", f0: 900, f1: 2500, q: .5, dur: .12, gain: .14 }); k.notes([1, 5], .06, { at: .05, gain: .13, dur: .16 }); return .3; } },
-    "spell-cast": { group: "card", desc: "A spell or reaction: a rising zip and a three-note run in its element's mode (pass el).", play: (k) => { k.tone({ type: "sawtooth", f0: 300, f1: 1800, dur: .16, gain: .07, lp: 3500 }); k.notes([1, 3, 5], .045, { at: .08, gain: .12, dur: .13 }); return .32; } },
+    "spell-cast": { group: "card", desc: "A spell or reaction: a rising zip and a three-note run in its element's mode (pass el).", play: (k) => { k.tone({ type: "sawtooth", f0: 300, f1: 1800, dur: .16, gain: .07, lp: 3500 }); k.notes([1, 3, 5], .045, { at: .08, gain: .12, dur: .13 }); return .32; },
+      orch: (k) => { k.noise({ type: "bandpass", f0: 800, f1: 3000, q: .8, dur: .16, gain: .06 }); k.notes([-2, 1, 3, 5, 8], .028, { gain: .09, dur: .12 }); k.notes([10], 0, { at: .15, gain: .08, dur: .2, o: { type: "sine" } }); return .5; } }, // harp glissando up into a celesta note
     "card-reveal": { group: "card", desc: "A card turned face up (loot, drops, the shop): a shimmer.", play: (k) => { k.noise({ type: "highpass", f0: 6000, q: .7, dur: .35, gain: .06, atk: .08 }); k.notes([5, 8, 10, 12], .05, { gain: .09, dur: .3, o: { type: "sine" } }); return .6; } },
     "charge":     { group: "card", desc: "Charge gained: one small chime on the element's tonic (pass el).", play: (k) => { k.notes([8], 0, { gain: .1, dur: .25, o: { type: "sine" } }); return .3; } },
     "manifest":   { group: "card", desc: "A Manifest arrives: a low boom and a rising swell (the sting-manifest music cue can play over it).", play: (k) => { k.tone({ type: "sine", f0: 110, f1: 38, dur: .7, gain: .45, sweep: .6 }); k.noise({ type: "lowpass", f0: 300, f1: 4000, q: .7, dur: .9, gain: .12, atk: .5 }); k.notes([1, 5, 8], .09, { at: .35, gain: .12, dur: .5 }); return 1.4; } },
@@ -85,8 +111,10 @@
     "freeze":     { group: "combat", desc: "Frozen: an icy glass glint.", play: (k) => { [2637, 3136, 3951].forEach((f, i) => k.tone({ type: "sine", f0: f, at: i * .03, dur: .35, gain: .05 })); k.noise({ type: "highpass", f0: 5000, q: .6, dur: .25, gain: .05 }); return .45; } },
     "bounce":     { group: "combat", desc: "A creature returned to hand: a quick reverse swish.", play: (k) => { k.noise({ type: "bandpass", f0: 4000, f1: 1200, q: 1, dur: .15, gain: .13 }); k.tone({ type: "triangle", f0: 900, f1: 1400, dur: .12, gain: .06 }); return .2; } },
     // ---- turns ----
-    "turn-start": { group: "turn", desc: "Your turn begins: a soft bell.", play: (k) => { k.tone({ type: "sine", f0: 1175, dur: .5, gain: .12 }); k.tone({ type: "sine", f0: 2350, dur: .3, gain: .04 }); return .55; } },
-    "turn-enemy": { group: "turn", desc: "The enemy's turn begins: a lower bell.", play: (k) => { k.tone({ type: "sine", f0: 784, dur: .5, gain: .12 }); k.tone({ type: "sine", f0: 1568, dur: .3, gain: .04 }); return .55; } },
+    "turn-start": { group: "turn", desc: "Your turn begins: a soft bell.", play: (k) => { k.tone({ type: "sine", f0: 1175, dur: .5, gain: .12 }); k.tone({ type: "sine", f0: 2350, dur: .3, gain: .04 }); return .55; },
+      orch: (k) => { k.pluck(k.mainHz(5), 0, .7, .1, "celesta"); k.pluck(k.mainHz(8), .09, .9, .1, "celesta"); return .8; } },
+    "turn-enemy": { group: "turn", desc: "The enemy's turn begins: a lower bell.", play: (k) => { k.tone({ type: "sine", f0: 784, dur: .5, gain: .12 }); k.tone({ type: "sine", f0: 1568, dur: .3, gain: .04 }); return .55; },
+      orch: (k) => { k.pluck(k.mainHz(1) / 2, 0, .8, .14); k.pluck(k.mainHz(5) / 4, 0, .9, .18); return .8; } }, // a low harp fifth
     // ---- Book 1 scenes (story/book1/scenes/): bells, crashes and small foley, as scene steps ----
     "bell-alarm": { group: "scene", loop: true, desc: "The gate bell (Prologue P3): a hard alarm, struck fast with no gaps, unlike any other bell. Loops with Music.loopSfx('bell-alarm') until the player reaches the meadow; Music.stopSfx cuts it mid-ring.",
       play: (k) => { for (let i = 0; i < 4; i++) bell(k, 698 * (i % 2 ? .997 : 1), i * .3, 1.1, .11); return 1.2; } },
@@ -213,8 +241,9 @@
   function play(ctx, out, id, t, opts = {}) {
     const s = SFX[id]; if (!s) throw new Error("no sound effect " + id);
     const finish = opts.finish || "enhanced", lv = (g.EU_SFX_LEVELS || {})[id];
-    const trim = opts.trim != null ? opts.trim : (lv && lv[finish]) || 0;
-    return s.play(make(ctx, out, t, Object.assign({}, opts, { finish, trim })));
+    const trim = opts.trim != null ? opts.trim : (lv && lv[finish]) || 0, orch = finish === "orchestral";
+    const hall = orch && s.group !== "ambience", fn = orch && s.orch ? s.orch : s.play;
+    return fn(make(ctx, out, t, Object.assign({}, opts, { finish, trim, hall }))); // the hall rings ~0.35 s past this
   }
   g.EU_SFX = { SFX, play, ids: () => Object.keys(SFX) };
 })(typeof window !== "undefined" ? window : globalThis);
