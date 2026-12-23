@@ -352,13 +352,14 @@
   M.hall_ford.ambBy = [ { when:"b1_pro_done", loops:["kettle"], vel:0.4 } ];
   /* Ch 2 P7b, "Overheard at the tally" (Story's sheet 02, added 2026-12-23 after the v0.90 playtest): the first time Wren steps
      out of the hall after signing and meeting Jessa, Hesk, the carter and the washer are talking at the tally and don't see her.
-     Marks moved off the market stall and the planter: Hesk 58,51 (facing the wall), the washer 57,51, the carter 59,52 with his
-     cart at 60,52, Wren on the step at 60,51. The cart leaves down col 60 and over the bridge; the washer goes home by col 58. */
+     Marks in the painted town (#164): Hesk 58,56 at the tally (facing the hall wall), the washer 57,57, the carter 60,57 with his
+     cart at 61,57, Wren on the hall step at 63,56. The cart leaves along row 58 and over the row-56 bridge; the washer goes in
+     at her door (54,60). */
   const heard = { when:"b1_jessa_met", unless:["b1_ch3", "b1_ch2_heard"] };
-  town({ id:"washer_tally", x:57, y:51, dir:"right", px:"char_folk1", ...heard, talk:"b1_washer_ch1" });
-  town({ id:"carter_tally", x:59, y:52, dir:"left", px:"char_folk3", ...heard, talk:"b1_carter_ch1" });
-  town({ id:"cart_tally", x:60, y:52, dir:"right", px:"deco_cart", size:0.95, ...heard, talk:"b1_carter_ch1" });
-  HV.scenes.push({ id:"b1_ch2_overheard", area:[59,51,61,52], enter:true, when:["b1_signed", "b1_jessa_met"], unless:["b1_ch3", "b1_ch2_heard"], text:"b1_ch2_overheard" });
+  town({ id:"washer_tally", x:57, y:57, dir:"right", px:"char_folk1", ...heard, talk:"b1_washer_ch1" });
+  town({ id:"carter_tally", x:60, y:57, dir:"left", px:"char_folk3", ...heard, talk:"b1_carter_ch1" });
+  town({ id:"cart_tally", x:61, y:57, dir:"right", px:"deco_cart", size:0.95, ...heard, talk:"b1_carter_ch1" });
+  HV.scenes.push({ id:"b1_ch2_overheard", area:[62,56,64,57], enter:true, when:["b1_signed", "b1_jessa_met"], unless:["b1_ch3", "b1_ch2_heard"], text:"b1_ch2_overheard" });
 
   /* ---- The inn ---- */
   const I = M.inn_ford.npcs;
@@ -943,7 +944,7 @@ Object.assign(RPG_TEXT, {
   // Ch 2 P7b (sheet 02): words quoted from Story's sheet; staging is Game Dev's.
   b1_ch2_overheard: [
     { freeze:true }, { face:"wren", dir:"left" }, { face:"hesk", dir:"up" }, { face:"washer_tally", dir:"right" }, { face:"carter_tally", dir:"left" },
-    { cam:[58,52], speed:7 }, { wait:500 },
+    { cam:[60,57], speed:7 }, { wait:500 },
     "Carter: That one this morning's, Hesk?",
     "Hesk: Pruett's top field, first light. Sim saw it from the rick.",
     { sfx:"chalk" }, { wait:500 },
@@ -961,12 +962,12 @@ Object.assign(RPG_TEXT, {
     "Washer: One of them's right behind you.",
     { face:"carter_tally", dir:"@wren" }, { face:"hesk", dir:"@wren" }, { wait:1000 },
     { face:"carter_tally", dir:"down" }, { wait:300 },
-    { move:"carter_tally", path:[[59,53], [60,53], [60,56], [78,56]], speed:3.6, nowait:true }, { wait:550 },
-    { move:"cart_tally", path:[[60,56], [77,56]], speed:3.6, nowait:true }, { wait:700 },
+    { move:"carter_tally", path:[[61,58], [69,58], [69,56], [79,56]], speed:3.6, nowait:true }, { wait:550 },
+    { move:"cart_tally", path:[[62,58], [68,58], [69,57], [78,56]], speed:3.6, nowait:true }, { wait:700 },
     { face:"washer_tally", dir:"@wren" },
     "Washer: Good luck, love. We mean it.",
     { face:"hesk", dir:"up" },
-    { move:"washer_tally", path:[[58,52], [60,54], [60,56], [58,56], [58,62]], speed:2.6 }, { wait:900 },
+    { move:"washer_tally", path:[[57,60], [55,60], [54,60]], speed:2.2 }, { wait:1400 },
     { cam:"wren", speed:9 }, { sets:"b1_ch2_heard" }
   ],
   // Ch 3 P0 (sheet 03): words quoted from Story's sheet; Dad's last line is b1_dad_ch3's, said here first.
