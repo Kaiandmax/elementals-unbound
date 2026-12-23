@@ -52,6 +52,8 @@ Scene sheets ask for sounds as scene steps. One-shots play with `Music.sfx(id)`;
 | `door-bang` | Tilly running in, Ch 1 P3 |
 | `pen-scratch` | Teo writing a name, one per letter (Ch 2); Bea's pen |
 | `chalk` | the bracket on the chalkboard, Ch 6 |
+| `door-creak` | a door swung open: doors along the street in Ch 5 P1b, the inn door in Ch 6 P3b (peaks at -14) |
+| `cup-down` | a cup set down on the inn table, Ch 6 P3b (peaks at -16) |
 | `cockerel` | a cockerel across town at dawn, Ch 5 P1 (peaks at -15: distant) |
 | `mill-wheel` ⟳ | the wheel, close and steady: P6-P8, Ch 1, Ch 2 supper, Ch 9 mill |
 | `mill-wheel-fast` ⟳ | after the sluice job in Ch 1 (swap from `mill-wheel`) |
@@ -64,6 +66,8 @@ Scene sheets ask for sounds as scene steps. One-shots play with `Music.sfx(id)`;
 | `smithy` ⟳ | the smithy's hammer across the square, Ch 2 (pair with `market`) |
 | `kettle` ⟳ | a kettle simmering: the branch hall, Ch 2 P3; Dad at the hearth, Ch 7 |
 | `birdsong` ⟳ | the meadow in the morning, Ch 3 (with `river` and a faint `mill-wheel`, low `vel`) |
+| `hearth` ⟳ | a small fire in the hearth: the inn, Ch 6 P3b (with `river` at low `vel` when the door swings) |
+| `feet-rush` ⟳ | many feet running: the hopefuls' rush to the gate, Ch 5 P1b |
 | `larks` ⟳ | skylarks over the wild fields, Ch 5 |
 
 Ambience beds peak at -20 dBFS (under the music); scene one-shots at -9 (the crash -6, pen and chalk -16).

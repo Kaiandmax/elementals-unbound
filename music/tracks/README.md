@@ -104,11 +104,15 @@ The sheets replace the table above as Game Dev restages each chapter. Sounds and
 | Ch 2 the market and the square | `brindle-market` (under `market` and `smithy`) |
 | Ch 6 the town at night (river, the inn) | `brindle-night` (quiet; the inn's noise on top). The mill afterwards: no music, `mill-wheel` only |
 | Ch 2 the hall; Ch 5 morning | `branch-hall` |
+| Ch 5 P1b the town sees them off | `branch-hall` carries on from P1; `feet-rush` loop, a `door-creak` or two as doors open, `crowd` at low `vel` for the shouts from the wall, `cockerel` with `vel: .5` (further off) |
 | Ch 5 the fields (P3, the open day) | `wild-fields` (under `larks`; `battle-wild` for the fights; `bell-hand` for the warning bell and the dusk bell). Back to `branch-hall` or `brindle-ford` once Wren's through the gate |
 | Ch 6 the draw | `branch-hall` stops for the draw (`stop`), silence, then back |
+| Ch 6 P3b the inn after the draw | `brindle-night` stops at the door (`stop({fade: 1})`); inside no music: `hearth` loop, one `cup-down` on its beat, `door-creak` and a swell of `river` (`loopSfx('river', {vel: .4})`, then `stopSfx`) when the door swings. `brindle-night` again on the walk |
 | Ch 7 the duelling ground | `battle-tournament`; `duel-start` per duel. P3 `b1_jessa3`: switch to `battle-jessa` (Jessa's theme) when Jessa's life first drops to half or below (or her last 2 turns), crossfade |
+| Ch 7 P1b two in the crowd | `battle-tournament` carries on; duck the crowd under the voices with `loopSfx('crowd', {vel: .35})` (ramps an already looping bed) and back to `{vel: 1}` for the shouts in beat 9 |
 | Ch 8 the final | `battle-rival` from beat 5 |
 | Ch 9 the pinning | `brindle-full` (the crowd hushed; `sting-rankup` on each badge if wanted) |
+| Ch 9 P1b a different count (the tally) | `brindle-morning` (the quiet arrangement); `crowd` at falling `vel` (.6, then .3) as it breaks up. The laugh on the hall steps is beyond the synth: leave it to the crowd bed, or a line of dialogue |
 | Ch 9 the mill | no music, `mill-wheel` only, until the last beat |
 | Ch 9 beat 14, the end | `brindle-alone` (the melody alone), faded out over `b1_end_card` with `Music.stop({fade: 6})` or so |
 
