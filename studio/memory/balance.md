@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC (quiet check-in: nothing waiting; big Brindle Ford #169 is map layout only, no Balance action; day-one wilds still unwired).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 19:20 UTC (quiet: nothing waiting, no handoffs; day-one wilds still unwired).
 
 ## Standing decisions (designer, dated)
 
