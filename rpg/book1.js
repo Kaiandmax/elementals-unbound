@@ -2278,12 +2278,13 @@ Object.assign(RPG_TEXT, {
     { move:"dad9", to:[3,4], speed:1.2 }, { face:"dad9", dir:"down" }, { wait:300 }, { sets:"b1_stick9" }, { pose:"dad9", as:"stick" },
     { move:"dad9", path:[[3,5], [5,5]], speed:1.2 }, { face:"dad9", dir:"right" }, { wait:1100 },
     { pose:"dad9", as:"" }, { pose:"mads9", as:"stick" }, { face:"dad9", dir:"down" }, { face:"mads9", dir:"down" }, { wait:900 },
-    { move:"mads9", path:[[6,6], [5,7]], speed:0.8 }, { face:"mads9", dir:"up" }, { wait:2600 },   // a hold on the room from the door: the table, the two cups, the shelf with the tin
+    { move:"mads9", path:[[6,6]], speed:0.8 }, { face:"mads9", dir:"up" }, { wait:2600 },   // a hold on the room on his way to the door: the table, the two cups, the shelf with the tin (row 7 sits under the dialogue box)
     "Mads: I might stay the season. If the hall will have me.",
     "Dad: The hall will have you.",
     { face:"mads9", dir:"@wren" }, { wait:2000 },
-    { face:"mads9", dir:"down" }, { move:"mads9", to:[5,8], speed:0.8 }, { sfx:"door-creak" }, { sets:"b1_mads_out9" }, { wait:500 },
-    { move:"dad9", to:[5,7], speed:1 }, { face:"dad9", dir:"down" }, { wait:1300 }, { sfx:"door-bang" }, { wait:900 }, { face:"dad9", dir:"right" }, { wait:500 },
+    { face:"mads9", dir:"down" }, { move:"mads9", path:[[5,7], [5,8]], speed:0.8 }, { sfx:"door-creak" }, { sets:"b1_mads_out9" }, { wait:500 },
+    { move:"dad9", to:[5,7], speed:1 }, { face:"dad9", dir:"down" }, { wait:1300 }, { sfx:"door-bang" }, { wait:900 },
+    { move:"dad9", to:[5,6], speed:1 }, { face:"dad9", dir:"right" }, { wait:500 },   // back up out from under the box; he doesn't look at the stairs
     "Dad: Bed.",
     { music:"brindle-alone", fade:2 }, { wait:2400 }, { pose:"wren", as:"" },
     { fx:"fadeout", ms:2400 }, { sets:"b1_done" }, { fx:"fadein", ms:800 }
