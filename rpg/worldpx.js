@@ -51,8 +51,22 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
 // (A 3x pass straight over the capture came out blockier than the tiles, so the native repaint comes first.)
 // Landing stages over a painting's water (tile x, y, w, h); their tiles are walkable in the rows. Brindle Ford's landing (Chapter 4's barge).
 const PX_DECKS = { hearthvale: [ { x:91.7, y:60.75, w:3.25, h:2.2 } ] };
-const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1 },
-  { img:"map_mill", x:70, y:30, w:26, h:16, k:1, lift:{ RHD:1.75 }, liftAll:["RHD"] } ] };
+const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1, feather:{ cutN:1, n:0.4 } },   // row 46 (outside the wall) is the generated strip
+  { img:"map_mill", x:70, y:30, w:26, h:16, k:1, lift:{ RHD:1.75 }, liftAll:["RHD"], feather:{ n:1.5, s:1.25, e:1.5, w:1.5 } } ] };
+// feather:{ n, s, e, w, cutN } (tiles; cutN drops that many whole rows off the top first): the painting's edges dissolve into what's under them through an ordered dither (crisp pixels,
+// no blur), so a painted area has no hard line where it meets generated ground or another painting (the mill above the town).
+function rpgPxFeathered(a, im){
+  if (!a.feather) return im; RPGPX.feath = RPGPX.feath || {}; const key = a.img; if (RPGPX.feath[key]) return RPGPX.feath[key];
+  const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height; if (!w || !h) return im;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d"); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, w, h), px = PX_T / (a.k || 1), f = a.feather, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++){
+    let t = 1; const r = (dist, n) => { if (n) t = Math.min(t, dist / (n * px)); };
+    const top = (f.cutN || 0) * px; if (yy < top){ d.data[(yy * w + xx) * 4 + 3] = 0; continue; }
+    r(yy - top + 0.5, f.n); r(h - yy - 0.5, f.s); r(xx + 0.5, f.w); r(w - xx - 0.5, f.e);
+    if (t < 1 && t * 16 <= B[(yy & 3) * 4 + (xx & 3)] + 0.5) d.data[(yy * w + xx) * 4 + 3] = 0; }
+  x.putImageData(d, 0, 0); return RPGPX.feath[key] = cv;
+}
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
 const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill", "79,104":"house_cottage2" } };   // the town's own houses are in its painting; Pruett's farmhouse is a cottage, not the shop
 // Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
@@ -745,8 +759,8 @@ function rpgPxDraw(now){
     }
   // painted areas: the painting is the ground and everything standing (its buildings are redrawn below in depth order);
   // drawn before the glints so painted water still sparkles
-  for (const a of PX_PAINT[an.id] || []){ const im = rpgPxImg(a.img); if (!im) continue; const L = a.x * T - camX, Y = a.y * T - camY;
-    if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; c.drawImage(im, 0, 0, a.w * T / a.k, a.h * T / a.k, L, Y, a.w * T, a.h * T); }
+  for (const a of PX_PAINT[an.id] || []){ let im = rpgPxImg(a.img); if (!im) continue; const L = a.x * T - camX, Y = a.y * T - camY;
+    if (L > VW || Y > VH || L + a.w * T < 0 || Y + a.h * T < 0) continue; if (a.feather && (im.complete !== false)) im = rpgPxFeathered(a, im); c.drawImage(im, 0, 0, a.w * T / a.k, a.h * T / a.k, L, Y, a.w * T, a.h * T); }
   // landing stages drawn over painted water (PX_DECKS): planks across, a dark rim, posts at the water end
   for (const d of PX_DECKS[an.id] || []){ const L = Math.round(d.x * T - camX), Y = Math.round(d.y * T - camY), W = Math.round(d.w * T), H = Math.round(d.h * T);
     if (L > VW || Y > VH || L + W < 0 || Y + H < 0) continue;
