@@ -39,7 +39,7 @@ The anchor is the character sprites we already have: Wren look B (`char_hero_b`)
 2. **Sign-off.** Story and the designer play it.
 3. **Lock.** After this, layout changes go through the marks table.
 4. **Kit art.** The area is drawn from its region's kit: ground autotiles, building fronts, roofs, fences, trees and props, all from the pipeline above. Moving a house is a layout edit, not a repaint, and there are no seams.
-5. **Polish (optional).** Once the layout is locked, a light pass can add hand-placed detail. Big whole-area paintings are retired: Brindle Ford's painting stays until its kit version is built.
+5. **Polish (optional).** Once the layout is locked, a light pass can add hand-placed detail. Big whole-area paintings are retired: Brindle Ford's and Calder Mill's were replaced by the kit on 2026-12-24 (recipe: `tools/art/kit/README.md`).
 
 ## The test (2026-12-24, about 3% of the month)
 

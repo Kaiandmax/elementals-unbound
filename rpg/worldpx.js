@@ -51,8 +51,7 @@ const PX_HOUSES = ["house_cottage1","house_cottage2","house_shop","house_tavern"
 // (A 3x pass straight over the capture came out blockier than the tiles, so the native repaint comes first.)
 // Landing stages over a painting's water (tile x, y, w, h); their tiles are walkable in the rows. Brindle Ford's landing (Chapter 4's barge).
 const PX_DECKS = { hearthvale: [ { x:91.7, y:60.75, w:3.25, h:2.2 } ] };
-const PX_PAINT = { hearthvale: [ { img:"map_ford_big", x:48, y:46, w:85, h:43, k:1, feather:{ cutN:1, n:0.4 } },   // row 46 (outside the wall) is the generated strip
-  { img:"map_mill", x:70, y:30, w:26, h:16, k:1, lift:{ RHD:1.75 }, liftAll:["RHD"], feather:{ n:1.5, s:1.25, e:1.5, w:1.5 } } ] };
+const PX_PAINT = { hearthvale: [] };   // whole-area paintings retired 2026-12-24 (the kit replaced Brindle Ford's and Calder Mill's; git history has them)
 // feather:{ n, s, e, w, cutN } (tiles; cutN drops that many whole rows off the top first): the painting's edges dissolve into what's under them through an ordered dither (crisp pixels,
 // no blur), so a painted area has no hard line where it meets generated ground or another painting (the mill above the town).
 function rpgPxFeathered(a, im){
@@ -68,14 +67,18 @@ function rpgPxFeathered(a, im){
   x.putImageData(d, 0, 0); return RPGPX.feath[key] = cv;
 }
 function rpgPxPaintAt(id, tx, ty){ return (PX_PAINT[id] || []).find(a => tx >= a.x && ty >= a.y && tx < a.x + a.w && ty < a.y + a.h) || null; }
-const PX_HOUSE_AT = { hearthvale: { "75,41":"house_mill", "79,104":"house_cottage2" } };   // the town's own houses are in its painting; Pruett's farmhouse is a cottage, not the shop
+// The kit (designer, 2026-12-24, artpx/STYLE.md): every building in Brindle Ford, Calder Mill and Pruett's Farm has its own
+// front-facing kit_* picture, made for its footprint at native size (drawn at k = 1, never scaled), with its door moved onto
+// the footprint's door tile (PX_HOUSE_DOOR). The house burnt in the fire is whole in the Prologue (PX_HOUSE_WHEN).
+const PX_HOUSE_AT = { hearthvale: { "75,41":"kit_mill", "130,48":"kit_east1", "55,49":"kit_weaver", "100,49":"kit_barn", "107,49":"kit_singer", "118,50":"kit_round1", "67,51":"kit_hall", "78,51":"kit_smithy", "83,51":"kit_inn", "130,55":"kit_east2", "118,56":"kit_round2", "55,57":"kit_cat", "105,62":"kit_bakery", "118,63":"kit_round3", "55,64":"kit_gatehouse", "55,70":"kit_tanners", "101,70":"kit_granary", "75,71":"kit_cott1", "93,72":"kit_shed", "130,72":"kit_east3", "119,73":"kit_store", "82,74":"kit_notbuying", "87,74":"kit_snoring", "64,75":"kit_boots", "53,76":"kit_cott2", "82,78":"kit_ruin", "79,104":"kit_pruett" } };
 // Buildings that look different in some story states (by map, then footprint): the first entry whose when/unless hold wins.
 // The burnt house was a whole house on the night of the fair (the Prologue is ten years before the rest).
 // Ch 2 (scene sheet P1): the half of Brindle Ford that burned is new timber on old, blackened stone footings; east of the river
 // the houses are weathered all the way up. [x0, y0, x1, y1] by a building's top-left tile, and the flags that show it.
 const PX_SOOT = { hearthvale: [ { rect:[53, 48, 90, 84], when:"b1_pro_done", kind:"soot" }, { rect:[98, 48, 132, 84], when:"b1_pro_done", kind:"old", not:["house_ruin"] } ] };
-const PX_HOUSE_WHEN = { hearthvale: {} };
-const PX_HOUSE_DOOR = { house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3, house_hall:0.365, house_smithy:0.31,
+const PX_HOUSE_WHEN = { hearthvale: { "82,78":[ { unless:"b1_pro_done", img:"kit_burnt" } ] } };
+const PX_HOUSE_DOOR = { kit_mill:0.3, kit_weaver:0.3, kit_barn:0.417, kit_singer:0.375, kit_hall:0.5, kit_smithy:0.375, kit_inn:0.643, kit_cat:0.5, kit_bakery:0.583, kit_gatehouse:0.5, kit_tanners:0.167, kit_notbuying:0.625, kit_snoring:0.375, kit_boots:0.312, kit_burnt:0.625, kit_pruett:0.5, kit_ruin:0.625,
+  house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3, house_hall:0.365, house_smithy:0.31,
   house_barn:0.4, house_ruin:0.58, house_thatch:0.2 };
 // Furniture for groups of table tiles ("t"): by the group's shape. Wall pieces stand against a back wall.
 const PX_FURN = { one:["furn_barrel","furn_crates","furn_plant","furn_cabinet"], wide:"furn_counter", block:"furn_table", wall:["furn_shelf","furn_hearth"] };
@@ -255,7 +258,7 @@ function rpgPxAnalyse(m, id){
       for (let i = 0; i < pool.length; i++){ const id3 = pool[(i + Math.floor(rpgHash(hs.x0, hs.y0, 5) * pool.length)) % pool.length], f = PX_HOUSE_DOOR[id3];
         for (const fl of [false, true]){ const e = Math.abs((fl ? 1 - f : f) - want); if (e < best - 0.04){ best = e; hid = id3; flip = fl; } } } }
     const im = rpgPxImg(hid); if (!im) continue;
-    const fw = w * T, fh = (hs.y1 - hs.y0 + 1) * T, k = Math.max(fw / im.width, fh / im.height * 0.85), W2 = im.width * k, H2 = im.height * k;
+    const fw = w * T, fh = (hs.y1 - hs.y0 + 1) * T, k = hid.startsWith("kit_") ? 1 : Math.max(fw / im.width, fh / im.height * 0.85), W2 = im.width * k, H2 = im.height * k;
     let L = hs.x0 * T + fw/2 - W2/2; if (dx >= 0){ const fr = flip ? 1 - PX_HOUSE_DOOR[hid] : PX_HOUSE_DOOR[hid]; L = (dx + 0.5) * T - fr * W2; }
     const Y = (hs.y1 + 1) * T - H2 + 2;
     an.houses.push({ ...hs, id: hid, door: dx, L, Y, w: W2, h: H2, flip });
@@ -975,6 +978,16 @@ function rpgPxProp(c, kind, px, py, now, n){
       c.fillStyle = `rgba(255,230,190,${0.12 + 0.1 * (i / n)})`; c.fillRect(L, y, W, 1.5); c.fillStyle = "rgba(0,0,0,.28)"; c.fillRect(L, y + h - 1.5, W, 1.5); }
     c.fillStyle = "#3a2716"; c.fillRect(L + W - 3, top - 4, 3, bot - top + 4); c.fillStyle = "#5a3e24"; c.fillRect(L + W - 2, top - 4, 1, bot - top + 4);
     for (let i = 1; i < n; i += 2){ c.fillStyle = "#3a2716"; c.fillRect(L + W - 3, top + i * h - 6, 2, 6); } }
+  else if (kind === "@wheel"){   // Calder Mill's waterwheel in the race (kit town, 2026-12-24): turns slowly; faster after the sluice job
+    const cx = px + T/2, cy = py + T/2 - 10, R = 30, sp = rpgFlagOn("b1_job_sluice") && !rpgFlagOn("b1_drawn") ? 1400 : 2600, a0 = now / sp;
+    c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(cx + 3, py + T - 2, R, 6, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#2e1e10"; c.lineWidth = 7; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = "#7a5634"; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    for (let i = 0; i < 8; i++){ const an = a0 + i * Math.PI / 4, ex = cx + Math.cos(an) * R, ey = cy + Math.sin(an) * R;
+      c.strokeStyle = "#5a3e24"; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(ex, ey); c.stroke();
+      c.save(); c.translate(ex, ey); c.rotate(an); c.fillStyle = "#2e1e10"; c.fillRect(-2, -7, 10, 14); c.fillStyle = "#8a6440"; c.fillRect(-1, -6, 8, 12); c.restore(); }
+    c.fillStyle = "#2e1e10"; c.beginPath(); c.arc(cx, cy, 6, 0, Math.PI * 2); c.fill(); c.fillStyle = "#9a9aa0"; c.beginPath(); c.arc(cx - 1, cy - 1, 3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "rgba(220,240,255,.7)"; for (let i = 0; i < 6; i++){ const t = (now / 300 + i / 6) % 1; c.fillRect(cx - 14 + i * 5, py + T - 6 - t * 4, 2, 2); } }
   else if (kind === "@candle"){   // a candle in a holder on a table (Ch 6, the mill after midnight)
     const x = px + T/2, y = py + T/2 + 2; c.fillStyle = "#6a4a2a"; c.beginPath(); c.ellipse(x, y, 5, 2.4, 0, 0, Math.PI*2); c.fill();
     c.fillStyle = "#efe6cc"; c.fillRect(x - 1.5, y - 9, 3, 9); const fl = Math.sin(now / 80) * 0.8;

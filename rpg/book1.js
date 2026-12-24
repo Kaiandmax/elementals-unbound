@@ -392,6 +392,7 @@
   npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:32, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
   npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:32, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
   // outside: the sluice gate, and Dad with the oil can once it's freed
+  town({ id:"millwheel", x:81, y:41, px:"@wheel", still:true, layer:0.4, talk:"b1_millwheel" });   // the wheel (kit town: the mill painting had it)
   town({ id:"sluice", x:81, y:38, px:"@sluice", still:true, when:"b1_pro_done", unless:"b1_job_sluice", talk:[ { unless:"b1_dad_talk1", text:"b1_sluice_early" }, { text:"b1_ch1_sluice" } ] });
   town({ id:"sluice_open", x:81, y:38, px:"@sluice_open", still:true, when:"b1_job_sluice", talk:"b1_sluice_done" });
   town({ id:"dad_out", x:76, y:44, dir:"down", px:"char_dad", when:"b1_dad_out", unless:"b1_dad_oiling", talk:"b1_ch1_dad_nod" });
@@ -1584,6 +1585,7 @@ Object.assign(RPG_TEXT, {
   b1_ada_inn6: ["Ada: I'm not worried about Robin. I'm worried about my ankle, and I'm not talking about my ankle."],
   b1_pell_inn6: ["Pell: Not tonight, Calder."],
   b1_stairs: ["(draft) The stairs up to the bedrooms. The third one creaks. Everybody knows which."],
+  b1_millwheel: ["(draft) The wheel. It turns whether anyone's watching or not."],
   b1_ch6_stairs_look: ["(draft) One candle, and the wheel turning slowly in the dark."],
   b1_ch6_stairs: [
     { move:"wren", path:[[4,6],[2,6],[1.6,4]], speed:1.6 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" },
