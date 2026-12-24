@@ -194,6 +194,20 @@ const RPG_REGIONS = {
     scenes:[
       { id:"met_barrow", area:[44,8,50,13], text:"hv_sign_barrow" },
     ],
+    /* Named places (designer, 2026-12-24: scenes name places, not tiles). Story's names from story/book1/scenes/ford-map.md.
+       Scene steps use them as "#name" (or "#name:dx,dy" for a tile beside it) anywhere a tile is taken: move to / path, cam,
+       fx at / from / to. When the town's layout changes, change the tiles here and every scene that names them follows.
+       Each is a standing tile (walkable) unless its note says otherwise; smoke.js checks names and walkability. */
+    marks:{
+      north_gate:[62,49], north_strip:[70,47], south_gate:[84,83], south_lane:[80,75], south_lane_top:[80,70], east_gate:[124,48],
+      east_gate_lane:[124,52], canal_bridge:[115,57], east_bank:[100,66], ford_east:[99,66], ford_west:[90,66], ford_mid:[95,66],
+      hall_door:[71,59], hall_steps:[71,59], porch_west:[68,59], square:[76,64], square_east:[82,63], square_west:[66,64],
+      well:[70,62], tally:[67,62], cider_table:[67,64], landing:[89,62], inn_door:[87,60], smithy_door:[79,61],
+      duel_west:[69,64], duel_east:[79,64], hall_alley:[76,59], back_strip:[70,50], inn_alley:[82,58],
+      mill_door:[76,44], mill_yard:[78,45], mill_willow:[76,38], hedge_gap:[83,40], meadow:[87,40], meadow_rail:[89,38],
+      bakery_door:[108,66], barn_door:[102,58], singer_door:[108,55], burnt_house:[84,82], weavers_yard:[54,52],
+      south_road:[84,89], pruett_door:[81,107], hayrick:[90,103], waymark:[44,92],
+    },
   },
 };
 

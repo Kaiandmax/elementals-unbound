@@ -133,10 +133,15 @@ let bad = 0;
     for (const [a, b] of segs) for (let t = 0; t <= 1.0001; t += 0.1){ const x = Math.round(a[0] + (b[0] - a[0]) * t), y = Math.round(a[1] + (b[1] - a[1]) * t);
       if (!S.RPG_TILE[(m.rows[y] || "")[x]]) { E(`${id} ${n.id}: route crosses a solid tile at ${x},${y}`); break; } } }
   const people = {}; for (const [id, m] of Object.entries(M)) for (const n of m.npcs || []) (people[n.id] = people[n.id] || new Set()).add(id);
+  // Named places (2026-12-24): every map's marks stand on open ground; steps may name them as "#name" or "#name:dx,dy".
+  const marks = new Set(); for (const [id, m] of Object.entries(M)) for (const [k, t] of Object.entries(m.marks || {})){ marks.add(k);
+    if (!S.RPG_TILE[(m.rows[t[1]] || "")[t[0]]]) E(`${id}: mark ${k} at ${t} is not on open ground`); }
   const walkSteps = (list, where) => { for (const e of S.rpgList(list)){ if (!e || typeof e !== "object") continue;
       for (const k of ["move", "face", "battle"]) if (e[k] && e[k] !== "wren" && !people[e[k]]) E(`${where}: scene step names nobody: ${e[k]}`);
       for (const k of ["pose", "on", "from", "to", "at", "cam"]) for (const v of (typeof e[k] === "string" ? [e[k]] : Array.isArray(e[k]) && typeof e[k][0] === "string" ? e[k] : []))
-        { const w = k === "to" && v[0] === "@" ? v.slice(1) : v; if (w !== "wren" && !people[w]) E(`${where}: scene step ${k} names nobody: ${v}`); }
+        { if (v[0] === "#"){ if (!marks.has(v.slice(1).split(":")[0])) E(`${where}: scene step ${k} names an unknown mark: ${v}`); continue; }
+          const w = k === "to" && v[0] === "@" ? v.slice(1) : v; if (w !== "wren" && !people[w]) E(`${where}: scene step ${k} names nobody: ${v}`); }
+      for (const p of Array.isArray(e.path) ? e.path : []) if (typeof p === "string" && (p[0] !== "#" || !marks.has(p.slice(1).split(":")[0]))) E(`${where}: path names an unknown mark: ${p}`);
       if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke", "toss", "rustle"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
       if (e.card && !["spent", "curl", "burnt"].includes(e.card)) E(`${where}: unknown card ${e.card}`);
       if (e.show && !["tally", "notice", "nine", "box", "crest", "scrap", "bracket"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);

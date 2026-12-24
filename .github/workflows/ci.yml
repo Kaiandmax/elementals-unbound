@@ -16,3 +16,5 @@ jobs:
         run: bash tools/mk.sh
       - name: Smoke test (decks legal, AI games finish)
         run: node tools/smoke.js
+      - name: Scene staging check (restaged scenes must keep their action on camera and off walls)
+        run: node tools/scenes/check.js

@@ -66,6 +66,11 @@
      if doors names it (Ch 1: "Dad'll want you on the sacks first"; Wren steps back up into the room).
    Time of day: a map's tod:[{ when, unless, mode }] (first match) picks "day" | "dawn" | "dusk" | "night" | "fire" | "morning" | "afternoon" | "evening" (Ch 5's moving sun);
      interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js).
+   Since v0.157 (designer, 2026-12-24: scenes name places, not tiles): anywhere a step takes a tile (move to / path, cam, fx at /
+     from / to) it can take "#name" or "#name:dx,dy" from the map's marks table (Hearthvale: regions.js, Story's ford-map.md names).
+     When an area's layout changes, the marks move and the scenes follow. tools/scenes/check.js flags moves through walls and
+     action off camera (a move with offcam:true is meant to be out of view; speed 60+ is a cut under a fade); tools/scenes/film.js
+     saves a frame per beat and a contact sheet. New and restaged scenes use marks and pass the check.
    Since v0.155 (Chapter 6): { show:"scrap", n:"J. Tanner" } a scrap of paper with a name; { show:"bracket", rows:[[a, b], ...] } the
      bracket chalked on a board (quarter-finals, then blank semis and final). Props "@chalkboard" (the hall's board; flags b1_bk1-4
      chalk the pairs), "@stairs" (Calder Mill's flight up the left wall: use layer:-5 so people sit on it) and "@candle". An NPC
@@ -124,7 +129,7 @@ function rpgActStart(d, e){
   if (e.warp){ const w = e.warp, s = RPG.save; rpgFade(() => { s.map = w.map; s.x = w.x; s.y = w.y; s.dir = w.dir || s.dir; RPG.cam = null; rpgActorsReset(RPG_MAPS[w.map]); rpgStore(); render(); }); return; }
   if (e.move){
     const near = typeof e.to === "string" && e.to[0] === "@" ? e.to.slice(1) : null;
-    const pts = near ? [rpgActNear(m, e.move, near)] : (e.path || [e.to]).map(p => [p[0], p[1]]);
+    const pts = near ? [rpgActNear(m, e.move, near)] : (e.path || [e.to]).map(p => { const q = rpgMark(m, p) || [0, 0]; return [q[0], q[1]]; });
     if (e.move === "wren"){ const p = rpgPos(); e.who = { wren:true, pts, i:0, x:p.x - 0.5, y:p.y - 0.62 }; }
     else { const n = rpgNpcById(m, e.move); if (!n){ e.done = true; return; } const [x, y] = rpgNpcXY(n); e.who = { n, pts, i:0, x, y }; n.scripted = true; }
     if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; }
@@ -172,8 +177,18 @@ function rpgActTick(dt, now){
 }
 
 // A point for a step: [x, y] (a tile), "wren", or an NPC id; `up` lifts it from the feet toward the hands or head (tiles).
+// A named place on this map ("#square", or "#square:1,-1" for a tile beside it): the map's marks table (regions.js / maps.js).
+// Tiles pass through; anything else gives null.
+function rpgMark(m, v){
+  if (Array.isArray(v)) return v;
+  if (typeof v !== "string" || v[0] !== "#") return null;
+  const mm = /^#([a-z0-9_]+)(?::(-?[\d.]+),(-?[\d.]+))?$/.exec(v), t = mm && m && m.marks && m.marks[mm[1]];
+  if (!t){ console.warn("unknown mark", v); return null; }
+  return [t[0] + (mm[2] ? +mm[2] : 0), t[1] + (mm[3] ? +mm[3] : 0)];
+}
 function rpgActPoint(m, v, up){
   up = up || 0;
+  const mk = rpgMark(m, v); if (mk) v = mk;
   if (Array.isArray(v)) return [v[0] + 0.5, v[1] + 0.62 - up];
   if (v === "wren"){ const p = rpgPos(); return [p.x, p.y - up * rpgWrenSize()]; }
   const n = rpgNpcById(m, v); if (!n) return [0, 0]; const [x, y] = rpgNpcXY(n); return [x + 0.5, y + 0.62 - up];
