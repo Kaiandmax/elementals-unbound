@@ -11,7 +11,7 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `furn_*` | Indoor furniture, placed on table tiles by group shape | `rd_core__fantasy`, background removed |
 | `struct_*`, `stone_standing`, `tent` | Landmarks (vault door, standing stones, camp tents) | `rd_core__fantasy`, background removed |
 | `deco_*` | Town and indoor decorations (well, lamps, benches, planters, beds, rug, banners...), placed by hand per map | `rd_core__fantasy`, background removed |
-| `walk_*` | Hero walk cycles, 8 frames in a 4×2 sheet per facing (look 1: 64×64; look 2, `walk_b_*`: 80×80) | `rd_advanced_animation__walking`, looped |
+| `walk_*` | Hero walk cycles, 8 frames in a 4×2 sheet per facing, 80×80 frames with the feet at 72 for both looks (look 1 redone 2026-12-24 at look 2's height: `rd_core__default` img2img from `char_hero_b` at strength 0.5, then `rd_advanced_animation__rotate` for the side and back stills) | `rd_advanced_animation__walking`, looped |
 | `mon_*` | Wild monsters, 3 per base element; `mon_stag` (the Burning Stag) and `mon_hound` (cinder hound) for Book 1's Prologue | `rd_core__fantasy`, background removed |
 | `char_jessa`, `char_pell`, `char_mads`... | Book 1's named cast (Jessa, Pell, Mads, Dad, Bea, Tilly, Seraphine, Hattie, Teo, Coll, Ada, Sowerby), v0.89 | `rd_core__fantasy`, background removed |
 | `port_*` | Dialogue portraits, 128×128, from Story's briefs (m-1797922900000-story): `port_wren_a` / `port_wren_b` (the two looks), Mads, Dad, Jessa, Hattie, Pell, Bea, Ada, Tilly, Teo, Brann, Dove, Hesk, Sowerby, Seraphine, Coll. `port_<name>` is the neutral face; expressions go in `port_<name>_<expr>` (v0.90) | `rd_pro__painterly` |
