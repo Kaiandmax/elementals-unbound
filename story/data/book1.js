@@ -602,7 +602,7 @@ Object.assign(RPG_TEXT, {
     { cam:[94,50], speed:6 }, { wait:700 },
     "A lantern shows under the water arch, low on the river. The barge from Hollin's Cross.",
     { cam:"barge_arrive", speed:3, nowait:true },
-    { move:"barge_arrive", path:[[95,48],[95,58],[93,62]], speed:2 },
+    { move:"barge_arrive", path:[[95,48],[95,58],[95.2,62]], speed:2 },
     { move:"crowd_land0", to:[89.35,60], speed:1.2, nowait:true }, { move:"crowd_land1", to:[86.35,60], speed:1.2, nowait:true }, { move:"crowd_land2", to:[87.35,62], speed:1.2, nowait:true }, { move:"crowd_land3", to:[88.35,63], speed:1.2, nowait:true }, { move:"crowd_land4", to:[86.35,63], speed:1.2, nowait:true }, { move:"crowd_land5", to:[85.35,61], speed:1.2, nowait:true }, { move:"fisher", to:[88.35,61], speed:1.2, nowait:true }, { move:"baker", to:[87.35,61], speed:1.2, nowait:true }, { move:"tilly_land", to:[89.35,62], speed:1.2, nowait:true }, { move:"jessa_land", to:[87.35,64], speed:1.2, nowait:true },
     { sets:"b1_barge_in" }, { fx:"shake", ms:300 }, { face:"wren", dir:"right" }, { wait:900 },
     { cam:[89,61], speed:4 },
@@ -690,16 +690,9 @@ Object.assign(RPG_TEXT, {
   b1_plate: ["Dad's laid the table. Bread, cheese, and the good plates down off the shelf."],
   b1_mads_hall: ["Mads is writing in the hall ledger. He looks up, sees it's you, and looks back down. Not yet."],
 
-  /* ---- Chapter 5: Day One ---- */
-  b1_rules: [
-    "Twenty-three hopefuls in the hall yard, every one of them holding the same tired hall deck and an empty glass jar.",
-    "Hattie: Right! Listen, because I'm only shouting this once more.",
-    "Hattie: Out past the wall. Find a raging wild, beat it, and draw its essence off into that jar.",
-    "Hattie: Back through the south gate before the dusk bell. Empty jar, no bracket. No exceptions. That means you too, Teo.",
-    "Hattie: And nobody kills anything. You beat it, you draw it off, you let it go. If I hear different, you're done here. For good.",
-    "Hattie: South gate's open. Well? Go!",
-    { sets:"b1_rules" }
-  ],
+  /* ---- Chapter 5: Day One (restaged by Game Dev from sheet 05 on the big Ford, #186; steps are his, words are Story's).
+     Retired: b1_rules, b1_reed_win, b1_ada_hurt, b1_hattie_back, b1_first_bind (its words are in b1_ch6_bind). The wild wins use
+     his rpgB1Wild (rpg/book1.js): reword the lines inside each filled() list only. ---- */
   b1_hattie_rules: ["Hattie: You heard me. Questions are for people who weren't listening."],
   b1_jessa_rules: ["Jessa: Same deck for everyone. Good. Then nobody's got an excuse."],
   b1_pell_rules: ["Pell: Hall decks. How charming. Did they find these in a ditch?"],
@@ -712,81 +705,273 @@ Object.assign(RPG_TEXT, {
   b1_mads_wall: ["Mads is watching the fields from the wall with his chin on his staff. He doesn't speak to anyone all day."],
   b1_hattie_notyet: ["Hattie: Back already, and empty-handed? Out you go. The bell's hours off."],
   b1_reed: ["A reed sprite, raging, all teeth and splash, ducking in and out of the rushes. There's a blue glare coming off it like heat off a road."],
-  b1_reed_win: [
-    "The sprite's beaten. The blue glare pours off it into your jar, and it goes still.",
-    "Just a reed sprite now, small and tired. It slips back into the water.",
-    "The jar's warm in your hand, and you can feel a shape in it: the twist the sprite used to slip your last blow.",
-    { give:"water_deflect" },
-    "That's what Sowerby will bind it into. Your first card that's truly yours.",
-    { sets:"b1_bound" },
-    "The south gate's a long walk back, and the bell won't wait for you."
-  ],
-  // Chapter 6 P0, the first binding at Sowerby's counter (new scene for Game Dev; the give goes between the lines, see 06-the-draw.md)
-  b1_first_bind: [
-    "Sowerby's cleared his counter. There's a row of blank cards on it, cut and lettered by hand. The eight queue for it, jars in hand.",
-    "Sowerby: First one's on the hall. After this, you pay like everybody else.",
-    "The card's warm. It hums, very faintly, if you hold it to your ear."
-  ],
-  b1_ada_hurt: [
-    "Ada Quill is sitting in the bottom of the hedge, holding her ankle. Something in the hedge got her.",
-    "Ada: I'm fine. Go on. You'll lose time.",
-    { choose:[
-      { label:"Stop and help her.", sets:["b1_helped_ada", "b1_ada_done"], then:[
-        "You strap the ankle with your scarf and walk her back to the track, one hop at a time. It takes a long while.",
-        "Ada: You didn't have to.",
-        "Ada: I won't forget it." ] },
-      { label:"Keep going.", sets:"b1_ada_done", then:[
-        "Ada: Go. I mean it. I'll manage.",
-        "You leave her there. You look back once, and she waves you on." ] } ] }
-  ],
   b1_pell_field: ["Pell: Jar full by ten. Is there anything out here that actually fights back?"],
   b1_jessa_field: ["Jessa's deep in the reeds, soaked to the knee, and empty-handed.", "Jessa: Don't. Just don't."],
   b1_coll_field: ["Coll: I did a beetle! A big one! Look, the jar's gone all yellow. That counts, doesn't it? Hattie never said beetles didn't count."],
-  b1_hattie_back: [
+  b1_ch5_rules: [
+    { move:"wren", to:[71,65], speed:3 }, { face:"wren", dir:"up" }, { move:"hesk", to:[66,61], speed:3, nowait:true },
+    { move:"teo_yard", path:[[72,61],[66,61]], speed:2.4 },
+    { pose:["hope_0", "hope_1", "coll_rules", "hope_2", "hope_3", "hope_4"], as:"hand" },
+    { move:"teo_yard", path:[[76,61],[77,61],[77,65],[72,65]], speed:2.4 },
+    { pose:["hope_0", "hope_1", "coll_rules", "hope_2", "hope_3", "hope_4"], as:"" }, { face:"wren", dir:"@teo_yard" },
+    { move:"teo_yard", path:[[66,65],[65,65],[65,60],[72,60],[72,59]], speed:2.6 }, { face:"teo_yard", dir:"down" }, { face:"wren", dir:"up" },
+    "Twenty-three hopefuls in the hall yard, every one of them holding the same tired hall deck and an empty glass jar.",
+    "The same tired hall decks as every year. You get the one with your element on the lid, because Teo bothered to sort them.",
+    "Hattie: Right! Listen, because I'm only shouting this once more.",
+    { pose:"hattie_rules", as:"hand" },
+    "Hattie: Out past the wall. Find a raging wild, beat it, and draw its essence off into that jar.",
+    { pose:"hattie_rules", as:"" },
+    "Hattie: Back through the south gate before the dusk bell. Empty jar, no bracket. No exceptions. That means you too, Teo.",
+    { move:"teo_yard", to:[73,59], speed:1.2 }, { face:"teo_yard", dir:"down" },
+    "Hattie: And nobody kills anything. You beat it, you draw it off, you let it go. If I hear different, you're done here. For good.",
+    { wait:1400 },
+    "Hattie: South gate's open. Well? Go!",
+    { text:"b1_ch5_wall" }
+  ],
+  // P1b, straight after the rush: the camera runs ahead down the south lane; the town is out on its walls
+  b1_ch5_wall: [
+    { sfx:"feet-rush" },
+    ...[[0,66,62,3.4], [1,68,62,3.2], [2,72,62,3.5], [3,74,62,3.3], [4,76,62,3.6], [5,69,63,3.1], [6,71,63,3.4], [7,75,63,3.2], [8,66,64,3.0], [9,68,64,3.3], [10,70,64,3.5], [11,72,64,3.1]]
+      .map(([i, x, y, sp]) => ({ move:"hope_" + i, path:[[x,66],[79 + i % 3,69],[79 + i % 3,82],[84,83],[84,90]], speed:sp, nowait:true })),
+    { move:"jessa_rules", path:[[67,66],[80,69],[80,82],[84,83],[84,90]], speed:3.8, nowait:true },
+    { move:"ada_rules", path:[[73,66],[81,69],[81,82],[84,83],[84,90]], speed:3.0, nowait:true },
+    { move:"coll_rules", path:[[70,66],[80,69],[80.6,71.6],[80,82],[84,83],[84,90]], speed:3.2, nowait:true },
+    { move:"pell_rules", path:[[76,66],[80,69],[80,82],[84,83],[84,90]], speed:1.2, nowait:true },
+    { sfx:"chalk" }, { wait:500 },
+    { cam:[80,70], speed:7 }, { sets:["b1_rush", "b1_doors"] }, { sfx:"door-creak" }, { wait:900 },
+    "Washer: Is that another one?",
+    "Hesk: Pruett's again, in the night. The fox.",
+    { pose:"baker_rush", as:"hand" }, { wait:900 }, { pose:"baker_rush", as:"" },
+    "Coll: Thank you! I'll pay you back! I won't, but thank you!",
+    { cam:[84,81], speed:6 }, { sfx:"crowd" },
+    "From the wall: \"Go on, then!\" \"Bring something back!\" \"Mind Pruett's fox!\"",
+    { cam:[88,83], speed:3 }, { wait:1800 },
+    { cam:"wren", speed:9 }, { move:"wren", path:[[78,66],[80,69],[80,82],[83,83]], speed:4.6 },
+    { sets:["b1_rules", "b1_gone"] }, { face:"wren", dir:"down" }
+  ],
+  // P2: through the gate; Mads above it, looking out over the fields
+  b1_ch5_tick: [
+    { face:"hattie_gate", dir:"@wren" }, { sfx:"pen-scratch" },
+    "Hattie: Calder. Tick.",
+    { face:"wren", dir:"up" }, { cam:[90,84], speed:4 }, { wait:2000 }, { cam:"wren", speed:6 }
+  ],
+  b1_hopeful_back1: ["Hopeful: Empty. I had it right there, and then I didn't."],
+  b1_hopeful_back2: ["Hopeful: It's green. It's green, isn't it? Don't touch it. Nobody touch it."],
+  b1_washer_rush: ["Washer: Out in my nightdress, at my age. Don't you look."],
+  b1_baker_rush: ["Baker: Yesterday's heels. They'll need something in them."],
+  b1_door_rush: ["Go on, then. And come back. That's the main thing. Come back."],
+  b1_wall_folk: ["We've been up since four to see you off. Don't you come back empty."],
+  // P3: the wilds (talk and win lines from the sheet's table)
+  b1_mouse: ["A harvest mouse the size of a cat. It sits up in the stubble and looks at you as if you're slow."],
+  b1_beetle: ["A beetle as big as your fist. Little blue sparks keep running along its shell and going out."],
+  b1_hedge: ["Something in the hedge the size of a sheepdog, all quills. A thornback. It doesn't move. It doesn't need to."],
+  b1_smoulder: ["An old fox with a coat like banked coals, sitting on Pruett's hayrick. Its tail is smoking."],
+  b1_smoulder_hint: ["Sim: Dad's been after that fox since before the fire. It's had every hen we own. Don't go near the rick."],
+  b1_ch5_mouse_win: rpgB1Wild("mouse", "wind", away => [
+    "The mouse is beaten. The pale glare pours off it into your jar,", { text:away }, "and it streaks off into the stubble, an ordinary mouse.",
+    "The jar's cool and restless in your hand, like the dash it made at your ankles." ], [{ move:"mouse", path:[[92,91]], speed:6 }]),
+  b1_ch5_beetle_win: rpgB1Wild("beetle", "lightning", away => [
+    "The beetle's beaten. Its sparks crackle off into your jar,", { text:away }, "and it trundles away into the furrow, just a beetle.",
+    "The jar snaps at your fingers when you pick it up. Like the beetle did." ], [{ move:"beetle", path:[[109,92]], speed:1 }]),
+  // P4: the reed sprite, the story's first essence: the glare pours into the jar, the sprite slips back into the water, calm
+  b1_ch5_reed_win: rpgB1Wild("reed", "water", away => [
+    "The sprite's beaten. The blue glare pours off it into your jar, and it goes still.",
+    { text:away }, "Just a reed sprite now, small and tired. It slips back into the water.",
+    "The jar's warm in your hand, and you can feel a shape in it: the twist the sprite used to slip your last blow.",
+    "That's what Sowerby will bind it into. Your first card that's truly yours.",
+    { face:"wren", dir:"left" }, { cam:[90,85], speed:4 }, { wait:1800 }, { cam:"wren", speed:6 } ], [{ move:"reed", path:[[116,94],[117,95]], speed:1.2 }]),
+  b1_ch5_thornback_win: rpgB1Wild("thornback", "earth", away => [
+    "The thornback's beaten. A slow brown glare seeps off it into your jar,", { text:away }, "and it trundles back under the hedge.",
+    "The jar's heavy, heavier than it should be. It sits in your hand the way the thornback sat in the hedge." ], [{ move:"thornback", path:[[55,94],[54,95]], speed:0.8 }]),
+  b1_ch5_smoulder_win: rpgB1Wild("smoulder", "fire", away => [
+    "Smoulder's beaten. The coal-light pours off it into your jar,", { text:away }, "and an old grey fox drops off the rick and limps away under the hedge.",
+    "The jar's too hot to hold for long. Every snap it threw back at you is in there." ], [{ move:"smoulder", path:[[93,104],[95,106]], speed:1.6, limp:true }]),
+  // the clock: afternoon, then Hattie's warning bell
+  b1_ch5_sun: ["The sun's past the top of the sky. The shadows are starting to lean toward the wall."],
+  b1_ch5_bell: [ { sfx:"bell-hand" }, { wait:900 }, "One bell from the town. Hattie's warning. An hour to dusk." ],
+  // hopefuls failing, seen not told
+  b1_ch5_runner: [
+    { move:"hope_runner", path:[[84,85]], speed:5, nowait:true }, { move:"runner_wild", path:[[84,92]], speed:5, nowait:true }, { wait:700 },
+    "Hopeful: Don't go in the long grass by the stile! Don't!",
+    { move:"runner_wild", path:[[86,93],[89,95]], speed:5 }, { sets:"b1_runner_in" }
+  ],
+  b1_hopeful_run: ["Hopeful: Don't go in the long grass by the stile! Don't!"],
+  b1_ch5_stile: [ { face:"hope_stile", dir:"@wren" }, { text:"b1_hopeful_quit" } ],
+  b1_hopeful_quit: [
+    "Hopeful: I beat it. I beat it, and the glare came off it, and I didn't get the lid off in time. It just went. Into the air.",
+    "There's an empty jar on the step of the stile beside them."
+  ],
+  b1_ch5_argue: [ { text:"b1_hopeful_argue" } ],
+  b1_hopeful_argue: [
+    "Hopeful: It was mine! I had it down, and you jumped in!",
+    "Hopeful: You had it down and you were looking for your lid. That's not having it.",
+    "Both their jars are empty. Whatever it was is long gone."
+  ],
+  // P5: Ada at the hedge. The thornback crashes out and back; her deck's in the grass.
+  b1_ch5_hedge: [
+    { fx:"rustle", at:[57,94] }, { move:"thornback", path:[[58,95],[59,96]], speed:5 }, { fx:"puff", at:[59,96] },
+    { move:"thornback", path:[[57,95],[56,94]], speed:5 }, { face:"thornback", dir:"right" },
+    { cam:"ada_hurt", speed:5 }, { wait:400 }, { cam:"wren", speed:6, nowait:true },
+    { text:"b1_ch5_ada" }
+  ],
+  b1_ch5_ada: [
+    "Ada Quill is sitting in the bottom of the hedge, holding her ankle. Her deck's all over the grass. Something in the hedge got her.",
+    "Ada: I'm fine. Go on. You'll lose time.",
+    { choose:[
+      { label:"Stop and help her.", sets:"b1_helped_ada", then:[
+        { move:"wren", to:"@ada_hurt", speed:3 }, { pose:"wren", as:"kneel" }, { wait:1100 },
+        "You pick her cards out of the grass, strap the ankle with your scarf, and get her up.",
+        { pose:"wren", as:"" },
+        { move:"ada_hurt", path:[[60,93],[60,92]], speed:0.7, limp:true, nowait:true }, { move:"wren", path:[[61,93],[61,92]], speed:0.7 },
+        "You walk her back to the track, one hop at a time. It takes a long while.",
+        "Ada: You didn't have to.",
+        "Ada: I won't forget it.",
+        { sets:"b1_ada_done" }, ...RPG_B1_SUN ] },
+      { label:"Keep going.", then:[
+        "Ada: Go. I mean it. I'll manage.",
+        { move:"wren", path:[[63,94],[64,93]], speed:2.4 }, { face:"wren", dir:"@ada_hurt" }, { pose:"ada_hurt", as:"hand" }, { wait:1100 },
+        "You leave her there. You look back once, and she waves you on.",
+        { sets:"b1_ada_done" } ] } ] }
+  ],
+  b1_ada_track: ["Ada: I'll get myself back from here. Go on. The bell won't wait for either of us."],
+  // P6: the dusk bell at the gate (Jessa through first, then Hattie's count: Story's ask, m-1798063056451-story)
+  b1_ch5_back: [
+    { face:"hattie_gate", dir:"@wren" }, { face:"wren", dir:"@hattie_gate" }, { pose:"hattie_gate", as:"hold" },
     "Hattie holds your jar up to the light, then looks at you, for longer than you'd like.",
+    { pose:"hattie_gate", as:"" },
     "Hattie: That'll do. In.",
-    { wait:500 },
+    { sfx:"pen-scratch" }, { wait:600 },
+    { pose:"hattie_gate", as:"lift" }, { sfx:"bell-hand" }, { sets:"b1_dusk" }, { wait:1200 }, { pose:"hattie_gate", as:"" },
     "The dusk bell starts to ring.",
-    "Hattie: Eight! Eight out of twenty-three! Shut the gates!",
-    { move:"jessa_late", path:[[84,85],[84,82],[80,82],[80,76],[79,70],[72,64]], speed:4 },
+    { cam:[84,86], speed:6 },
+    { move:"jessa_late", path:[[84,94],[84,84],[84,83],[83,83]], speed:5.5 }, { face:"jessa_late", dir:"right" },
     "Jessa comes through as the gate swings shut, soaked and furious, with a jar in her fist that's only just glowing.",
     "Jessa: Don't. Say. Anything.",
+    { face:"hattie_gate", dir:"@jessa_late" }, { pose:"hattie_gate", as:"hold" }, { wait:1100 }, { pose:"hattie_gate", as:"" },
+    "Hattie: Eight! Eight out of twenty-three! Shut the gates!",
+    { sfx:"door-bang" }, { fx:"shake", ms:250 },
+    { cam:[86,84], speed:4 }, { pose:"mads_field", as:"" }, { wait:700 },
+    { move:"mads_field", path:[[86,84],[78,84],[74,84]], speed:1.2, limp:true },
     { sets:"b1_ch5_done" },
     { fx:"fadeout", ms:1200 },
     { chapter:"Chapter 6", title:"The Draw" },
     { fx:"fadein", ms:1200 },
     "The draw is tonight, at the hall."
   ],
-
-  /* ---- Chapter 6: The Draw ---- */
-  b1_draw: [
-    "Eight names on scraps of paper. Hattie drops them into her own hat and gives it a shake.",
-    "Hattie: First out of the hat plays the second. Calder, you're first. In you go.",
-    "You put your hand in the hat.",
-    "You draw Jessa.",
-    "Jessa: Don't you dare go easy.",
-    { sets:"b1_drawn" }
+  // Chapter 6 P0 (06-the-draw.md): the first binding at Sowerby's counter, then the draw (b1_draw)
+  b1_ch6_bind: [
+    "Sowerby's cleared his counter. There's a row of blank cards on it, cut and lettered by hand. The eight queue for it, jars in hand.",
+    { sfx:"card-reveal" },
+    "Coll goes first. Sowerby uncorks his jar over a blank, and the yellow light runs down into the card. Coll holds it up to the lamp.",
+    { wait:500 }, { sfx:"charge" },
+    ...[["water", "water_deflect"], ["wind", "wind_swift_courier"], ["lightning", "lightning_shock_reflex"], ["earth", "earth_stone_sentry"], ["fire", "fire_backdraft"]]
+      .map(([el, card]) => ({ when:"b1_jar_" + el, text:[{ give:card }] })),
+    "Sowerby: First one's on the hall. After this, you pay like everybody else.",
+    "The card's warm. It hums, very faintly, if you hold it to your ear.",
+    { text:"b1_ch6_draw" }
   ],
+
+  /* ---- Chapter 6: The Draw (restaged by Game Dev from sheet 06, #187; steps are his, words are Story's). Retired: b1_draw, b1_home6. ---- */
   b1_hattie_draw: ["Hattie: Bracket starts at noon, in the square. Late, and you'll play me instead. You won't like it."],
   b1_jessa_draw: ["Jessa: I mean it. Don't."],
   b1_pell_draw: ["Pell: Two farm hands, a wagon boy, and you. I'll try to look interested."],
-  b1_coll_draw: ["Coll: I've got Ada. She's nice. That's worse, somehow."],
+  b1_coll_draw: ["Coll: I've got Sim Pruett. He's bigger than me. Everybody's bigger than me."],
   b1_ada_draw: ["Ada: The ankle's fine. Mostly. It'll be fine by noon. It will."],
   b1_hope_draw1: ["I can't believe I got through. My mum's going to cry. I might cry."],
   b1_hope_draw2: ["I drew the academy boy. Wish me luck. No, don't. I don't want to hear it."],
-  b1_home6: [
+  b1_ch6_draw: [
+    { pose:"hattie_draw", as:"lift" }, { wait:700 },
+    "Hattie takes her hat off her head. Nobody has ever seen her do that.",
+    { music:"none" },
+    "Eight names on scraps of paper. Hattie drops them into her own hat and gives it a shake.",
+    { pose:"hattie_draw", as:"hold" },
+    "Hattie: First out of the hat plays the second. Calder, you're first. In you go.",
+    { move:"wren", to:[7,5], speed:2.2 }, { face:"wren", dir:"up" }, { pose:"wren", as:"hand" },
+    { wait:1300 },
+    { pose:"wren", as:"" },
+    { show:"scrap", n:"J. Tanner", title:"A scrap of paper" },
+    "You draw Jessa.",
+    { pose:"mads_hall", as:"" }, { cam:[11,5], speed:5 }, { wait:1500 }, { pose:"mads_hall", as:"work" }, { wait:500 },
+    { cam:"wren", speed:5 },
+    { move:"teo", path:[[4,2]], speed:2 }, { face:"teo", dir:"up" }, { pose:"teo", as:"work" }, { sfx:"chalk" }, { sets:"b1_bk1" }, { wait:900 }, { pose:"teo", as:"" },
+    { face:"coll_draw", dir:"@jessa_draw" }, { face:"pell_draw", dir:"@jessa_draw" }, { face:"ada_draw", dir:"@jessa_draw" }, { face:"hope_draw1", dir:"@jessa_draw" }, { face:"hope_draw2", dir:"@jessa_draw" }, { face:"sim_draw", dir:"@jessa_draw" },
+    { face:"jessa_draw", dir:"down" }, { wait:1100 }, { face:"jessa_draw", dir:"@wren" }, { wait:500 },
+    "Jessa: Don't you dare go easy.",
+    { move:"wren", to:[7,6], speed:2.2 }, { face:"wren", dir:"up" },
+    { face:"hattie_draw", dir:"@coll_draw" }, { move:"coll_draw", to:[6,4], speed:2.4 }, { pose:"coll_draw", as:"hand" }, { wait:500 }, { pose:"coll_draw", as:"" }, { move:"coll_draw", to:[4,5], speed:2.4 }, { sfx:"chalk" }, { sets:"b1_bk2" },
+    { face:"hattie_draw", dir:"@pell_draw" }, { move:"pell_draw", to:[8,4], speed:2.4 }, { pose:"pell_draw", as:"hand" }, { wait:500 }, { pose:"pell_draw", as:"" }, { move:"pell_draw", to:[9,6], speed:2.4 }, { sfx:"chalk" }, { sets:"b1_bk3" },
+    { face:"hattie_draw", dir:"@ada_draw" }, { move:"ada_draw", to:[8,5], speed:1.6, limp:true }, { pose:"ada_draw", as:"hand" }, { wait:500 }, { pose:"ada_draw", as:"" }, { move:"ada_draw", to:[10,5], speed:1.6, limp:true }, { sfx:"chalk" }, { sets:"b1_bk4" },
+    { face:"teo", dir:"down" }, { move:"teo", to:[3,2], speed:2 }, { face:"teo", dir:"down" },
+    { show:"bracket", rows:[["Calder", "Tanner"], ["Barrow", "Pruett"], ["Varrane", "Ashby"], ["Quill", "Carse"]], title:"The bracket, in Teo's chalk" },
+    { pose:"hattie_draw", as:"" }, { face:"hattie_draw", dir:"down" },
+    { face:"coll_draw", dir:"@hattie_draw" }, { face:"pell_draw", dir:"up" }, { face:"ada_draw", dir:"left" }, { face:"hope_draw1", dir:"up" }, { face:"hope_draw2", dir:"up" }, { face:"sim_draw", dir:"up" }, { face:"jessa_draw", dir:"up" },
+    { text:"b1_hattie_draw" },
+    { music:"map" },
+    { sets:"b1_drawn" }
+  ],
+  b1_ch6_jessa: [
+    { text:"b1_jessa_draw" },
+    { move:"jessa_draw", path:[[5,8],[6,8],[6,9]], speed:3 }, { sfx:"door-creak" },
+    { sets:"b1_jessa_out6" }
+  ],
+  b1_sim_draw: ["Sim: Barrow. The wagon lad. He's quick. I'm not. Never have been."],
+  b1_ch6_board: ["Calder v Tanner. Barrow v Pruett. Varrane v Ashby. Quill v Carse. Teo's chalk, very neat."],
+  b1_board: ["The hall's chalkboard. In Teo's neat hand, underlined twice: DUSK BELL MEANS DUSK."],
+  b1_night_watch: ["Watch: Can't sleep? Nor can half the town. I've seen more candles tonight than at midwinter."],
+  b1_night_fisher: ["Fisher: Jessa Tanner was down here an hour ago. Throwing stones at the river. I didn't ask.", "Fisher: The rest of your lot are up at the inn. You can hear the wagon lad from here."],
+  b1_night_inn: ["Hob's girl and the miller's. In the first round. Somebody up there's got a nasty sense of humour."],
+  b1_ch6_inn: [
+    { sfx:"door-creak" }, { wait:600 },
+    "Coll: Sim Pruett. I don't know anything about Sim Pruett.",
+    "Ada: He counts his charge on his fingers under the table. He thinks nobody sees.",
+    "Coll: How do you know that?",
+    "Ada: I watched him all afternoon. You were eating.",
+    "Coll: Who's Robin Carse, then?",
+    "Ada: Robin Carse is my problem. Eat your stew.",
+    { face:"coll_inn6", dir:"up" }, { pose:"coll_inn6", as:"hand" }, { wait:500 },
+    "Coll: You've got Nell Ashby. She's nice. She lent me a pencil.",
+    { pose:"coll_inn6", as:"sit" }, { wait:2200 },
+    "Ada: He's been like that since the draw.",
+    "Pell: I'm thinking.",
+    "Coll: About Nell?",
+    "Pell: No.",
+    { pose:"pell_inn6", as:"hold" }, { sfx:"cup-down" }, { wait:800 }, { pose:"pell_inn6", as:"sit" },
+    { face:"pell_inn6", dir:"@wren" }, { wait:1200 }, { face:"pell_inn6", dir:"down" }, { wait:500 },
+    { face:"coll_inn6", dir:"@wren" },
+    "Coll: Jessa Tanner. That's rotten luck. Really rotten.",
+    { face:"ada_inn6", dir:"@wren" },
+    "Ada: Go to bed, Wren. We're all about to."
+  ],
+  b1_coll_inn6: ["Coll: Ada says I'll beat Sim if I don't rush. I always rush. That's my whole plan."],
+  b1_ada_inn6: ["Ada: I'm not worried about Robin. I'm worried about my ankle, and I'm not talking about my ankle."],
+  b1_pell_inn6: ["Pell: Not tonight, Calder."],
+  b1_stairs: ["The stairs up to the bedrooms. The third one creaks. Bea says it's cheaper than a dog."],
+  b1_ch6_stairs_look: ["One candle on the table. Under the floor, the wheel goes round, slow, in the dark."],
+  b1_ch6_stairs: [
+    { move:"wren", path:[[4,6],[2,6],[1.6,4]], speed:1.6 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" },
     "You can't sleep.",
-    "Long after midnight, Dad finds you sitting on the stairs. He sits down two steps below you.",
-    "Dad: Hob Tanner taught me to play, you know. Before you were born. He was terrible at it.",
-    "Dad: Lost every game, and laughed every time. Drove your mother mad.",
+    { tint:"#101830", a:0.3, ms:2200 }, { wait:1600 },
+    { sfx:"door-creak" }, { wait:700 },
+    { sets:"b1_dad_down" }, { move:"dad_night", path:[[2.3,2.4],[2.3,5.2]], speed:0.9 }, { face:"dad_night", dir:"down" }, { pose:"dad_night", as:"sit" }, { wait:900 },
+    "Dad: Wheel's slow tonight. Hear it? I had the sluice down at ten.",
+    "Dad: Your gran used to say you can tell what kind of day it'll be from the wheel at night. I've never once been able to.",
+    "Dad: Hob Tanner taught me to play, you know. Before you were born. Sat right there. He was terrible at it.",
+    "Dad: Lost every game, and laughed every time.",
     "Dad: Jessa plays like him. Don't let that fool you. She doesn't laugh when she loses.",
-    "He gets up, slowly, and puts a hand on your head on the way past.",
+    { wait:900 },
+    { pose:"dad_night", as:"work" }, { wait:700 }, { pose:"dad_night", as:"" },
+    { move:"dad_night", to:[2.3,4.2], speed:0.8 }, { face:"dad_night", dir:"left" }, { pose:"dad_night", as:"hand" }, { wait:1300 },
     "Dad: Bed.",
+    { pose:"dad_night", as:"" }, { move:"dad_night", to:[2.3,2.2], speed:0.9 }, { sets:"b1_dad_up" },
+    { wait:1400 },
+    { pose:"wren", as:"" }, { move:"wren", to:[1.6,2.4], speed:1.2 },
+    { tint:"none", ms:400, nowait:true },
     { fx:"fadeout", ms:1200 },
+    { warp:{ map:"house", x:5, y:5, dir:"down" } },
     { chapter:"Chapter 7", title:"Jessa" },
     { sets:"b1_ch7" },
     { fx:"fadein", ms:1200 },
-    "Day two. The whole town has squeezed into the market square."
+    "Day two. The whole town is in the square."
   ],
 
   /* ---- Chapter 7: Jessa ---- */

@@ -221,3 +221,13 @@ These replace every older tile number in this sheet. The fields are big now (90 
 | Bells: warning bell, hand-rung dusk bell | P3, P6 | the deadline |
 | A jar prop per hopeful that glows its essence's colour; the glare on a raging wild | P1-P6 | essence, seen |
 | A gate that swings shut | P6 | Jessa just making it |
+
+## As built (Game Dev, #186, v0.154; big Ford)
+
+Story accepts these. The words are on Game Dev's keys in `story/data/book1.js`, with his steps byte-identical and in his order.
+
+- **Keys:** `b1_ch5_rules` (P1, chains into `b1_ch5_wall` = P1b), `b1_ch5_tick` (P2; the sheet's `b1_hattie_tick`), `b1_ch5_runner` / `b1_ch5_stile` / `b1_ch5_argue` (the hopefuls failing), `b1_ch5_hedge` then `b1_ch5_ada` (P5), `b1_ch5_sun` and `b1_ch5_bell` (the sheet's `b1_sun_turns` and `b1_warning_bell`), `b1_ch5_back` (P6). Wild wins are `b1_ch5_<wild>_win`, built by `rpgB1Wild`: the first wild fills the jar, later ones say the jar's full. Retired from story data: `b1_rules`, `b1_reed_win`, `b1_ada_hurt`, `b1_hattie_back`, `b1_first_bind`.
+- **P6 order** follows Story's later ask: Jessa comes through before Hattie's "Eight!".
+- **Cut:** no glowing jar prop (a light hops from the wild to Wren); the gate shuts by sound and a small shake; no cards in the grass round Ada (the narration says it); the wall's shouts are one line; Hesk's chalk is heard, not shown.
+- **New Story lines** for his drafts: `b1_hopeful_back1/2` (back at the gate), `b1_door_rush`, `b1_wall_folk`, `b1_hopeful_argue` (ties to the stile's lid), `b1_ada_track` (works whether Wren helped or not).
+- **Note for Game Dev:** the runner's chaser (`runner_wild`) is drawn as a bird but talks with the harvest mouse's line (`b1_mouse`).

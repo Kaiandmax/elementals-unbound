@@ -171,3 +171,11 @@ Names and tiles: `ford-map.md`. The hall, the inn and the mill are inside maps a
 | Stairs in the mill | P4 (and Chapter 9) | Wren on the stairs, Dad coming down |
 | Candlelight | P4 | the middle of the night |
 | Silhouette in a window | P3 | Pell still up |
+
+## As built (Game Dev, #187, v0.155)
+
+Story accepts these. The words are on Game Dev's keys in `story/data/book1.js`, with his steps byte-identical and in his order.
+
+- **Keys:** `b1_ch6_bind` (P0, from Chapter 5's data) chains into `b1_ch6_draw` (P1), then `b1_ch6_jessa` (P2), `b1_ch6_inn` (P3b, on first entering the inn that night), `b1_ch6_stairs` (P4). Retired from story data: `b1_draw`, `b1_home6`. `b1_coll_draw` now says Sim Pruett (the bracket fix).
+- **Cut:** no Pell in the inn window; the candle fade is a darkening tint and Dad brings his own candle; no close-up of Dad's hands; the rest of the draw is three walk-ups to the hat, each chalked, then the bracket close-up.
+- **New Story lines** for his drafts: Coll's turn at Sowerby's counter, `b1_board`, `b1_stairs`, `b1_ch6_stairs_look`; the fisher's second line points at the inn, so P3b is harder to miss.
