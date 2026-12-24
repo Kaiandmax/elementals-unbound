@@ -150,7 +150,7 @@ let bad = 0;
   for (const [id, m] of Object.entries(M)) for (const [xy, spec] of Object.entries(m.doors || {})){ const [x, y] = xy.split(",").map(Number);
     if (!"D>".includes((m.rows[y] || "")[x] || "?")) E(`${id}: door words at ${xy}, which isn't a door or an exit`);
     for (const k of S.rpgSpecKeys(spec)) if (!S.RPG_TEXT[k]) E(`${id}: door ${xy} text '${k}' missing`); }
-  for (const [id, m] of Object.entries(M)) for (const t of m.tod || []) if (!["day", "dawn", "dusk", "night", "fire", "lamplit"].includes(t.mode)) E(`${id}: unknown time of day ${t.mode}`);
+  for (const [id, m] of Object.entries(M)) for (const t of m.tod || []) if (!["day", "dawn", "dusk", "night", "fire", "lamplit", "morning", "afternoon", "evening"].includes(t.mode)) E(`${id}: unknown time of day ${t.mode}`);
 }
 // Freeform movement: the hero's box slides along walls and never walks through one (start house: walls all round).
 { const m = S.RPG_MAPS.house; S.RPG.save = { map:"house", opened:{}, flags:{} };

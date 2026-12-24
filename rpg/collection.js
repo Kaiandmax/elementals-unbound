@@ -89,6 +89,10 @@ function rpgDeckOf(s, id){
 // Battles look decks up by id, so a saved deck is registered only while its battle runs (keeps it out of the
 // playtest deck lists and the roster tables).
 function rpgUseDeck(s){ const dk = rpgDeckOf(s); if (dk && dk.rpg) DECK_BY_ID[dk.id] = dk; return dk ? dk.id : null; }
+// The branch hall's loan decks (TCG Design, design/book1.md: the mono common deck of each element). A trainer with myDeck:"hall"
+// hands you the one of your element for that duel (Chapter 3's first practice duel, Chapter 5's field wilds).
+const RPG_HALL_DECKS = { fire:"fire_swarm", water:"water_tide", earth:"earth_roots", wind:"wind_flock", lightning:"lightning_spark" };
+function rpgHallDeck(s){ const id = RPG_HALL_DECKS[s.starter]; return DECK_BY_ID[id] ? id : rpgUseDeck(s); }
 function rpgDropDeck(id){ if (id && DECK_BY_ID[id] && DECK_BY_ID[id].rpg) delete DECK_BY_ID[id]; }
 function rpgNextDeckId(s){ let n = 1; const ids = new Set((s.decks||[]).map(d => d.id)); while (ids.has("rpg:"+n)) n++; return "rpg:"+n; }
 // A starting point for a new deck of an element: your current deck if it's that element, else the Starter deck's

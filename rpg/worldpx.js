@@ -675,6 +675,9 @@ const PX_TOD = {
   dusk:    { amb:[232, 160, 128], win:0.8, lamp:0.95, flies:0 },
   night:   { amb:[62, 74, 128], win:1, lamp:1, flies:14, hero:0.55 },
   dawn:    { amb:[146, 138, 192], win:0.35, lamp:0.5, flies:0 },
+  morning: { amb:[236, 232, 222], win:0, lamp:0.1, flies:0 },        // Chapter 5's day out: the sun moves on a counter
+  afternoon: { amb:[252, 228, 190], win:0, lamp:0.1, flies:0 },
+  evening: { amb:[246, 192, 150], win:0.4, lamp:0.6, flies:0 },
   fire:    { amb:[150, 64, 52], win:0.6, lamp:0.6, flies:0, fire:true, hero:0.3 },
   lamplit: { amb:[150, 122, 112], win:0, lamp:1, flies:0 }
 };
@@ -819,7 +822,7 @@ function rpgPxDraw(now){
     const hunt = n.sprite && n.trainer && !(n.flag && s.flags[n.flag]) && !quiet, here = !quiet && npcGoal === n, id = rpgPxNpc(n), fl = PX_FACES_LEFT[id];
     const bob = n.walking ? (Math.sin(now / 85 + nx * 3) > 0 ? 2 : 0) : hunt ? (Math.sin(now / 200 + nx) > 0 ? 1 : 0) : 0;
     const size = n.size || n.scale || (n.sprite || fl ? (hunt || here ? 0.9 : 0.62) : 42);
-    items.push({ y: ny + 0.62, draw: () => { const [px, py] = P(nx, ny - 0.28);
+    items.push({ y: ny + 0.62 + (n.layer || 0), draw: () => { const [px, py] = P(nx, ny - 0.28);
       if (hunt || (here && n.sprite)) glow(px, py, here ? "#ffd84a" : "#ff7a3a");
       const o = { pose: n.hitch ? "limp" : n.posed !== undefined ? n.posed : rpgNpcPose(n) };
       if (n.rise) o.rise = Math.min(1, (now - n.rise.t0) / n.rise.ms); if (n.smoke) o.smoke = Math.min(1, (now - n.smoke.t0) / n.smoke.ms);

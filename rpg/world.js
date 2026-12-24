@@ -210,13 +210,13 @@ function rpgAction(){
 
 /* ---- Battles ---- */
 function rpgPick(list){ const tot = list.reduce((a,e)=>a+(e.w||1),0); let r = Math.random()*tot; for (const e of list){ r -= (e.w||1); if (r<0) return e; } return list[list.length-1]; }
-function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, boss:t.boss, contract:t.contract, name:t.name || n.name, music:t.music || n.music || "battle-contract", barks:rpgBarks(n.barks), teach:rpgTeach(n.teach), grace:3 }), reduceMotion() ? 150 : 700); }
+function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, hall:(t.myDeck || n.myDeck) === "hall", boss:t.boss, contract:t.contract, name:t.name || n.name, music:t.music || n.music || "battle-contract", barks:rpgBarks(n.barks), teach:rpgTeach(n.teach), grace:3 }), reduceMotion() ? 150 : 700); }
 // In-battle teaching on an NPC: { turn:"key", ... } -> { turn:[lines], ... } (src.html teachTick shows each once).
 function rpgTeach(t){ if (!t) return null; const o = {}; for (const [k, key] of Object.entries(t)) if (RPG_TEXT[key]) o[k] = rpgText(key).filter(x => typeof x === "string"); return o; }
 // Boss barks on an NPC: { crown:"key", breaks:["key", ...], held:"key" } -> the lines themselves.
 function rpgBarks(k){ if (!k) return null; const L = key => key && RPG_TEXT[key] ? rpgText(key) : null; return { crown:L(k.crown), breaks:(k.breaks||[]).map(L), held:L(k.held) }; }
 function rpgBattle(b){
-  const mine = rpgUseDeck(RPG.save);
+  const mine = b.hall ? rpgHallDeck(RPG.save) : rpgUseDeck(RPG.save);   // myDeck:"hall": the branch hall's deck of your element (Ch 3, Ch 5)
   if (!DECK_BY_ID[b.deck] || !mine) { RPG.fade = null; return rpgSay(["(Missing deck: "+b.deck+")"]); }
   b.myDeck = mine; RPG.battle = b; cancelAnimationFrame(RPG.raf); RPG.raf = 0; RPG.fade = null;
   rpgMusic(b.music, 0.9);
@@ -472,7 +472,7 @@ function rpgDraw(now){
   rpgDrawMobs(c, P, now);
   rpgDrawBarks(c, T, RPG.cam, now);
   { // tall grass covers the lower half of anyone standing in it
-    const tod = rpgTod(m), TINT = { dusk:"rgba(255,150,80,.18)", night:"rgba(20,30,80,.45)", dawn:"rgba(120,110,170,.22)", fire:"rgba(140,30,10,.35)", lamplit:"rgba(60,30,10,.25)" };
+    const tod = rpgTod(m), TINT = { dusk:"rgba(255,150,80,.18)", night:"rgba(20,30,80,.45)", dawn:"rgba(120,110,170,.22)", fire:"rgba(140,30,10,.35)", lamplit:"rgba(60,30,10,.25)", morning:"rgba(255,250,230,.06)", afternoon:"rgba(255,210,140,.12)", evening:"rgba(255,140,70,.2)" };
     if (TINT[tod]){ c.fillStyle = TINT[tod]; c.fillRect(0, 0, RPG_VW*T, RPG_VH*T); }
     for (const who of [{x:rpgHeroXY()[0],y:rpgHeroXY()[1]}, ...npcs]){ const tx = Math.round(who.x), ty = Math.round(who.y); if (rpgTile(m,tx,ty)!==",") continue; const [px,py] = P(tx,ty); c.fillStyle="#3f7a34"; c.fillRect(px+1,py+11,14,5); c.fillStyle="#5fa34c"; for (let i=1;i<15;i+=3) c.fillRect(px+i,py+10,1,4); }
   }
