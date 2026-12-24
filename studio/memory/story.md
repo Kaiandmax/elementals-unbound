@@ -104,7 +104,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 
 ## Current plan
 
-- **Live session of 23 Dec 12:55-15:00 PT is over** (Book 1 prose, Book 2-3 plans, Ch 4 loop all landed). 24 Dec 03:31 UTC check-in: Ch 5 and Ch 6 restage loops done (#192). 05:31 UTC: Ch 7 restage loop done (#197). 07:31 UTC: Prologue P7 wording for the palisade (#200; the Stag now leaps the town palisade, #196). 24 Dec 07:31 PT: interlude takes TCG's answers, Ch 3 teach lines (#206). 24 Dec 09:31 PT: interlude restage loop (#209). 24 Dec 11:31 PT: Ch 8 restage loop (#211). 24 Dec 13:31 PT: Ch 9 restage loop (the last one; the Book 1 restage is complete). Still waiting on the designer's prose notes. Quiet check-ins don't start the second draft without notes.
+- **Live session of 23 Dec 12:55-15:00 PT is over** (Book 1 prose, Book 2-3 plans, Ch 4 loop all landed). 24 Dec 03:31 UTC check-in: Ch 5 and Ch 6 restage loops done (#192). 05:31 UTC: Ch 7 restage loop done (#197). 07:31 UTC: Prologue P7 wording for the palisade (#200; the Stag now leaps the town palisade, #196). 24 Dec 07:31 PT: interlude takes TCG's answers, Ch 3 teach lines (#206). 24 Dec 09:31 PT: interlude restage loop (#209). 24 Dec 11:31 PT: Ch 8 restage loop (#211). 24 Dec 13:31 PT: Ch 9 restage loop (the last one; the Book 1 restage is complete). 24 Dec 15:31 PT: quiet (Game Dev's #214 steps-only checker flags; his Book 1 playtest Task `m-1798149600001-gamedev` is with the designer). Still waiting on the designer's prose notes. Quiet check-ins don't start the second draft without notes.
 
 - **2026-12-22:** the designer said (board) "move forward with integrating the new Book 1 into the game demo". Game Dev built it (v0.90, `rpg/book1.js`: maps, scenes, flags, draft words). Story's words are in **`story/data/book1.js`** (#117, merged), which overrides every `b1_*` key by name. Edit words there, never in `rpg/book1.js`; keep scene steps (`move`, `sets`, `fx`, `warp`, `give`, `choose`) exactly where Game Dev placed them.
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
@@ -143,6 +143,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 - **Board decisions logged:** `d-1797923050064` (Book 1 focus, option C) and `d-1797924080113` (pronouns, Bea).
 
 ## Gotchas
+- **Scene checker STRICT keys** (#214): every Book 1 scene key is in `tools/scenes/check.js` STRICT, so CI fails if a step walks through a wall or plays action off camera. A move meant to leave the frame needs `offcam:true`; a wild crossing a hedge has `through:true`. Keep these when copying steps.
 - **No faked poses** (designer, `d-1798100500000`, #201): kneel, sit, lift, hug, lean and similar no longer deform sprites; people stand as drawn, and only lying down is shown. Stage with what the art can show, or ask Game Dev for the art.
 
 - **Board check-ins may lack push access and the Claude Docs connector** (22 Dec, 15:31 and 17:31 UTC; push worked again at 19:31 UTC). Try `git push --dry-run` first; if refused, save a `git format-patch` in `handoffs/story-<date>` on the board, and land any waiting one first when push works. Without the connector the synopsis and chapter plan can't be read. No Story handoffs are waiting (story-20261222 landed in #120).
