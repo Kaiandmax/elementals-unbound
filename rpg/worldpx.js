@@ -819,7 +819,7 @@ function rpgPxDraw(now){
     c.drawImage(im, Math.round(px + T/2 - w/2), Math.round(py + T - h - 1 - bob), Math.round(w), Math.round(h)); c.restore();
     if (o.pose === "hold") rpgPxHeldCard(c, footX, footY, w, h, dir, now);
     if (o.pose === "hand") rpgPxHand(c, footX, footY, w, h, dir);
-    if (o.pose === "shuffle") rpgPxShuffle(c, footX, footY, w, h * 0.62, dir, now);
+    if (o.pose === "shuffle") rpgPxShuffle(c, footX, footY, w, h * 0.82, dir, now);
     if (grass){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); } };
   const inGrass = (x, y) => rpgTile(m, Math.floor(x + 0.5), Math.floor(y + 0.9)) === ",";
   // quest markers: the tracked step's target gets a bobbing arrow; unbeaten monster contracts get a glow, a badge and a bigger sprite
@@ -904,16 +904,11 @@ function rpgDrawBeastPx(c, px, py, o, now){
 /* ---- Scene helpers (v0.104, Story's scene sheets): poses, a held card, drawn props, lantern strings, world effects ---- */
 // A body pose, applied around the feet point (fx, fy) of a sprite w wide and h tall (the context is already flipped for "left").
 function rpgPxPose(c, pose, fx, fy, w, h){
-  if (!pose || pose === "hold" || pose === "carry" || pose === "hand") return;
-  if (pose === "limp"){ c.translate(fx, fy); c.rotate(-0.07); c.scale(1, 0.96); c.translate(-fx, -fy); return; }   // the hitch on the bad leg
-  if (pose === "perch"){ c.translate(fx, fy - 12); c.scale(1.06, 0.7); c.translate(-fx, -fy); return; }   // sitting up on the rail
-  if (pose === "ready"){ c.translate(fx, fy); c.scale(1.12, 0.95); c.translate(-fx, -fy); return; }       // squared up to duel, feet apart
-  if (pose === "wipe"){ const t = performance.now(); c.translate(Math.round(Math.sin(t / 55) * 1.5), 0); return; }   // wiping a hand on the trousers
-  if (pose === "work"){ const t = performance.now(); c.translate(fx, fy); c.scale(1, 0.94 + 0.05 * Math.abs(Math.sin(t / 260))); c.translate(-fx, -fy); return; }   // bent over the work: a slow bob
-  if (pose === "lean"){ c.translate(fx, fy); c.rotate(0.2); c.translate(-fx, -fy); return; }   // leaning on a pole
-  if (pose === "kneel" || pose === "hug" || pose === "lift"){ c.translate(fx, fy); c.scale(1.05, pose === "lift" ? 0.82 : 0.72); c.translate(-fx, -fy); }
-  else if (pose === "sit" || pose === "shuffle"){ c.translate(fx, fy); c.scale(1.08, 0.62); c.translate(-fx, -fy); }
-  else if (pose === "down" || pose === "carried"){ c.translate(fx - h * 0.5, fy - w * 0.42 - (pose === "carried" ? 10 : 0)); c.rotate(Math.PI / 2); c.scale(1, 0.9); c.translate(-fx, -fy); }
+  /* Designer, 2026-12-24: no brute-forced poses. A sprite is never squashed, stretched, leaned or bobbed to fake kneeling,
+     sitting, lifting, squaring up and so on; until a pose has its own frames the person simply stands (props such as a held
+     card, a hand, a sack or a shuffled deck still draw). The only exception is a person lying down (the downed, the carried,
+     the tipped): the sprite is turned on its side, never resized. */
+  if (pose === "down" || pose === "carried"){ c.translate(fx - h * 0.5, fy - w * 0.42 - (pose === "carried" ? 10 : 0)); c.rotate(Math.PI / 2); c.translate(-fx, -fy); }
   else if (pose === "tipped"){ c.translate(fx + h * 0.3, fy); c.rotate(1.25); c.translate(-fx, -fy); }
 }
 // A sack carried on the shoulders (pose "carry"): the top sack of deco_sacks, with a slight sway as Wren walks.
