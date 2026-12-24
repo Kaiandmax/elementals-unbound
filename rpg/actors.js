@@ -18,6 +18,9 @@
      { battle:"npcId" }                                                                 ends the scene and starts that NPC's duel (its win /
                                                                                         lose text carries the story on)
    Since v0.104 (Story's scene sheets, story/book1/scenes/):
+     NOTE (designer, 2026-12-24): body poses with no frames of their own ("kneel", "sit", "lift", "hug", "ready", "lean", "work",
+     "perch", "wipe", the limp's hitch) no longer squash or tilt the sprite: the person stands as drawn. Only "down" / "carried" /
+     "tipped" turn the sprite on its side, and "hold" / "hand" / "carry" / "shuffle" add a prop. Stage with what the art has.
      { pose:"npcId" | "wren" | [ids], as:"down"|"kneel"|"sit"|"hold"|"hug"|"lift"|"carried"|"tipped"|"" }   a body pose until changed
                                                                                         ("" stands them up); an NPC's own `pose` field is
                                                                                         its pose whenever it's shown (people left lying down)
@@ -200,13 +203,18 @@ function rpgActPoint(m, v, up){
 }
 /* ---- Camera: the view follows Wren unless a scene has panned it (RPG.camAt, in the same units as rpgHeroXY) ---- */
 function rpgCamFocus(){ return RPG.camAt ? [RPG.camAt.x, RPG.camAt.y] : rpgHeroXY(); }
-// Moves the camera toward the step's target (a feet point) or back to Wren; true when it has arrived.
+// Moves the camera toward the step's target (a feet point) or back to Wren; true when it has arrived. Pans ease in and out
+// (designer, 2026-12-24: no robotic slides): the camera speeds up from rest over about a third of a second, cruises at
+// `speed` tiles/s and slows into its target. Speed 40+ is a cut (used under fades). Following a walking NPC keeps up with them.
 function rpgCamStep(e, dt){
   const c = RPG.camAt; if (!c) return true;
   if (e.cn){ const [x, y] = rpgNpcXY(e.cn); e.cto = [x + 0.5, y + 0.62]; }   // following someone who is walking
-  const t = e.cto ? [e.cto[0] - 0.5, e.cto[1] - 0.9] : rpgHeroXY(), dx = t[0] - c.x, dy = t[1] - c.y, L = Math.hypot(dx, dy), sp = (e.speed || 6) * dt / 1000;
-  if (L <= sp || reduceMotion()){ c.x = t[0]; c.y = t[1]; if (!e.cto) RPG.camAt = null; return !(e.cn && e.cn.walking); }
-  c.x += dx / L * sp; c.y += dy / L * sp; return false;
+  const t = e.cto ? [e.cto[0] - 0.5, e.cto[1] - 0.9] : rpgHeroXY(), dx = t[0] - c.x, dy = t[1] - c.y, L = Math.hypot(dx, dy);
+  const top = e.speed || 6, s = dt / 1000, acc = top * 3, follow = !!(e.cn && e.cn.walking);
+  e.v = Math.min(top * (follow ? 1.3 : 1), (e.v || 0) + acc * s, follow ? Infinity : Math.sqrt(2 * acc * L) + 0.4);
+  const step = e.v * s;
+  if (top >= 40 || L <= Math.max(step, 0.02) || reduceMotion()){ c.x = t[0]; c.y = t[1]; if (!e.cto) RPG.camAt = null; return !follow; }
+  c.x += dx / L * step; c.y += dy / L * step; return false;
 }
 /* ---- Ambience loops (Music.loopSfx): the set the map's ambBy asks for now, kept in step every half second ---- */
 function rpgAmbience(now){
@@ -256,7 +264,7 @@ function rpgActorsUpdate(dt, now){
   const p = rpgPos(), talking = RPG.dlg && RPG.talkNpc; if (!RPG.dlg) RPG.freeze = false;
   // Wren's trail, for followers
   const lp = RPG.lastP, moved = lp && lp.map === s.map ? Math.min(1, Math.hypot(lp.x - p.x, lp.y - p.y)) : 0; RPG.lastP = { x:p.x, y:p.y, map:s.map };
-  if (RPG.camAt && !RPG.dlg) rpgCamStep({}, dt);   // a scene that ended without panning back: drift home
+  if (RPG.camAt && !RPG.dlg) rpgCamStep(RPG.camDrift || (RPG.camDrift = {}), dt); else RPG.camDrift = null;   // a scene that ended without panning back: drift home
   const tr = RPG.trail || (RPG.trail = []), last = tr[tr.length - 1];
   if (!last || Math.hypot(last[0] - p.x, last[1] - p.y) > 0.08){ tr.push([p.x, p.y]); if (tr.length > 60) tr.shift(); }
   for (const n of m.npcs || []){

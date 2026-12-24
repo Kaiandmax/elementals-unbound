@@ -74,7 +74,7 @@ Object.assign(RPG_TEXT, {
     { sets:"b1_bell" }, { music:"map", fade:0.6 }, { move:"dad_fair", to:[65,61], speed:3, nowait:true }, { tint:"none", ms:600, nowait:true },
     ...[[1, 92, 66], [2, 99, 66], [3, 94, 67], [4, 103, 66], [5, 88, 66], [6, 107, 66]].map(([i, x, y]) => ({ move:"hound_p" + i, to:[x, y], speed:3.6 + i * 0.2, nowait:true, offcam:true })),   // seen again on the ford
     { wait:900 },
-    { cam:"#east_gate", speed:9 }, { fx:"shake", ms:500 }, { wait:500 }, { fx:"shake", ms:700 },
+    { fx:"fadeout", ms:350 }, { cam:"#east_gate", speed:90 }, { fx:"fadein", ms:350 }, { fx:"shake", ms:500 }, { wait:500 }, { fx:"shake", ms:700 },
     { sets:"b1_gate_down" }, { fx:"puff", at:"#east_gate:0,-1", ms:700 }, { wait:400 },
     { move:"stag_walk", path:["#east_gate", "#east_gate_lane"], speed:1.5, nowait:true }, { cam:"stag_walk", speed:3 },
     { fx:"fadeout", ms:350 }, { move:"stag_walk", to:"#ford_east", speed:90 }, { cam:"#ford_mid:-4,-1", speed:90 }, { fx:"fadein", ms:350 },
@@ -196,7 +196,7 @@ Object.assign(RPG_TEXT, {
     { fx:"flare", on:["seraphine"], ms:700 }, { wait:400 },
     { fx:"smoke", on:"stag_mill", ms:1500 }, { wait:500 },
     { fx:"smoke", on:"hound_m1", ms:800 }, { wait:450 }, { fx:"smoke", on:"hound_m2", ms:800 }, { wait:450 }, { fx:"smoke", on:"hound_m3", ms:800 }, { wait:700 },
-    { cam:[72,61], speed:9 }, { wait:500 }, { sets:"b1_stag_gone" }, { fx:"flash", ms:700 }, { wait:1000 }, { cam:"wren", speed:9 },
+    { sets:"b1_stag_gone" }, { fx:"flash", ms:700 }, { wait:1000 },
     { tint:"none", ms:2500, nowait:true }, { wait:1400 },
     "It's very quiet. The wheel is still turning.",
     "Out past the burnt palisade, a stag is running for the trees. Just a stag, singed and shaking.",
@@ -326,10 +326,10 @@ Object.assign(RPG_TEXT, {
     { cam:"hattie_steps", speed:7 }, { face:"hattie_steps", dir:"right" },
     "Hattie: WHO left the east gate open?",
     { freeze:true }, { wait:1100 },
-    { sets:"b1_goat" }, { cam:[95,66], speed:9 }, { move:"goat_ch2", path:[[79,63],[77,61],[77,59]], speed:1.3 }, { wait:400 },
+    { sets:"b1_goat" }, { cam:"#square:5,-1", speed:6 }, { move:"goat_ch2", path:[[79,63],[77,61],[77,59]], speed:1.3 }, { wait:400 },
     { cam:"hattie_steps", speed:9 },
     "Hattie: Was it the goat? If it was the goat, I'll know.",
-    { cam:[112,66], speed:14 }, { move:"watch", to:[124,47], speed:4.5 }, { face:"watch", dir:"right" }, { sfx:"door-bang" }, { wait:500 },
+    { sfx:"door-bang" }, { wait:500 },
     { freeze:false }, { cam:"wren", speed:14 },
     { face:"hattie_steps", dir:"@wren" },
     "Hattie: Calder. Notice is up. Don't block my door.",
@@ -536,7 +536,7 @@ Object.assign(RPG_TEXT, {
   b1_ch3_sprite: [
     { pose:["jessa_m2", "wren"], as:"" }, { sets:"b1_duel2" },   // the duel's flag now: this scene ends in a battle, so its own sets never run
     "Jessa: Not bad. You got your Manifest out at the right time, anyway.",
-    { fx:"rustle", at:[85,43] }, { face:"wren", dir:"down" }, { face:"jessa_m3", dir:"down" }, { cam:[63,41.6], speed:4 }, { wait:300 }, { fx:"rustle", at:[85,43], ms:900 },
+    { fx:"rustle", at:[85,43] }, { face:"wren", dir:"down" }, { face:"jessa_m3", dir:"down" }, { cam:[85,42], speed:4 }, { wait:300 }, { fx:"rustle", at:[85,43], ms:900 },
     { sets:"b1_sprite_out" }, { fx:"puff", at:[85,42] }, { sfx:"door-bang", o:{ vel:0.4 } },
     { move:"grass_sprite", path:[[85.3,41.5],[85,41.7]], speed:5 },
     "Jessa: Grass sprite, and it's raging! Don't let it get in the mill stream, your dad'll kill us!",
@@ -620,7 +620,7 @@ Object.assign(RPG_TEXT, {
     "Mads looks straight at you. He nods, once. Nothing else.",
     { face:"mads_step", dir:"left" },
     "Hattie: Home, all of you!",
-    { move:"crowd_land0", path:[[90,65],[96,67],[104,66]], speed:2.2, nowait:true }, { move:"crowd_land1", path:[[84,60],[82,58],[82,50]], speed:2.4, nowait:true }, { move:"crowd_land2", path:[[84,63],[80,70],[80,80]], speed:2.2, nowait:true }, { move:"crowd_land3", path:[[90,65],[97,67],[106,66]], speed:2.3, nowait:true }, { move:"crowd_land4", path:[[84,64],[80,71],[80,82]], speed:2, nowait:true }, { move:"crowd_land5", path:[[82,59],[82,50]], speed:2.2, nowait:true }, { move:"crowd_land6", path:[[81,70],[80,82]], speed:2.4, nowait:true }, { move:"fisher", path:[[89,64],[92,67],[100,66]], speed:2, nowait:true }, { move:"baker", path:[[88,65],[96,67],[108,66]], speed:2.1, nowait:true }, { move:"tilly_land", path:[[86,65],[81,70],[80,82]], speed:3, nowait:true }, { move:"jessa_land", path:[[84,66],[81,70],[80,84]], speed:2.6, nowait:true }, { move:"hattie_land", path:[[86,66],[81,70],[80,82]], speed:1.8, nowait:true }, { move:"pell_step", path:[[88,60.6],[87,60.2]], speed:2, nowait:true },
+    { move:"crowd_land0", path:[[90,65],[96,67],[104,66]], speed:2.2, nowait:true }, { move:"crowd_land1", path:[[84,60],[82,60],[82,58],[82,50]], speed:2.4, nowait:true }, { move:"crowd_land2", path:[[84,63],[80,70],[80,80]], speed:2.2, nowait:true }, { move:"crowd_land3", path:[[90,65],[97,67],[106,66]], speed:2.3, nowait:true }, { move:"crowd_land4", path:[[84,64],[80,71],[80,82]], speed:2, nowait:true }, { move:"crowd_land5", path:[[83,61],[82,61],[82,59],[82,50]], speed:2.2, nowait:true }, { move:"crowd_land6", path:[[81,70],[80,82]], speed:2.4, nowait:true }, { move:"fisher", path:[[89,64],[92,67],[100,66]], speed:2, nowait:true }, { move:"baker", path:[[88,65],[96,67],[108,66]], speed:2.1, nowait:true }, { move:"tilly_land", path:[[86,65],[81,70],[80,82]], speed:3, nowait:true }, { move:"jessa_land", path:[[84,66],[81,70],[80,82]], speed:2.6, nowait:true }, { move:"hattie_land", path:[[86,66],[81,70],[80,82]], speed:1.8, nowait:true }, { move:"pell_step", path:[[88,60.6],[87,60.2]], speed:2, nowait:true },
     { move:"mads_step", path:[[74,62.6],[66,62.6],[63,60],[63,59]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { sets:"b1_crowd_home" },
     { face:"mads_step", dir:"up" }, { cam:[62,53], speed:2.5 }, { wait:2400 }, { cam:"mads_step", speed:4 },
     { face:"mads_step", dir:"right" }, { wait:700 },
@@ -747,7 +747,7 @@ Object.assign(RPG_TEXT, {
     { cam:[84,81], speed:6 }, { sfx:"crowd" },
     "From the wall: \"Go on, then!\" \"Bring something back!\" \"Mind Pruett's fox!\"",
     { cam:[88,83], speed:3 }, { wait:1800 },
-    { cam:"wren", speed:9 }, { move:"wren", path:[[78,66],[80,69],[80,82],[83,83]], speed:4.6 },
+    { fx:"fadeout", ms:600 }, { move:"wren", to:[83,83], speed:60 }, { cam:"wren", speed:60 }, { fx:"fadein", ms:600 },
     { sets:["b1_rules", "b1_gone"] }, { face:"wren", dir:"down" }
   ],
   // P2: through the gate; Mads above it, looking out over the fields
