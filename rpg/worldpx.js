@@ -819,6 +819,7 @@ function rpgPxDraw(now){
     c.drawImage(im, Math.round(px + T/2 - w/2), Math.round(py + T - h - 1 - bob), Math.round(w), Math.round(h)); c.restore();
     if (o.pose === "hold") rpgPxHeldCard(c, footX, footY, w, h, dir, now);
     if (o.pose === "hand") rpgPxHand(c, footX, footY, w, h, dir);
+    if (o.pose === "stick") rpgPxStick(c, footX, footY, w, h, dir);
     if (o.pose === "shuffle") rpgPxShuffle(c, footX, footY, w, h * 0.82, dir, now);
     if (grass){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); } };
   const inGrass = (x, y) => rpgTile(m, Math.floor(x + 0.5), Math.floor(y + 0.9)) === ",";
@@ -860,6 +861,7 @@ function rpgPxDraw(now){
     c.drawImage(sheet, (f % 4) * FS, Math.floor(f / 4) * FS, FS, FS, Math.round(px + T/2 - FS/2*k), Math.round(py + T - 1 - FEET*k), Math.round(FS*k), Math.round(FS*k)); c.restore();
     if (pose === "hold") rpgPxHeldCard(c, px + T/2, py + T - 1, FS*k*0.5, FEET*k, s.dir, now);
     if (pose === "hand") rpgPxHand(c, px + T/2, py + T - 1, FS*k*0.5, FEET*k, s.dir);
+    if (pose === "stick") rpgPxStick(c, px + T/2, py + T - 1, FS*k*0.5, FEET*k, s.dir);
     if (pose === "carry") rpgPxCarried(c, px + T/2, py + T - 1, FEET*k, now);
     if (inGrass(fx, fy)){ c.fillStyle = "#3d6e2c"; for (let i = 0; i < 7; i++) c.fillRect(px + 6 + i*3, py + T - 7 + (i % 2), 2, 6); c.fillStyle = "#7fb44e"; for (let i = 0; i < 6; i++) c.fillRect(px + 7 + i*3, py + T - 8 + (i % 2), 1, 5); }
   };
@@ -921,6 +923,12 @@ function rpgPxHand(c, fx, fy, w, h, dir){
   if (dir === "up") return; const side = dir === "left" ? -1 : dir === "right" ? 1 : 0;
   const x = Math.round(fx + side * w * 0.5 - 2), y = Math.round(fy - h * 0.48);
   c.fillStyle = "#2a1e14"; c.fillRect(x - 1, y - 1, 6, 5); c.fillStyle = "#e0b48c"; c.fillRect(x, y, 4, 3);
+}
+// A walking stick in the hand, its foot on the ground (pose "stick": Mads, Ch 9; Dad holding it out to him).
+function rpgPxStick(c, fx, fy, w, h, dir){
+  const side = dir === "left" ? -1 : dir === "right" ? 1 : dir === "up" ? -0.6 : 0.6, x = Math.round(fx + side * w * 0.42), top = Math.round(fy - h * 0.5);
+  c.fillStyle = "#2a1a0e"; c.fillRect(x - 2, top - 2, 4, fy - top + 1); c.fillStyle = "#7a5430"; c.fillRect(x - 1, top - 1, 2, fy - top - 1);
+  c.fillStyle = "#e0b48c"; if (dir !== "up") c.fillRect(x - 2, top - 1, 4, 3);
 }
 // A deck turned over and over in the hands (pose "shuffle": Pell at the inn): a crimson card back flipping to its edge and back.
 function rpgPxShuffle(c, fx, fy, w, h, dir, now){
@@ -1004,6 +1012,15 @@ function rpgPxProp(c, kind, px, py, now, n){
     const x = px + T/2, top = py - T * 0.55; c.fillStyle = "#2a1e14"; c.fillRect(x - 1, top - 4, 3, 4);
     c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(x - 8, top + 2, 18, 26); c.fillStyle = "#4a3a26"; c.fillRect(x - 9, top, 18, 25);
     c.fillStyle = "#5e4a30"; c.fillRect(x - 9, top, 5, 25); c.fillRect(x + 4, top, 5, 25); c.fillStyle = "#3a2c1c"; c.fillRect(x - 1, top + 2, 2, 23); c.fillStyle = "#b08a4a"; c.fillRect(x - 4, top + 9, 2, 2); c.fillRect(x - 4, top + 15, 2, 2); }
+  else if (kind === "@jug"){   // a stoneware cider jug on the table (Ch 9, the mill)
+    const x = px + T/2, y = py + T/2 + 3; c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x + 1, y + 3, 6, 2, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = "#3a2a1a"; c.fillRect(x - 6, y - 11, 12, 15); c.fillStyle = "#a88a5a"; c.fillRect(x - 5, y - 9, 10, 12); c.fillStyle = "#c8aa72"; c.fillRect(x - 4, y - 8, 3, 9);
+    c.fillStyle = "#7a5a34"; c.fillRect(x - 5, y - 3, 10, 2); c.fillStyle = "#3a2a1a"; c.fillRect(x - 2, y - 14, 5, 4); c.fillStyle = "#8a6a40"; c.fillRect(x - 1, y - 13, 3, 2);
+    c.fillStyle = "#3a2a1a"; c.fillRect(x + 6, y - 9, 3, 2); c.fillRect(x + 8, y - 8, 2, 7); c.fillRect(x + 6, y - 2, 3, 2); }
+  else if (kind === "@stick"){   // a walking stick leaning against the table (Ch 9: Mads's)
+    const x = px + T/2, y = py + T - 3; c.fillStyle = "rgba(0,0,0,.22)"; c.fillRect(x - 2, y, 8, 2);
+    c.save(); c.translate(x, y); c.rotate(-0.22); c.fillStyle = "#2a1a0e"; c.fillRect(-2, -30, 4, 31); c.fillStyle = "#7a5430"; c.fillRect(-1, -29, 2, 29);
+    c.fillStyle = "#2a1a0e"; c.fillRect(-2, -33, 8, 4); c.fillStyle = "#8a6038"; c.fillRect(-1, -32, 6, 2); c.restore(); }
   else if (kind === "@cup"){   // a cup of tea on the table (Ch 7, home)
     const x = px + T/2, y = py + T/2 + 2; c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x + 1, y + 3, 5, 2, 0, 0, Math.PI*2); c.fill();
     c.fillStyle = "#cfc6b0"; c.fillRect(x - 4, y - 5, 8, 8); c.fillRect(x + 4, y - 3, 2, 4); c.fillStyle = "#6a4426"; c.fillRect(x - 3, y - 5, 6, 2);

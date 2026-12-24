@@ -22,7 +22,8 @@
      Ch 6      b1_bk1-4 (the bracket chalked) · b1_drawn · b1_jessa_out6 · b1_inn6 (the inn after the draw) · b1_dad_down / b1_dad_up (the stairs) · b1_ch7 (home)
      Ch 7      b1_jessa_beaten · b1_jessa_follow | b1_jessa_letbe (remembered) · b1_ch7_done · b1_ch8 (home)
      Ch 8      b1_sf1_on · b1_coll_beaten · b1_sf_cut · b1_semi2 · b1_hush8 · b1_glimpse8(_x) · b1_final_sq · b1_cheer8 · b1_final (b1_pell_beaten | b1_pell_won) + b1_ch8_done
-     Ch 9      b1_badges · b1_deck_sold · b1_case_full · b1_counter (Pell at the counter, after the badges) · b1_done
+     Ch 9      b1_quiet9 · b1_cheer9 · b1_mads_gone9 · b1_pell_in9 · b1_jessa9 · b1_badges · b1_ch9_heard (the tally) · b1_deck_sold · b1_case_full
+               · b1_counter (Pell at the counter, after the badges) · b1_stick9 · b1_mads_out9 · b1_done
      Ch 9      b1_badges (= b1_licensed, the Tin rank) · b1_done (end of Book 1; the gates open) */
 
 (function(){
@@ -49,7 +50,7 @@
     { when:"b1_rules", unless:"b1_ch5_done", mode:"morning" },
     { when:"b1_ch5_done", unless:"b1_ch7", mode:"night" },
     { when:"b1_qf_late", unless:"b1_ch8", mode:"afternoon" },   // Ch 7: the other quarter-finals, an afternoon later
-    { when:"b1_badges", unless:"b1_done", mode:"night" },
+    { when:"b1_counter", unless:"b1_done", mode:"night" },   // Ch 9: dusk for the badges and the tally, night after the hall
     { when:"b1_ch8_done", unless:"b1_done", mode:"dusk" },
   ];
   HV.musicBy = [   // the Prologue follows Music's cue sheet (music/tracks/README.md, "Book 1 scene sheets")
@@ -64,10 +65,12 @@
     { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning", rect:[74,33,83,47] },
     { when:"b1_ch3", unless:"b1_ch3_done", music:"brindle-morning", rect:[74,33,94,47] },
     { when:"b1_flour", unless:"b1_ch3", music:"brindle-market", rect:[53,48,132,85] },
+    { when:"b1_counter", unless:"b1_done", music:"brindle-night", rect:[53,48,132,85] },     // Ch 9 (Music's cue table): walking home that night
+    { when:"b1_badges", unless:"b1_done", music:"brindle-morning", rect:[53,48,132,85] },   // P1b: the quiet arrangement as the crowd breaks up
     { when:"b1_ch8_done", unless:"b1_done", music:"homecoming", rect:[53,48,132,85] },
     { when:"b1_ch7", unless:"b1_final", music:"battle-tournament", rect:[53,48,132,85] },
   ];
-  M.house.musicBy = [ { when:"b1_drawn", unless:"b1_ch7", music:"none" }, { when:"b1_badges", unless:"b1_done", music:"homecoming" }, { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning" } ];
+  M.house.musicBy = [ { when:"b1_drawn", unless:"b1_ch7", music:"none" }, { when:"b1_counter", unless:"b1_done", music:"none" }, { when:"b1_badges", unless:"b1_done", music:"homecoming" }, { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning" } ];
   const lamplit = list => list.map(([when, unless]) => ({ when, unless, mode:"lamplit" }));
   M.house.tod = [ { when:"b1_drawn", unless:"b1_ch7", mode:"candle" }, ...lamplit([["b1_landed", "b1_ch5"], ["b1_ch7_done", "b1_ch8"], ["b1_badges", "b1_done"]]) ];
   M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_badges", "b1_done"]]);
@@ -79,7 +82,7 @@
     { x:84, y:84, text:"b1_gate_south", unless:"b1_rules" },
     { x:84, y:84, text:"b1_gate_south_shut", when:"b1_ch5_done", unless:"b1_done" },
     { x:124, y:47, text:"b1_gate_east", unless:"b1_gate_down" }, { x:124, y:47, text:"b1_gate_east", when:"b1_pro_done", unless:"b1_done" },
-    { x:67, y:61, text:"b1_ch2_tally" },
+    { x:67, y:61, text:[ { when:"b1_ch9_heard", text:"b1_ch9_tally_look" }, { text:"b1_ch2_tally" } ] },
     { x:89, y:63, text:"b1_sign_landing" },
   );
   // The doors that open close during the fire; the rest say why they're shut.
@@ -190,7 +193,7 @@
     town({ id:"hattie_late", x:70, y:60, dir:"down", when, unless, talk:days([["b1_ch8", D("hattie_ch8")]], D("hattie_ch6")) });
   town({ id:"tilly_town", x:68, y:60, dir:"right", size:KID, when:"b1_flour", unless:"b1_ch4",
          route:{ pts:[[68,60],[72,60],[72,63],[68,63]], loop:true, wait:300, speed:2.2 }, ambient:{ text:"b1_bark_tilly" }, talk:days([["b1_ch3", D("tilly_ch3")]], D("tilly_ch2")) });
-  town({ id:"hesk", x:66, y:59, dir:"down", when:"b1_pro_done", talk:[ ...days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]]), { unless:"b1_hesk2", text:"b1_ch2_hesk", sets:"b1_hesk2" }, { text:D("hesk_ch2") } ] });
+  town({ id:"hesk", x:66, y:59, dir:"down", when:"b1_pro_done", talk:[ { when:"b1_ch9_heard", unless:"b1_done", text:"b1_hesk_ch9" }, ...days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]]), { unless:"b1_hesk2", text:"b1_ch2_hesk", sets:"b1_hesk2" }, { text:D("hesk_ch2") } ] });
   town({ id:"carter", x:99, y:66, dir:"right", when:"b1_pro_done", route:{ pts:[[99,66],[110,66]], wait:2200, speed:1.1 },
          talk:[ { when:"b1_flour_up", unless:"b1_flour", text:"b1_carter_flour" }, ...days([["b1_ch8", D("carter_ch8")], ["b1_ch5", D("carter_ch5")], ["b1_ch4", D("carter_ch4")]], D("carter_ch1")) ] });
   const flourFirst = key => ({ when:"b1_flour_up", unless:"b1_flour", text:key });   // Ch 1 P5: a word about the flour on Wren's shoulders
@@ -421,14 +424,40 @@
   );
   HV.ambBy.push({ when:"b1_ch8", unless:["b1_hush8", "b1_ch8_done"], loops:["crowd"], vel:0.9, rect:[58,55,92,72] },
     { when:"b1_cheer8", unless:"b1_ch8_done", loops:["crowd"], vel:1, rect:[58,55,92,72] });
-  // the badges at dusk
-  crowd("crowd_badge", "b1_ch8_done", "b1_done", [[67,61,"right","b1_crowd_badge1"], [65,61,"right","b1_crowd_badge2"], [75,63,"left","b1_crowd_badge3"], [76,61,"left","b1_crowd_badge4"]]);
-  town({ id:"hattie_badge", x:70, y:60, dir:"down", when:"b1_ch8_done", unless:"b1_done", talk:"b1_hattie_badge" });
-  town({ id:"pell_badge", x:68, y:62, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:"b1_pell_badge" });
-  town({ id:"coll_badge", x:72, y:62, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:"b1_coll_badge" });
-  town({ id:"ada_badge", x:73, y:62, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:[ { when:"b1_helped_ada", text:"b1_ada_badge_helped" }, { text:"b1_ada_badge" } ] });
-  town({ id:"jessa_back", x:63, y:59, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_back_warm" }, { text:"b1_jessa_back" } ] });
-  HV.scenes.push({ id:"b1_badges", area:[64,59,90,70], when:"b1_ch8_done", unless:"b1_badges", text:"b1_ch9_badges" });
+  /* Chapter 9 (09-four-tins.md) on the big-Ford marks. The rope and benches are gone; the whole square is the crowd's, under the
+     Prologue fair's lantern strings, lit again. P1 b1_ch9_pin (scene id b1_badges, on stepping into the square at dusk): the four in
+     a line below the steps (72-75,61), each called up to 71,60 in front of Hattie (71,59) and pinned, Teo writing (72,59); Wren
+     last: the badge close-up, Hattie's quiet line, Dad's nod at the front (71-73,63 with Tilly and Bea), the search across the
+     crowd that finds Jessa at the mouth of the west lane (62,67). Mads leaves the porch (68,59) and Pell goes into the hall while
+     the camera is on the far side. P1b b1_ch9_tally (the first time Wren goes near the tally after: Hesk's four marks, mirroring
+     Chapter 2's overheard scene) · P2 b1_ch9_hall (the counter) · P3 b1_ch9_mill (house, scene id b1_home9).
+     Flags: b1_quiet9 · b1_cheer9 · b1_mads_gone9 · b1_pell_in9 · b1_jessa9 · b1_badges (+ b1_licensed) · b1_ch9_heard · b1_counter
+     · b1_stick9 · b1_mads_out9 · b1_done. */
+  const d9 = { when:"b1_ch8_done", unless:"b1_done" }, pin9 = { when:"b1_ch8_done", unless:"b1_badges" };
+  HV.strings.push(...[ [[71,58],[87,59]], [[87,59],[71,62]], [[65,59],[71,58]] ].map(([a, b]) => ({ a, b, ...d9 })));   // the fair's lanterns, deliberately
+  town({ id:"hattie_pin", x:71, y:59, dir:"down", px:"char_hattie", ...pin9, talk:"b1_hattie_badge" });
+  town({ id:"hattie_badge", x:70, y:60, dir:"down", px:"char_hattie", when:"b1_badges", unless:"b1_done", talk:"b1_hattie_badge" });   // off the steps, so the hall door is clear
+  town({ id:"teo_pin", x:72, y:59, dir:"down", px:"char_teo", ...d9, talk:"b1_teo_ch9" });
+  town({ id:"mads_pin", x:68, y:59, dir:"down", px:"char_mads", when:"b1_ch8_done", unless:"b1_mads_gone9", talk:"b1_mads_porch_final" });
+  town({ id:"pell9", x:72, y:61, dir:"up", px:"char_pell", when:"b1_ch8_done", unless:"b1_pell_in9", talk:"b1_pell_badge" });
+  town({ id:"ada9", x:73, y:61, dir:"up", px:"char_ada", ...d9, talk:[ { when:"b1_helped_ada", text:"b1_ada_badge_helped" }, { text:"b1_ada_badge" } ] });
+  town({ id:"coll9", x:74, y:61, dir:"up", px:"char_coll", ...d9, talk:"b1_coll_badge" });
+  town({ id:"dad9", x:71, y:63, dir:"up", px:"char_dad", ...d9, talk:"b1_dad_ch9" });
+  town({ id:"tilly9", x:72, y:63, dir:"up", px:"char_tilly", size:KID, ...d9, talk:"b1_tilly_ch9" });
+  town({ id:"bea9", x:73, y:63, dir:"up", px:"char_bea", ...d9, talk:"b1_bea_ch9" });   // the only time in the book she leaves the mill for the trials
+  town({ id:"coll_dad9", x:76, y:63, dir:"up", px:"char_folk1", ...d9, talk:"b1_coll_dad" });
+  [ [69,63,"up"], [75,64,"up"], [68,64,"up"], [64,64,"right"], [77,64,"up"], [70,65,"up"], [74,65,"up"], [78,63,"up"], [79,65,"up"], [67,66,"up"],
+    [72,66,"up"], [81,64,"left"], [77,67,"up"], [83,62,"left"], [65,63,"right"], [80,61,"left"], [69,67,"up"], [82,66,"left"], [75,67,"up"], [66,65,"right"] ]
+    .forEach(([x, y, dir], i) => town({ id:"crowd9_" + i, x, y, dir, px:folk(i + 1), ...d9, talk:"b1_crowd_badge" + (i % 4 + 1) }));
+  town({ id:"jessa_back", x:62, y:67, dir:"right", px:"char_jessa", when:"b1_jessa9", unless:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_back_warm" }, { text:"b1_jessa_back" } ] });
+  // P1b: the carter and the washer at the tally with Hesk, where they stood in Chapter 2 (no cart, no basket this time)
+  town({ id:"washer9", x:65, y:60, dir:"right", px:"char_folk1", when:"b1_badges", unless:"b1_done", talk:[ { when:"b1_ch9_heard", text:"b1_washer_ch9" }, { text:"b1_crowd_badge2" } ] });
+  town({ id:"carter9", x:68, y:60, dir:"left", px:"char_folk3", when:"b1_badges", unless:"b1_done", talk:[ { when:"b1_ch9_heard", text:"b1_carter_ch9" }, { text:"b1_crowd_badge1" } ] });
+  HV.scenes.push({ id:"b1_badges", area:[64,59,90,70], when:"b1_ch8_done", unless:"b1_badges", text:"b1_ch9_pin" },
+    { id:"b1_ch9_tally", area:[63,58,69,62], when:"b1_badges", unless:["b1_ch9_heard", "b1_counter"], text:"b1_ch9_tally" });
+  HV.ambBy.push({ when:"b1_ch8_done", unless:["b1_quiet9", "b1_badges"], loops:["crowd"], vel:0.55, rect:[58,55,92,72] },
+    { when:"b1_cheer9", unless:"b1_badges", loops:["crowd"], vel:1, rect:[58,55,92,72] },
+    { when:"b1_badges", unless:"b1_counter", loops:["crowd"], vel:0.3, rect:[58,55,92,72] });
   // after Book 1
   town({ id:"jessa_after", x:64, y:64, dir:"down", when:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_after_warm" }, { text:"b1_jessa_after" } ] });
   town({ id:"pell_after", x:87, y:60, dir:"down", when:"b1_done", talk:"b1_pell_after" });
@@ -468,11 +497,11 @@
     { unless:"b1_done", text:"b1_dad_ch8" }, { text:"b1_dad_after" } ];
   // Ch 3 P0: on the morning of Chapter 3 Dad is out in the yard loading Pruett's cart (dad_pruett) until that scene sends him in.
   // Same id in three entries with separate flags, so scenes that move "dad" find whichever is shown.
-  for (const [when, unless] of [["b1_tilly_done", "b1_ch3"], [["b1_ch3", "b1_pruett_gone"], "b1_ch4"], ["b1_ch4", "b1_drawn"], ["b1_ch7", "b1_ch7_done"], ["b1_ch8", null]])
+  for (const [when, unless] of [["b1_tilly_done", "b1_ch3"], [["b1_ch3", "b1_pruett_gone"], "b1_ch4"], ["b1_ch4", "b1_drawn"], ["b1_ch7", "b1_ch7_done"], ["b1_ch8", "b1_counter"], ["b1_done", null]])
     npc(H, { id:"dad", x:8, y:4, dir:"right", when:[].concat(when, "b1_tilly_done"), unless, talk:dadTalk });
   npc(H, { id:"dad_kettle", x:2, y:2, dir:"up", px:"char_dad", pose:"work", when:"b1_ch7_done", unless:"b1_ch8", talk:"b1_ch7_home_look" });   // Ch 7 P6: at the hearth with the kettle
   for (const [i, x] of [[1, 4], [2, 5]]) npc(H, { id:"cup7_" + i, x, y:3, px:"@cup", still:true, layer:1.6, when:"b1_cup7", unless:"b1_ch8", talk:"b1_ch7_home_look" });
-  for (const [when, unless] of [["b1_pro_done", "b1_drawn"], ["b1_ch7", "b1_ch7_done"], ["b1_ch8", null]])   // Ch 6: asleep upstairs the night of the draw (and Ch 7's evening)
+  for (const [when, unless] of [["b1_pro_done", "b1_drawn"], ["b1_ch7", "b1_ch7_done"], ["b1_ch8", "b1_counter"], ["b1_done", null]])   // Ch 6 and Ch 9: asleep upstairs (and Ch 7's evening)
   npc(H, { id:"bea", x:6, y:4, dir:"left", when, unless, pose:[ { unless:"b1_tilly_done", as:"work" } ], talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
   npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:KID, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
   npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:KID, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
@@ -491,7 +520,13 @@
   npc(H, { id:"stairs", x:1, y:6, px:"@stairs", still:true, layer:-5, when:"b1_pro_done", talk:[ { when:"b1_drawn", unless:"b1_ch7", text:"b1_ch6_stairs_look" }, { text:"b1_stairs" } ] });
   npc(H, { id:"candle_table", x:4, y:3, px:"@candle", still:true, layer:1.6, candle:true, when:"b1_drawn", unless:"b1_ch7", talk:"b1_ch6_stairs_look" });
   npc(H, { id:"dad_night", x:2, y:2, dir:"down", px:"char_dad", candle:true, when:["b1_drawn", "b1_dad_down"], unless:["b1_ch7", "b1_dad_up"], talk:"b1_ch6_stairs_look" });
-  npc(H, { id:"mads_home", x:7, y:3, dir:"left", when:"b1_counter", unless:"b1_done", talk:"b1_mads_home" });
+  /* Ch 9 P3 (sheet 09): Dad and Mads either side of the table with a jug and two cups, Mads's stick leaning at Dad's corner. */
+  const n9 = { when:"b1_counter", unless:"b1_done" };
+  npc(H, { id:"dad9", x:3, y:3, dir:"right", px:"char_dad", ...n9, talk:"b1_mads_home" });
+  npc(H, { id:"mads9", x:6, y:3, dir:"left", px:"char_mads", when:"b1_counter", unless:"b1_mads_out9", talk:"b1_mads_home" });
+  for (const [i, x] of [[1, 4], [2, 5]]) npc(H, { id:"cup9_" + i, x, y:3, px:"@cup", still:true, layer:1.6, ...n9, talk:"b1_mads_home" });
+  npc(H, { id:"jug9", float:true, x:4.5, y:3.8, px:"@jug", still:true, layer:1.6, ...n9, talk:"b1_mads_home" });
+  npc(H, { id:"stick9", float:true, x:3.55, y:4.2, px:"@stick", still:true, layer:1.4, when:"b1_counter", unless:"b1_stick9", talk:"b1_mads_home" });
   M.house.scenes.push(
     { id:"b1_ch1_wake", now:true, when:"b1_pro_done", unless:"b1_dad_talk1", text:"b1_ch1_wake" },
     { id:"b1_ch1_tilly", now:true, when:["b1_job_hopper", "b1_job_sacks", "b1_job_sluice"], unless:"b1_tilly_in", text:"b1_ch1_tilly" },
@@ -499,7 +534,7 @@
     { id:"b1_ch4_home", when:["b1_landed", "b1_inn"], unless:"b1_ch5", text:"b1_ch4_home" },
     { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_ch6_stairs" },
     { id:"b1_home7", when:"b1_ch7_done", unless:"b1_ch8", text:"b1_ch7_home" },
-    { id:"b1_home9", when:"b1_counter", unless:"b1_done", text:"b1_home9", end:"b1_end_card" },
+    { id:"b1_home9", when:"b1_counter", unless:"b1_done", text:"b1_ch9_mill", end:"b1_end_card" },
   );
 
   /* ---- The branch hall ---- */
@@ -519,14 +554,14 @@
   npc(B, { id:"chalkboard", x:4, y:1, px:"@chalkboard", still:true, layer:-1, when:"b1_pro_done", talk:[ { when:"b1_drawn", unless:"b1_ch8_done", text:"b1_ch6_board" }, { text:"b1_board" } ] });
   /* Ch 9 P2 (sheet 08 P6, moved after the badges: Story's order, agreed): Pell at Sowerby's counter that night, the academy deck
      in rows on the wood; he pushes it across, Sowerby locks it in the glass case behind him (11,1), scenery for good. */
-  npc(B, { id:"pell_counter", x:9, y:4, dir:"up", px:"char_pell", when:"b1_badges", unless:"b1_counter", talk:"b1_ch9_counter" });
-  npc(B, { id:"deck_counter", float:true, x:9.2, y:3.05, px:"@cards", rows:2, cols:5, still:true, layer:1.6, when:"b1_badges", unless:"b1_deck_sold", talk:"b1_ch9_counter" });
+  npc(B, { id:"pell_counter", x:9, y:4, dir:"up", px:"char_pell", when:"b1_badges", unless:"b1_counter", talk:"b1_ch9_hall" });
+  npc(B, { id:"deck_counter", float:true, x:9.2, y:3.05, px:"@cards", rows:2, cols:5, still:true, layer:1.6, when:"b1_badges", unless:"b1_deck_sold", talk:"b1_ch9_hall" });
   npc(B, { id:"deck_case", float:true, x:11, y:1.05, px:"@cards", rows:2, cols:4, still:true, layer:1.6, when:"b1_case_full", talk:"b1_sowerby_case_after" });
   M.hall_ford.scenes.push(
     { id:"b1_hall_first", when:"b1_flour", unless:"b1_signed", text:"b1_ch2_hall" },
     { id:"b1_ch6_bind", when:"b1_ch5_done", unless:"b1_drawn", text:"b1_ch6_bind" },   // Ch 6 P0, chains into the draw
     { id:"b1_draw", when:["b1_ch5_done", "scene_b1_ch6_bind"], unless:"b1_drawn", text:"b1_ch6_draw" },
-    { id:"b1_ch9_counter", when:"b1_badges", unless:"b1_counter", text:"b1_ch9_counter" },   // Ch 9 P2, on entering the hall that night
+    { id:"b1_ch9_counter", when:"b1_badges", unless:"b1_counter", text:"b1_ch9_hall" },   // Ch 9 P2, on entering the hall after the badges
   );
 
   /* ---- Chapter 2 restaged from Story's scene sheet (story/book1/scenes/02-the-notice-board.md, v0.118): P1 the town after the fire
@@ -2123,20 +2158,94 @@ Object.assign(RPG_TEXT, {
     { pose:"pell_final", as:"" }, { cam:"wren", speed:4 },
     ...rpgB1Dusk()
   ],
-  // the badges at dusk, then the lamp in the hall (Story's order: the counter now follows the badges)
-  b1_ch9_badges: [
-    { text:"b1_badges" },
-    { fx:"fadeout", ms:1200 }, { fx:"fadein", ms:1200 },
-    "That night, there's still a lamp burning in the hall."
+  /* ---- Chapter 9 restaged (sheet 09): Game Dev staging, Story's words where the sheet has them; // draft marks mine ---- */
+  // P1: the badges at dusk (scene id b1_badges)
+  b1_ch9_pin: [
+    { sets:"scene_b1_badges" }, { music:"brindle-full" },
+    { move:"wren", to:[75,61], speed:1.6 }, { face:"wren", dir:"up" }, { cam:"#hall_steps:2,2", speed:3 }, { wait:500 },
+    "Hattie: Four new Tins for the Brindle Ford hall. Step up when I call your name, and not before.",
+    // Ada (her ankle), and Coll cheers for her
+    "Hattie: Ada Quill.",
+    { move:"ada9", path:[[73,60], [71,60]], speed:1.2, limp:true }, { face:"ada9", dir:"up" },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:700 }, { pose:"hattie_pin", as:"" }, { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:600 }, { pose:"teo_pin", as:"" },
+    { face:"coll9", dir:"left" }, "Coll: Go on, Ada!",   // draft
+    { move:"ada9", path:[[73,60], [73,61]], speed:1.2, limp:true }, { face:"ada9", dir:"up" }, { face:"coll9", dir:"up" },
+    // Coll, and his father's roar
+    "Hattie: Coll Barrow.",
+    { move:"coll9", path:[[74,60], [71,60]], speed:1.6 }, { face:"coll9", dir:"up" },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:700 }, { pose:"hattie_pin", as:"" }, { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:600 }, { pose:"teo_pin", as:"" },
+    { sfx:"crowd" }, "Coll's father: THAT'S MY BOY!",   // draft
+    { move:"coll9", path:[[74,60], [74,61]], speed:1.6 }, { face:"coll9", dir:"up" },
+    // Pell, and a polite clap
+    "Hattie: Pell Varrane.",
+    { move:"pell9", path:[[72,60], [71,60]], speed:1.4 }, { face:"pell9", dir:"up" },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:700 }, { pose:"hattie_pin", as:"" }, { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:600 }, { pose:"teo_pin", as:"" },
+    "A few polite claps for Pell. He bows to them anyway.",   // draft
+    { move:"pell9", path:[[72,60], [72,61]], speed:1.4 }, { face:"pell9", dir:"up" },
+    // Wren
+    { wait:500 }, "Hattie: Wren Calder.",
+    { move:"wren", path:[[75,60], [71,60]], speed:1.5 }, { face:"wren", dir:"up" }, { wait:300 },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:500 },
+    { show:"badge", title:"Tin" },
+    "She pins the tin badge on you. It's lighter than you thought it would be.",
+    { pose:"hattie_pin", as:"" }, { sets:"b1_quiet9" }, { music:"none", fade:1.5 }, { wait:900 },
+    { text:"b1_hattie_pin" },
+    { wait:600 }, { sets:["b1_licensed", "b1_cheer9"] }, { sfx:"crowd" }, { music:"brindle-full" },
+    { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:500 }, { pose:"teo_pin", as:"" },
+    // Wren turns to the crowd: Dad at the front doesn't cheer
+    { face:"wren", dir:"down" }, { cam:"dad9", speed:2 }, { wait:600 },
+    "Tilly: WREN! THAT'S WREN! THAT'S OUR WREN!",   // draft
+    "Bea is clapping with her hands over her head. Dad doesn't cheer. He looks at you and nods, once.",   // draft (the nod has no frames yet)
+    { move:"wren", path:[[75,60], [75,61]], speed:1.5 }, { face:"wren", dir:"down" }, { cam:"wren", speed:3 },
+    // the search: across the crowd, nothing, back; then right at the back
+    "You look for Jessa in the crowd. She isn't there.",
+    { cam:"#square_east:1,2", speed:2.5 }, { sets:["b1_mads_gone9", "b1_pell_in9", "b1_jessa9"] }, { wait:900 },
+    { cam:"#square:-6,2", speed:2.5 }, { wait:500 },
+    { cam:"jessa_back", speed:1.6 }, { wait:1200 },
+    "Then you see her, right at the back.",
+    { face:"jessa_back", dir:"right" }, { wait:1600 },
+    { cam:"wren", speed:4 },
+    { move:"hattie_pin", to:[70,60], speed:1.6 }, { face:"hattie_pin", dir:"down" },
+    { sets:"b1_badges" }, { music:"map" }
   ],
-  // Ch 9 P2 (sheet 08 P6): Pell at Sowerby's counter
-  b1_ch9_counter: [
+  b1_hattie_pin: ["Hattie: Your mother would have had something to say about this. She'd have said it loud."],
+  b1_teo_ch9: ["Teo: Four names in the ledger, in my best hand. I did Calder twice. The first one blotted."],   // draft
+  b1_dad_ch9: ["Dad: Go on. Whoever you want to see, go and see them. I'll be up at the mill."],   // draft
+  b1_tilly_ch9: ["Tilly: Can I hold it? I won't drop it. I'll hold it with both hands."],   // draft
+  b1_bea_ch9: ["Bea: I don't come down for these. I came down for this one."],   // draft
+  // P1b: a different count (Story's words, sheet 09); Chapter 2's overheard scene, mirrored
+  b1_ch9_tally: [
+    { sets:"b1_ch9_heard" }, { freeze:true }, { face:"wren", dir:"left" }, { face:"hesk", dir:"up" }, { face:"washer9", dir:"right" }, { face:"carter9", dir:"right" },
+    { cam:[68,60], speed:4 }, { wait:600 },
+    "Carter: Well. Four.",
+    { face:"carter9", dir:"left" },
+    "Washer: Four children with a card each, you said.",
+    "Carter: I did say that.",
+    "Washer: Say it now, then.",
+    { face:"carter9", dir:"right" }, { wait:2600 },
+    "Carter: Four hunters.",
+    "Carter: Hollin's Cross can keep its hunter.",
+    { pose:"hesk", as:"work" }, { sfx:"chalk" }, { wait:450 }, { sfx:"chalk" }, { wait:450 }, { sfx:"chalk" }, { wait:450 }, { sfx:"chalk" }, { wait:500 }, { pose:"hesk", as:"" },
+    { show:"tally", n:36, was:9, four:4, title:"The tally" },
+    { face:"hesk", dir:"down" },
+    "Hesk: Different count.",
+    { face:"washer9", dir:"@wren" }, { wait:600 },
+    "Washer: We meant it, love.",
+    { freeze:false }, { cam:"wren", speed:4 }
+  ],
+  b1_ch9_tally_look: [ { show:"tally", n:36, was:9, four:4 }, "Below the long count, and apart from it, four small marks in a row." ],   // draft
+  b1_hesk_ch9: ["Hesk: I'll not rub those four out. Tell the others."],
+  b1_carter_ch9: ["Carter: I'll still not stop the wagon for you. Hunter or not."],
+  b1_washer_ch9: ["Washer: Go and find your father. He'll not say it, so I will. Well done, love."],
+  // P2 (sheet 08 P6, moved after the badges): Story's b1_ch9_counter words, with the badge on Pell's jacket and the sheet's new ending
+  b1_ch9_hall: [
     { move:"wren", path:[[6,7]], speed:1.6 }, { face:"wren", dir:"up" }, { wait:500 },
     "Pell's at Sowerby's counter. The academy deck is laid out on the wood, and Sowerby is counting it.",
+    "His new Tin badge is pinned just below the torn threads where the academy's badges used to be.",   // draft
     "Pell: Good evening. If you've come to gloat, you'll have to wait. Mr Sowerby is very slow.",
     { pose:"sowerby", as:"work" }, { sfx:"card-draw" }, { wait:700 }, { sfx:"card-draw" }, { wait:700 }, { pose:"sowerby", as:"" },
     "Sowerby: Forty-eight. Fifty. That's the lot.",
-    { pose:"pell_counter", as:"hand" }, { sfx:"deck-remove" }, { sets:"b1_deck_sold" }, { wait:900 }, { pose:"pell_counter", as:"" },   // pushed across all at once, like a plate
+    { pose:"pell_counter", as:"hand" }, { sfx:"deck-remove" }, { sets:"b1_deck_sold" }, { wait:900 }, { pose:"pell_counter", as:"" },
     "Pell: They gave me those the day I enrolled. I tore off the badges when I left. I didn't think to give the cards back.",
     "Pell: Tomorrow I'll go out past the wall and draw something off myself. Then I'll have one card that's mine.",
     { move:"sowerby", to:[11,2], speed:1.2 }, { face:"sowerby", dir:"up" }, { pose:"sowerby", as:"work" }, { wait:900 }, { sets:"b1_case_full" }, { sfx:"door-creak" }, { wait:500 },
@@ -2146,65 +2255,53 @@ Object.assign(RPG_TEXT, {
     { move:"pell_counter", path:[[9,6], [7,7], [7,8]], speed:1.8 }, { face:"wren", dir:"@pell_counter" },
     { move:"pell_counter", path:[[7,9]], speed:1.8, offcam:true, nowait:true }, { sfx:"door-creak" }, { wait:800 },
     "That was advice. It's the nearest Pell gets to thank you.",
-    { sets:"b1_counter" }
+    { sets:"b1_counter" },
+    "Up at the mill, there's a lamp still lit too."
+  ],
+  // P3: the mill (scene id b1_home9; Story's words from sheet 09, mostly without narration)
+  b1_ch9_mill: [
+    { face:"dad9", dir:"down" }, { wait:900 }, { face:"dad9", dir:"left" }, { wait:700 }, { face:"dad9", dir:"down" }, { wait:500 }, { face:"dad9", dir:"right" },   // go on up
+    { move:"wren", path:[[4,6], [2,6], [1.6,4]], speed:1.4 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" }, { wait:900 },
+    "Mads: Barley's dear in Saltmere. Dearer than here.",
+    "Dad: It'll come down. It always comes down after the thaw.",
+    "Mads: Road from Hollin's Cross is worse than I remember.",
+    "Dad: It's always worse than you remember.",
+    { pose:"dad9", as:"work" }, { sfx:"cup-down" }, { wait:600 }, { sfx:"cup-down" }, { wait:500 }, { pose:"dad9", as:"" },   // he fills both cups
+    "Mads: Hattie's put a new roof on the barn.",
+    "Dad: Last autumn. Took her a month. She did most of it herself.",
+    // the silence: only the wheel; Dad looks at the leg under the table, and away
+    { wait:1500 }, { face:"dad9", dir:"down" }, { wait:1000 }, { face:"dad9", dir:"right" }, { wait:3000 },
+    "They don't talk about the fire.",
+    // the leg locks on the way to the door
+    { face:"mads9", dir:"down" }, { move:"mads9", to:[6,4], speed:0.8 }, { face:"mads9", dir:"left" }, { wait:1400 },
+    "Mads: Oh, for the love of... come on, you useless bloody thing.",
+    { move:"dad9", to:[3,4], speed:1.2 }, { face:"dad9", dir:"down" }, { wait:300 }, { sets:"b1_stick9" }, { pose:"dad9", as:"stick" },
+    { move:"dad9", path:[[3,5], [5,5]], speed:1.2 }, { face:"dad9", dir:"right" }, { wait:1100 },
+    { pose:"dad9", as:"" }, { pose:"mads9", as:"stick" }, { face:"dad9", dir:"down" }, { face:"mads9", dir:"down" }, { wait:900 },
+    { move:"mads9", path:[[6,6]], speed:0.8 }, { face:"mads9", dir:"up" }, { wait:2600 },   // a hold on the room on his way to the door: the table, the two cups, the shelf with the tin (row 7 sits under the dialogue box)
+    "Mads: I might stay the season. If the hall will have me.",
+    "Dad: The hall will have you.",
+    { face:"mads9", dir:"@wren" }, { wait:2000 },
+    { face:"mads9", dir:"down" }, { move:"mads9", path:[[5,7], [5,8]], speed:0.8 }, { sfx:"door-creak" }, { sets:"b1_mads_out9" }, { wait:500 },
+    { move:"dad9", to:[5,7], speed:1 }, { face:"dad9", dir:"down" }, { wait:1300 }, { sfx:"door-bang" }, { wait:900 },
+    { move:"dad9", to:[5,6], speed:1 }, { face:"dad9", dir:"right" }, { wait:500 },   // back up out from under the box; he doesn't look at the stairs
+    "Dad: Bed.",
+    { music:"brindle-alone", fade:2 }, { wait:2400 }, { pose:"wren", as:"" },
+    { fx:"fadeout", ms:2400 }, { sets:"b1_done" }, { fx:"fadein", ms:800 }
   ],
   b1_mads_porch_final: ["Mads looks at you for a second longer than he has all week. Then back at the ground."],
   b1_coll_bench8: ["Coll: Dad's telling everyone. He's told people who were standing next to him and saw it.", "Coll: Go on. Beat him."],   // draft
   b1_coll_dad: ["A big man in a carter's coat. He hasn't stopped grinning since this morning."],   // draft
   b1_pell_wait: ["Pell's at the end of the landing with his back to the square, looking at the river. He doesn't turn round."],   // draft
-  b1_sowerby_case_after: ["The glass case. Pell's deck is in it now, every card face up. The price strings are gone. A card propped against the glass says NOT FOR SALE."],
+  b1_sowerby_case_after: ["The glass case. Pell's deck is in it now, every card face up. The prices are gone. A card propped against the glass says NOT FOR SALE."],
   b1_coll_semi: ["Coll: I'm not going to win, am I. I'm going to try, though. Here goes."],
-  b1_coll_win: [
-    "Coll: That's fair. That's fair. I'm still licensed, aren't I? Top four?",
-    "Hattie: You are, Barrow.",
-    "Across the square, Pell beats Ada in four turns.",
-    "Hattie: Final! Calder and Varrane!"
-  ],
   b1_ada_sq: ["Ada: Four turns. He beat me in four turns, and he looked bored the whole time."],
   b1_pell_final: [
     "Pell shuffles. Every card back has the Cindergate academy's crest on it.",
     "Pell: Let's get this over with."
   ],
-  b1_pell_win: [
-    { sets:"b1_final" },
-    "Pell's last creature goes down. For a moment nobody in the square says anything.",
-    "Pell has just lost with the best deck in the Hearthvale. He knows exactly what that means.",
-    "Hattie: Calder takes the final!",
-    { fx:"fadeout", ms:1200 }, { fx:"fadein", ms:1200 },
-    "That night, the hall is still lit."
-  ],
-  b1_pell_lose: [
-    { sets:"b1_final" },
-    "Pell takes the cheers. He bows, a little.",
-    "But you see his face, after. He's going back over the last turns in his head.",
-    "You had him beaten twice. His cards bailed him out both times. He knows the academy's cards won it, not him.",
-    { fx:"fadeout", ms:1200 }, { fx:"fadein", ms:1200 },
-    "That night, the hall is still lit."
-  ],
-  b1_pell_counter: [
-    "Pell is at the counter, selling his whole deck to Old Sowerby, card by card.",
-    "Pell: Don't look at me like that.",
-    "Pell: I walked out of that academy to stand on my own feet. And then I played their cards. Every one with their crest on the back.",
-    "Pell: From now on I play what I bind. Nothing else.",
-    "Pell: Your Reactions are sloppy. You held Energy back and never used it. Just saying.",
-    "It's advice. It's the closest he gets to thanks.",
-    { sets:"b1_ch8_done" },
-    { fx:"fadeout", ms:1200 },
-    { chapter:"Chapter 9", title:"Four Tins" },
-    { fx:"fadein", ms:1200 },
-    "Dusk. The whole town is in the square for the badges."
-  ],
 
   /* ---- Chapter 9: Four Tins ---- */
-  b1_badges: [
-    "Hattie: Four new Tins for the Brindle Ford hall. Step up when I call you.",
-    "Hattie: Ada Quill. Coll Barrow. Pell Varrane.",
-    "Hattie: Wren Calder.",
-    "She pins the tin badge on you. It's lighter than you thought it would be.",
-    { sets:["b1_badges", "b1_licensed"] },
-    "Jessa isn't in the crowd.",
-    "Then you see her, at the back."
-  ],
   b1_hattie_badge: ["Hattie: Tin. Lowest licence there is. Wear it like it's gold."],
   b1_pell_badge: ["Pell: Tin. Starting from the bottom. Good."],
   b1_coll_badge: ["Coll: My dad's going to put this on the wagon. On the front."],
@@ -2217,17 +2314,6 @@ Object.assign(RPG_TEXT, {
   b1_crowd_badge3: ["Where's Mads? He's gone off already."],
   b1_crowd_badge4: ["I was at the fair that night. I saw the miller's one stand in front of the little one. I saw it."],
   b1_mads_home: ["Mads and Dad are at the kitchen table with the cider. They talk about flour prices, and the roads."],
-  b1_home9: [
-    "That night Mads finally comes to the mill.",
-    "He and Dad sit at the kitchen table with a jug of cider and talk about flour prices and the roads.",
-    "They don't talk about the fire.",
-    "You listen from the stairs.",
-    { wait:900 },
-    "At the door, Mads stops.",
-    "Mads: I'll stay the season, I think. If the hall will have me.",
-    "Dad: The hall will have you.",
-    { sets:"b1_done" }
-  ],
   b1_end_card: ["End of Book 1: The Trials.", "The gates of Brindle Ford are open now. The Hearthvale is yours to explore."],
 
   /* ---- Folk in the town, by chapter ---- */
