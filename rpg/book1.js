@@ -1340,8 +1340,8 @@ Object.assign(RPG_TEXT, {
     "Washer: One of them's right behind you.",
     { face:"carter_tally", dir:"@wren" }, { face:"hesk", dir:"@wren" }, { wait:1000 },
     { face:"carter_tally", dir:"down" }, { wait:300 },
-    { move:"carter_tally", path:[[69,61], [77,61], [84,66], [104,66]], speed:3.6, nowait:true }, { wait:550 },
-    { move:"cart_tally", path:[[70,61], [76,61], [84,67], [103,67]], speed:3.6, nowait:true }, { wait:700 },
+    { move:"carter_tally", path:[[69,61], [77,61], [84,66], [104,66]], speed:3.6, nowait:true, offcam:true }, { wait:550 },
+    { move:"cart_tally", path:[[70,61], [76,61], [84,67], [103,67]], speed:3.6, nowait:true, offcam:true }, { wait:700 },
     { face:"washer_tally", dir:"@wren" },
     "Washer: Good luck, love. We mean it.",
     { face:"hesk", dir:"up" },
@@ -1361,8 +1361,8 @@ Object.assign(RPG_TEXT, {
     { face:"pruett", dir:"@wren" }, { wait:700 }, { face:"pruett", dir:"@dad_pruett" }, { wait:300 },
     "Pruett: That's yours sitting the trials? Sim's sitting too. Somebody had better get through.",
     { pose:"dad_pruett", as:"work" }, { wait:1100 }, { pose:"dad_pruett", as:"" }, { wait:500 },
-    { move:"pruett", path:[[62,47], [62,55], [65,56]], speed:2.4, nowait:true }, { wait:500 },
-    { move:"cart_pruett", path:[[78,46], [62,46], [62,55], [65,55]], speed:2.4, nowait:true }, { wait:900 },
+    { move:"pruett", path:[[62,47], [62,55], [65,56]], speed:2.4, nowait:true, offcam:true }, { wait:500 },
+    { move:"cart_pruett", path:[[78,46], [62,46], [62,55], [65,55]], speed:2.4, nowait:true, offcam:true }, { wait:900 },
     { face:"dad_pruett", dir:"@wren" }, { wait:400 },
     "Dad: Meadow's wet. Mind your boots.",
     { move:"wren", to:[75,44], speed:2 }, { face:"wren", dir:"right" },
@@ -1466,7 +1466,7 @@ Object.assign(RPG_TEXT, {
     { cam:"wren", speed:6 }
   ],
   b1_ch4_landing: [
-    { freeze:true }, { move:"hattie_land", to:[90,64], speed:3, nowait:true }, { move:"wren", to:[90,61], speed:3 }, { face:"wren", dir:"up" },
+    { freeze:true }, { move:"hattie_land", to:[90,64], speed:3, nowait:true, offcam:true }, { move:"wren", to:[90,61], speed:3, offcam:true }, { face:"wren", dir:"up" },
     { cam:[94,50], speed:6 }, { wait:700 },
     { cam:"barge_arrive", speed:3, nowait:true },
     { move:"barge_arrive", path:[[95,48],[95,58],[95.2,62]], speed:2 },
@@ -1484,7 +1484,7 @@ Object.assign(RPG_TEXT, {
     "Hattie: That one's a hopeful, Tilly, same as the rest. Mads is your examiner.",
     { face:"mads_step", dir:"@wren" }, { face:"wren", dir:"@mads_step" }, { wait:1400 }, { face:"mads_step", dir:"left" },
     "Hattie: Home, all of you!",
-    { move:"crowd_land0", path:[[90,65],[96,67],[104,66]], speed:2.2, nowait:true }, { move:"crowd_land1", path:[[84,60],[82,60],[82,58],[82,50]], speed:2.4, nowait:true }, { move:"crowd_land2", path:[[84,63],[80,70],[80,80]], speed:2.2, nowait:true }, { move:"crowd_land3", path:[[90,65],[97,67],[106,66]], speed:2.3, nowait:true }, { move:"crowd_land4", path:[[84,64],[80,71],[80,82]], speed:2, nowait:true }, { move:"crowd_land5", path:[[83,61],[82,61],[82,59],[82,50]], speed:2.2, nowait:true }, { move:"crowd_land6", path:[[81,70],[80,82]], speed:2.4, nowait:true }, { move:"fisher", path:[[89,64],[92,67],[100,66]], speed:2, nowait:true }, { move:"baker", path:[[88,65],[96,67],[108,66]], speed:2.1, nowait:true }, { move:"tilly_land", path:[[86,65],[81,70],[80,82]], speed:3, nowait:true }, { move:"jessa_land", path:[[84,66],[81,70],[80,82]], speed:2.6, nowait:true }, { move:"hattie_land", path:[[86,66],[81,70],[80,82]], speed:1.8, nowait:true }, { move:"pell_step", path:[[88,60.6],[87,60.2]], speed:2, nowait:true },
+    { move:"crowd_land0", path:[[90,65],[96,67],[104,66]], speed:2.2, nowait:true, offcam:true }, { move:"crowd_land1", path:[[84,60],[82,60],[82,58],[82,50]], speed:2.4, nowait:true, offcam:true }, { move:"crowd_land2", path:[[84,63],[80,70],[80,80]], speed:2.2, nowait:true, offcam:true }, { move:"crowd_land3", path:[[90,65],[97,67],[106,66]], speed:2.3, nowait:true, offcam:true }, { move:"crowd_land4", path:[[84,64],[80,71],[80,82]], speed:2, nowait:true, offcam:true }, { move:"crowd_land5", path:[[83,61],[82,61],[82,59],[82,50]], speed:2.2, nowait:true, offcam:true }, { move:"crowd_land6", path:[[81,70],[80,82]], speed:2.4, nowait:true, offcam:true }, { move:"fisher", path:[[89,64],[92,67],[100,66]], speed:2, nowait:true, offcam:true }, { move:"baker", path:[[88,65],[96,67],[108,66]], speed:2.1, nowait:true, offcam:true }, { move:"tilly_land", path:[[86,65],[81,70],[80,82]], speed:3, nowait:true, offcam:true }, { move:"jessa_land", path:[[84,66],[81,70],[80,82]], speed:2.6, nowait:true, offcam:true }, { move:"hattie_land", path:[[86,66],[81,70],[80,82]], speed:1.8, nowait:true, offcam:true }, { move:"pell_step", path:[[88,60.6],[87,60.2]], speed:2, nowait:true, offcam:true },
     { move:"mads_step", path:[[74,62.6],[66,62.6],[63,60],[63,59]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { sets:"b1_crowd_home" },
     { face:"mads_step", dir:"up" }, { cam:[62,53], speed:2.5 }, { wait:2400 }, { cam:"mads_step", speed:4 },
     { face:"mads_step", dir:"right" }, { wait:700 },
@@ -1580,11 +1580,11 @@ Object.assign(RPG_TEXT, {
   b1_ch5_wall: [
     { sfx:"feet-rush" },
     ...[[0,66,62,3.4], [1,68,62,3.2], [2,72,62,3.5], [3,74,62,3.3], [4,76,62,3.6], [5,69,63,3.1], [6,71,63,3.4], [7,75,63,3.2], [8,66,64,3.0], [9,68,64,3.3], [10,70,64,3.5], [11,72,64,3.1]]
-      .map(([i, x, y, sp]) => ({ move:"hope_" + i, path:[[x,66],[79 + i % 3,69],[79 + i % 3,82],[84,83],[84,90]], speed:sp, nowait:true })),
-    { move:"jessa_rules", path:[[67,66],[80,69],[80,82],[84,83],[84,90]], speed:3.8, nowait:true },
-    { move:"ada_rules", path:[[73,66],[81,69],[81,82],[84,83],[84,90]], speed:3.0, nowait:true },
-    { move:"coll_rules", path:[[70,66],[80,69],[80.6,71.6],[80,82],[84,83],[84,90]], speed:3.2, nowait:true },
-    { move:"pell_rules", path:[[76,66],[80,69],[80,82],[84,83],[84,90]], speed:1.2, nowait:true },
+      .map(([i, x, y, sp]) => ({ move:"hope_" + i, path:[[x,66],[79 + i % 3,69],[79 + i % 3,82],[84,83],[84,90]], speed:sp, nowait:true, offcam:true })),
+    { move:"jessa_rules", path:[[67,66],[80,69],[80,82],[84,83],[84,90]], speed:3.8, nowait:true, offcam:true },
+    { move:"ada_rules", path:[[73,66],[81,69],[81,82],[84,83],[84,90]], speed:3.0, nowait:true, offcam:true },
+    { move:"coll_rules", path:[[70,66],[80,69],[80.6,71.6],[80,82],[84,83],[84,90]], speed:3.2, nowait:true, offcam:true },
+    { move:"pell_rules", path:[[76,66],[80,69],[80,82],[84,83],[84,90]], speed:1.2, nowait:true, offcam:true },
     { sfx:"chalk" }, { wait:500 },
     { cam:[80,70], speed:7 }, { sets:["b1_rush", "b1_doors"] }, { sfx:"door-creak" }, { wait:900 },
     "Washer: Is that another one?",
@@ -1657,8 +1657,8 @@ Object.assign(RPG_TEXT, {
   ],
   // P5: Ada at the hedge. The thornback crashes out and back; her deck's in the grass.
   b1_ch5_hedge: [
-    { fx:"rustle", at:[57,94] }, { move:"thornback", path:[[58,95],[59,96]], speed:5 }, { fx:"puff", at:[59,96] },
-    { move:"thornback", path:[[57,95],[56,94]], speed:5 }, { face:"thornback", dir:"right" },
+    { fx:"rustle", at:[57,94] }, { move:"thornback", path:[[58,95],[59,96]], speed:5, through:true }, { fx:"puff", at:[59,96] },
+    { move:"thornback", path:[[57,95],[56,94]], speed:5, through:true }, { face:"thornback", dir:"right" },
     { cam:"ada_hurt", speed:5 }, { wait:400 }, { cam:"wren", speed:6, nowait:true },
     { text:"b1_ch5_ada" }
   ],
