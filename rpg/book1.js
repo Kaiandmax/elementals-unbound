@@ -48,7 +48,6 @@
     { when:"b1_rules", unless:"b1_ch5_done", mode:"morning" },
     { when:"b1_ch5_done", unless:"b1_ch7", mode:"night" },
     { when:"b1_qf_late", unless:"b1_ch8", mode:"afternoon" },   // Ch 7: the other quarter-finals, an afternoon later
-    { when:"b1_final", unless:"b1_ch8_done", mode:"night" },
     { when:"b1_badges", unless:"b1_done", mode:"night" },
     { when:"b1_ch8_done", unless:"b1_done", mode:"dusk" },
   ];
@@ -70,8 +69,8 @@
   M.house.musicBy = [ { when:"b1_drawn", unless:"b1_ch7", music:"none" }, { when:"b1_badges", unless:"b1_done", music:"homecoming" }, { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning" } ];
   const lamplit = list => list.map(([when, unless]) => ({ when, unless, mode:"lamplit" }));
   M.house.tod = [ { when:"b1_drawn", unless:"b1_ch7", mode:"candle" }, ...lamplit([["b1_landed", "b1_ch5"], ["b1_ch7_done", "b1_ch8"], ["b1_badges", "b1_done"]]) ];
-  M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
-  M.inn_ford.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
+  M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_badges", "b1_done"]]);
+  M.inn_ford.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_ch5_done", "b1_ch7"], ["b1_badges", "b1_done"]]);
   M.tanner_house.tod = [{ mode:"lamplit" }];
 
   // Gates: a sign on the gate tile is solid, so a closed gate is a sign with words.
@@ -353,14 +352,14 @@
   [ [65,61,"right"], [66,62,"right"], [64,62,"right"], [66,63,"right"], [64,64,"right"], [66,64,"right"], [65,65,"right"], [64,66,"right"], [66,66,"right"], [65,67,"right"],   // west
     [67,68,"up"], [69,68,"up"], [71,68,"up"], [72,69,"up"], [68,69,"up"], [76,68,"up"], [77,69,"up"], [78,68,"up"], [80,68,"up"], [81,69,"up"], [70,69,"up"],       // south
     [81,61,"left"], [82,62,"left"], [81,63,"left"], [83,64,"left"], [81,65,"left"], [82,66,"left"], [84,62,"left"], [83,67,"left"] ]                                // east
-    .forEach(([x, y, dir], i) => town({ id:"crowd_sq" + i, x, y, dir, px:folk(i), ...sq7, talk:sqTalk(i) }));
-  town({ id:"dad_sq", x:74, y:68, dir:"up", px:"char_dad", ...sq7, talk:"b1_dad_sq" });
+    .forEach(([x, y, dir], i) => town({ id:"crowd_sq" + i, x, y, dir, px:folk(i), ...sq7, ...(i === 21 ? { unless:["b1_final", "b1_ch8"] } : {}), talk:sqTalk(i) }));
+  town({ id:"dad_sq", x:74, y:68, dir:"up", px:"char_dad", ...sq7, talk:[ { when:"b1_ch8", text:"b1_dad_ch8" }, { text:"b1_dad_sq" } ] });
   town({ id:"tilly_sq", float:true, x:74, y:67.1, dir:"up", px:"char_tilly", size:KID, layer:1.2, pose:[ { unless:"b1_jessa_gone7", as:"lift" } ], ...sq7, talk:"b1_tilly_sq" });   // up on Dad's shoulders
   town({ id:"hattie_sq", x:72, y:59, dir:"down", px:"char_hattie", ...sq7, talk:days([["b1_ch8", D("hattie_ch8")]], "b1_hattie_sq") });
   town({ id:"teo_sq", x:74, y:59, dir:"down", px:"char_teo", ...ground, talk:"b1_ch6_board" });
   town({ id:"table_sq", x:73, y:60, px:"furn_table", size:0.9, still:true, ...ground, talk:"b1_ch6_board" });
   town({ id:"board_sq", float:true, x:75.3, y:60, px:"@chalkboard", easel:true, still:true, ...ground, talk:"b1_ch6_board" });
-  town({ id:"mads_sq7", x:68, y:59, dir:"down", px:"char_mads", ...sq7, talk:"b1_mads_porch" });
+  town({ id:"mads_sq7", x:68, y:59, dir:"down", px:"char_mads", ...sq7, talk:[ { when:"b1_semi2", text:"b1_mads_porch_final" }, { text:"b1_mads_porch" } ] });
   // P1b: two at the back of the west crowd, facing the ground
   town({ id:"thatcher", x:63, y:63, dir:"right", px:"char_folk3", ...sq7, talk:"b1_thatcher_ch7" });
   town({ id:"netmaker", x:63, y:64, dir:"right", px:"char_folk4", ...sq7, talk:"b1_netmaker_ch7" });
@@ -393,9 +392,34 @@
   HV.ambBy.push({ when:"b1_ch7", unless:"b1_ch7_done", loops:["crowd"], vel:0.85, rect:[58,55,92,72] },
     { when:"b1_hush", unless:"b1_ch7_heard", loops:["crowd"], vel:0.35, rect:[58,55,92,72] },
     { when:"b1_squared", unless:"b1_jessa_beaten", loops:["crowd"], vel:0.3, rect:[58,55,92,72] });
-  town({ id:"coll_semi", x:69, y:62, dir:"down", when:"b1_ch8", unless:"b1_coll_beaten", talk:"b1_coll_semi", trainer:"b1_coll", flag:"b1_coll_beaten", win:"b1_coll_win" });
-  town({ id:"pell_final", x:71, y:62, dir:"left", when:"b1_coll_beaten", unless:"b1_final", talk:"b1_pell_final", trainer:"b1_pell", flag:"b1_pell_beaten", lostFlag:"b1_pell_won", win:"b1_pell_win", lose:"b1_pell_lose" });
-  town({ id:"ada_sq", x:74, y:61, dir:"left", when:"b1_ch8", unless:"b1_final", talk:"b1_ada_sq" });
+  /* Chapter 8 (08-the-final.md) on Chapter 7's duelling ground, day three. P1 b1_ch8_semi (stepping up to the ground: Coll on the
+     east mark; battle b1_coll) · win b1_ch8_semi_win: the handshake, Coll's father, then a cut to P2 (Pell v Ada watched from the
+     benches, four exchanges, Pell's far bigger) · P3 free on the square (Coll on the bench, Ada by the hall, Pell alone by the
+     landing) · P4 b1_ch8_final (stepping onto the west mark: the crowd goes quiet, one camera pass finds Jessa at the back, Pell
+     walks the length of the square and squares up properly, the crest fan; battle b1_pell) · P5a b1_ch8_won / P5b b1_ch8_lost,
+     both ending in the Chapter 9 card at dusk. Story's order (sheet 08 P6 note): the counter scene follows the badges, in Chapter 9.
+     Flags: b1_sf1_on · b1_sf_cut · b1_semi2 · b1_hush8 · b1_glimpse8(_x) · b1_final_sq · b1_cheer8 · then b1_final + b1_ch8_done. */
+  const d8 = { when:"b1_ch8", unless:"b1_final" };
+  town({ id:"coll_semi", x:79, y:64, dir:"left", px:"char_coll", when:"b1_ch8", unless:"b1_sf_cut", talk:"b1_coll_semi", trainer:"b1_coll", flag:"b1_coll_beaten", win:"b1_ch8_semi_win" });
+  town({ id:"coll_dad", x:81, y:64, dir:"left", px:"char_folk1", ...d8, talk:"b1_coll_dad" });   // a big man in a carter's coat
+  town({ id:"coll_bench8", x:71, y:67, dir:"up", px:"char_coll", pose:"sit", when:"b1_sf_cut", unless:"b1_final", talk:"b1_coll_qf" });
+  town({ id:"pell_sf", x:76, y:67, dir:"up", px:"char_pell", pose:[ { unless:"b1_sf_cut", as:"sit" } ], when:"b1_ch8", unless:"b1_semi2", talk:"b1_pell_draw" });
+  town({ id:"ada_sf", x:78, y:67, dir:"up", px:"char_ada", pose:[ { unless:"b1_sf_cut", as:"sit" } ], when:"b1_ch8", unless:"b1_semi2", talk:"b1_ada_draw" });
+  town({ id:"ada_sq", x:74, y:61, dir:"left", px:"char_ada", when:"b1_semi2", unless:"b1_final", talk:"b1_ada_sq" });
+  town({ id:"pell_wait", x:88, y:62, dir:"right", px:"char_pell", when:"b1_semi2", unless:"b1_final_sq", talk:"b1_pell_wait" });   // P3: alone, looking at the river
+  town({ id:"pell_final", x:79, y:64, dir:"left", px:"char_pell", when:"b1_final_sq", unless:"b1_final", talk:"b1_pell_final", trainer:"b1_pell", flag:"b1_pell_beaten", lostFlag:"b1_pell_won", win:"b1_ch8_won", lose:"b1_ch8_lost" });
+  town({ id:"jessa_glimpse", x:62, y:66, dir:"right", px:"char_jessa", when:"b1_glimpse8", unless:"b1_glimpse8_x", talk:"b1_jessa_cold" });   // P4: one camera pass, then gone
+  for (const [id, x, px, size] of [["pell_mon8", 71, "mon_fire3", 0.8], ["ada_mon8", 77, "mon_lightning1", 0.6], ["pell_monf", 77, "mon_fire3", 0.8]])
+    town({ id, x, y:64, dir:x < 74 ? "right" : "left", px, size, when:"b1_m_" + id, unless:"b1_m_" + id + "_x", talk:"b1_ch7_cards" });
+  // the crowd at its biggest: half the Toll Road has come in, filling the landing end too (crowd_sq21 makes way for Pell's walk)
+  [ [85,63,"left"], [86,64,"left"], [87,65,"left"], [88,64,"left"], [85,65,"left"], [86,66,"left"], [89,60,"down"], [90,61,"left"], [84,65,"left"], [87,67,"left"] ]
+    .forEach(([x, y, dir], i) => town({ id:"crowd8_" + i, x, y, dir, px:folk(i + 2), ...d8, talk:sqTalk(i + 3) }));
+  HV.scenes.push(
+    { id:"b1_ch8_semi", area:[67,59,80,66], when:"b1_ch8", unless:"b1_sf1_on", text:"b1_ch8_semi" },
+    { id:"b1_ch8_final", area:[68,63,70,65], when:"b1_semi2", unless:"b1_final_sq", text:"b1_ch8_final" },
+  );
+  HV.ambBy.push({ when:"b1_ch8", unless:["b1_hush8", "b1_ch8_done"], loops:["crowd"], vel:0.9, rect:[58,55,92,72] },
+    { when:"b1_cheer8", unless:"b1_ch8_done", loops:["crowd"], vel:1, rect:[58,55,92,72] });
   // the badges at dusk
   crowd("crowd_badge", "b1_ch8_done", "b1_done", [[67,61,"right","b1_crowd_badge1"], [65,61,"right","b1_crowd_badge2"], [75,63,"left","b1_crowd_badge3"], [76,61,"left","b1_crowd_badge4"]]);
   town({ id:"hattie_badge", x:70, y:60, dir:"down", when:"b1_ch8_done", unless:"b1_done", talk:"b1_hattie_badge" });
@@ -403,7 +427,7 @@
   town({ id:"coll_badge", x:72, y:62, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:"b1_coll_badge" });
   town({ id:"ada_badge", x:73, y:62, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:[ { when:"b1_helped_ada", text:"b1_ada_badge_helped" }, { text:"b1_ada_badge" } ] });
   town({ id:"jessa_back", x:63, y:59, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_back_warm" }, { text:"b1_jessa_back" } ] });
-  HV.scenes.push({ id:"b1_badges", area:[64,59,90,70], when:"b1_ch8_done", unless:"b1_badges", text:"b1_badges" });
+  HV.scenes.push({ id:"b1_badges", area:[64,59,90,70], when:"b1_ch8_done", unless:"b1_badges", text:"b1_ch9_badges" });
   // after Book 1
   town({ id:"jessa_after", x:64, y:64, dir:"down", when:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_after_warm" }, { text:"b1_jessa_after" } ] });
   town({ id:"pell_after", x:87, y:60, dir:"down", when:"b1_done", talk:"b1_pell_after" });
