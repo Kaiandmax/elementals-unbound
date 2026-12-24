@@ -19,7 +19,7 @@
      Ch 4      scene_b1_ch4_waiting · b1_barge_in · b1_crowd_home · b1_mads_in · b1_landed · b1_inn (the inn scene) · b1_plate · b1_plate_back · b1_ch5 (home)
      Ch 5      b1_rush (the yard empties) · b1_doors · b1_rules (gate open) · b1_gone · b1_sun1-3 (the sun) · <wild>_beaten / <wild>_gone ·
                b1_bound + b1_jar_<el> (the jar, remembered) · b1_runner_in · b1_ada_done (b1_helped_ada: remembered) · b1_dusk · b1_ch5_done
-     Ch 6      b1_drawn · b1_ch7 (home)
+     Ch 6      b1_bk1-4 (the bracket chalked) · b1_drawn · b1_jessa_out6 · b1_inn6 (the inn after the draw) · b1_dad_down / b1_dad_up (the stairs) · b1_ch7 (home)
      Ch 7      b1_jessa_beaten · b1_jessa_follow | b1_jessa_letbe (remembered) · b1_ch7_done · b1_ch8 (home)
      Ch 8      b1_coll_beaten · b1_final (b1_pell_beaten | b1_pell_won) · b1_ch8_done
      Ch 9      b1_badges (= b1_licensed, the Tin rank) · b1_done (end of Book 1; the gates open) */
@@ -56,6 +56,7 @@
     { when:"b1_sera", unless:"b1_pro_done", music:"seraphine" },
     { when:"b1_stag_gap", unless:"b1_pro_done", music:"battle-stag" },
     { when:"b1_reeds", unless:"b1_pro_done", music:"none" },
+    { when:"b1_drawn", unless:"b1_ch7", music:"brindle-night", rect:[44,33,132,112] },   // Ch 6 P3: the town at night
     // Chapters 1-3 (Music's #154 arrangements, music/tracks/README.md): the mill and meadow in the morning, the square on market day
     { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning", rect:[74,33,83,47] },
     { when:"b1_ch3", unless:"b1_ch3_done", music:"brindle-morning", rect:[74,33,94,47] },
@@ -63,9 +64,9 @@
     { when:"b1_ch8_done", unless:"b1_done", music:"homecoming", rect:[53,48,132,85] },
     { when:"b1_ch7", unless:"b1_final", music:"battle-tournament", rect:[53,48,132,85] },
   ];
-  M.house.musicBy = [ { when:"b1_badges", unless:"b1_done", music:"homecoming" }, { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning" } ];
+  M.house.musicBy = [ { when:"b1_drawn", unless:"b1_ch7", music:"none" }, { when:"b1_badges", unless:"b1_done", music:"homecoming" }, { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning" } ];
   const lamplit = list => list.map(([when, unless]) => ({ when, unless, mode:"lamplit" }));
-  M.house.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_drawn", "b1_ch7"], ["b1_ch7_done", "b1_ch8"], ["b1_badges", "b1_done"]]);
+  M.house.tod = [ { when:"b1_drawn", unless:"b1_ch7", mode:"candle" }, ...lamplit([["b1_landed", "b1_ch5"], ["b1_ch7_done", "b1_ch8"], ["b1_badges", "b1_done"]]) ];
   M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
   M.inn_ford.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
   M.tanner_house.tod = [{ mode:"lamplit" }];
@@ -195,7 +196,7 @@
   town({ id:"baker", x:113, y:66, dir:"down", when, unless, talk:[ { when:"b1_flour", text:"b1_baker_after" }, { when:"b1_flour_up", text:"b1_ch1_baker" }, { text:"b1_baker_early" } ] });
   town({ id:"fisher", x:89, y:63, dir:"right", when:"b1_pro_done", unless:"b1_ch4", talk:"b1_fisher" });
   town({ id:"gatekeeper", x:64, y:54, dir:"down", when:"b1_pro_done", talk:days([["b1_done", D("gate_done")]], D("gate_ch1")) });
-  town({ id:"watch", x:124, y:48, dir:"left", when:"b1_pro_done", talk:"b1_watch" });
+  town({ id:"watch", x:124, y:48, dir:"left", when:"b1_pro_done", talk:[ { when:"b1_ch5_done", unless:"b1_ch7", text:"b1_night_watch" }, { text:"b1_watch" } ] });
   // out in the Hearthvale: people on the roads
   town({ id:"farmhand", x:72, y:87, dir:"down", when:"b1_pro_done", route:{ pts:[[72,87],[80,87]], wait:2400, speed:1 }, talk:"b1_farmhand" });
   town({ id:"drover", x:136, y:55, dir:"right", when:"b1_pro_done", route:{ pts:[[136,55],[150,52],[164,56]], wait:3000, speed:1.1 }, talk:"b1_drover" });
@@ -355,7 +356,8 @@
      oil can) · P3 Tilly (b1_ch1_tilly), the moment the last chore is done, or on coming back in · P4 eat first: the hearth, and Dad
      stops you once at the door · P5 the flour on Wren's shoulders through the town to the baker (b1_ch1_baker). ---- */
   const H = M.house.npcs;
-  M.house.ambBy = [ { when:"b1_pro_done", unless:"b1_job_sluice", loops:["mill-wheel"], vel:0.45 }, { when:"b1_job_sluice", loops:["mill-wheel-fast"], vel:0.45 } ];
+  M.house.ambBy = [ { when:"b1_pro_done", unless:"b1_job_sluice", loops:["mill-wheel"], vel:0.45 }, { when:"b1_job_sluice", unless:"b1_drawn", loops:["mill-wheel-fast"], vel:0.45 },
+    { when:"b1_ch7", loops:["mill-wheel-fast"], vel:0.45 }, { when:"b1_drawn", unless:"b1_ch7", loops:["mill-wheel-slow"], vel:0.4 } ];   // Ch 6: the sluice down for the night
   const carry = [ { when:"b1_grain", unless:"b1_job_hopper", as:"carry" }, { when:"b1_flour_up", unless:"b1_flour", as:"carry" } ];
   M.house.wrenPose = carry; HV.wrenPose = carry.slice(1);
   // The way out: shut until Dad's set the morning's work; after Tilly, take the flour and eat (Dad says so once).
@@ -383,9 +385,10 @@
     { unless:"b1_done", text:"b1_dad_ch8" }, { text:"b1_dad_after" } ];
   // Ch 3 P0: on the morning of Chapter 3 Dad is out in the yard loading Pruett's cart (dad_pruett) until that scene sends him in.
   // Same id in three entries with separate flags, so scenes that move "dad" find whichever is shown.
-  for (const [when, unless] of [["b1_tilly_done", "b1_ch3"], [["b1_ch3", "b1_pruett_gone"], "b1_ch4"], ["b1_ch4", null]])
+  for (const [when, unless] of [["b1_tilly_done", "b1_ch3"], [["b1_ch3", "b1_pruett_gone"], "b1_ch4"], ["b1_ch4", "b1_drawn"], ["b1_ch7", null]])
     npc(H, { id:"dad", x:8, y:4, dir:"right", when:[].concat(when, "b1_tilly_done"), unless, talk:dadTalk });
-  npc(H, { id:"bea", x:6, y:4, dir:"left", when:"b1_pro_done", pose:[ { unless:"b1_tilly_done", as:"work" } ], talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
+  for (const [when, unless] of [["b1_pro_done", "b1_drawn"], ["b1_ch7", null]])   // Ch 6: asleep upstairs the night of the draw
+  npc(H, { id:"bea", x:6, y:4, dir:"left", when, unless, pose:[ { unless:"b1_tilly_done", as:"work" } ], talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
   npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:32, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
   npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:32, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
   // outside: the sluice gate, and Dad with the oil can once it's freed
@@ -396,13 +399,19 @@
   // Ch 4 P4: three places set at the table (Dad, Bea, Wren); a fourth plate goes down at the empty end and back onto the shelf (b1_plate)
   for (const [i, x, y] of [[1, 5, 3], [2, 5, 4], [4, 4, 3]]) npc(H, { id:"plate_" + i, x, y, px:"@plate", still:true, layer:1.6, when:"b1_inn", unless:"b1_ch5", talk:"b1_plate" });
   npc(H, { id:"plate_3", x:4, y:4, px:"@plate", still:true, layer:1.6, when:"b1_plate", unless:"b1_plate_back", talk:"b1_plate" });
+  /* Ch 6 P4 (and Ch 9): the stairs up to the bedrooms against the left wall, bottom step on row 6, top at row 2 (drawn behind
+     whoever sits on them). The night of the draw the room has one candle on the table (tod "candle"); Dad comes down the stairs
+     with his own (dad_night, candle:true) and sits two steps below Wren. */
+  npc(H, { id:"stairs", x:1, y:6, px:"@stairs", still:true, layer:-5, when:"b1_pro_done", talk:[ { when:"b1_drawn", unless:"b1_ch7", text:"b1_ch6_stairs_look" }, { text:"b1_stairs" } ] });
+  npc(H, { id:"candle_table", x:4, y:3, px:"@candle", still:true, layer:1.6, candle:true, when:"b1_drawn", unless:"b1_ch7", talk:"b1_ch6_stairs_look" });
+  npc(H, { id:"dad_night", x:2, y:2, dir:"down", px:"char_dad", candle:true, when:["b1_drawn", "b1_dad_down"], unless:["b1_ch7", "b1_dad_up"], talk:"b1_ch6_stairs_look" });
   npc(H, { id:"mads_home", x:7, y:3, dir:"left", when:"b1_badges", unless:"b1_done", talk:"b1_mads_home" });
   M.house.scenes.push(
     { id:"b1_ch1_wake", now:true, when:"b1_pro_done", unless:"b1_dad_talk1", text:"b1_ch1_wake" },
     { id:"b1_ch1_tilly", now:true, when:["b1_job_hopper", "b1_job_sacks", "b1_job_sluice"], unless:"b1_tilly_in", text:"b1_ch1_tilly" },
     { id:"b1_home2", when:["b1_signed", "b1_jessa_met"], unless:"b1_ch3", text:"b1_ch2_supper" },
     { id:"b1_ch4_home", when:["b1_landed", "b1_inn"], unless:"b1_ch5", text:"b1_ch4_home" },
-    { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_home6" },
+    { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_ch6_stairs" },
     { id:"b1_home7", when:"b1_ch7_done", unless:"b1_ch8", text:"b1_home7" },
     { id:"b1_home9", when:"b1_badges", unless:"b1_done", text:"b1_home9", end:"b1_end_card" },
   );
@@ -414,14 +423,19 @@
   npc(B, { id:"sowerby", x:10, y:2, dir:"down", when:"b1_pro_done", binder:{ id:"sowerby", when:"b1_sowerby" },
            talk:[ { unless:"b1_sowerby", text:"b1_ch2_sowerby", sets:"b1_sowerby" }, ...days([["b1_ch8_done", D("sowerby_after")]], D("sowerby_bind")) ] });
   npc(B, { id:"jessa_hall", x:6, y:5, dir:"left", pose:"lean", when:"b1_flour", unless:["b1_jessa_met", "b1_ch3"], talk:"b1_ch2_jessa" });
-  npc(B, { id:"mads_hall", x:12, y:6, dir:"left", when:"b1_landed", unless:"b1_badges", talk:"b1_mads_hall" });
-  for (const [id, x, y, dir] of [["hattie_draw", 7, 4, "down"], ["jessa_draw", 5, 6, "up"], ["pell_draw", 9, 6, "up"], ["coll_draw", 4, 5, "right"], ["ada_draw", 10, 5, "left"], ["hope_draw1", 6, 7, "up"], ["hope_draw2", 8, 7, "up"]])
-    npc(B, { id, x, y, dir, when:"b1_ch5_done", unless:"b1_ch7", talk:"b1_" + id });
+  npc(B, { id:"mads_hall", x:12, y:6, dir:"left", when:"b1_landed", unless:"b1_badges", pose:[ { when:"b1_ch5_done", unless:"b1_ch7", as:"work" } ], talk:"b1_mads_hall" });
+  /* Ch 6 (06-the-draw.md): the eight in a half circle facing Hattie. hope_draw1 is Robin Carse, hope_draw2 Nell Ashby, and Sim
+     Pruett is new (Story's bracket). Jessa leaves the hall as Wren reaches her after the draw (b1_ch6_jessa). Teo chalks the
+     bracket on the board by his desk (@chalkboard: b1_bk1-4 are the pairs chalked so far). Mads writes in his corner. */
+  for (const [id, x, y, dir, px] of [["hattie_draw", 7, 4, "down"], ["pell_draw", 9, 6, "up"], ["coll_draw", 4, 5, "right"], ["ada_draw", 10, 5, "left"], ["hope_draw1", 6, 7, "up"], ["hope_draw2", 8, 7, "up", "char_folk2"], ["sim_draw", 8, 6, "up", "char_folk3"]])
+    npc(B, { id, x, y, dir, px, when:"b1_ch5_done", unless:"b1_ch7", talk:"b1_" + id });
+  npc(B, { id:"jessa_draw", x:5, y:6, dir:"up", when:"b1_ch5_done", unless:["b1_ch7", "b1_jessa_out6"], talk:[ { when:"b1_drawn", text:"b1_ch6_jessa" }, { text:"b1_jessa_draw" } ] });
+  npc(B, { id:"chalkboard", x:4, y:1, px:"@chalkboard", still:true, layer:-1, when:"b1_pro_done", talk:[ { when:"b1_drawn", unless:"b1_ch8_done", text:"b1_ch6_board" }, { text:"b1_board" } ] });
   npc(B, { id:"pell_counter", x:9, y:4, dir:"up", when:"b1_final", unless:"b1_ch8_done", talk:"b1_pell_counter" });
   M.hall_ford.scenes.push(
     { id:"b1_hall_first", when:"b1_flour", unless:"b1_signed", text:"b1_ch2_hall" },
     { id:"b1_ch6_bind", when:"b1_ch5_done", unless:"b1_drawn", text:"b1_ch6_bind" },   // Ch 6 P0, chains into the draw
-    { id:"b1_draw", when:["b1_ch5_done", "scene_b1_ch6_bind"], unless:"b1_drawn", text:"b1_draw" },
+    { id:"b1_draw", when:["b1_ch5_done", "scene_b1_ch6_bind"], unless:"b1_drawn", text:"b1_ch6_draw" },
   );
 
   /* ---- Chapter 2 restaged from Story's scene sheet (story/book1/scenes/02-the-notice-board.md, v0.118): P1 the town after the fire
@@ -466,7 +480,23 @@
   npc(I, { id:"ada_inn", x:10, y:6, dir:"left", pose:"sit", when:"b1_landed", unless:"b1_ch5", talk:"b1_ada_inn" });
   npc(I, { id:"bowl_inn", x:9, y:5, px:"@bowl", still:true, layer:1.6, when:"b1_landed", unless:"b1_ch5", talk:"b1_coll_inn" });
   M.inn_ford.scenes.push({ id:"b1_ch4_inn", when:"b1_landed", unless:"b1_inn", sets:"b1_inn", text:"b1_ch4_inn" });
-  npc(I, { id:"drinker", x:3, y:2, dir:"right", when:"b1_pro_done", talk:days([["b1_ch7", D("drinker_ch7")], ["b1_ch4", D("drinker_ch4")]], D("drinker_ch1")) });
+  npc(I, { id:"drinker", x:3, y:2, dir:"right", when:"b1_pro_done", talk:[ { when:"b1_ch5_done", unless:"b1_ch7", text:"b1_night_inn" }, ...days([["b1_ch7", D("drinker_ch7")], ["b1_ch4", D("drinker_ch4")]], D("drinker_ch1")) ] });
+  /* Ch 6 P3b (06-the-draw.md): the inn after the draw, overheard. Same table as Chapter 4: Pell 9,4, Coll 10,5, Ada 10,6, the bowl
+     9,5. Plays the first time Wren comes into the inn that night (b1_inn6); after it, their talk lines. Music stops at the door
+     (the hearth and the river instead). */
+  const inn6 = { when:"b1_drawn", unless:"b1_ch7" };
+  npc(I, { id:"pell_inn6", x:9, y:4, dir:"down", pose:"sit", ...inn6, talk:"b1_pell_inn6" });
+  npc(I, { id:"coll_inn6", x:10, y:5, dir:"left", pose:"sit", ...inn6, talk:"b1_coll_inn6" });
+  npc(I, { id:"ada_inn6", x:10, y:6, dir:"left", pose:"sit", ...inn6, talk:"b1_ada_inn6" });
+  npc(I, { id:"bowl_inn6", x:9, y:5, px:"@bowl", still:true, layer:1.6, ...inn6, talk:"b1_coll_inn6" });
+  M.inn_ford.scenes.push({ id:"b1_ch6_inn", when:"b1_drawn", unless:["b1_ch7", "b1_inn6"], sets:"b1_inn6", text:"b1_ch6_inn" });
+  M.inn_ford.musicBy = [ { when:"b1_drawn", unless:"b1_ch7", music:"none" } ];
+  M.inn_ford.ambBy = [ { when:"b1_drawn", unless:"b1_ch7", loops:["hearth"], vel:0.4 } ];
+  /* Ch 6 P3, the town at night: a watchman on the north gate (on the way home; the east gate's watch has the same line), the
+     fisher at the landing, brindle-night over the town (Music's cue table). */
+  town({ id:"night_watch", x:62, y:49, dir:"down", px:"char_folk3", ...inn6, talk:"b1_night_watch" });
+  town({ id:"night_fisher", x:89, y:62, dir:"right", ...inn6, talk:"b1_night_fisher" });
+  HV.ambBy.push({ when:"b1_drawn", unless:"b1_ch7", loops:["river"], vel:0.35, rect:[84,56,96,70] });
 
   /* ---- The Tanners' house (only if you go after Jessa) ---- */
   npc(M.tanner_house.npcs, { id:"jessa_home", x:5, y:2, dir:"down", when:"b1_jessa_follow", unless:"b1_done", talk:"b1_jessa_home_again" });
@@ -1449,7 +1479,7 @@ Object.assign(RPG_TEXT, {
       .map(([el, card]) => ({ when:"b1_jar_" + el, text:[{ give:card }] })),
     "Sowerby: First one's on the hall. After this, you pay like everybody else.",
     "The card's warm. It hums, very faintly, if you hold it to your ear.",
-    { text:"b1_draw" }
+    { text:"b1_ch6_draw" }
   ],
 
   /* ---- Chapter 6: The Draw ---- */
@@ -1476,6 +1506,104 @@ Object.assign(RPG_TEXT, {
     "Dad: Then it turns.",
     "He goes back to bed.",
     { fx:"fadeout", ms:1200 },
+    { chapter:"Chapter 7", title:"Jessa" },
+    { sets:"b1_ch7" },
+    { fx:"fadein", ms:1200 },
+    "Day two. The whole town is in the square."
+  ],
+
+  /* ---- Chapter 6 restaged from Story's sheet (story/book1/scenes/06-the-draw.md). Words are the sheet's; "(draft)" lines are mine.
+     P1 b1_ch6_draw (chained from b1_ch6_bind) · P2 b1_ch6_jessa (she leaves as Wren reaches her) · P3 night folk · P3b b1_ch6_inn
+     · P4 b1_ch6_stairs (the mill's new stairs, one candle). ---- */
+  b1_ch6_draw: [
+    { pose:"hattie_draw", as:"lift" }, { wait:700 },
+    "Hattie takes her hat off her head. Nobody has ever seen her do that.",
+    { music:"none" },
+    "Eight names on scraps of paper. Hattie drops them into her own hat and gives it a shake.",
+    { pose:"hattie_draw", as:"hold" },
+    "Hattie: First out of the hat plays the second. Calder, you're first. In you go.",
+    { move:"wren", to:[7,5], speed:2.2 }, { face:"wren", dir:"up" }, { pose:"wren", as:"hand" },
+    { wait:1300 },
+    { pose:"wren", as:"" },
+    { show:"scrap", n:"J. Tanner", title:"A scrap of paper" },
+    "You draw Jessa.",
+    { pose:"mads_hall", as:"" }, { cam:[11,5], speed:5 }, { wait:1500 }, { pose:"mads_hall", as:"work" }, { wait:500 },
+    { cam:"wren", speed:5 },
+    { move:"teo", path:[[4,2]], speed:2 }, { face:"teo", dir:"up" }, { pose:"teo", as:"work" }, { sfx:"chalk" }, { sets:"b1_bk1" }, { wait:900 }, { pose:"teo", as:"" },
+    { face:"coll_draw", dir:"@jessa_draw" }, { face:"pell_draw", dir:"@jessa_draw" }, { face:"ada_draw", dir:"@jessa_draw" }, { face:"hope_draw1", dir:"@jessa_draw" }, { face:"hope_draw2", dir:"@jessa_draw" }, { face:"sim_draw", dir:"@jessa_draw" },
+    { face:"jessa_draw", dir:"down" }, { wait:1100 }, { face:"jessa_draw", dir:"@wren" }, { wait:500 },
+    "Jessa: Don't you dare go easy.",
+    { move:"wren", to:[7,6], speed:2.2 }, { face:"wren", dir:"up" },
+    { face:"hattie_draw", dir:"@coll_draw" }, { move:"coll_draw", to:[6,4], speed:2.4 }, { pose:"coll_draw", as:"hand" }, { wait:500 }, { pose:"coll_draw", as:"" }, { move:"coll_draw", to:[4,5], speed:2.4 }, { sfx:"chalk" }, { sets:"b1_bk2" },
+    { face:"hattie_draw", dir:"@pell_draw" }, { move:"pell_draw", to:[8,4], speed:2.4 }, { pose:"pell_draw", as:"hand" }, { wait:500 }, { pose:"pell_draw", as:"" }, { move:"pell_draw", to:[9,6], speed:2.4 }, { sfx:"chalk" }, { sets:"b1_bk3" },
+    { face:"hattie_draw", dir:"@ada_draw" }, { move:"ada_draw", to:[8,5], speed:1.6, limp:true }, { pose:"ada_draw", as:"hand" }, { wait:500 }, { pose:"ada_draw", as:"" }, { move:"ada_draw", to:[10,5], speed:1.6, limp:true }, { sfx:"chalk" }, { sets:"b1_bk4" },
+    { face:"teo", dir:"down" }, { move:"teo", to:[3,2], speed:2 }, { face:"teo", dir:"down" },
+    { show:"bracket", rows:[["Calder", "Tanner"], ["Barrow", "Pruett"], ["Varrane", "Ashby"], ["Quill", "Carse"]], title:"The bracket, in Teo's chalk" },
+    { pose:"hattie_draw", as:"" }, { face:"hattie_draw", dir:"down" },
+    { face:"coll_draw", dir:"@hattie_draw" }, { face:"pell_draw", dir:"up" }, { face:"ada_draw", dir:"left" }, { face:"hope_draw1", dir:"up" }, { face:"hope_draw2", dir:"up" }, { face:"sim_draw", dir:"up" }, { face:"jessa_draw", dir:"up" },
+    { text:"b1_hattie_draw" },
+    { music:"map" },
+    { sets:"b1_drawn" }
+  ],
+  b1_ch6_jessa: [
+    { text:"b1_jessa_draw" },
+    { move:"jessa_draw", path:[[5,8],[6,8],[6,9]], speed:3 }, { sfx:"door-creak" },
+    { sets:"b1_jessa_out6" }
+  ],
+  b1_sim_draw: ["Sim: Barrow. The wagon lad. He's quick. I'm not. Never have been."],
+  b1_ch6_board: ["Calder v Tanner. Barrow v Pruett. Varrane v Ashby. Quill v Carse. Teo's chalk, very neat."],
+  b1_board: ["(draft) The hall's chalkboard. Somebody has written MILK and rubbed it out."],
+  b1_night_watch: ["Watch: Can't sleep? Nor can half the town. I've seen more candles tonight than at midwinter."],
+  b1_night_fisher: ["Fisher: Jessa Tanner was down here an hour ago. Throwing stones at the river. I didn't ask."],
+  b1_night_inn: ["Hob's girl and the miller's. In the first round. Somebody up there's got a nasty sense of humour."],
+  b1_ch6_inn: [
+    { sfx:"door-creak" }, { wait:600 },
+    "Coll: Sim Pruett. I don't know anything about Sim Pruett.",
+    "Ada: He counts his charge on his fingers under the table. He thinks nobody sees.",
+    "Coll: How do you know that?",
+    "Ada: I watched him all afternoon. You were eating.",
+    "Coll: Who's Robin Carse, then?",
+    "Ada: Robin Carse is my problem. Eat your stew.",
+    { face:"coll_inn6", dir:"up" }, { pose:"coll_inn6", as:"hand" }, { wait:500 },
+    "Coll: You've got Nell Ashby. She's nice. She lent me a pencil.",
+    { pose:"coll_inn6", as:"sit" }, { wait:2200 },
+    "Ada: He's been like that since the draw.",
+    "Pell: I'm thinking.",
+    "Coll: About Nell?",
+    "Pell: No.",
+    { pose:"pell_inn6", as:"hold" }, { sfx:"cup-down" }, { wait:800 }, { pose:"pell_inn6", as:"sit" },
+    { face:"pell_inn6", dir:"@wren" }, { wait:1200 }, { face:"pell_inn6", dir:"down" }, { wait:500 },
+    { face:"coll_inn6", dir:"@wren" },
+    "Coll: Jessa Tanner. That's rotten luck. Really rotten.",
+    { face:"ada_inn6", dir:"@wren" },
+    "Ada: Go to bed, Wren. We're all about to."
+  ],
+  b1_coll_inn6: ["Coll: Ada says I'll beat Sim if I don't rush. I always rush. That's my whole plan."],
+  b1_ada_inn6: ["Ada: I'm not worried about Robin. I'm worried about my ankle, and I'm not talking about my ankle."],
+  b1_pell_inn6: ["Pell: Not tonight, Calder."],
+  b1_stairs: ["(draft) The stairs up to the bedrooms. The third one creaks. Everybody knows which."],
+  b1_ch6_stairs_look: ["(draft) One candle, and the wheel turning slowly in the dark."],
+  b1_ch6_stairs: [
+    { move:"wren", path:[[4,6],[2,6],[1.6,4]], speed:1.6 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" },
+    "You can't sleep.",
+    { tint:"#101830", a:0.3, ms:2200 }, { wait:1600 },
+    { sfx:"door-creak" }, { wait:700 },
+    { sets:"b1_dad_down" }, { move:"dad_night", path:[[2.3,2.4],[2.3,5.2]], speed:0.9 }, { face:"dad_night", dir:"down" }, { pose:"dad_night", as:"sit" }, { wait:900 },
+    "Dad: Wheel's slow tonight. Hear it? I had the sluice down at ten.",
+    "Dad: Your gran used to say you can tell what kind of day it'll be from the wheel at night. I've never once been able to.",
+    "Dad: Hob Tanner taught me to play, you know. Before you were born. Sat right there. He was terrible at it.",
+    "Dad: Lost every game, and laughed every time.",
+    "Dad: Jessa plays like him. Don't let that fool you. She doesn't laugh when she loses.",
+    { wait:900 },
+    { pose:"dad_night", as:"work" }, { wait:700 }, { pose:"dad_night", as:"" },
+    { move:"dad_night", to:[2.3,4.2], speed:0.8 }, { face:"dad_night", dir:"left" }, { pose:"dad_night", as:"hand" }, { wait:1300 },
+    "Dad: Bed.",
+    { pose:"dad_night", as:"" }, { move:"dad_night", to:[2.3,2.2], speed:0.9 }, { sets:"b1_dad_up" },
+    { wait:1400 },
+    { pose:"wren", as:"" }, { move:"wren", to:[1.6,2.4], speed:1.2 },
+    { tint:"none", ms:400, nowait:true },
+    { fx:"fadeout", ms:1200 },
+    { warp:{ map:"house", x:5, y:5, dir:"down" } },
     { chapter:"Chapter 7", title:"Jessa" },
     { sets:"b1_ch7" },
     { fx:"fadein", ms:1200 },
