@@ -22,6 +22,8 @@ if _git('rev-parse','--is-shallow-repository')=='false':
     # Last updated: the date of the newest commit that changed the game (today, for a build with uncommitted changes).
     import datetime
     ver['date'] = datetime.date.today().isoformat() if ver['dirty'] else (_git('log','-1','--format=%cs','--',*(TCG_PATHS+RPG_PATHS)) or '')
+    # ...and its exact time (ISO 8601 with offset), which the page shows in the player's own time zone.
+    ver['at'] = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat() if ver['dirty'] else (_git('log','-1','--format=%cI','--',*(TCG_PATHS+RPG_PATHS)) or '')
 assert s.count('/*__VERSION__*/{ v:"dev", tcg:0, rpg:0, dirty:false, date:"" }')==1
 s=s.replace('/*__VERSION__*/{ v:"dev", tcg:0, rpg:0, dirty:false, date:"" }', json.dumps(ver))
 assert s.count('/*__CARDS__*/')==1
