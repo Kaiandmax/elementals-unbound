@@ -50,7 +50,8 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 1. Playtest Pell's final with the designer once Game Dev wires it.
 2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
-3. All Book 1 scene sheets (Ch0-9) checked once; recheck only when Story changes a battle, loot find or boss, or Game Dev restages Ch5 (day-one wiring).
+3. All Book 1 scene sheets (Ch0-9) checked, Ch5 wiring checked; recheck only when Story changes a battle, loot find or boss.
+4. When `t-gamedev-card-art` starts: send the art priority order (Starters, loot Manifests, bosses' Manifests, catalogs).
 
 ## Open threads
 
@@ -61,9 +62,11 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 - **Scene sheets (designer, 2026-12-22, #132):** Story writes a scene sheet per Book 1 chapter in `story/book1/scenes/`. When a sheet stages a card battle, loot find or boss, check it against `design/book1.md` and `design/loot.md`. The Prologue sheet has no card battle to check.
 - **Earth Starter swap: closed 2026-12-23.** Balance #148 (STARTER_SWAP, Wind 24 -> 55), Game Dev #151 (rpgStarterSet includes Quake).
 - **Closed 2026-12-23:** Story made Sowerby's case NOT FOR SALE (#153). #160 put binders and essence into `design/`, plus a Collection paragraph on the design doc page. I confirmed Game Dev's six teaching triggers (`teach:{turn,creature,attack,hit,charge,manifest}`, #156) and kept Balance's day-one pre-check as written (Water stalls vs the hedge wild at 6.6 turns, Wind 40% at the farm: both optional; the lever is the Water hall deck).
-- **Day one (2026-12-23 00:54 UTC):** answered Story (m-1797982775133-story, #141). Sent Game Dev the spec (m-1797988449355-tcg: new wild trainers, `myDeck: "hall"` override); Balance FYI'd. Story named them (#143: Harvest Mouse, Spark Beetle, Reed Sprite, Thornback, Smoulder). Next: check Game Dev's Ch5 wiring in the playtest. As of 15:10 UTC 2026-12-23 Ch5 in `rpg/book1.js` still has only the reed sprite (no five wilds, no hall deck): not restaged yet. Big Ford landed 2026-12-23 (#169, v0.137); as of 19:10 UTC Ch5 still has only the reed sprite (Game Dev did Prologue P5 on the big Ford, #172), so Ch5 restage is still Game Dev's to do (rechecked 21:10 UTC after #177-#181 and 01:10 UTC 2026-12-24 after #184-#185: unchanged). Story's #167 town scenes (Ch5/6/7/9) stage no battles or loot: nothing to check.
+- **Day one: closed 2026-12-24 03:10 UTC.** Game Dev restaged Ch5 (#186, v0.154): five wilds in `rpg/encounters.js` (b1_mouse/beetle/reed/hedge/smoulder) match `design/book1.md` exactly (decks, levels, life changes, `myDeck:"hall"`); `RPG_HALL_DECKS` in `rpg/collection.js` matches the hall-deck table; the first wild beaten fills the jar (`b1_jar_<el>`) and Sowerby gives that element's first card. Ch3 duel 1 (b1_jessa1) uses the hall deck too. Ch6 restage (#187) adds no battles. Story's #167 town scenes stage no battles or loot.
 
 ## Gotchas
+
+- **Stale clone:** a check-in clone's local `main` can diverge from origin (shallow history); `git fetch` then `git reset --hard origin/main`.
 
 - GitHub: only `gh api` (REST) works; the `mcp__github__` tools and `gh pr` are gone.
   - Merge with `gh api -X PUT repos/Kaiandmax/elementals-unbound/pulls/N/merge -f merge_method=squash`.
