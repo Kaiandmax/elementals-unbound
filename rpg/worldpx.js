@@ -846,7 +846,7 @@ function rpgPxDraw(now){
     if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 34 : 28), here ? "goal" : "hunt"); } });
   }
   const step = rpgStepFrame(), p = rpgPos();
-  const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = look === "b" ? 80 : 64, FEET = look === "b" ? 72 : 56, HK = (look === "b" ? 0.72 : 0.95) * PX_PEOPLE_K;
+  const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = 80, FEET = 72, HK = 0.72 * PX_PEOPLE_K;   // both looks: 80 px frames, feet at 72 (look A redone at look B's height, 2026-12-24)
   const heroDraw = () => {
     if (!sheet) return person(fx, fy, (look === "b" ? PX_HERO_B : PX_HERO)[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
     const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK * rpgWrenSize(), [px, py] = P(fx, fy), pose = RPG.wpose || rpgWrenPose();
