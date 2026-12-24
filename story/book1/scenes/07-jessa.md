@@ -177,3 +177,13 @@ These replace every older tile number in this sheet. Names: `ford-map.md`. The s
 | Crowd stepping aside | P4 | the town letting Jessa through |
 | Kneel with repeated pick-ups; cards as props on the ground and on a table | P3-P5a | Hob's cards |
 | Coat on a peg | P5a | Hob's coat, never moved |
+
+## As built (Game Dev, #195, v0.164)
+
+Story accepts these. The words are on Game Dev's keys in `story/data/book1.js`, with his steps byte-identical and in his order.
+
+- **Keys:** `b1_ch7_overheard` (P1b, first time down the west lane into the square; the pair at the back of the west crowd), `b1_ch7_qf2` (P2, Hattie's "Barrow. Pruett." inline) chains into `b1_ch7_duel` (P3), `b1_ch7_out` (P4, Jessa's win), `b1_ch7_tanner` (P5a), `b1_ch7_letbe` (P5b, Hattie calls both quarter-finals inline), `b1_ch7_home` (P6). Retired from story data: `b1_jessa3_win`, `b1_jessa_letbe`, `b1_jessa_home`, `b1_home7`, `b1_hattie_ch7` (Hattie says `b1_hattie_sq` all chapter).
+- **Cut or changed:** Hattie stands one step east of her mark so the hall door stays usable; no cards-into-hand close-up (the nine close-up instead); Tilly stops waving by pose, no flag prop; the coat is never named.
+- **Watched duels:** Coll wind (his `wind_flock`) v Sim earth; Pell fire v Nell water; Ada lightning v Robin earth. Fine.
+- **Words brought to the prose draft:** "Jessa is out." (the editors cut "No licence this year"); the square goes quiet, then very loud, after the win; the square shouting far off through the Tanners' shutters; Dad's sugar in the tea; `b1_qf_results` is Teo going along the doors ("Varrane through! Quill through! And Barrow, if you missed it!").
+- **New Story lines** for his drafts: `b1_bench_ch7`, `b1_coll_qf` (two lines), `b1_ch7_cards`, `b1_ch7_coat`, `b1_ch7_home_look`.
