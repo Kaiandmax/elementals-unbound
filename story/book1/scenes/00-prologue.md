@@ -48,7 +48,7 @@ The fair fills the square and spills to the landing and the ford: the town is bi
 | P5 | See P5 below | |
 | P6 | The reeds by the millpond, the willow root | 76,38 |
 | P7 | The three hounds | one round the mill's east corner (80,42), one by the mill door (76,44), one on the step (77,44) |
-| P7 | The Stag in the hedge gap (as built) | 83,40; scorch on the hedge 83,39 and 83,41 |
+| P7 | The Stag over the palisade (as built, #196) | leaps the palisade onto the strip, stops on the grass south-east of the yard; scorch on the palisade and the strip |
 | P8 | Seraphine | walks east along the strip from the north gate (63,46) and into the yard (78,44) |
 | P9 | Dad, then the two carriers with Mads on the door | the same way: along the strip from the north gate into the yard |
 

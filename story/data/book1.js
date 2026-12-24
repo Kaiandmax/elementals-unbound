@@ -132,7 +132,7 @@ Object.assign(RPG_TEXT, {
   b1_pro_milldoor: ["Smoke is rolling out under the mill door.", "You thought as far as the mill. You didn't think any further.", { text:"b1_pro_reeds" }],
   b1_pro_carriers: ["They don't stop. They've carried him all the way from the square."],
   b1_pro_mads_door: ["Mads: Don't look at the leg. Look at the tablecloth. It's somebody's best."],
-  b1_pro_scorch: ["The hedge is burned black where it came through."],
+  b1_pro_scorch: ["The palisade is burned black where it came over."],
   // P6: the reeds
   b1_pro_reeds: [
     { sets:"b1_reeds" },
@@ -199,7 +199,7 @@ Object.assign(RPG_TEXT, {
     { cam:[72,61], speed:9 }, { wait:500 }, { sets:"b1_stag_gone" }, { fx:"flash", ms:700 }, { wait:1000 }, { cam:"wren", speed:9 },
     { tint:"none", ms:2500, nowait:true }, { wait:1400 },
     "It's very quiet. The wheel is still turning.",
-    "Down past the burnt hedge, a stag is running for the trees. Just a stag, singed and shaking.",
+    "Out past the burnt palisade, a stag is running for the trees. Just a stag, singed and shaking.",
     "Three thin dogs go after it. None of them looks back.",
     { face:"seraphine", dir:"left" }, { move:"seraphine", to:[80,44], speed:1.2 }, { face:"seraphine", dir:"left" }, { pose:"seraphine", as:"kneel" },
     "Seraphine: Did you stand in front of her the whole time?",
