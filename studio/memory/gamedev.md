@@ -136,7 +136,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - Card Shop playtest, incl. whether Starter sets are open from the start or unlock (m-1797692904858-gamedev);
   - Music's Sound Room listen (m-1797711268333-music, not mine).
 - **Balance:** nothing open. The Starter set now includes each Starter deck's list (#151); smoke checks it.
-- **Music:** nothing open. The #150 loops are wired: `market` in the square by day, `smithy`, `kettle` in the hall. #137's cues are wired (#140). Still to do: `attack` at `setIntensity(.3)` for P4-P5.
+- **Music:** nothing open. Ch 5 fields play `wild-fields` (b1_rules..b1_ch5_done, Ford fields rect) in #199 (v0.168), Music's m-1798092300000-music, closed. The #150 loops are wired: `market` in the square by day, `smithy`, `kettle` in the hall. #137's cues are wired (#140). Still to do: `attack` at `setIntensity(.3)` for P4-P5.
 - **TCG:** confirm the six in-battle teaching triggers (m-1798006357254-gamedev); update the collection docs for the binders (m-1798007430001-gamedev).
 - **Story:** structured Prologue-style scenes for Book 1 (designer's playtest ask, m-1798008309995-gamedev, high).
 - **Story:** move Chapter 7's keys into story data, retire b1_jessa3_win / b1_jessa_letbe / b1_jessa_home / b1_home7; confirm the watched-duel elements; Ch 5 runner_wild talks with the mouse line (fix next time in Ch 5) (m-1798086060000-gamedev).
@@ -178,6 +178,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
   - About 45% of the month left after the four-quarter town (2026-12-23; #169 used none). 51% was left after the Chapter 1 props (2026-12-22; the period ends 2027-01-20). RD Core 96 px x2 costs about 1%. One RD Pro 128 px image costs about 0.4% of the month. Calls run one at a time even when sent together.
   - RD Pro painterly output has 12-30 colours: save as palette PNG (lossless, ~3 KB each).
 - **Browser tests:** Playwright scripts in the session scratchpad (`pw/`). Plain chromium works. Write screenshots with `__dirname`, never into the repo. `RPGPX.debug = true` draws the collision grid.
+- **Local `main` can be stale and diverged** in a reused container (2026-12-24 05:55 check-in: 50 commits each way, the clone sat on a detached HEAD at origin/main). Use `git fetch && git reset --hard origin/main` on main (only memory commits ever go straight to main, and those are on origin).
 - **A check-in chat may have no push access** (2026-12-22: no add_repo, the git proxy refused the repo). Try `git push --dry-run` early. If it fails, leave a patch in the board's `handoffs` collection and ask the designer to add the repo to the scheduled check-in.
 - `#rpgc` has z-index 1 and covers `#rpgui`: anything clickable over the map needs z-index 3 (`.rpg-dlg`, `.rpg-card`, `.rpg-reveal`).
 - **Board writes** need `if_version` for existing documents. Record `status/gamedev.checkin_trigger` only if you ever schedule one again (you shouldn't).
