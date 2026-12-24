@@ -1,5 +1,5 @@
 /* Elementals Unbound - orchestral demo arrangements (2026-12-22): the title theme and the five element themes.
-   Same melodies as music/tracks/elements.js (the "Unbound" motif opens every A section), re-scored for orchestra in a
+   Same melodies as music/tracks/elements.js (each A opens with its own version of the "Unbound" motif; only the title states it as written), re-scored for orchestra in a
    modern Final Fantasy style: an intro that sets the colour, the tune stated softly, the element's own tune (B), and a
    full statement at the end. Layer roles and instruments: music/orch/orch.js. */
 (function (g) {
@@ -55,7 +55,7 @@
         { role: "hits", inst: "lowbrass", pat: "X.......", lo: "E2", hi: "B2", vel: .8 },
         { role: "pad", inst: "choir", lo: "E3", hi: "B3", n: 2, vel: .55 },
         { role: "swell", inst: "cym", beats: 4, vel: .7 } ] },
-      A: { chords: "1 4 2 1 1 2 7 1", mel: "1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2 | 8:.5 7:.5 6:.5 5:.5 6:1 2:1 | 3:1.5 2:.5 1:2 | 5:.5 5:.5 6:.5 5:.5 3:1 1:1 | 2:.5 3:.5 4:.5 3:.5 2:1 1:1 | 6:.5 5:.5 4:.5 3:.5 2:1 0:1 | 1:3 r:1",
+      A: { chords: "1 6 2 1 1 2 7 1", mel: "1:.5 1:.5 r:.5 5:.5 4:.5 3:.5 4:1 | 6:.5 5:.5 r:.5 6:.5 8:.5 7:.5 8:1 | 8:.5 7:.5 6:.5 5:.5 6:1 2:1 | 3:1.5 2:.5 1:2 | 5:.5 5:.5 6:.5 5:.5 3:1 1:1 | 2:.5 3:.5 4:.5 3:.5 2:1 1:1 | 6:.5 5:.5 4:.5 3:.5 2:1 0:1 | 1:3 r:1",
         dyn: 1, orch: [
         { role: "crash", inst: "cym", vel: .8 },
         { role: "mel", inst: "trumpets", oct: 0, vel: .85 },
@@ -89,7 +89,7 @@
         { role: "arp", inst: "harp", div: 12, lo: "G2", span: 3, vel: .6 },
         { role: "pad", inst: "choiroo", lo: "D4", hi: "B4", n: 3, vel: .5 },
         { role: "bass", inst: "celli", pat: "whole", lo: "G2", vel: .5 } ] },
-      A: { chords: "1 4 3 1 4 7 5 1", mel: "1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2 | 7:1.5 6:.5 5:1 4:1 | 3:3 r:1 | 3:1 4:.5 5:.5 6:2 | 5:1 4:.5 3:.5 2:2 | 3:1 2:.5 1:.5 0:1 2:1 | 1:4",
+      A: { chords: "1 2 3 1 4 7 5 1", mel: "5:1.5 4:.5 3:2 | 2:1 3:.5 4:.5 6:2 | 7:1.5 6:.5 5:1 4:1 | 3:3 r:1 | 3:1 4:.5 5:.5 6:2 | 5:1 4:.5 3:.5 2:2 | 3:1 2:.5 1:.5 0:1 2:1 | 1:4",
         dyn: .85, orch: [
         { role: "mel", inst: "flute", oct: 0, vel: .85 },
         { role: "arp", inst: "harp", div: 12, lo: "G2", span: 3, vel: .5 },
@@ -118,7 +118,7 @@
         { role: "bass", inst: "basses", pat: "whole", lo: "A1", vel: .6 },
         { role: "perc", inst: "timp", pat: "x.......", vel: .7 },
         { role: "roll", inst: "timp", beats: 2, vel: .7 } ] },
-      A: { chords: "1 4 6 3 3 7 5 1", mel: "1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2 | 6:2 5:1 4:1 | 5:4 | 3:1 3:.5 4:.5 5:2 | 4:1 4:.5 3:.5 2:2 | 3:1 2:1 0:1 2:1 | 1:4",
+      A: { chords: "1 7 6 3 3 7 5 1", mel: "1:2 5:2 | 4:1 3:1 4:2 | 6:2 5:1 4:1 | 5:4 | 3:1 3:.5 4:.5 5:2 | 4:1 4:.5 3:.5 2:2 | 3:1 2:1 0:1 2:1 | 1:4",
         dyn: .9, orch: [
         { role: "mel", inst: "horns", oct: 0, vel: .9 },
         { role: "pad", inst: "celli", lo: "C3", hi: "A3", n: 3, vel: .55 },
@@ -135,7 +135,7 @@
         { role: "perc", inst: "snare", pat: "..x...x.", vel: .45 },
         { role: "roll", inst: "timp", beats: 2, vel: .8 },
         { role: "swell", inst: "cym", beats: 2, vel: .7 } ] },
-      C: { chords: "1 4 6 3 3 7 5 1", mel: "1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2 | 6:2 5:1 4:1 | 5:4 | 3:1 3:.5 4:.5 5:2 | 4:1 4:.5 3:.5 2:2 | 3:1 2:1 0:1 2:1 | 1:4",
+      C: { chords: "1 7 6 3 3 7 5 1", mel: "1:2 5:2 | 4:1 3:1 4:2 | 6:2 5:1 4:1 | 5:4 | 3:1 3:.5 4:.5 5:2 | 4:1 4:.5 3:.5 2:2 | 3:1 2:1 0:1 2:1 | 1:4",
         dyn: 1, orch: [
         { role: "crash", inst: "cym", vel: .8 },
         { role: "mel", inst: "violins", oct: 1, vel: .9 },
@@ -156,7 +156,7 @@
         { role: "pad", inst: "trem", lo: "A4", hi: "F5", n: 3, vel: .5 },
         { role: "arp", inst: "harp", div: 8, lo: "F3", span: 2, vel: .6 },
         { role: "bass", inst: "celli", pat: "whole", lo: "F2", vel: .5 } ] },
-      A: { chords: "1 6 5 2 1 6 2 1", mel: "1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2 | 8:1/3 9:1/3 8:1/3 7:1 6:1/3 7:1/3 6:1/3 5:1 | 4:2 5:2 | 3:1 4:.5 5:.5 6:1 5:1 | 8:1.5 7:.5 6:2 | 5:1/3 6:1/3 5:1/3 4:1 3:1 2:1 | 1:3 r:1",
+      A: { chords: "1 2 5 2 1 6 2 1", mel: "3:1 5:1 8:1.5 7:.5 | 6:1 8:1 11:2 | 8:1/3 9:1/3 8:1/3 7:1 6:1/3 7:1/3 6:1/3 5:1 | 4:2 5:2 | 3:1 4:.5 5:.5 6:1 5:1 | 8:1.5 7:.5 6:2 | 5:1/3 6:1/3 5:1/3 4:1 3:1 2:1 | 1:3 r:1",
         dyn: .9, orch: [
         { role: "mel", inst: "flute", oct: 1, vel: .85 },
         { role: "harm", inst: "clarinet", int: -2, oct: 0, vel: .6 },
@@ -186,7 +186,7 @@
         { role: "ost", inst: "lowspicc", pat: "8", shape: "pedal", lo: "B1", hi: "B2", vel: .7 },
         { role: "perc", inst: "snare", pat: "x.x.x.xxx.x.x.xx", vel: .45 },
         { role: "swell", inst: "cym", beats: 4, vel: .7 } ] },
-      A: { chords: "1 4 7 1 1 4 7 1", mel: "1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2 | 7:.5 8:.5 r:.5 7:.5 5:1 7:1 | 8:.5 7:.5 5:.5 4:.5 5:2 | 1:.5 1:.5 r:.5 3:.5 5:.5 r:.5 7:1 | 8:.5 7:.5 5:.5 3:.5 4:2 | 3:.5 4:.5 5:.5 3:.5 2:1 0:1 | 1:2 5:.5 r:1.5",
+      A: { chords: "1 5 7 1 1 4 7 1", mel: "1:.5 r:.5 5:.5 r:.5 4:.5 3:.5 4:.5 r:.5 | 7:.5 7:.5 r:.5 8:.5 r:.5 5:.5 8:1 | 7:.5 8:.5 r:.5 7:.5 5:1 7:1 | 8:.5 7:.5 5:.5 4:.5 5:2 | 1:.5 1:.5 r:.5 3:.5 5:.5 r:.5 7:1 | 8:.5 7:.5 5:.5 3:.5 4:2 | 3:.5 4:.5 5:.5 3:.5 2:1 0:1 | 1:2 5:.5 r:1.5",
         dyn: 1, orch: [
         { role: "crash", inst: "cym", vel: .8 },
         { role: "mel", inst: "trumpets", oct: 1, vel: .8 },
