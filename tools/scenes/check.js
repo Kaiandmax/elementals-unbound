@@ -7,7 +7,7 @@
    Exit code 1 if a key in STRICT (below) has a problem; the rest are reported for the restage loop. */
 require(require("path").join(__dirname, "../engine.js"));
 const S = globalThis.__sim, M = S.RPG_MAPS, T = S.RPG_TEXT, TILE = S.RPG_TILE;
-const STRICT = /^(b1_pro_(light|attack|dadgo|reeds|dawn|sera_in|home)|b1_ch7_(overheard|qf2|duel|out|tanner|letbe|home)|b1_int_[a-z0-9_]+)$/;   // restaged with marks: must be clean
+const STRICT = /^(b1_pro_(light|attack|dadgo|reeds|dawn|sera_in|home)|b1_ch7_(overheard|qf2|duel|out|tanner|letbe|home)|b1_int_[a-z0-9_]+|b1_ch8_(semi|semi_win|final|won|lost)|b1_ch9_counter)$/;   // restaged with marks: must be clean
 const VW = 21 / 2, VH = 13 / 2;   // the view in tiles (half sizes)
 const prefix = process.argv[2] || "";
 // Which map a key plays on: the map whose NPCs it moves most, else whose scenes/NPC talk name it.
