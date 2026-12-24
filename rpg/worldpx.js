@@ -89,9 +89,9 @@ const PX_DECO = {
 // in their back yards; the watchtower with the alarm bell stands by the east gate. Calder Mill has reeds round its pond.
 // Kept off doors, warps, signs and people (smoke.js checks).
 const PX_PLACE = {
-  house: [ ["rug", 6, 6.4], ["dresser", 1.7, 1.95], ["plant", 1.5, 4.95], ["crates", 1.5, 6.95], ["barrels", 10.4, 7.0], ["wardrobe", 7.6, 1.95],
+  house: [ ["rug", 6, 6.4], ["plant", 3.4, 7.0], ["crates", 1.5, 7.2],   // the left wall is the stairs (Ch 6: an NPC prop, @stairs) ["barrels", 10.4, 7.0], ["wardrobe", 7.6, 1.95],
     ["millstones", 9.9, 4.9], ["sacks", 8.5, 6.95] ],   // Ch 1: the mill's machinery on the right wall, the grain sacks by it
-  hall_ford: [ ["stove", 6.5, 4.85], ["rug", 7, 6.9], ["banner", 4.5, 1.05], ["banner", 9.5, 1.05], ["bench", 2.6, 8.1], ["bench", 11.4, 8.1], ["crates", 12.3, 5.9], ["plant", 1.6, 5.95] ],
+  hall_ford: [ ["stove", 6.5, 4.85], ["rug", 7, 6.9], ["banner", 5.6, 1.05], ["banner", 9.5, 1.05], ["bench", 2.6, 8.1], ["bench", 11.4, 8.1], ["crates", 12.3, 5.9], ["plant", 1.6, 5.95] ],
   inn_ford: [ ["rug", 6, 7.1], ["barrels", 1.6, 3.95], ["banner", 4.5, 1.05], ["plant", 10.5, 7.95] ],
   tanner_house: [ ["rug", 4, 4.6], ["bed", 6.3, 2.6], ["wardrobe", 1.6, 1.95], ["plant", 6.5, 5.95] ],
   hearthvale: [
@@ -679,7 +679,8 @@ const PX_TOD = {
   afternoon: { amb:[252, 228, 190], win:0, lamp:0.1, flies:0 },
   evening: { amb:[246, 192, 150], win:0.4, lamp:0.6, flies:0 },
   fire:    { amb:[150, 64, 52], win:0.6, lamp:0.6, flies:0, fire:true, hero:0.3 },
-  lamplit: { amb:[150, 122, 112], win:0, lamp:1, flies:0 }
+  lamplit: { amb:[150, 122, 112], win:0, lamp:1, flies:0 },
+  candle:  { amb:[44, 42, 68], win:0, lamp:0.12, flies:0 }           // Ch 6 P4: the mill after midnight, one candle (NPCs with candle:true)
 };
 function rpgPxFlames(c, x, y, w, now, seed){
   // a cluster of licking flames, base at (x, y), about w wide
@@ -706,6 +707,7 @@ function rpgPxLight(c, an, m, camX, camY, VW, VH, now, tod, p){
   const burning = L.fire && !an.indoor ? rpgPxBurning(an) : [];
   for (const h of burning) pool(h.L + h.w / 2, h.Y + h.h * 0.45, h.w * 0.95 * flick, "255,120,40", 0.95);
   for (const n of m.npcs || []) if (n.px === "fx_fire" && rpgOk(n)) pool(n.x * T + T/2, n.y * T + T/2, 90 * flick, "255,120,40", 0.9);
+  for (const n of m.npcs || []) if (n.candle && rpgOk(n)){ const [cx, cy] = rpgNpcXY(n); pool(cx * T + T/2, cy * T + T * 0.2, 96 * (0.96 + 0.04 * Math.sin(now / 90 + cx)), "255,196,120", 0.95); }
   for (const n of m.npcs || []) if (n.px === "@beam" && rpgOk(n)) pool(n.x * T + T/2, n.y * T + T/2, 60 * flick, "255,120,40", 0.8);
   for (const st of m.strings || []) if (rpgOk(st)) for (const [lx, ly] of rpgPxStringPts(st)) pool(lx, ly + 4, 30, "255,190,110", 0.75 * Math.max(0.6, L.lamp));
   if (L.hero) pool(p.x * T, p.y * T - 10, 80, "255,220,170", L.hero);
@@ -942,6 +944,27 @@ function rpgPxProp(c, kind, px, py, now, n){
     c.fillStyle = kind === "@bowl" ? "#6a4426" : "#e8e2d2"; c.beginPath(); c.ellipse(x, y, 8, 4, 0, 0, Math.PI*2); c.fill();
     c.fillStyle = kind === "@bowl" ? "#9a6a34" : "#c9c0aa"; c.beginPath(); c.ellipse(x, y - 0.5, 5, 2.4, 0, 0, Math.PI*2); c.fill();
     if (kind === "@bowl" && Math.sin(now / 400) > 0){ c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(x - 1, y - 8 - (now / 200 % 4), 1, 3); c.fillRect(x + 2, y - 10 - (now / 260 % 4), 1, 3); } }
+  else if (kind === "@chalkboard"){   // Ch 6: the hall's board on the wall above Teo's desk; n.id's pairs chalked so far are flags b1_bk1-4
+    const L = px - 10, Y = py - T * 0.95, W = T + 20, H = T * 0.95;
+    c.fillStyle = "#4a3220"; c.fillRect(L - 3, Y - 3, W + 6, H + 6); c.fillStyle = "#26302a"; c.fillRect(L, Y, W, H);
+    c.fillStyle = "rgba(255,255,255,.06)"; c.fillRect(L + 3, Y + 3, W - 10, 4);
+    const k = ["b1_bk1", "b1_bk2", "b1_bk3", "b1_bk4"].filter(f => rpgFlagOn(f) && !rpgFlagOn("b1_ch8_done")).length;
+    c.fillStyle = "rgba(236,236,226,.85)";
+    for (let i = 0; i < k; i++){ const y = Y + 5 + i * 6; c.fillRect(L + 4, y, 9 + (i * 3) % 5, 1); c.fillRect(L + 16, y, 2, 1); c.fillRect(L + 21, y, 8 + (i * 5) % 4, 1); c.fillRect(L + 31, y - 2, 1, 4); }
+    c.fillStyle = "#4a3220"; c.fillRect(L - 2, Y + H + 2, W + 4, 3); c.fillStyle = "#e8e6dc"; c.fillRect(L + W - 12, Y + H, 5, 2); }
+  else if (kind === "@stairs"){   // Calder Mill: a flight up the left wall, bottom step on this tile, going up out of the room at the top
+    const L = px - 2, W = T * 1.62, top = py - T * 4 + 4, bot = py + T - 2, n = 9, h = (bot - top) / n;
+    c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(L + W, top + 6, 4, bot - top - 6);
+    c.fillStyle = "#120c08"; c.fillRect(L, top - 10, W, 14);   // the stairwell going up into the dark
+    for (let i = 0; i < n; i++){ const y = top + i * h, sh = 0.55 + 0.45 * (i / n);
+      c.fillStyle = `rgb(${Math.round(122 * sh)},${Math.round(84 * sh)},${Math.round(50 * sh)})`; c.fillRect(L, y, W, h);
+      c.fillStyle = `rgba(255,230,190,${0.12 + 0.1 * (i / n)})`; c.fillRect(L, y, W, 1.5); c.fillStyle = "rgba(0,0,0,.28)"; c.fillRect(L, y + h - 1.5, W, 1.5); }
+    c.fillStyle = "#3a2716"; c.fillRect(L + W - 3, top - 4, 3, bot - top + 4); c.fillStyle = "#5a3e24"; c.fillRect(L + W - 2, top - 4, 1, bot - top + 4);
+    for (let i = 1; i < n; i += 2){ c.fillStyle = "#3a2716"; c.fillRect(L + W - 3, top + i * h - 6, 2, 6); } }
+  else if (kind === "@candle"){   // a candle in a holder on a table (Ch 6, the mill after midnight)
+    const x = px + T/2, y = py + T/2 + 2; c.fillStyle = "#6a4a2a"; c.beginPath(); c.ellipse(x, y, 5, 2.4, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = "#efe6cc"; c.fillRect(x - 1.5, y - 9, 3, 9); const fl = Math.sin(now / 80) * 0.8;
+    c.fillStyle = "#ffb847"; c.beginPath(); c.ellipse(x + fl * 0.3, y - 12, 1.8, 3.2, 0, 0, Math.PI*2); c.fill(); c.fillStyle = "#fff6c8"; c.fillRect(x - 0.5, y - 12, 1, 2); }
   else if (kind === "@scorch"){ const g = c.createRadialGradient(px + T/2, py + T/2, 2, px + T/2, py + T/2, T * 0.75); g.addColorStop(0, "rgba(16,10,8,.92)"); g.addColorStop(0.7, "rgba(40,22,12,.7)"); g.addColorStop(1, "rgba(40,22,12,0)");
     c.fillStyle = g; c.fillRect(px - T * 0.3, py - T * 0.6, T * 1.6, T * 1.9);
     for (let i = 0; i < 7; i++){ if (Math.sin(now / 160 + i * 2.3 + px) < 0.2) continue; c.fillStyle = i % 2 ? "#ff8a3a" : "#ffcf6a"; c.fillRect(px + 4 + rpgHash(i, px, 3) * 24, py - 8 + rpgHash(i, py, 4) * 34, 2, 2); } }

@@ -65,7 +65,11 @@
      doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back. An exit (">") with no open warp is locked only
      if doors names it (Ch 1: "Dad'll want you on the sacks first"; Wren steps back up into the room).
    Time of day: a map's tod:[{ when, unless, mode }] (first match) picks "day" | "dawn" | "dusk" | "night" | "fire" | "morning" | "afternoon" | "evening" (Ch 5's moving sun);
-     interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js). */
+     interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js).
+   Since v0.155 (Chapter 6): { show:"scrap", n:"J. Tanner" } a scrap of paper with a name; { show:"bracket", rows:[[a, b], ...] } the
+     bracket chalked on a board (quarter-finals, then blank semis and final). Props "@chalkboard" (the hall's board; flags b1_bk1-4
+     chalk the pairs), "@stairs" (Calder Mill's flight up the left wall: use layer:-5 so people sit on it) and "@candle". An NPC
+     with candle:true casts a small warm pool of light; time of day "candle" is a room after midnight lit only by those. */
 
 const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze"];
 const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300, toss:650, rustle:700 };   // world-space effects and their default length (ms)
@@ -105,7 +109,7 @@ function rpgActStart(d, e){
   if (e.music != null){ RPG.cue = e.music === "map" ? null : e.music; rpgMusic(RPG.cue || rpgMapMusic(), e.fade != null ? e.fade : e.music === "none" ? 0.15 : 1.2); e.done = true; return; }
   if (e.card){ RPG.reveal = { prop:e.card, title:e.title, t:Date.now() }; rpgSfx("card-reveal"); setTimeout(rpgUI, 0); return; }
   if (e.show === "nine"){ RPG.reveal = { set:rpgMadsNine(RPG.save), title:e.title || "The nine cards Mads sent" }; rpgSfx("card-reveal", { el:RPG.save.starter }); setTimeout(rpgUI, 0); return; }
-  if (e.show){ const n = Array.isArray(e.n) ? (e.n.find(rpgOk) || {}).n : e.n; RPG.reveal = { show:e.show, n, was:e.was, open:e.open, title:e.title, t:Date.now() }; setTimeout(rpgUI, 0); return; }
+  if (e.show){ const n = Array.isArray(e.n) ? (e.n.find(rpgOk) || {}).n : e.n; RPG.reveal = { show:e.show, n, was:e.was, open:e.open, rows:e.rows, title:e.title, t:Date.now() }; setTimeout(rpgUI, 0); return; }
   if (e.freeze != null){ RPG.freeze = !!e.freeze; e.done = true; return; }
   if (e.cam != null){ const f = rpgCamFocus(); RPG.camAt = { x:f[0], y:f[1] };
     e.cn = typeof e.cam === "string" && e.cam !== "wren" ? rpgNpcById(m, e.cam) : null; e.cto = e.cam === "wren" ? null : rpgActPoint(m, e.cam); if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; } return; }
@@ -338,6 +342,14 @@ function rpgShowHTML(r){
   }
   if (r.show === "crest"){   // Ch 4: the back of Pell's academy deck: Cindergate's crowned flame, gold edges, new
     return `<div class="crest" role="img" aria-label="The back of a playing card: crimson, edged in new gold, with a crowned flame in the middle"><i class="cr-flame"></i><i class="cr-crown"></i></div>`;
+  }
+  if (r.show === "scrap"){   // Ch 6: a scrap of paper out of Hattie's hat, a name in Teo's neat hand (n)
+    return `<div class="scrap" role="img" aria-label="A folded scrap of paper that reads: ${esc(r.n || "")}"><b>${esc(r.n || "")}</b></div>`;
+  }
+  if (r.show === "bracket"){   // Ch 6: the bracket chalked on the hall's board; rows: [[a, b], ...] quarter-finals, then empty semis and the final
+    const qf = r.rows || [], pair = p => `<li><span>${esc(p[0])}</span><i>v</i><span>${esc(p[1])}</span></li>`;
+    return `<div class="bracket" role="img" aria-label="Chalk on a blackboard. ${qf.map(p => p[0] + " versus " + p[1]).join(". ")}. Then two semi-finals and the final, still blank.">`
+      + `<ol class="bk-qf">${qf.map(pair).join("")}</ol><ol class="bk-sf"><li>&nbsp;</li><li>&nbsp;</li></ol><ol class="bk-f"><li>&nbsp;</li></ol></div>`;
   }
   return "";
 }

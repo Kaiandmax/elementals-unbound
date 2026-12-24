@@ -139,7 +139,7 @@ let bad = 0;
         { const w = k === "to" && v[0] === "@" ? v.slice(1) : v; if (w !== "wren" && !people[w]) E(`${where}: scene step ${k} names nobody: ${v}`); }
       if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke", "toss", "rustle"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
       if (e.card && !["spent", "curl", "burnt"].includes(e.card)) E(`${where}: unknown card ${e.card}`);
-      if (e.show && !["tally", "notice", "nine", "box", "crest"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
+      if (e.show && !["tally", "notice", "nine", "box", "crest", "scrap", "bracket"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
       if (e.give && !S.LIB[e.give]) E(`${where}: gives a missing card ${e.give}`);
       if (e.warp && (!M[e.warp.map] || !S.RPG_TILE[(M[e.warp.map].rows[e.warp.y] || "")[e.warp.x]])) E(`${where}: warps onto a solid tile`);
       for (const o of S.rpgList(e.choose)) walkSteps(o.then, where); } };
@@ -150,7 +150,7 @@ let bad = 0;
   for (const [id, m] of Object.entries(M)) for (const [xy, spec] of Object.entries(m.doors || {})){ const [x, y] = xy.split(",").map(Number);
     if (!"D>".includes((m.rows[y] || "")[x] || "?")) E(`${id}: door words at ${xy}, which isn't a door or an exit`);
     for (const k of S.rpgSpecKeys(spec)) if (!S.RPG_TEXT[k]) E(`${id}: door ${xy} text '${k}' missing`); }
-  for (const [id, m] of Object.entries(M)) for (const t of m.tod || []) if (!["day", "dawn", "dusk", "night", "fire", "lamplit", "morning", "afternoon", "evening"].includes(t.mode)) E(`${id}: unknown time of day ${t.mode}`);
+  for (const [id, m] of Object.entries(M)) for (const t of m.tod || []) if (!["day", "dawn", "dusk", "night", "fire", "lamplit", "morning", "afternoon", "evening", "candle"].includes(t.mode)) E(`${id}: unknown time of day ${t.mode}`);
 }
 // Freeform movement: the hero's box slides along walls and never walks through one (start house: walls all round).
 { const m = S.RPG_MAPS.house; S.RPG.save = { map:"house", opened:{}, flags:{} };
