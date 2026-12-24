@@ -47,8 +47,9 @@ const RPG_QUESTS = [
     { done:"b1_ch7",         text:"Go home. Try to sleep.", at:B1_HOME },
   ] },
   { id:"b1_ch7", kind:"main", title:"Chapter 7: Jessa", start:"b1_ch7", steps:[
-    { done:"b1_jessa_beaten", text:"The square is a duelling ground today. Jessa's waiting.", at:{ map:"hearthvale", x:71, y:62 } },
-    { done:"b1_ch7_done",    text:"Jessa went home. Go after her.", at:{ map:"hearthvale", x:55, y:75 } },
+    { done:"b1_squared",     text:"The square's a duelling ground today. Coll and Sim are on first. Get up to the rope.", at:{ map:"hearthvale", x:69, y:61 } },
+    { done:"b1_jessa_beaten", text:"Jessa's on her mark, waiting.", at:{ map:"hearthvale", x:79, y:64 } },
+    { done:"b1_ch7_done", when:"b1_jessa_follow", text:"Jessa went home. Go after her.", at:{ map:"hearthvale", x:55, y:75 } },
     { done:"b1_ch8",         text:"Go home.", at:B1_HOME },
   ] },
   { id:"b1_ch8", kind:"main", title:"Chapter 8: The Final", start:"b1_ch8", steps:[

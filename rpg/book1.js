@@ -46,6 +46,7 @@
     { when:"b1_sun1", unless:"b1_ch5_done", mode:"day" },
     { when:"b1_rules", unless:"b1_ch5_done", mode:"morning" },
     { when:"b1_ch5_done", unless:"b1_ch7", mode:"night" },
+    { when:"b1_qf_late", unless:"b1_ch8", mode:"afternoon" },   // Ch 7: the other quarter-finals, an afternoon later
     { when:"b1_final", unless:"b1_ch8_done", mode:"night" },
     { when:"b1_badges", unless:"b1_done", mode:"night" },
     { when:"b1_ch8_done", unless:"b1_done", mode:"dusk" },
@@ -182,7 +183,8 @@
     town({ id, x:64, y:59, dir:"right", when, unless, px:"char_hattie",
            route:{ pts:[[64,59],[84,66],[100,66]], wait:1400, speed:1.2 },
            ambient:{ text:"b1_bark_hattie" }, talk:days([["b1_ch4", D("hattie_ch4")], ["b1_ch3", D("hattie_ch3")]], D(id === "hattie_town2" ? "hattie_ch2" : "hattie_ch1")) });   // Story #153: signed-up Hattie has her own line until Ch 3
-  town({ id:"hattie_late", x:70, y:60, dir:"down", when:"b1_ch5_done", unless:"b1_ch8_done", talk:days([["b1_ch8", D("hattie_ch8")], ["b1_ch7", D("hattie_ch7")]], D("hattie_ch6")) });
+  for (const [when, unless] of [["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]])   // Ch 7-8: she's the judge on the hall steps (hattie_sq)
+    town({ id:"hattie_late", x:70, y:60, dir:"down", when, unless, talk:days([["b1_ch8", D("hattie_ch8")]], D("hattie_ch6")) });
   town({ id:"tilly_town", x:68, y:60, dir:"right", when:"b1_flour", unless:"b1_ch4",
          route:{ pts:[[68,60],[72,60],[72,63],[68,63]], loop:true, wait:300, speed:2.2 }, ambient:{ text:"b1_bark_tilly" }, talk:days([["b1_ch3", D("tilly_ch3")]], D("tilly_ch2")) });
   town({ id:"hesk", x:66, y:59, dir:"down", when:"b1_pro_done", talk:[ ...days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]]), { unless:"b1_hesk2", text:"b1_ch2_hesk", sets:"b1_hesk2" }, { text:D("hesk_ch2") } ] });
@@ -329,12 +331,65 @@
   HV.ambBy.push({ when:"b1_rules", unless:"b1_ch5_done", loops:["larks"], vel:0.35, rect:[44,85,132,112] });
 
   /* ---- Chapters 7-9: the bracket in the square, the badges ---- */
-  crowd("crowd_sq", "b1_ch7", "b1_final", [[68,60,"down","b1_crowd_sq1"], [65,63,"right","b1_crowd_sq2"], [67,60,"down","b1_crowd_sq3"], [74,63,"left","b1_crowd_sq4"], [76,62,"left","b1_crowd_sq5"], [68,59,"up","b1_crowd_sq6"]]);
-  town({ id:"dad_sq", x:72, y:60, dir:"down", when:"b1_ch7", unless:"b1_final", talk:"b1_dad_sq" });
-  town({ id:"tilly_sq", x:73, y:60, dir:"down", size:32, when:"b1_ch7", unless:"b1_final", talk:"b1_tilly_sq" });
-  town({ id:"hattie_sq", x:70, y:60, dir:"down", when:"b1_ch7", unless:"b1_final", talk:"b1_hattie_sq" });
-  town({ id:"jessa_duel", x:71, y:62, dir:"left", when:"b1_ch7", unless:"b1_jessa_beaten", talk:"b1_jessa_duel", trainer:"b1_jessa3", flag:"b1_jessa_beaten", win:"b1_jessa3_win" });
-  town({ id:"jessa_pass", x:62, y:59, dir:"right", when:"b1_jessa_letbe", unless:"b1_ch8", talk:"b1_jessa_cold" });
+  /* Chapter 7 restaged from Story's sheet (story/book1/scenes/07-jessa.md) on the big-Ford marks. The square is a duelling ground
+     from Ch 7 to the badges: a roped rectangle x 69-79, rows 62-66 (HV.ropes, the way in on the north side), chalk crosses on the
+     marks (duel_west 69,64 / duel_east 79,64), bunting from the hall to the inn, two benches on row 67 for the duellists who are
+     waiting, the crowd packed round the west, south and east sides. Hattie judges from the hall steps (72,59, beside the door),
+     Teo's table and the bracket board at 73,60, Mads on the porch (68,59), Dad at the front of the south crowd (74,68) with
+     Tilly on his shoulders. P1b b1_ch7_overheard (the thatcher and the netmaker at the back of the west crowd, the first time
+     Wren comes down the lane) · P2 b1_ch7_qf2 (Coll v Sim, watched: rpgB1Watch) chains into P3 b1_ch7_duel (to the marks; Hob's
+     box open on the ground; battle b1_jessa3) · P4 b1_ch7_out (Jessa's win text: her cards picked up one at a time, the crowd
+     opens for her, the choice) · P5a b1_ch7_tanner · P5b b1_ch7_letbe (the other quarter-finals, then the north gateway) · P6
+     b1_ch7_home. Flags: b1_hush / b1_ch7_heard · b1_qf2 · b1_squared · b1_box7 · b1_jessa_mark · b1_jc1-5 (cards picked up) ·
+     b1_box7_shut · b1_jessa_gone7 · b1_qf_late (afternoon) · b1_qf3 · b1_qf34 · b1_cup7. */
+  const sq7 = { when:"b1_ch7", unless:"b1_final" }, ground = { when:"b1_ch7", unless:"b1_ch8_done" }, day7 = { when:"b1_ch7", unless:"b1_qf_late" };
+  HV.ropes = [ { rect:[69,62,79,66], marks:[[69,64],[79,64]], gap:[73,75], ...ground } ];
+  HV.strings.push({ a:[64,60], b:[71,58], bunting:true, ...ground }, { a:[71,58], b:[87,59], bunting:true, ...ground });
+  for (const x of [71, 77]) town({ id:"bench7_" + x, float:true, x, y:67.05, px:"deco_bench", size:1, still:true, layer:-0.3, ...ground, talk:"b1_bench_ch7" });
+  const sqTalk = i => "b1_crowd_sq" + (i % 6 + 1), folk = i => "char_folk" + (i % 5 + 1);
+  [ [65,61,"right"], [66,62,"right"], [64,62,"right"], [66,63,"right"], [64,64,"right"], [66,64,"right"], [65,65,"right"], [64,66,"right"], [66,66,"right"], [65,67,"right"],   // west
+    [67,68,"up"], [69,68,"up"], [71,68,"up"], [72,69,"up"], [68,69,"up"], [76,68,"up"], [77,69,"up"], [78,68,"up"], [80,68,"up"], [81,69,"up"], [70,69,"up"],       // south
+    [81,61,"left"], [82,62,"left"], [81,63,"left"], [83,64,"left"], [81,65,"left"], [82,66,"left"], [84,62,"left"], [83,67,"left"] ]                                // east
+    .forEach(([x, y, dir], i) => town({ id:"crowd_sq" + i, x, y, dir, px:folk(i), ...sq7, talk:sqTalk(i) }));
+  town({ id:"dad_sq", x:74, y:68, dir:"up", px:"char_dad", ...sq7, talk:"b1_dad_sq" });
+  town({ id:"tilly_sq", float:true, x:74, y:67.1, dir:"up", px:"char_tilly", size:32, layer:1.2, pose:[ { unless:"b1_jessa_gone7", as:"lift" } ], ...sq7, talk:"b1_tilly_sq" });   // up on Dad's shoulders
+  town({ id:"hattie_sq", x:72, y:59, dir:"down", px:"char_hattie", ...sq7, talk:days([["b1_ch8", D("hattie_ch8")]], "b1_hattie_sq") });
+  town({ id:"teo_sq", x:74, y:59, dir:"down", px:"char_teo", ...ground, talk:"b1_ch6_board" });
+  town({ id:"table_sq", x:73, y:60, px:"furn_table", size:0.9, still:true, ...ground, talk:"b1_ch6_board" });
+  town({ id:"board_sq", float:true, x:75.3, y:60, px:"@chalkboard", easel:true, still:true, ...ground, talk:"b1_ch6_board" });
+  town({ id:"mads_sq7", x:68, y:59, dir:"down", px:"char_mads", ...sq7, talk:"b1_mads_porch" });
+  // P1b: two at the back of the west crowd, facing the ground
+  town({ id:"thatcher", x:63, y:63, dir:"right", px:"char_folk3", ...sq7, talk:"b1_thatcher_ch7" });
+  town({ id:"netmaker", x:63, y:64, dir:"right", px:"char_folk4", ...sq7, talk:"b1_netmaker_ch7" });
+  // the eight: Coll and Sim on their marks for the first duel; the rest on the benches (Jessa with Hob's box on her knees)
+  town({ id:"coll7", x:69, y:64, dir:"right", px:"char_coll", when:"b1_ch7", unless:"b1_qf2", pose:"ready", talk:"b1_coll_draw" });
+  town({ id:"sim7", x:79, y:64, dir:"left", px:"char_folk3", when:"b1_ch7", unless:"b1_qf2", pose:"ready", talk:"b1_sim_draw" });
+  town({ id:"coll_bench", x:71, y:67, dir:"up", px:"char_coll", pose:"sit", when:"b1_qf2", unless:"b1_qf_late", talk:"b1_coll_qf" });
+  for (const [id, x, px, talk] of [["robin7", 70, "char_folk5", "b1_hope_draw1"], ["pell7", 76, "char_pell", "b1_pell_draw"], ["nell7", 77, "char_folk2", "b1_hope_draw2"], ["ada7", 78, "char_ada", "b1_ada_draw"]])
+    town({ id, x, y:67, dir:"up", px, pose:"sit", ...day7, talk });
+  town({ id:"jessa_bench", x:72, y:67, dir:"up", px:"char_jessa", pose:"sit", when:"b1_ch7", unless:"b1_jessa_mark", talk:"b1_jessa_bench" });
+  town({ id:"jessa_duel", x:79, y:64, dir:"left", px:"char_jessa", when:"b1_jessa_mark", unless:"b1_jessa_gone7", talk:"b1_jessa_duel", trainer:"b1_jessa3", flag:"b1_jessa_beaten", win:"b1_ch7_out" });
+  town({ id:"box7", float:true, x:80.2, y:64.3, px:"@box", still:true, layer:-0.4, when:"b1_box7", unless:"b1_box7_shut", talk:"b1_jessa_duel" });
+  [[78.9, 64.1], [79.5, 64.7], [78.5, 64.8], [79.9, 63.9], [79.2, 65.1]].forEach(([x, y], i) =>
+    town({ id:"cards7_" + i, float:true, x, y, px:"@cards", rows:1, cols:2, scatter:true, still:true, layer:-0.5, when:"b1_jessa_beaten", unless:"b1_jc" + (i + 1), talk:"b1_ch7_cards" }));
+  // the summoned shapes of the watched duels (rpgB1Watch) and Jessa's last creature
+  for (const [id, x, px] of [["coll_mon", 71, "mon_wind1"], ["sim_mon", 77, "mon_earth2"], ["pell_mon", 71, "mon_fire2"], ["nell_mon", 77, "mon_water2"], ["ada_mon", 71, "mon_lightning1"], ["robin_mon", 77, "mon_earth1"], ["jessa_mon", 77, "mon_earth3"]])
+    town({ id, x, y:64, dir:x < 74 ? "right" : "left", px, size:0.62, when:"b1_m_" + id, unless:"b1_m_" + id + "_x", talk:"b1_ch7_cards" });
+  // P5b: the other quarter-finals, an afternoon later
+  town({ id:"pell_qf", x:69, y:64, dir:"right", px:"char_pell", when:"b1_qf_late", unless:"b1_qf3", talk:"b1_pell_draw" });
+  town({ id:"nell_qf", x:79, y:64, dir:"left", px:"char_folk2", when:"b1_qf_late", unless:"b1_qf3", talk:"b1_hope_draw2" });
+  town({ id:"ada_qf", x:69, y:64, dir:"right", px:"char_ada", when:"b1_qf3", unless:"b1_qf34", talk:"b1_ada_draw" });
+  town({ id:"robin_qf", x:79, y:64, dir:"left", px:"char_folk5", when:"b1_qf3", unless:"b1_qf34", talk:"b1_hope_draw1" });
+  town({ id:"jessa_gate", x:62, y:46, dir:"down", px:"char_jessa", when:"b1_jessa_letbe", unless:"b1_ch7_done", talk:"b1_jessa_cold" });
+  town({ id:"jessa_pass", x:62, y:59, dir:"right", when:["b1_jessa_letbe", "b1_ch7_done"], unless:"b1_ch8", talk:"b1_jessa_cold" });
+  HV.scenes.push(
+    { id:"b1_ch7_overheard", area:[58,55,64,62], when:"b1_ch7", unless:["b1_squared", "b1_ch7_heard"], text:"b1_ch7_overheard" },
+    { id:"b1_ch7_qf2", area:[67,59,80,66], when:"b1_ch7", unless:"b1_qf2", text:"b1_ch7_qf2" },
+  );
+  // the crowd, loud all day; it drops under the two voices (P1b) and as Wren and Jessa square up (P3)
+  HV.ambBy.push({ when:"b1_ch7", unless:"b1_ch7_done", loops:["crowd"], vel:0.85, rect:[58,55,92,72] },
+    { when:"b1_hush", unless:"b1_ch7_heard", loops:["crowd"], vel:0.35, rect:[58,55,92,72] },
+    { when:"b1_squared", unless:"b1_jessa_beaten", loops:["crowd"], vel:0.3, rect:[58,55,92,72] });
   town({ id:"coll_semi", x:69, y:62, dir:"down", when:"b1_ch8", unless:"b1_coll_beaten", talk:"b1_coll_semi", trainer:"b1_coll", flag:"b1_coll_beaten", win:"b1_coll_win" });
   town({ id:"pell_final", x:71, y:62, dir:"left", when:"b1_coll_beaten", unless:"b1_final", talk:"b1_pell_final", trainer:"b1_pell", flag:"b1_pell_beaten", lostFlag:"b1_pell_won", win:"b1_pell_win", lose:"b1_pell_lose" });
   town({ id:"ada_sq", x:74, y:61, dir:"left", when:"b1_ch8", unless:"b1_final", talk:"b1_ada_sq" });
@@ -385,9 +440,11 @@
     { unless:"b1_done", text:"b1_dad_ch8" }, { text:"b1_dad_after" } ];
   // Ch 3 P0: on the morning of Chapter 3 Dad is out in the yard loading Pruett's cart (dad_pruett) until that scene sends him in.
   // Same id in three entries with separate flags, so scenes that move "dad" find whichever is shown.
-  for (const [when, unless] of [["b1_tilly_done", "b1_ch3"], [["b1_ch3", "b1_pruett_gone"], "b1_ch4"], ["b1_ch4", "b1_drawn"], ["b1_ch7", null]])
+  for (const [when, unless] of [["b1_tilly_done", "b1_ch3"], [["b1_ch3", "b1_pruett_gone"], "b1_ch4"], ["b1_ch4", "b1_drawn"], ["b1_ch7", "b1_ch7_done"], ["b1_ch8", null]])
     npc(H, { id:"dad", x:8, y:4, dir:"right", when:[].concat(when, "b1_tilly_done"), unless, talk:dadTalk });
-  for (const [when, unless] of [["b1_pro_done", "b1_drawn"], ["b1_ch7", null]])   // Ch 6: asleep upstairs the night of the draw
+  npc(H, { id:"dad_kettle", x:2, y:2, dir:"up", px:"char_dad", pose:"work", when:"b1_ch7_done", unless:"b1_ch8", talk:"b1_ch7_home_look" });   // Ch 7 P6: at the hearth with the kettle
+  for (const [i, x] of [[1, 4], [2, 5]]) npc(H, { id:"cup7_" + i, x, y:3, px:"@cup", still:true, layer:1.6, when:"b1_cup7", unless:"b1_ch8", talk:"b1_ch7_home_look" });
+  for (const [when, unless] of [["b1_pro_done", "b1_drawn"], ["b1_ch7", "b1_ch7_done"], ["b1_ch8", null]])   // Ch 6: asleep upstairs the night of the draw (and Ch 7's evening)
   npc(H, { id:"bea", x:6, y:4, dir:"left", when, unless, pose:[ { unless:"b1_tilly_done", as:"work" } ], talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
   npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:32, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
   npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:32, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
@@ -413,7 +470,7 @@
     { id:"b1_home2", when:["b1_signed", "b1_jessa_met"], unless:"b1_ch3", text:"b1_ch2_supper" },
     { id:"b1_ch4_home", when:["b1_landed", "b1_inn"], unless:"b1_ch5", text:"b1_ch4_home" },
     { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_ch6_stairs" },
-    { id:"b1_home7", when:"b1_ch7_done", unless:"b1_ch8", text:"b1_home7" },
+    { id:"b1_home7", when:"b1_ch7_done", unless:"b1_ch8", text:"b1_ch7_home" },
     { id:"b1_home9", when:"b1_badges", unless:"b1_done", text:"b1_home9", end:"b1_end_card" },
   );
 
@@ -500,10 +557,29 @@
   HV.ambBy.push({ when:"b1_drawn", unless:"b1_ch7", loops:["river"], vel:0.35, rect:[84,56,96,70] });
 
   /* ---- The Tanners' house (only if you go after Jessa) ---- */
-  npc(M.tanner_house.npcs, { id:"jessa_home", x:5, y:2, dir:"down", when:"b1_jessa_follow", unless:"b1_done", talk:"b1_jessa_home_again" });
-  M.tanner_house.scenes.push({ id:"b1_tanner", when:"b1_jessa_follow", unless:"b1_ch7_done", text:"b1_jessa_home" });
+  /* Ch 7 P5a (07-jessa.md): the kitchen, shutters closed, lamplit by day. Jessa at the table (5,3) with her father's cards laid out
+     in rows on it; Hob's hunter's coat on its peg on the back wall, never moved (nobody says so). b1_ch7_tanner, then out into the
+     lane, where Teo is calling the other results. */
+  const TH = M.tanner_house.npcs;
+  npc(TH, { id:"jessa_home", x:5, y:3, dir:"left", pose:"sit", when:"b1_jessa_follow", unless:"b1_done", talk:"b1_jessa_home_again" });
+  npc(TH, { id:"cards_home", x:3, y:3, px:"@cards", rows:3, cols:5, still:true, layer:1.6, when:"b1_jessa_follow", unless:"b1_tanner_packed", talk:"b1_ch7_cards" });
+  npc(TH, { id:"coat_peg", x:6, y:1, px:"@coat", still:true, when:"b1_pro_done", talk:"b1_ch7_coat" });
+  M.tanner_house.scenes.push({ id:"b1_tanner", when:"b1_jessa_follow", unless:"b1_ch7_done", text:"b1_ch7_tanner" });
 })();
 
+/* A duel watched from the crowd, without the battle screen (Ch 7 P2, P5b): the two square up, a shape rises in front of each,
+   `rounds` exchanges of light across the middle of the ground, the loser's shape goes out as smoke. w / e are the duellists'
+   NPC ids, wm / em their shapes (NPCs shown while b1_m_<id> is set, hidden by b1_m_<id>_x). */
+function rpgB1Watch(w, e, wm, em, rounds, westWins = true){
+  const show = id => "b1_m_" + id, gone = id => "b1_m_" + id + "_x", [win, lose] = westWins ? [wm, em] : [em, wm], st = [
+    { sfx:"duel-start" }, { pose:[w, e], as:"ready" }, { wait:700 }, { pose:[w, e], as:"hold" }, { sfx:"card-play" },
+    { sets:show(wm) }, { fx:"rise", on:wm }, { wait:250 }, { sets:show(em) }, { fx:"rise", on:em } ];
+  for (let i = 0; i < rounds; i++){ const a = i % 2 ? em : wm;
+    st.push({ fx:"flare", on:[a] }, { sfx:"attack" }, { fx:"sparks", at:"#square:-2,0", ms:900 }, { sfx:"hit" }, { wait:500 }); }
+  st.push({ fx:"flare", on:[win] }, { sfx:"attack" }, { fx:"shake", ms:180 }, { sfx:"destroy" }, { fx:"smoke", on:lose }, { sets:gone(lose) }, { wait:500 },
+    { fx:"puff", on:[win] }, { sets:gone(win) }, { pose:[w, e], as:"" }, { wait:300 });
+  return st;
+}
 // Chapter 5's sun: each fight in the fields (and stopping for Ada) moves it one step. Checked latest first, so only one step is taken.
 const RPG_B1_SUN = [ { when:"b1_sun2", unless:"b1_sun3", text:[{ sets:"b1_sun3" }] }, { when:"b1_sun1", unless:"b1_sun2", text:[{ sets:"b1_sun2" }] }, { unless:"b1_sun1", text:[{ sets:"b1_sun1" }] } ];
 // A field wild's win (Ch 5): the first one drawn off fills the jar and is remembered (b1_jar_<el>); later ones are practice.
@@ -1664,6 +1740,156 @@ Object.assign(RPG_TEXT, {
   b1_crowd_sq4: ["Look at Mads. He hasn't moved."],
   b1_crowd_sq5: ["Best trials in years. Best since before the fire."],
   b1_crowd_sq6: ["Mind your elbows, I can't see!"],
+
+  /* ---- Chapter 7 restaged from Story's sheet (story/book1/scenes/07-jessa.md). Words are the sheet's (Story's current lines where
+     the sheet says "as now"); "(draft)" lines are mine. ---- */
+  b1_mads_porch: ["Mads doesn't take his eyes off the duelling ground. 'Not now, Wren.' It's the first thing he's said to you in ten years."],
+  b1_jessa_bench: ["Jessa doesn't look up. She's got the box on her knees and her hands flat on the lid."],
+  b1_thatcher_ch7: ["Thatcher: I've known that girl since she could walk. I've known you as long. Go on."],
+  b1_netmaker_ch7: ["Netmaker: Don't mind him. He's said the same to her."],
+  b1_bench_ch7: ["(draft) Benches carried out of the hall for the ones waiting their turn."],
+  b1_coll_qf: ["(draft) Coll: I won! Did you see? I didn't rush. Well. I rushed a bit."],
+  b1_ch7_cards: ["(draft) Hob Tanner's cards."],
+  b1_ch7_coat: ["(draft) A hunter's coat on a peg, the leather gone stiff."],
+  b1_ch7_home_look: ["(draft) The kettle's on."],
+  // P1b: two in the crowd (overheard; nobody turns to explain)
+  b1_ch7_overheard: [
+    { move:"wren", to:"#duel_west:-7,-2", speed:2.4 }, { face:"wren", dir:"right" }, { sets:"b1_hush" },
+    { cam:"#duel_west:-5,0", speed:4 },
+    "Thatcher: Hob's girl and the miller's. In the first round.",
+    { face:"netmaker", dir:"@thatcher" },
+    "Netmaker: Hattie drew them out of her own hat. I watched her do it.",
+    "Thatcher: I didn't say she didn't.",
+    { face:"netmaker", dir:"right" }, { wait:2200 },
+    "Thatcher: I put the Tanners' roof back on, after. Nobody asked me to. Nobody paid me.",
+    "Netmaker: And Calder carried flour up their lane every week that winter. I know. I saw him.",
+    "Thatcher: Nobody's taking sides.",
+    { sets:"b1_ch7_heard" }, { fx:"shake", ms:120 },
+    "From the crowd, two shouts at once, over each other: \"Go on, the miller's!\" \"Come on, Jessa!\"",
+    { face:"thatcher", dir:"@netmaker" }, { face:"netmaker", dir:"@thatcher" }, { wait:900 },
+    "Netmaker: Half this square is.",
+    "Thatcher: Hob went into the square that night. So did Calder. One of them came home.",
+    "Netmaker: That's not Wren's fault.",
+    "Thatcher: I know it isn't. I'd just rather it wasn't those two out there.",
+    { face:"netmaker", dir:"@wren" }, { wait:700 }, { pose:"netmaker", as:"hand" }, { wait:500 }, { face:"thatcher", dir:"@wren" }, { wait:600 }, { pose:"netmaker", as:"" },
+    { face:"thatcher", dir:"right" },
+    "Thatcher: Good luck, Wren. I mean that.",
+    { face:"netmaker", dir:"right" }, { cam:"wren", speed:5 }
+  ],
+  // P2: the first duel, watched (plays the first time Wren steps up to the ground; chains into P3)
+  b1_ch7_qf2: [
+    { move:"wren", to:"#duel_west:0,-3", speed:3 }, { face:"wren", dir:"down" },
+    { cam:"#square:-2,0", speed:4 },
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: Barrow. Pruett. Squared up? Begin.",
+    { pose:"hattie_sq", as:"" },
+    ...rpgB1Watch("coll7", "sim7", "coll_mon", "sim_mon", 3, true),
+    { move:"sim7", to:"@coll7", speed:2.2 }, { face:"coll7", dir:"@sim7" }, { pose:["sim7", "coll7"], as:"hand" }, { wait:1300 }, { pose:["sim7", "coll7"], as:"" },
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: Barrow goes through!",
+    { pose:"hattie_sq", as:"" }, { face:"teo_sq", dir:"right" }, { pose:"teo_sq", as:"work" }, { sfx:"chalk" }, { wait:900 }, { pose:"teo_sq", as:"" }, { face:"teo_sq", dir:"down" },
+    { move:"coll7", path:["#duel_west:1,1", "#duel_west:2,3"], speed:2.6, nowait:true }, { move:"sim7", path:["#duel_east:1,2", "#duel_east:3,2"], speed:2.2 },
+    { sets:["b1_qf2", "scene_b1_ch7_qf2"] },
+    "Hattie: Calder. Tanner. Squared up.",
+    { text:"b1_ch7_duel" }
+  ],
+  // P3: Wren and Jessa (into the battle)
+  b1_ch7_duel: [
+    { sets:"b1_squared" },
+    { move:"wren", to:"#duel_west", speed:1.8 }, { face:"wren", dir:"right" },
+    { pose:"jessa_bench", as:"" }, { move:"jessa_bench", path:["#duel_west:3,2", "#duel_east:-1,1", "#duel_east"], speed:1.8 }, { face:"jessa_bench", dir:"left" },
+    { pose:"jessa_bench", as:"kneel" }, { wait:600 },
+    { show:"box", open:true },
+    { pose:"jessa_bench", as:"work" }, { sfx:"card-draw" }, { wait:900 }, { sfx:"card-draw" }, { wait:900 },
+    { face:"jessa_bench", dir:"right" }, { sets:"b1_box7" }, { wait:700 }, { face:"jessa_bench", dir:"left" }, { pose:"jessa_bench", as:"" },
+    { show:"nine", title:"Mads's nine, out of the tin" },
+    { pose:["wren", "jessa_bench"], as:"ready" }, { wait:600 },
+    { text:"b1_jessa_duel" },
+    { cam:"dad_sq", speed:5 }, { pose:"dad_sq", as:"lift" }, { wait:1300 },
+    { cam:"mads_sq7", speed:5 }, { pose:"mads_sq7", as:"lean" }, { wait:1300 },
+    { cam:"#square:-2,0", speed:6 }, { wait:300 },
+    { sets:["b1_jessa_mark", "scene_b1_ch7_duel"] },
+    { battle:"jessa_duel" }
+  ],
+  // P4: Jessa is out (jessa_duel's win)
+  b1_ch7_out: [
+    { cam:"#square:-2,0", speed:8 }, { pose:"wren", as:"" }, { pose:"jessa_duel", as:"ready" },
+    { sets:"b1_m_jessa_mon" }, { wait:500 }, { sfx:"destroy" }, { fx:"smoke", on:"jessa_mon" }, { sets:"b1_m_jessa_mon_x" },
+    { music:"none" }, { wait:1600 }, { music:"map" },
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: Calder goes through!",
+    { pose:"hattie_sq", as:"" }, { face:"teo_sq", dir:"right" }, { sfx:"chalk" }, { face:"teo_sq", dir:"down" },
+    { pose:"jessa_duel", as:"kneel" }, { wait:1200 },
+    ...[1, 2, 3, 4, 5].flatMap(i => [ { pose:"jessa_duel", as:"work" }, { wait:900 + (i % 2) * 300 }, { sets:"b1_jc" + i }, { sfx:"card-draw" }, { pose:"jessa_duel", as:"kneel" }, { wait:500 } ]),
+    { face:"jessa_duel", dir:"right" }, { wait:600 }, { sets:"b1_box7_shut" }, { pose:"jessa_duel", as:"work" }, { wait:1400 },
+    { show:"box", title:"Hob's box, the string tied" },
+    "Jessa is out. No licence this year.",
+    { pose:"jessa_duel", as:"" }, { face:"jessa_duel", dir:"left" }, { wait:600 },
+    // the crowd opens for her on the west side
+    { move:"jessa_duel", path:["#duel_west:2,0"], speed:1.6 },
+    { move:"crowd_sq5", to:"#duel_west:-3,-0.6", speed:2, nowait:true }, { move:"crowd_sq6", to:"#duel_west:-3.6,1.6", speed:2, nowait:true }, { move:"crowd_sq4", to:"#duel_west:-5,-0.6", speed:2 },
+    { move:"jessa_duel", path:["#duel_west:-2,1", "#duel_west:-6,1"], speed:1.6 },
+    { move:"jessa_duel", path:["#duel_west:-7,2", "#duel_west:-8,3", "#duel_west:-8,8"], speed:1.6, offcam:true, nowait:true },
+    { wait:1600 },
+    { move:"crowd_sq5", to:"#duel_west:-3,0", speed:2, nowait:true }, { move:"crowd_sq6", to:"#duel_west:-4,1", speed:2, nowait:true }, { move:"crowd_sq4", to:"#duel_west:-5,0", speed:2 },
+    { sets:"b1_jessa_gone7" },
+    { face:"wren", dir:"@dad_sq" }, { cam:"dad_sq", speed:4 }, { wait:1600 },
+    { cam:"wren", speed:5 },
+    { choose:[
+      { label:"Go after her.", sets:"b1_jessa_follow", then:[ "She's gone down the west lane, toward the Tanners' house." ] },
+      { label:"Let her be.", sets:"b1_jessa_letbe", then:[ { text:"b1_ch7_letbe" } ] } ] }
+  ],
+  // P5a: the Tanners' kitchen
+  b1_ch7_tanner: [
+    { sfx:"door-creak" }, { move:"wren", to:[3,5], speed:1.6 }, { face:"wren", dir:"up" }, { wait:600 },
+    "The Tanners' kitchen. Jessa's at the table with her father's cards laid out in rows in front of her.",
+    { face:"jessa_home", dir:"down" }, { wait:500 },
+    "Jessa: Come to say sorry?",
+    "Jessa: Don't. You won. You played it right. I'd rather you'd played it badly.",
+    { face:"jessa_home", dir:"left" }, { wait:900 },
+    "Jessa: You had his cards. I had my dad's.",
+    { pose:"jessa_home", as:"work" }, { sfx:"card-draw" }, { wait:1100 }, { sfx:"card-draw" }, { wait:1100 }, { sets:"b1_tanner_packed" }, { sfx:"card-draw" }, { wait:900 },
+    "She starts putting them back in the box, in an order only she knows.",
+    { wait:1200 }, { move:"wren", to:[3,6], speed:1.4 }, { face:"wren", dir:"down" },
+    { sets:["b1_qf_late", "b1_qf3", "b1_qf34", "b1_ch7_done"] },
+    { warp:{ map:"hearthvale", x:55, y:75, dir:"down" } },
+    { text:"b1_qf_results" }
+  ],
+  // P5b: let her be. The other quarter-finals, then the north gateway
+  b1_ch7_letbe: [
+    "You let her go.",
+    { fx:"fadeout", ms:900 }, { sets:"b1_qf_late" }, { cam:"#square:-2,0", speed:60 }, { fx:"fadein", ms:900 },
+    ...rpgB1Watch("pell_qf", "nell_qf", "pell_mon", "nell_mon", 0, true),
+    { pose:"hattie_sq", as:"lift" }, "Hattie: Varrane goes through!", { pose:"hattie_sq", as:"" },
+    { fx:"fadeout", ms:500 }, { sets:"b1_qf3" }, { fx:"fadein", ms:500 },
+    ...rpgB1Watch("ada_qf", "robin_qf", "ada_mon", "robin_mon", 1, true),
+    { pose:"hattie_sq", as:"lift" }, "Hattie: Quill goes through!", { pose:"hattie_sq", as:"" },
+    { sets:"b1_qf34" },
+    { cam:"wren", speed:5 },
+    { move:"wren", path:["#duel_west:0,-3", "#porch_west:-5,1", "#north_gate:0,3"], speed:2.6 }, { face:"wren", dir:"up" },
+    { move:"jessa_gate", to:"#north_gate:0,-1", speed:2 }, { wait:700 },
+    { move:"wren", to:"#north_gate:0,2", speed:1.6 },
+    "Jessa: You had his cards. I had my dad's.",
+    { move:"wren", to:"#north_gate:-1,2", speed:2 }, { face:"wren", dir:"right" },
+    { move:"jessa_gate", path:["#north_gate:0,3", "#north_gate:0,10"], speed:2.2, offcam:true, nowait:true }, { wait:900 }, { face:"wren", dir:"down" },
+    "She walks on before you can answer.",
+    { sets:"b1_ch7_done" }
+  ],
+  // P6: home
+  b1_ch7_home: [
+    { move:"wren", path:[[4,6], [3,5], [3,3]], speed:1.6 }, { face:"wren", dir:"right" }, { pose:"wren", as:"sit" },
+    { wait:1200 },
+    "Dad doesn't ask about Jessa. He puts the kettle on instead, which comes to the same thing.",
+    { pose:"dad_kettle", as:"" }, { move:"dad_kettle", path:[[3,2], [4,2]], speed:1.2 }, { face:"dad_kettle", dir:"down" }, { pose:"dad_kettle", as:"hand" }, { sfx:"cup-down" }, { sets:"b1_cup7" }, { wait:700 }, { pose:"dad_kettle", as:"" },
+    { move:"dad_kettle", path:[[6,2], [6,3]], speed:1.2 }, { face:"dad_kettle", dir:"left" }, { pose:"dad_kettle", as:"sit" },
+    { wait:3200 },
+    { fx:"fadeout", ms:1400 },
+    { chapter:"Chapter 8", title:"The Final" },
+    { sets:"b1_ch8" },
+    { pose:["wren", "dad_kettle"], as:"" },
+    { fx:"fadein", ms:1200 },
+    "Day three. The semi-finals, and then the final."
+  ],
 
   /* ---- Chapter 8: The Final ---- */
   b1_coll_semi: ["Coll: I'm not going to win, am I. I'm going to try, though. Here goes."],
