@@ -20,8 +20,8 @@ Every piece of music is a score in data, pushed onto `EU_TRACKS`. Load order is 
 | element | `main` `fire` `water` `earth` `wind` `lightning` |
 | dual | `volcano` `wildfire` `plasma` `steam` `swamp` `ice` `storm` `sand` `metal` `tempest` |
 | triple | `geyser` `mirage` `aurora` `ash` `forge` `solar` `glacier` `quicksilver` `hurricane` `glass` |
-| zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `brindle-morning` `brindle-market` `brindle-night` `wild-fields` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
-| scene | `seraphine` `cold-open` `homecoming` `mads` `dove` `fair` `attack` `brindle-full` `brindle-alone` |
+| zone | `brindle-ford` `hearthvale-roads` `saltmere` `deepmoot` `highcourt` `thunderhold` `cindergate` `borderlands` `vault` `camp` `branch-hall` `hollins-cross` `greyapple-orchard` `brindle-morning` `brindle-market` `brindle-night` `brindle-hearth` `wild-fields` `weir-vault` `thunderhold-cathedral` `council-hall` `founding-vault` `wild-hills` `wild-forest` `wild-moor` `wild-volcano` `wild-sky` `wild-reef` |
+| scene | `seraphine` `cold-open` `homecoming` `mads` `dove` `fair` `attack` `brindle-full` `brindle-alone` `brindle-lullaby` |
 | battle | `battle-wild` `battle-contract` `battle-rival` `battle-crowned` `battle-vexis` `battle-exalted` `battle-primordial` `battle-seraphine` `battle-gullet` `battle-cinder-mother` `battle-sluicewarden` `battle-tournament` `battle-davor` `battle-kes` `battle-vol` `battle-stag` `battle-jessa` |
 | stinger | `sting-victory` `sting-defeat` `sting-card` `sting-rankup` `sting-exalted` `sting-pyrrhen` `sting-slackwater` `sting-hollow` `sting-manifest` `sting-phase` `sting-crown` `sting-crew-win` `sting-crew-lose` |
 
@@ -99,6 +99,10 @@ The sheets replace the table above as Game Dev restages each chapter. Sounds and
 | P6 the reeds | no music: `mill-wheel` loop, `fire-crackle`, one `crash` |
 | P7 dawn | the wheel only, then `battle-stag` when the Stag appears |
 | P8 Seraphine | `battle-stag` cuts (`stop({fade: .05})`), `seraphine` enters with the light |
+| Interlude I1 Hattie's class (the hall, winter evening) | no music for the first beats: `stove` and `winter-wind` loops (`winter-wind` to `vel: .4` once the door shuts). `brindle-hearth` from about Hattie's "Right." (beat 2); `battle-wild` or the tutorial's battle music for the duel with Teo; `brindle-hearth` again for the chalked lid |
+| Interlude I2 the first card (Calder Mill, Wren's bed) | `mill-wheel-slow` at low `vel` (.5, through the wall); `brindle-lullaby` (one harp) from when Dad unfolds the paper, or no music if the scene plays better bare; fade with `stop({fade: 3})` at the end |
+| Interlude I3 Hattie's map (the hall, five winters on) | `brindle-hearth` under `stove` (no wind) |
+| Interlude I4 the Seven Exalted (the square, market day) | `market` loop with `brindle-market` quietly under it (`Music.setVolume` or the zone's own level) |
 | Ch 1 the mill and the chores; Ch 3 practice by the river | `brindle-morning` (quiet, no drums; sits under `mill-wheel` and `birdsong`) |
 | Ch 1 later in the day; Ch 4 the Ford by day | `brindle-ford` (the day arrangement) |
 | Ch 2 the market and the square | `brindle-market` (under `market` and `smithy`) |

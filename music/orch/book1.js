@@ -473,4 +473,24 @@
   H["brindle-alone"] = { dyn: .8, sections: {
     A: [ { role: "mel", inst: "clarinet", oct: 0, vel: .8 } ],
     B: [ { role: "mel", inst: "flute", oct: 0, vel: .78 } ] } };
+
+  // Winter evening in the hall (interlude I1, I3): small and indoors. Celli low and warm on the tune over a slow harp,
+  // thin violas and a celesta now and then (lamplight); a flute takes the motif with a clarinet a third under it.
+  // No basses, brass, choir or percussion: a room of children, not a town.
+  H["brindle-hearth"] = { dyn: .74, sections: {
+    A: [ { role: "mel", inst: "celli", oct: -1, vel: .74 },
+         { role: "arp", inst: "harp", div: 4, lo: "G2", span: 2, vel: .34 },
+         { role: "pad", inst: "violas", lo: "D3", hi: "B3", n: 2, vel: .2 },
+         { role: "counter", inst: "celesta", lo: "D5", hi: "B5", every: 4, vel: .14 } ],
+    B: [ { role: "mel", inst: "flute", oct: 0, vel: .7 },
+         { role: "harm", inst: "clarinet", int: -2, oct: 0, vel: .3 },
+         { role: "arp", inst: "harp", div: 4, lo: "G2", span: 2, vel: .32 },
+         { role: "pad", inst: "violas", lo: "D3", hi: "B3", n: 2, vel: .2 },
+         { role: "bass", inst: "celli", pat: "whole", lo: "G2", vel: .34 } ] } };
+
+  // Bedtime (interlude I2): one harp. The tune alone; then the motif with the harp's own low strings an octave down.
+  H["brindle-lullaby"] = { dyn: .78, sections: {
+    A: [ { role: "mel", inst: "harp", oct: 0, vel: .8 } ],
+    B: [ { role: "mel", inst: "harp", oct: 0, vel: .8 },
+         { role: "bass", inst: "harp", pat: "whole", lo: "G2", vel: .34 } ] } };
 })(typeof window !== "undefined" ? window : globalThis);
