@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 17:20 UTC (interlude wired in #208 exactly as checked; rerun matches, no changes).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 19:20 UTC (quiet: Chapter 8 restaged in #210 with the same b1_coll and b1_pell fights, no encounter changes).
 
 ## Standing decisions (designer, dated)
 
