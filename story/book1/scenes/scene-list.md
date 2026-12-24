@@ -31,8 +31,8 @@ The hopefuls meet in two staged scenes: on the road (Ch 3) and at the inn, where
 | **Interlude: The Years Between** (NEW, 24 Dec; `00b-the-years-between.md`) ||||
 | I1 | Hattie's class | staged, choice, duel | the winter after the fire; **pick the element** from five practice boxes; tutorial duel v Teo |
 | I2 | The first card | staged | Mads's first card; Dad: what a hunter does |
-| I3 | Hattie's map | staged, walk | five nations, the ranks, the Circuit; "Count them." |
-| I4 | The Seven | staged | the Seven, overheard; a crack in the town's gratitude |
+| I3 | Hattie's map | staged, walk | five nations, the ranks, the Seven Exalted, the Circuit; the Ford has no hunters |
+| I4 | The Seven Exalted | staged | the Seven Exalted, overheard; a crack in the town's gratitude |
 | **Chapter 1: Spring** ||||
 | P1 | Waking | staged, walk | the mill, ten years on; the tin |
 | P2 | The morning's work | walk | Dad and Wren work without talking |
