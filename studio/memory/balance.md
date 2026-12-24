@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 03:19 UTC (day-one wilds wired in #186; rerun matches the pre-check).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 05:20 UTC (quiet: #194 art, #195 only added Jessa's musicHalf; no balance changes).
 
 ## Standing decisions (designer, dated)
 
@@ -83,4 +83,5 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - The `/explain-usage` command isn't available in this chat type, so I can't add usage-log rows.
 - Auto mode refused `git push --delete` of a stray remote branch: don't delete remote branches. `git push --dry-run` creates nothing.
 - The playtest page is public: publish_files needs `shared_live: public` and `artifact_title`.
+- 2026-12-24: a session's local `main` had no merge base with `origin/main` (history rewritten upstream). Check `git status -sb` after fetch; if diverged, back up the local branch and `git reset --hard origin/main`.
 - Don't schedule check-ins with send_later any more (STUDIO.md, 2026-12-22): the board runs them.
