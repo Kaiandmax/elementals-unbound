@@ -1,40 +1,42 @@
 # Book 1, Interlude: The Years Between (scene sheet)
 
-*Story, 2026-12-24. For Game Dev, with asks for TCG Design. Designer's request (live chat, 24 Dec): "some scenes in between the fire and chapter 1 where we had Wren attend some classes for becoming a hunter", with a tutorial battle teaching a few of the core rules, and snippets of the world (geography, how the guild works, the playstyles of the elements, other context) told in a natural way: some in the classroom, one about what being a hunter means told by Dad at bedtime, one overheard about the Seven. Then: "It would be great to let the player pick their starting element as part of the scene for this initial tutorial." Format: `README.md`. Shared needs are listed once in `00-prologue.md`.*
+*Story, 2026-12-24. For Game Dev, with asks for TCG Design. Designer's request (live chat, 24 Dec): "some scenes in between the fire and chapter 1 where we had Wren attend some classes for becoming a hunter", with a tutorial battle teaching a few of the core rules, and snippets of the world (geography, how the guild works, the playstyles of the elements, other context) told in a natural way: some in the classroom, one about what being a hunter means told by Dad at bedtime, one overheard about the Seven Exalted. Then: "It would be great to let the player pick their starting element as part of the scene for this initial tutorial." Format: `README.md`. Shared needs are listed once in `00-prologue.md`.*
 
-Four short scenes across the ten years, played between Prologue P9 and Chapter 1. Each opens on a time card. Together they run about 12-15 minutes and contain one battle.
+*v2, same day, from the designer's notes on v1: keep the name **the Seven Exalted**; make the world-building clear, even through Dad, who is normally short on words; no clipped one-line replies (v1's "Count them." and the like). Every line below has been rewritten to that brief: people explain things fully, in plain words, the way they would to a child or a class.*
 
-| # | When | Wren's age | Where | Kind | What the player gets |
+Four short scenes across the ten years, played between Prologue P9 and Chapter 1. Each opens on a time card. Together they run about 15 minutes and contain one battle.
+
+| # | When | Wren's age | Where | Kind | What the player learns |
 |---|---|---|---|---|---|
-| I1 | The winter after the fire | 7 | the branch hall | staged, walk, **choice**, duel | Hattie's class; **the player picks the element**; the tutorial duel against Teo |
-| I2 | A year after the fire | 8 | Calder Mill, Wren's bed | staged | the first card from Mads; Dad on what a hunter does |
-| I3 | Five winters on | 13 | the branch hall | staged, walk | Hattie's map: the five nations, the ranks, the Circuit, why the Covenant answers to no crown |
-| I4 | Market day, two summers later | 15 | the square, at Hesk's tally | staged | the Seven, overheard; the Ford's mixed feelings about Seraphine |
+| I1 | The winter after the fire | 7 | the branch hall | staged, walk, **choice**, duel | why the Ford has no hunters; what a deck is; how each element plays; **the player picks the element**; the core rules, in a tutorial duel against Teo |
+| I2 | A year after the fire | 8 | Calder Mill, Wren's bed | staged | wilds, essence and raging; drawing essence off, never killing; binders and where cards come from; the Covenant, its halls, the board and ranks; the cost |
+| I3 | Five winters on | 13 | the branch hall | staged, walk | the Hearthvale; the five nations, their elements, capitals and rulers; the Covenant answers to no crown; ranks for hunters and wilds; the Seven Exalted; the Circuit and why it exists |
+| I4 | Market day, two summers later | 15 | the square, at Hesk's tally | staged | who the Seven Exalted are and how a seat is filled; three of them by name and deed; the nations buying their help; Seraphine loved, with one doubter |
 
-**Why the class happens.** The Ford lost both its working hunters in the fire, and Hollin's Cross sends one only now and then (world fact, #162). Hattie, a retired Steel with a bad knee, can't take the fields herself. So that winter she opens the hall in the evenings to any child in town who wants to learn, so that the next time something comes over the wall, somebody in the Ford knows what a card does. She keeps teaching every winter. The four Tins in Chapter 9 are, in the end, her class.
+**Why the class happens.** The Ford lost its working hunters in the fire, and Hollin's Cross lends one only now and then (world fact, #162). Hattie, a retired Steel with a bad knee, can't take the fields herself. So that winter she opens the hall in the evenings to any child in town who wants to learn. She keeps teaching every winter. The four Tins in Chapter 9 are, in the end, her class.
 
 **What this changes elsewhere** (asks at the end of this sheet):
 - **The element pick moves out of the setup screen** into I1. The setup screen keeps only "Who is Wren?" (look and pronouns).
-- **The Prologue battle** (`stag_mill`) can't use the player's element any more, because it isn't picked yet. Wren is seven and holds one spent card, and the battle is unwinnable, so a fixed deck works: Mads's spent card and nothing much else.
-- **Mads's cards follow the pick.** The first one arrives on the anniversary of the fire (I2), after the pick, and its note says Hattie wrote and told him which box Wren chose. Nine anniversaries (Wren 8 to 16) make the nine cards in Chapter 1's tin. Nothing in Chapter 1 changes.
-- **Chapter 3's duels stop being the first lesson.** Jessa's barks become a refresher plus the next layer (TCG's call, below). Wren and Jessa have been classmates since they were seven, which makes the Chapter 7 break hurt more.
-- **Teo was in the class.** Chapter 2's "Wren Calder. I know. I have to ask." now has ten years behind it. No line changes.
+- **The Prologue battle** (`stag_mill`) can't use the player's element any more, because it isn't picked yet. Wren is seven and holds one spent card, and the battle is unwinnable, so a fixed deck works.
+- **Mads's cards follow the pick.** The first one arrives on the anniversary of the fire (I2), after the pick, and its note says Hattie wrote and told him which box Wren chose. Nine anniversaries (Wren 8 to 16) make the nine cards in Chapter 1's tin.
+- **Chapter 3's duels stop being the first lesson.** Jessa's in-battle lines become a refresher plus the next layer (TCG's call, below). Wren and Jessa have been classmates since they were seven, which makes the Chapter 7 break hurt more.
+- **Teo was in the class.** Chapter 2's "Wren Calder. I know. I have to ask." now has ten years behind it.
 - **"The one with your element on the lid"** (Chapter 5's hall decks) pays off I1: Wren's practice box has had their name chalked on it since they were seven.
 
 ## Cast
 
 | Who | Scenes | Notes |
 |---|---|---|
-| Wren | all | 7, 8, 13, 15. Child sprite in I1-I2 (the Prologue's); grown sprite from I3 (or the child sprite in I3 if there's no in-between size; 13 can pass for either) |
-| Hattie Brask | I1, I3 | branch master, retired Steel. Lowers herself into a chair carefully and never mentions the knee. Teaches by asking questions and being rude about the answers |
-| Teo | I1, I3 | 9 in I1, 15 in I3. Fussy, quotes the rules, has "played three times". He'll fail the trials at 17 and 18 (Chapter 2) |
-| Jessa Tanner | I1, I3 | 7 in I1, a few months after her father died. Takes the Earth box because Hob played Earth. 13 in I3: already better at cards than anyone in the room |
+| Wren | all | 7, 8, 13, 15. Child sprite in I1-I2 (the Prologue's); grown sprite from I3 (or the child sprite in I3 if there's no in-between size) |
+| Hattie Brask | I1, I3 | branch master, retired Steel, bad knee. Blunt and loud, but a good teacher: she explains properly and makes the children answer |
+| Teo | I1, I3 | 9 in I1, 15 in I3. Fussy, has read the rule card, "has played three times". He'll fail the trials at 17 and 18 (Chapter 2) |
+| Jessa Tanner | I1, I3 | 7 in I1, a few months after her father died. Takes the Earth box because Hob played Earth. 13 in I3: the best card player in the room |
 | Sim Pruett | I1, I3 | 8, then 14. Says the obvious answer first |
-| Two small children | I1 | fill the bench; they don't speak (the class should look like a town's children, not a cast) |
-| Dad | I2 | sleeves down: it's bedtime, not work |
+| Two small children | I1 | fill the bench; they don't speak |
+| Dad | I2 | sleeves down: it's bedtime, not work. He says more tonight than he usually says in a week, because it matters |
 | Bea | I2 | 4, asleep in the other bed |
 | Hesk, the washer, Pruett, a carter | I4 | the Chapter 2 and 3 townsfolk, eight years younger |
-| Tilly | I4 | 6. Asks the question the player needs asked |
+| Tilly | I4 | 6. Asks the questions the player needs asked |
 
 ---
 
@@ -42,67 +44,75 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 
 **Where:** the branch hall (`hall_ford`), a winter evening. Lamps lit, the stove going, snow on the window. *Ask:* a long table in the middle of the room (about 5-9, 5) with five closed card boxes on it, each lid painted with its element's colour and sign. The bench along the bottom wall.
 **Time card:** "The winter after the fire."
-**Sound:** the stove ticking; wind outside. No music for the first beats, then a quiet arrangement of the Brindle Ford theme (Music's call: something small and indoor, the hall at night).
-**On stage:** Hattie in a chair at the head of the table (7,4), facing down. Teo already at the table (5,6), sitting very straight. Jessa on the bench (6,8), not with the others. Sim and two small children on the bench (8,8 / 9,8 / 10,8). Wren comes in at the door.
+**Sound:** the stove ticking; wind outside. No music for the first beats, then a quiet indoor arrangement of the Brindle Ford theme (Music's call).
+**On stage:** Hattie in a chair at the head of the table (7,4), facing down. Teo already at the table (5,6), sitting very straight. Jessa on the bench (6,8), apart from the others. Sim and two small children on the bench (8,8 / 9,8 / 10,8). Wren comes in at the door.
 
 **Beats:**
 1. SEE: Wren in the doorway, snow on their shoulders. Everyone turns to look, then away.
-2. SEE: Hattie stands, crosses to the stove and back (slowly: she favours one leg), and sits down again with care. Nobody remarks on it. `b1_int_class_open`:
-   - "Hattie: Shut the door, Calder, you're heating the street."
-   - "Hattie: Right. Every one of you was in this town that night."
-   - "Hattie: So. Nobody here is ever again going to hold up a card without knowing what it does."
-   - SEE: she looks at Wren while she says it, and then doesn't.
-   - "Hattie: Five boxes. Hall practice decks. The lid tells you what's inside. Have a look, then pick one."
+2. SEE: Hattie gets up, crosses to the stove to warm her hands and comes back, slowly, favouring one leg, then sits with care. `b1_int_class_open`:
+   - "Hattie: Shut the door behind you, Calder, you're letting the snow in. Sit wherever there's room."
+   - "Hattie: Right. Every one of you was in this town on the night of the fair, so I won't tell you what happened. You saw it."
+   - "Hattie: The Ford had three hunters that night. Ilse and Hob died in the square, and Mads will never walk properly again."
+   - "Hattie: Hollin's Cross will lend us a hunter when they can spare one, and that won't be often. So this town has to look after itself."
+   - "Hattie: I can't go out into the fields on this knee any more. But I can teach, and every one of you is old enough to learn."
+   - SEE: she looks at Wren.
+   - "Hattie: Wren Calder stood in front of that Stag holding a spent card, and that took nerve.", "Hattie: Next time, whoever stands there will know how to use one."
+   - "Hattie: Hunters fight wilds with cards. Every card holds a little essence, the power a wild carries, bound into it by a card binder."
+   - "Hattie: Every deck is built on one element: fire, water, earth, wind or lightning. Each one fights in its own way."
+   - "Hattie: These five boxes are the hall's practice decks, one for each element. Look at the lids, listen to what I tell you, then pick one."
 3. Control.
 
-**Player:** walk round the table and look at the boxes. Each lid is a poke that gives Hattie's line about how that element plays, then asks whether to take it. Taking one ends the choosing.
+**Player:** walk round the table and look at the boxes. Each lid is a poke that plays Hattie's two lines on how that element plays, then asks whether to take it. Taking one ends the choosing.
 
 | Box | Key | Hattie on it |
 |---|---|---|
-| Fire (red, a flame) | `b1_int_box_fire` | "Hattie: Fire. Spends everything it's got, all at once. Glorious for three turns. After that you'd better have won." |
-| Water (blue, a wave) | `b1_int_box_water` | "Hattie: Water waits. Freezes things, sends them back, does half its work on the other one's turn. It wins by still being there." |
-| Earth (brown, a mountain) | `b1_int_box_earth` | "Hattie: Earth's slow off the mark, then bigger than anything you've got. Walls, and things that grow. Hard to shift." |
-| Wind (pale green, a feather) | `b1_int_box_wind` | "Hattie: Wind's in the air before you've looked up. Hard to block, hard to pin down. Easy to knock over, mind." |
-| Lightning (yellow, a fork) | `b1_int_box_lightning` | "Hattie: Lightning's cheap and quick, one card after another. Lovely while it lasts. It runs out if you let it." |
+| Fire (red, a flame) | `b1_int_box_fire` | "Hattie: Fire hits hard and fast: burning spells, and creatures that can attack the turn they arrive. The idea is to finish it quickly." / "Hattie: The trouble is it spends everything early. If the other side is still standing after a few turns, a fire deck runs short." |
+| Water (blue, a wave) | `b1_int_box_water` | "Hattie: Water is patient. It freezes creatures in place, sends them back to the hand, and answers on the other player's turn." / "Hattie: It doesn't win quickly. It wears the other side down until they've nothing left that works." |
+| Earth (brown, a mountain) | `b1_int_box_earth` | "Hattie: Earth is slow to start, but its creatures are the biggest you'll see, and they keep growing. It has walls to hide behind, too." / "Hattie: What it hates is anything that flies over those walls, or freezes its big creatures before they get going." |
+| Wind (pale green, a feather) | `b1_int_box_wind` | "Hattie: Wind fights from the air. Most of its creatures fly, so they're hard to block, and they can pull back to the hand and come again." / "Hattie: They're small and light, though. A deck built to stop flyers will knock them out of the sky." |
+| Lightning (yellow, a fork) | `b1_int_box_lightning` | "Hattie: Lightning is cheap and quick: small spells one after another, each setting up the next, with plenty of damage at the end." / "Hattie: Play it well and it's over before the other side has settled. Play it badly and you've run out of cards in three turns." |
 
-- After each line: a `choose` of two: "Take this one" / "Look at the others". Taking it sets the player's element (*ask*: a step that sets the element and the starting deck, the way the setup screen does today), then beat 4.
-- Pokes while choosing: Teo (`b1_int_teo_wait`): "Teo: I've played three times. Earth's best. Or Water. It depends. It always depends." Jessa (`b1_int_jessa_wait`): "Jessa's sitting on the bench with her hands under her knees. She isn't looking at the boxes." The door: "Hattie: Sit down, Calder. You came here on your own feet." (`b1_int_door`)
+- After each box: a `choose` of two: "Take this box" / "Look at the others". Taking it sets the player's element (*ask*: a step that sets the element and the starting deck, the way the setup screen does today), then beat 4.
+- Pokes while choosing:
+  - Teo (`b1_int_teo_wait`): "Teo: I've played three times now. Earth is the best, or Water. It depends who you're playing against, and what they've got."
+  - Jessa (`b1_int_jessa_wait`): "Jessa's on the bench with her hands under her knees. She keeps looking at the brown box and then away from it."
+  - The door (`b1_int_door`): "Hattie: Not yet, Calder. Pick a box first. That's what you walked through the snow for."
 - Wren can't leave until a box is taken.
 
-4. SEE: Wren carries the box to the table (held over Wren's head, or the carry pose from Chapter 1). Then SEE: Jessa gets up off the bench, walks to the table, and takes the Earth box in both hands. `b1_int_jessa_earth`:
-   - "Jessa: I'm having Earth. My dad played Earth."
-   - "Hattie: I know he did. Sit by Sim."
-   - If the player also took Earth, add first (`b1_int_jessa_same`): "Hattie: There's two Earth boxes, Tanner. Nobody's fighting over it."
+4. SEE: Wren carries the box to the table (the carry pose from Chapter 1, or the box over Wren's head). Then SEE: Jessa gets up off the bench, walks to the table, and takes the Earth box in both hands. `b1_int_jessa_earth`:
+   - "Jessa: I'm having Earth. My dad always played Earth, and I want to learn it the way he did."
+   - "Hattie: He'd be glad of that, Jessa. Go and sit by Sim, and keep the lid shut until I say."
+   - If the player also took Earth, first (`b1_int_jessa_same`): "Hattie: Don't look like that, Tanner. There are two Earth boxes in this hall, so nobody has to fight over one."
 5. SEE: Hattie points Wren to the chair opposite Teo (5,4). `b1_int_pair`:
-   - "Hattie: Calder, you're with Teo. He's played three times, so he thinks he's an expert."
-   - "Teo: I've read the rules, too. All of them. There's a lot more than people think."
-   - "Hattie: Play the cards, Teo, not the rules."
+   - "Hattie: Calder, you're across from Teo. He's played three games already, so he'll tell you he's an expert."
+   - "Teo: I've read the whole rule card as well, both sides. There's a lot more on it than people think."
+   - "Hattie: Then you can show Calder how a game goes, and I'll tell you both when you've got something wrong."
 6. **Battle:** the tutorial duel against Teo (`b1_int_teo`). Wren plays the picked box; Teo plays a practice box (TCG's pick, below) at the lowest AI. Hattie teaches from her chair: one bark per trigger, the first time it happens (`teach`, as built for Chapter 3 in #156):
 
 | Trigger | Key | Line |
 |---|---|---|
-| first turn | `b1_int_teach_turn` | "Hattie: Three Energy a turn. Leave some and it keeps, up to three. Nobody ever leaves any." |
-| first creature | `b1_int_teach_creature` | "Hattie: It's only just arrived, so it can't attack this turn. Unless the card says Haste. Teo, stop reaching." |
-| first attack | `b1_int_teach_attack` | "Hattie: Send it at him. If he's nothing to block with, it comes straight off his life." |
-| first enemy attack | `b1_int_teach_hit` | "Hattie: Block it with a creature or take it off your life. And damage stays on a creature till something heals it." |
-| first charge | `b1_int_teach_charge` | "Hattie: Plain cards leave charge behind, the colour of their element. Save it. That's what the big ones cost." |
-| Manifest castable | `b1_int_teach_manifest` | "Hattie: That's a Manifest. Enough charge and you can call it, once a game. Make it count." |
+| first turn | `b1_int_teach_turn` | "Hattie: You get three Energy a turn to play cards with. Whatever you don't spend carries over, up to three more." |
+| first creature | `b1_int_teach_creature` | "Hattie: A creature that's just come out can't attack until your next turn, unless the card says Haste. Teo, hands off." |
+| first attack | `b1_int_teach_attack` | "Hattie: Now send it at him. If he has nothing to block with, the damage comes straight off his life." |
+| first enemy attack | `b1_int_teach_hit` | "Hattie: Block with one of your creatures or take it on your life. Damage stays on a creature until something heals it." |
+| first charge | `b1_int_teach_charge` | "Hattie: Your plain cards leave charge behind, in the colour of their element. Save it: charge is what the big cards cost." |
+| Manifest castable | `b1_int_teach_manifest` | "Hattie: That's a Manifest, the strongest kind of card. Once you've enough charge you can play it, but only once a game." |
 
 7. Result.
    - Win (`b1_int_teo_win`):
-     - "Teo: You weren't supposed to win the first one. It says so somewhere."
-     - "Hattie: It doesn't."
+     - "Teo: You're not meant to win your first game. I'm almost sure it says that somewhere on the rule card."
+     - "Hattie: It says nothing of the sort, Teo. Calder played well. Shake hands and set the cards out again."
    - Lose (`b1_int_teo_lose`):
-     - "Teo: Don't worry. I lost my first one. And my second. That's how you learn the rules."
-     - "Hattie: Again tomorrow, then."
+     - "Teo: Don't feel bad. I lost my first game, and my second. Losing is how you find out what the rules really mean."
+     - "Hattie: He's right, for once. Shake hands, and you can both have another go tomorrow night."
 8. SEE: Hattie takes a stub of chalk and writes on the lid of Wren's box; a close-up shows the lid with "CALDER" chalked across it. `b1_int_class_close`:
-   - "Hattie: Boxes stay here. Your names are on them now."
-   - "Hattie: Same time tomorrow. And the night after. All winter, if you want it."
-   - "Hattie: Out. Mind the ice on the steps."
+   - "Hattie: The boxes live here in the hall, but each one has a name on it now, so it's yours to come back to."
+   - "Hattie: Same time tomorrow, and every night after that until the thaw, for anyone who wants it."
+   - "Hattie: Now go home, all of you, and mind the ice on the steps."
 9. SEE: fade. (I2 follows.)
 
-**Must have:** the element is picked by taking a box, with Hattie's line about how it plays; Jessa takes Earth for her father; the duel teaches the core rules in Hattie's voice; Wren's name chalked on the lid.
-**Needs:** a step that sets the element and deck mid-story; a table prop with five boxes, one gone each time a box is taken (Wren's and Jessa's); a close-up of the chalked lid (a card-style image, like the spent card's close-up); `teach` barks on this trainer.
+**Must have:** why the Ford has no hunters; what a deck is; the element picked by taking a box, after Hattie's two lines on how it plays; Jessa takes Earth for her father; the duel teaches the core rules in Hattie's voice; Wren's name chalked on the lid.
+**Needs:** a step that sets the element and deck mid-story; a table prop with five boxes, one gone each time a box is taken; a close-up of the chalked lid; `teach` barks on this trainer.
 **Point:** the player chose who Wren is at the table where the town decided never to be helpless again.
 
 ### I2. The first card (cutscene)
@@ -113,147 +123,159 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 **On stage:** Wren sitting up in bed, holding a card. Bea asleep in the other bed. Dad on the end of Wren's bed, sleeves down, a folded paper in his hand.
 
 **Beats:**
-1. SEE: a close-up of the card in Wren's hands: the first of Mads's nine, one of the picked element's five Starter basics (TCG's pick per element). New, sharp corners, nothing like the spent one. `b1_int_card`:
-   - "The parcel came this afternoon, the day the fair would have been. String, brown paper, and one card."
-   - "The note says: Hattie wrote and told me which box you picked. Good. One a year. M."
+1. SEE: a close-up of the card in Wren's hands: the first of Mads's nine, one of the picked element's five Starter basics (TCG's pick per element). New and sharp-cornered, nothing like the spent one. `b1_int_card`:
+   - "The parcel came this afternoon, on the day the fair would have been. String, brown paper, and one new card."
+   - "The note says: Hattie wrote and told me which box you picked. Good choice. I'll send you one of these every year. Mads."
 2. SEE: Wren looks up at Dad. `b1_int_bed`:
-   - "Wren: Dad. What do hunters actually do?"
-   - "Dad: Mostly? Walk. Out to some farm in the rain, because something's got into the hens."
-   - "Dad: Then they beat it. They don't kill it. They draw off what's making it wild, and it goes home."
-   - "Wren: Like the lady did with the stag."
-   - "Dad: Like that. Mostly smaller."
-   - "Dad: They go where the board sends them. The board doesn't care if it's your birthday, or harvest, or snowing."
-   - "Dad: And they don't get rich. Ask Hattie what her knee cost, and what she got for it."
-   - "Wren: Mads is one."
-   - "Dad: Mads is one."
-3. SEE: Dad turns his head to the window. Hold two seconds. Nobody speaks. `b1_int_bed2`:
-   - "Dad: So were Hob and Ilse."
-   - "Wren: I'm going to be one."
+   - "Wren: Dad, what do hunters actually do? When there isn't a fire, I mean."
+   - "Dad: Small jobs, mostly. A wild gets into somebody's farm, or onto a road, or into a woodpile, and they send to the hall for help."
+   - "Dad: Wilds are animals with too much of their element in them. A fox with fire in it, an eel full of river water, that kind of thing."
+   - "Dad: Most of them are harmless. But if too much essence floods into one, it goes mad with it. Hunters call that raging."
+   - "Dad: A raging wild will go through a fence or set a barn alight. That stag at the fair was raging worse than anything I've heard of."
+   - "Wren: The lady didn't kill it, though. It ran off into the trees."
+   - "Dad: That's the job. A hunter beats the wild with cards, draws the extra essence off into a jar, and lets the animal go home calm."
+   - "Dad: Hunters never kill one. It's the oldest rule they have, and Hattie would throw anyone out of that hall for breaking it."
+   - "Dad: The essence they bring back goes to a card binder, like old Sowerby at the hall.", "Dad: He binds it into new cards. That's where every card in a hunter's deck comes from."
+   - "Dad: The hunters belong to a guild called the Covenant. There's a hall in every town big enough for a notice board, and ours is Hattie's."
+   - "Dad: Jobs go up on the board, ranked from Tin at the bottom up through Gold and beyond. A hunter takes the jobs their rank allows."
+   - "Dad: It's a lot of walking. Out to a farm in the rain, a fight, a long walk home. And nobody gets rich doing it."
+   - "Wren: Mads is a hunter."
+   - "Dad: He is, and a good one. He's out on the roads now, taking the work that nobody else wants or can manage."
+3. SEE: Dad turns his head to the window. Hold two seconds. `b1_int_bed2`:
+   - "Dad: Hob and Ilse were hunters too. Sometimes the wild is bigger than anybody expected, and the hunter doesn't come home."
+   - "Wren: I'm still going to be one."
    - SEE: a beat. Dad doesn't look round at once.
-   - "Dad: I know."
+   - "Dad: I know you are. I've known since the morning after the fire. I wanted you to hear all of it from me first, that's all."
 4. SEE: Dad takes the card, props it on the windowsill where Wren can see it from the pillow, and pinches the candle out. Dark, with the window's light. `b1_int_bed3`:
-   - "Wren: Tell the dam one."
-   - "Dad: Another night. It's a long one."
+   - "Wren: Will you tell me the dam story?"
+   - "Dad: Not tonight. It's a long one, and you've Hattie's class tomorrow. Another night, I promise."
 5. SEE: hold on the card on the sill in the moonlight. Fade.
 
-**Must have:** the card arrives after the pick and says so; Dad's answer in his own short words (walking, not killing, the board, no money, the dead); "I know."; the dam story deferred (a plant for Edda Calder, Synopsis thread).
+**Must have:** the card arrives after the pick and says so; Dad explains wilds, essence and raging, drawing essence off and never killing, binders, the Covenant, its halls, the board and ranks, and the cost; "I've known since the morning after the fire"; the dam story deferred (a plant for Edda Calder, Synopsis thread).
 **Needs:** the beds or a corner; a candle out (the room darkens); the card's close-up per element.
-**Cut from the game:** nothing.
-**Point:** being a hunter is work and walking and sometimes dying, and Dad has already accepted that Wren will go.
+**Point:** the player understands what a hunter is and does, and that Dad has already accepted that Wren will go.
 
 ### I3. Hattie's map (cutscene, then player control)
 
-**Where:** the branch hall, a winter evening. *Ask:* a map of Aster painted on the hall's back wall (or a big painted cloth hung there; about 4-10, 1), with the Hearthvale in the middle and the five nations round it. Hattie stands at it with a pointer stick. The class on the bench and at the table.
+**Where:** the branch hall, a winter evening. *Ask:* a map of Aster painted on the hall's back wall (or a big painted cloth hung there; about 4-10, 1), with the Hearthvale in the middle and the five nations round it. Hattie stands at it with a pointer stick. *Ask:* a row of coat pegs by the door, all empty but one.
 **Time card:** "Five winters on."
 **Sound:** the stove; the same indoor arrangement as I1.
-**On stage:** Hattie at the map (7,2), facing down, the stick in her hand (she leans on it a little). Teo (15) at the table with a slate, writing. Jessa (13) at the table, arms folded. Sim (14) on the bench. Wren at the table.
+**On stage:** Hattie at the map (7,2), facing down, leaning a little on the stick. Teo (15) at the table with a slate, writing. Jessa (13) at the table. Sim (14) on the bench. Wren at the table.
 
 **Beats** (`b1_int_map`):
-1. SEE: Hattie raps the map with the stick on the Ford.
-   - "Hattie: Where are we?"
-   - "Sim: The Ford."
-   - "Hattie: Bigger."
-   - "Jessa: The Hearthvale."
-   - "Hattie: Farmland and market towns. Nobody's capital and everybody's road."
-   - "Hattie: Which means every army marches through it, and none of them stays to help."
+1. SEE: Hattie raps the map with the stick, on the Ford.
+   - "Hattie: Before anyone touches a card tonight, I want to know who can tell me where we are on this map."
+   - "Sim: That's easy. We're in Brindle Ford."
+   - "Hattie: The Ford's the little dot under my stick, Sim, yes. I meant the land around it. Anyone else?"
+   - "Jessa: The Hearthvale. All the green in the middle, along the river."
+   - "Hattie: Good. The Hearthvale is farmland and market towns. It's nobody's capital, and every road between the nations runs through it."
+   - "Hattie: So every army that marches anywhere marches through here, and not one of them has ever stayed to help us."
 2. SEE: the stick moves round the map, one nation per line (the camera can stay on the room).
-   - "Hattie: Round us, five nations, and each one leans to an element. Their wilds do, and so do their hunters."
-   - "Hattie: Fire's the Pyrrhen Dominion. Cindergate's an army with a city attached."
-   - "Hattie: Water's the Tidewater League. Saltmere. They'll sell you anything there, protection included."
-   - "Hattie: Earth's Holdfast. Deepgate's a whole city inside a mountain, and the king decides who gets through the gate."
-   - "Hattie: Wind's Skyreach. Highcourt's on islands up in the sky, and the princes there buy hunters like racehorses."
-   - "Hattie: Lightning's the Stormcourt of Vol. Thunderhold. Priests. Don't argue theology with them."
-3. SEE: Teo puts up his hand, and keeps it up.
-   - "Teo: Which one does the Covenant belong to?"
-   - "Hattie: None of them. That's the point of it."
+   - "Hattie: Around us are five nations. Every element turns up everywhere, but each nation has a home element, in its wilds and its hunters."
+   - "Hattie: This is the Pyrrhen Dominion, fire country. Its seat is Cindergate, and it's ruled by a Regent with a very large army."
+   - "Hattie: Here's the Tidewater League, water country. Saltmere is all canals and counting houses, and they'll sell you anything there."
+   - "Hattie: This is the Kingdom of Holdfast, earth country. Deepgate is a city inside a mountain, and the king says who comes through its gates."
+   - "Hattie: Up here is Skyreach, wind country. Highcourt sits on islands floating in the sky, and its princes compete to hire the best hunters."
+   - "Hattie: And this is the Stormcourt of Vol, lightning country. Thunderhold is run by storm priests, so be polite about their god if you go."
+3. SEE: Teo puts up his hand, and keeps it up until Hattie nods at him.
+   - "Teo: So which of the five does the Covenant belong to?"
+   - "Hattie: None of them, and that's on purpose. The Covenant has halls in every nation, but it takes orders from no king, regent or priest."
 4. SEE: Hattie taps the badge on her coat (the Steel token).
-   - "Hattie: Tin, Copper, Iron, Steel, Silver, Gold, Adamant. Then the Seven, at the top. You start at Tin. Everyone does."
-   - "Hattie: You work your home hall till you make Copper. Then the Covenant posts you away."
-   - "Hattie: Hall to hall, realm to realm, a season or two each. That's the Circuit."
-   - "Jessa: Why send people away when they're needed at home?"
-   - "Hattie: So no king can send you where he likes. When Holdfast shuts its gates, a hunter from Saltmere still walks through."
-   - "Hattie: You come home at Silver, if you come home. By then you belong to nobody."
-5. SEE: a pause. Teo looks round the hall: the empty pegs by the door where hunters' coats would hang.
-   - "Teo: How many hunters work out of this hall now?"
-   - "Hattie: Count them."
-   - SEE: nobody moves. Hold a second and a half.
-   - "Hattie: That's why you're here. Look at the map. I'll be asking."
+   - "Hattie: Hunters are ranked: Tin, Copper, Iron, Steel, Silver, Gold and Adamant. I made Steel before this knee finished me."
+   - "Hattie: Wilds are ranked the same way. A Tin hunter takes Tin jobs, and nobody with any sense sends a Tin after something Iron."
+   - "Hattie: Above Adamant are the Seven Exalted, the seven strongest hunters alive. They lead the Covenant, and the world knows their names."
+   - "Hattie: A new hunter starts at Tin and works out of their home hall until they make Copper. Then the Covenant posts them away."
+   - "Hattie: They go from hall to hall, one nation after another, a season or two in each. That's called the Circuit."
+   - "Jessa: Why send them away, though? Towns like ours need their hunters at home."
+   - "Hattie: Because a hunter who's worked in every nation doesn't belong to any one of them, so no king can order them about."
+   - "Hattie: When Holdfast shuts its gates, a hunter who's worked a season in Deepgate still gets let through. That's worth a great deal."
+   - "Hattie: At Silver you come off the Circuit and choose a hall to call home. Most come back to where they started, if they can."
+5. SEE: Teo looks over at the coat pegs by the door. Hattie follows his look.
+   - "Teo: How many hunters work out of this hall now, Hattie? Real ones, I mean. Not you."
+   - "Hattie: None, Teo, not since the fire. Hollin's Cross lends us one in a bad winter, and the rest of the year it's me and the town wall."
+   - "Hattie: That's why I teach you lot every winter. Some of you will sit the trials one day, and I'm hoping some of you will stay."
+   - "Hattie: Now go and look at the map properly, all of you. I'll be asking questions before anyone goes home."
 6. Control.
 
-**Player:** free in the hall. The map is six pokes (one per region; *ask:* six poke tiles along the painted wall). The door is closed until the map has been looked at, at least the Hearthvale.
+**Player:** free in the hall. The map is six pokes (one per region; *ask:* six poke tiles along the painted wall). The door is closed until the Hearthvale and at least two nations have been looked at.
 
 | Region | Key | Line |
 |---|---|---|
-| The Hearthvale | `b1_int_map_hearth` | "The Hearthvale, painted green, with the Brindle down the middle in blue. Someone's left a thumbprint where the Ford is." |
-| Pyrrhen Dominion | `b1_int_map_fire` | "The Pyrrhen Dominion. Cindergate is a little red tower with a flag on it. The flag's been painted over twice." |
-| Tidewater League | `b1_int_map_water` | "The Tidewater League. Saltmere sits on the coast in a knot of blue canals. Every river on the map ends up there." |
-| Holdfast | `b1_int_map_earth` | "Holdfast. Grey mountains, and a gate drawn in the side of one. Deepgate. You'd have to knock." |
-| Skyreach | `b1_int_map_wind` | "Skyreach. The painter ran out of wall and drew islands floating off the top. Highcourt's the biggest." |
-| The Stormcourt of Vol | `b1_int_map_lightning` | "The Stormcourt of Vol. Thunderhold, under a painted thundercloud. Somebody's given the cloud a small cross face." |
+| The Hearthvale | `b1_int_map_hearth` | "The Hearthvale, painted green, with the Brindle down the middle in blue. Someone's left a floury thumbprint where the Ford is." |
+| Pyrrhen Dominion | `b1_int_map_fire` | "The Pyrrhen Dominion: fire. Cindergate is painted as a red tower with a flag on it, and soldiers drawn all along the border." |
+| Tidewater League | `b1_int_map_water` | "The Tidewater League: water. Saltmere sits on the coast in a knot of blue canals. Every river on the map ends up there." |
+| Holdfast | `b1_int_map_earth` | "Holdfast: earth. Grey mountains, and a great gate drawn into the side of one. That's Deepgate, the city inside the rock." |
+| Skyreach | `b1_int_map_wind` | "Skyreach: wind. The painter ran out of wall and drew islands floating off the top. Highcourt is the biggest of them." |
+| The Stormcourt of Vol | `b1_int_map_lightning` | "The Stormcourt of Vol: lightning. Thunderhold sits under a painted thundercloud, with a temple spire poking up into it." |
 
-- Talk: Teo (`b1_int_teo_map`): "Teo: I've copied it all down. I'm doing the trials at seventeen. Hattie says I'll pass if I stop thinking." Jessa (`b1_int_jessa_map`): "Jessa: Five winters and you've never beaten me once. Fancy trying?" (no duel; talk only, *or* an optional rematch if Game Dev wants a practice fight here, TCG's call). Hattie (`b1_int_hattie_map`): "Hattie: I'll be asking you where Cindergate is, Calder. Get it wrong and you're sweeping."
+- Coat pegs (`b1_int_pegs`): "Eight pegs by the door for hunters' coats. Hattie's is the only one with anything hanging on it."
+- Talk:
+  - Teo (`b1_int_teo_map`): "Teo: I've copied the whole map onto my slate. I'm sitting the trials at seventeen, and Hattie says I'll pass if I stop worrying."
+  - Jessa (`b1_int_jessa_map`): "Jessa: Five winters, and you still haven't beaten me at cards. You can try again after the map, if you like."
+  - Hattie (`b1_int_hattie_map`): "Hattie: I'll be asking you where Cindergate is, Calder, and who rules it. Get it wrong and you're sweeping the hall."
 - Leaving by the door ends the scene: fade.
 
-**Must have:** the Hearthvale is everyone's road; five nations, each with an element; the Covenant belongs to none of them; the ranks and the Circuit; "Count them."
-**Needs:** a map on the hall wall with six poke tiles; empty coat pegs by the door (a prop; one line if poked: `b1_int_pegs`: "Pegs by the door for hunters' coats. Eight of them. Hattie's is the only one with anything on it.").
-**Point:** the world is big, the Covenant stands outside its politics on purpose, and the Ford has nobody.
+**Must have:** the Hearthvale is everyone's road and nobody's help; five nations, each with its element, capital and ruler; the Covenant answers to none of them; ranks for hunters and wilds; the Seven Exalted at the top; the Circuit and why; the Ford has no hunters of its own, and Hattie hopes her class will stay.
+**Needs:** a map on the hall wall with six poke tiles; the coat pegs.
+**Point:** the world is big and political, the Covenant stands outside its politics on purpose, and the Ford needs hunters of its own.
 
-### I4. The Seven (cutscene)
+### I4. The Seven Exalted (cutscene)
 
 **Where:** the square, by Hesk's tally post (67,61), a summer market day. Stalls up. Afternoon light.
 **Time card:** "Two summers later."
 **Sound:** the market (Music's market ambience, #150); the Brindle Ford market arrangement quietly under it.
-**On stage:** the carter on the seat of his cart (65,62) with a printed news sheet. Hesk at his tally post (67,61) with chalk. The washer by the well (70,61). Pruett leaning on the cart's wheel (66,63). Tilly, 6, at Hesk's elbow. Wren (15) comes across the square from the north gate lane with a flour sack, and stops near the well to listen (control is taken at 69,62).
+**On stage:** the carter on the seat of his cart (65,62) with a printed news sheet. Hesk at his tally post (67,61) with chalk. The washer by the well (70,61). Pruett leaning on the cart's wheel (66,63). Tilly, 6, at Hesk's elbow. Wren (15) comes across the square from the north-gate lane carrying a flour sack, and stops near the well to listen (control is taken at 69,62).
 
 **Beats** (`b1_int_seven`):
 1. SEE: the camera settles on the group. The carter shakes the news sheet flat.
-   - "Carter: Says here Gorran Stoneheart walked up the Kettle Pass and held a rockslide off a whole caravan. Three days, he held it."
-   - "Pruett: Held it with what?"
-   - "Carter: Doesn't say. He's the Holdfast one. Earth, I'd think."
-   - "Washer: What else?"
-   - "Carter: Neris Saltwind turned a storm off Saltmere harbour. And the League's paying the Covenant a fortune for it."
-   - "Pruett: Course they are. Nobody turns a storm for free."
-2. SEE: Tilly tugs Hesk's sleeve. He bends down.
-   - "Tilly: Who's the Seven?"
-   - "Hesk: Strongest hunters there are, Tilly. Seven chairs, right at the top of the Covenant."
-   - "Hesk: When one of them dies or quits, the other six vote who gets the chair. That's the only way on."
-   - "Tilly: Is the lady one?"
-   - "Hesk: First of them. Seraphine."
-3. SEE: the washer turns and points with her chin up the square, to where the fire was.
-   - "Washer: She saved this town."
-   - "Pruett: Half of it. Half of it was ash by the time she came."
+   - "Carter: News from Hollin's Cross. Gorran Stoneheart held back a rockslide on the Kettle Pass for three days, so a whole caravan got through."
+   - "Pruett: Held back half a mountain with what, his bare hands?"
+   - "Carter: With his cards. He's the Holdfast man among the Seven Exalted, and they say nobody alive plays earth like him."
+   - "Washer: Is there anything else in it?"
+   - "Carter: Neris Saltwind turned a storm away from Saltmere harbour, and the League is paying the Covenant a fortune for it."
+   - "Pruett: Of course they are. Nobody in Saltmere does anything for free, and it seems the Exalted don't either."
+2. SEE: Tilly tugs Hesk's sleeve. He bends down to her.
+   - "Tilly: Hesk, who are the Seven Exalted? Everybody keeps talking about them."
+   - "Hesk: They're the seven strongest hunters in the world, Tilly. They sit at the very top of the Covenant and decide what it does."
+   - "Hesk: There are only ever seven. When one of them dies or steps down, the other six vote on which hunter takes the empty seat."
+   - "Tilly: Is the lady who saved us one of them?"
+   - "Hesk: She's the first of them: Seraphine Vael. People call her the Lantern, and you won't find a town with a bad word for her."
+3. SEE: the washer turns and looks up the square, to where the fire was.
+   - "Washer: And they shouldn't have one. She saved this town. I was standing by that well when the fire went out."
+   - "Pruett: She saved half of it. The other half was already burning when she got here, and two of our hunters were dead."
    - SEE: everyone looks at Pruett. Hold a second.
-   - "Washer: Mind your mouth, Pruett."
-   - "Pruett: I'm only saying. Seven of them for the whole world. Ask how many could find the Ford on a map."
-   - "Carter: Says here the Skyreach princes have been bidding for Aeris Calloway again. Like a horse fair."
-   - "Pruett: There you are, then."
+   - "Washer: Keep your voice down saying things like that in this square, Pruett. People lost family here."
+   - "Pruett: I lost a barn and half a flock. I'm only saying there are seven of them for the whole world, and we come a long way down the list."
+   - "Carter: It says here the Skyreach princes are bidding for Aeris Calloway again, as if he were a prize horse at a fair."
+   - "Pruett: There, you see? Princes pay for them, the League pays for them, and a town like ours waits its turn."
 4. SEE: Hesk turns to his post and chalks one stroke. `b1_int_seven_end`:
-   - "Hesk: Four this year. That's one more than last."
-   - "She came to the mill first. She knelt in the reeds and held your wrists till they stopped shaking. You don't say so. You never do."
+   - "Hesk: That's four sightings this year, one more than last year. I'll keep counting, and maybe somebody at the hall will read it."
+   - "Seraphine came to the mill first. She knelt by the pond and held your wrists until they stopped shaking. You've never told anyone that."
 5. SEE: Wren hitches the flour sack and walks on toward the landing. Fade to white.
-6. Then Chapter 1's card ("Chapter 1 / Spring") and its opening, as now. *Change:* the narration after the card says "Spring, ten years after the fire." in place of "Ten years later." (`b1_ch1_open`; it's Game Dev's line in the warp today, so he decides where it lives).
+6. Then Chapter 1's card ("Chapter 1 / Spring") and its opening, as now. *Change:* the narration after the card says "Spring, ten years after the fire." in place of "Ten years later." (Game Dev's line in the warp today, so he decides where it lives).
 
-**Must have:** what the Seven are, said simply to a child; two of the Seven by name with something they did; the League selling protection and the princes buying hunters; Seraphine loved, and one person who isn't sure; Hesk's tally starting small (Chapter 2 has thirty-one).
-**Needs:** a printed news sheet prop on the cart (or just the carter holding paper); the market stalls up.
-**Point:** the Seven are legends far above the Ford, the nations try to buy them, and the town's gratitude to Seraphine has a crack in it.
+**Must have:** what the Seven Exalted are and how a seat is filled, said plainly to a child; three of them by name, two with a deed; the League paying for their help and the princes bidding for them; Seraphine loved, and one person who isn't sure; Hesk's tally starting small (Chapter 2 has thirty-one).
+**Needs:** a printed news sheet prop on the cart (or the carter holding paper); the market stalls up.
+**Point:** the Seven Exalted are legends far above the Ford, the nations try to buy them, and the town's gratitude to Seraphine has a crack in it.
 
 ---
 
 ## Asks
 
 **Game Dev**
-1. Play the interlude between Prologue P9 and Chapter 1 (the warp at the end of `b1_pro_dawn`'s last scene goes to I1, and I4 ends on Chapter 1's card).
+1. Play the interlude between Prologue P9 and Chapter 1 (the warp at the end of the Prologue goes to I1, and I4 ends on Chapter 1's card).
 2. Move the element pick from the setup screen to I1: a step that sets the element and the starting deck, and the setup screen shows only "Who is Wren?". `b1_pick_deck` is retired once that's built.
-3. The Prologue battle (`b1_stag`) needs a fixed deck, since the element isn't picked yet (TCG's pick, below). It's unwinnable, so any deck that looks like a seven-year-old's will do.
+3. The Prologue battle (`b1_stag`) needs a fixed deck, since the element isn't picked yet (TCG's pick, below).
 4. Mads's first card (I2) is one of the picked element's five Starter basics; the nine in the tin are unchanged.
-5. The props and pokes listed under each scene's Needs: the class table and boxes, the chalked lid close-up, the beds, the wall map with six pokes, the coat pegs, the news sheet.
+5. The props and pokes listed under each scene's Needs.
 6. Restage under the keys above, quoting my lines and marking your own `// draft`, as in the restage loop. I'll then move the words into story data.
 
 **TCG Design**
-1. Teo's practice box for the tutorial (the lowest AI level; it should be a duel a new player usually wins), and whether Wren's box is that element's Starter deck or its hall deck (my suggestion: the Starter deck, so the cards the player learns on are the ones Mads sends).
+1. Teo's practice box for the tutorial (the lowest AI level; a new player should usually win), and whether Wren's box is that element's Starter deck or its hall deck (my suggestion: the Starter deck, so the cards the player learns on are the ones Mads sends).
 2. The Prologue's fixed deck for the Stag battle.
 3. Chapter 3's teaching: with the core rules taught in I1, Jessa's duels in the meadow become a refresher plus the next layer. Suggestion: Duel 1 keeps one reminder (damage stays on creatures) and adds the first Reaction; Duel 2 adds Overcharge if the deck has it. The lines are mine once you pick the triggers.
 4. Mads's first card per element (one of the five basics).
+5. Check that Hattie's two lines per element (I1) describe each element correctly.
 
 **Music:** an indoor, small arrangement for the hall at night (I1, I3); the melody alone for I2, if it suits.
 
