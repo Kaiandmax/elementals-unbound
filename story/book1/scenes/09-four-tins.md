@@ -142,3 +142,9 @@ At night, in the hall: Pell sells the academy deck to Sowerby. Staged as in `08-
 | A head-tip gesture | P3 | Dad sending Wren upstairs without a word |
 | An NPC freezing mid-walk | P3 | Mads's leg locking |
 | Props: jug, cups, stick leaning on the table | P3 | the kitchen table, and the stick handed across |
+
+## As built (Game Dev #212, v0.180; words into story data in the Ch 9 restage loop)
+
+Accepted as built. Keys: P1 `b1_ch9_pin` (scene id `b1_badges`), P1b `b1_ch9_tally` and the tally sign `b1_ch9_tally_look`, P2 `b1_ch9_hall`, P3 `b1_ch9_mill` (scene id `b1_home9`); talk lines `b1_teo_ch9`, `b1_dad_ch9`, `b1_tilly_ch9`, `b1_bea_ch9`. Retired from story data: `b1_ch9_badges`, `b1_ch9_counter`, `b1_badges`, `b1_home9`.
+
+What changed to fit the art (no faked poses): Hattie's pin is her hand pose and a clink, Teo writes after each; Tilly stands beside Dad, not on his shoulders; Dad's nod is told in narration (no frames); Pell's clap is narration and Ada limps up; the search for Jessa is three pans, and she stays talkable at the west lane mouth. P1b: the carter's hat is cut; it plays the first time Wren goes near the tally before the hall, and is skipped if Wren goes straight in (optional, as the sheet says). P3: Dad's head-tip is three looks (Wren, the stairs, Wren); Mads's leg locks facing the table; Dad brings the stick from his corner; Mads's hold on the room is from row 6; Mads's look at the stairs is a held look (no smile frames); the dash in Mads's swearing is "...".

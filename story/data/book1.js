@@ -1253,20 +1253,95 @@ Object.assign(RPG_TEXT, {
     { pose:"pell_final", as:"" }, { cam:"wren", speed:4 },
     ...rpgB1Dusk()
   ],
-  // the badges at dusk, then the lamp in the hall (Story's order: the counter now follows the badges)
-  b1_ch9_badges: [
-    { text:"b1_badges" },
-    { fx:"fadeout", ms:1200 }, { fx:"fadein", ms:1200 },
-    "That night, there's still a lamp burning in the hall."
+  /* ---- Chapter 9 restaged (sheet 09, Game Dev #212): his steps, Story's words ---- */
+  // P1: the badges at dusk (scene id b1_badges)
+  b1_ch9_pin: [
+    { sets:"scene_b1_badges" }, { music:"brindle-full" },
+    { move:"wren", to:[75,61], speed:1.6 }, { face:"wren", dir:"up" }, { cam:"#hall_steps:2,2", speed:3 }, { wait:500 },
+    "Hattie: Four new Tins for the Brindle Ford hall. Step up when I call your name, and not before.",
+    // Ada (her ankle), and Coll cheers for her
+    "Hattie: Ada Quill.",
+    { move:"ada9", path:[[73,60], [71,60]], speed:1.2, limp:true }, { face:"ada9", dir:"up" },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:700 }, { pose:"hattie_pin", as:"" }, { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:600 }, { pose:"teo_pin", as:"" },
+    { face:"coll9", dir:"left" }, "Coll: Go on, Ada! ADA QUILL! Somebody give her a cheer!",
+    { move:"ada9", path:[[73,60], [73,61]], speed:1.2, limp:true }, { face:"ada9", dir:"up" }, { face:"coll9", dir:"up" },
+    // Coll, and his father's roar
+    "Hattie: Coll Barrow.",
+    { move:"coll9", path:[[74,60], [71,60]], speed:1.6 }, { face:"coll9", dir:"up" },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:700 }, { pose:"hattie_pin", as:"" }, { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:600 }, { pose:"teo_pin", as:"" },
+    { sfx:"crowd" }, "Coll's father: THAT'S MY BOY! THAT'S A BARROW, THAT IS!",
+    { move:"coll9", path:[[74,60], [74,61]], speed:1.6 }, { face:"coll9", dir:"up" },
+    // Pell, and a polite clap
+    "Hattie: Pell Varrane.",
+    { move:"pell9", path:[[72,60], [71,60]], speed:1.4 }, { face:"pell9", dir:"up" },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:700 }, { pose:"hattie_pin", as:"" }, { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:600 }, { pose:"teo_pin", as:"" },
+    "The square claps politely for Pell. He bows to Hattie, and then to the square, as if the clapping had been a great deal more.",
+    { move:"pell9", path:[[72,60], [72,61]], speed:1.4 }, { face:"pell9", dir:"up" },
+    // Wren
+    { wait:500 }, "Hattie: Wren Calder.",
+    { move:"wren", path:[[75,60], [71,60]], speed:1.5 }, { face:"wren", dir:"up" }, { wait:300 },
+    { pose:"hattie_pin", as:"hand" }, { sfx:"cup-down" }, { wait:500 },
+    { show:"badge", title:"Tin" },
+    "She pins the tin badge on you. It's lighter than you thought it would be.",
+    { pose:"hattie_pin", as:"" }, { sets:"b1_quiet9" }, { music:"none", fade:1.5 }, { wait:900 },
+    { text:"b1_hattie_pin" },
+    { wait:600 }, { sets:["b1_licensed", "b1_cheer9"] }, { sfx:"crowd" }, { music:"brindle-full" },
+    { pose:"teo_pin", as:"work" }, { sfx:"pen-scratch" }, { wait:500 }, { pose:"teo_pin", as:"" },
+    // Wren turns to the crowd: Dad at the front doesn't cheer
+    { face:"wren", dir:"down" }, { cam:"dad9", speed:2 }, { wait:600 },
+    "Tilly: WREN! WREN! THAT'S OUR WREN!",
+    "Bea has her hands up over her head, clapping. You've never seen her do that for anything.",
+    "Dad doesn't cheer. He looks at you and nods, once.",   // the nod has no frames yet, so it's told
+    { move:"wren", path:[[75,60], [75,61]], speed:1.5 }, { face:"wren", dir:"down" }, { cam:"wren", speed:3 },
+    // the search: across the crowd, nothing, back; then right at the back
+    "You look for Jessa in the crowd. She isn't there.",
+    { cam:"#square_east:1,2", speed:2.5 }, { sets:["b1_mads_gone9", "b1_pell_in9", "b1_jessa9"] }, { wait:900 },
+    { cam:"#square:-6,2", speed:2.5 }, { wait:500 },
+    { cam:"jessa_back", speed:1.6 }, { wait:1200 },
+    "Then you see her, right at the back.",
+    { face:"jessa_back", dir:"right" }, { wait:1600 },
+    { cam:"wren", speed:4 },
+    { move:"hattie_pin", to:[70,60], speed:1.6 }, { face:"hattie_pin", dir:"down" },
+    { sets:"b1_badges" }, { music:"map" }
   ],
-  // Ch 9 P2 (sheet 08 P6): Pell at Sowerby's counter
-  b1_ch9_counter: [
+  b1_hattie_pin: ["Hattie: Your mother would have had something to say about this. She'd have said it loud."],
+  b1_teo_ch9: ["Teo: Four names in the ledger, in my best hand. I did your capital W very carefully. Twice, actually. The first one blotted."],
+  b1_dad_ch9: ["Dad: Go on, go and see whoever you want to see. Don't hurry back on our account. I'll be up at the mill, and I'll leave the lamp lit."],
+  b1_tilly_ch9: ["Tilly: Can I hold it? Just for a minute? I won't drop it. I'll hold it in both hands, I promise."],
+  b1_bea_ch9: ["Bea: Don't look so surprised. I don't come down for the trials. I came down for this one, because it's yours."],
+  // P1b: a different count (Story's words, sheet 09); Chapter 2's overheard scene, mirrored
+  b1_ch9_tally: [
+    { sets:"b1_ch9_heard" }, { freeze:true }, { face:"wren", dir:"left" }, { face:"hesk", dir:"up" }, { face:"washer9", dir:"right" }, { face:"carter9", dir:"right" },
+    { cam:[68,60], speed:4 }, { wait:600 },
+    "Carter: Well. Four.",
+    { face:"carter9", dir:"left" },
+    "Washer: Four children with a card each, you said.",
+    "Carter: I did say that.",
+    "Washer: Say it now, then.",
+    { face:"carter9", dir:"right" }, { wait:2600 },
+    "Carter: Four hunters.",
+    "Carter: Hollin's Cross can keep its hunter.",
+    { pose:"hesk", as:"work" }, { sfx:"chalk" }, { wait:450 }, { sfx:"chalk" }, { wait:450 }, { sfx:"chalk" }, { wait:450 }, { sfx:"chalk" }, { wait:500 }, { pose:"hesk", as:"" },
+    { show:"tally", n:36, was:9, four:4, title:"The tally" },
+    { face:"hesk", dir:"down" },
+    "Hesk: Different count.",
+    { face:"washer9", dir:"@wren" }, { wait:600 },
+    "Washer: We meant it, love.",
+    { freeze:false }, { cam:"wren", speed:4 }
+  ],
+  b1_ch9_tally_look: [ { show:"tally", n:36, was:9, four:4 }, "Hesk's tally. Below the long count, and apart from it, four small marks in a row." ],
+  b1_hesk_ch9: ["Hesk: I'll not rub those four out. Tell the others."],
+  b1_carter_ch9: ["Carter: I'll still not stop the wagon for you. Hunter or not."],
+  b1_washer_ch9: ["Washer: Go and find your father. He'll not say it, so I will. Well done, love."],
+  // P2 (sheet 08 P6, moved after the badges): the counter, with the badge on Pell's jacket and the sheet's new ending
+  b1_ch9_hall: [
     { move:"wren", path:[[6,7]], speed:1.6 }, { face:"wren", dir:"up" }, { wait:500 },
     "Pell's at Sowerby's counter. The academy deck is laid out on the wood, and Sowerby is counting it.",
+    "His new Tin badge is on his jacket, pinned just below the torn threads where the academy's badges used to be.",
     "Pell: Good evening. If you've come to gloat, you'll have to wait. Mr Sowerby is very slow.",
     { pose:"sowerby", as:"work" }, { sfx:"card-draw" }, { wait:700 }, { sfx:"card-draw" }, { wait:700 }, { pose:"sowerby", as:"" },
     "Sowerby: Forty-eight. Fifty. That's the lot.",
-    { pose:"pell_counter", as:"hand" }, { sfx:"deck-remove" }, { sets:"b1_deck_sold" }, { wait:900 }, { pose:"pell_counter", as:"" },   // pushed across all at once, like a plate
+    { pose:"pell_counter", as:"hand" }, { sfx:"deck-remove" }, { sets:"b1_deck_sold" }, { wait:900 }, { pose:"pell_counter", as:"" },
     "Pell: They gave me those the day I enrolled. I tore off the badges when I left. I didn't think to give the cards back.",
     "Pell: Tomorrow I'll go out past the wall and draw something off myself. Then I'll have one card that's mine.",
     { move:"sowerby", to:[11,2], speed:1.2 }, { face:"sowerby", dir:"up" }, { pose:"sowerby", as:"work" }, { wait:900 }, { sets:"b1_case_full" }, { sfx:"door-creak" }, { wait:500 },
@@ -1276,7 +1351,39 @@ Object.assign(RPG_TEXT, {
     { move:"pell_counter", path:[[9,6], [7,7], [7,8]], speed:1.8 }, { face:"wren", dir:"@pell_counter" },
     { move:"pell_counter", path:[[7,9]], speed:1.8, offcam:true, nowait:true }, { sfx:"door-creak" }, { wait:800 },
     "That was advice. It's the nearest Pell gets to thank you.",
-    { sets:"b1_counter" }
+    { sets:"b1_counter" },
+    "Up at the mill, there's a lamp still lit too."
+  ],
+  // P3: the mill (scene id b1_home9; Story's words from sheet 09, mostly without narration)
+  b1_ch9_mill: [
+    { face:"dad9", dir:"down" }, { wait:900 }, { face:"dad9", dir:"left" }, { wait:700 }, { face:"dad9", dir:"down" }, { wait:500 }, { face:"dad9", dir:"right" },   // go on up
+    { move:"wren", path:[[4,6], [2,6], [1.6,4]], speed:1.4 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" }, { wait:900 },
+    "Mads: Barley's dear in Saltmere. Dearer than here.",
+    "Dad: It'll come down. It always comes down after the thaw.",
+    "Mads: Road from Hollin's Cross is worse than I remember.",
+    "Dad: It's always worse than you remember.",
+    { pose:"dad9", as:"work" }, { sfx:"cup-down" }, { wait:600 }, { sfx:"cup-down" }, { wait:500 }, { pose:"dad9", as:"" },   // he fills both cups
+    "Mads: Hattie's put a new roof on the barn.",
+    "Dad: Last autumn. Took her a month. She did most of it herself.",
+    // the silence: only the wheel; Dad looks at the leg under the table, and away
+    { wait:1500 }, { face:"dad9", dir:"down" }, { wait:1000 }, { face:"dad9", dir:"right" }, { wait:3000 },
+    "They don't talk about the fire.",
+    // the leg locks on the way to the door
+    { face:"mads9", dir:"down" }, { move:"mads9", to:[6,4], speed:0.8 }, { face:"mads9", dir:"left" }, { wait:1400 },
+    "Mads: Oh, for the love of... come on, you useless bloody thing.",
+    { move:"dad9", to:[3,4], speed:1.2 }, { face:"dad9", dir:"down" }, { wait:300 }, { sets:"b1_stick9" }, { pose:"dad9", as:"stick" },
+    { move:"dad9", path:[[3,5], [5,5]], speed:1.2 }, { face:"dad9", dir:"right" }, { wait:1100 },
+    { pose:"dad9", as:"" }, { pose:"mads9", as:"stick" }, { face:"dad9", dir:"down" }, { face:"mads9", dir:"down" }, { wait:900 },
+    { move:"mads9", path:[[6,6]], speed:0.8 }, { face:"mads9", dir:"up" }, { wait:2600 },   // a hold on the room on his way to the door: the table, the two cups, the shelf with the tin (row 7 sits under the dialogue box)
+    "Mads: I might stay the season. If the hall will have me.",
+    "Dad: The hall will have you.",
+    { face:"mads9", dir:"@wren" }, { wait:2000 },
+    { face:"mads9", dir:"down" }, { move:"mads9", path:[[5,7], [5,8]], speed:0.8 }, { sfx:"door-creak" }, { sets:"b1_mads_out9" }, { wait:500 },
+    { move:"dad9", to:[5,7], speed:1 }, { face:"dad9", dir:"down" }, { wait:1300 }, { sfx:"door-bang" }, { wait:900 },
+    { move:"dad9", to:[5,6], speed:1 }, { face:"dad9", dir:"right" }, { wait:500 },   // back up out from under the box; he doesn't look at the stairs
+    "Dad: Bed.",
+    { music:"brindle-alone", fade:2 }, { wait:2400 }, { pose:"wren", as:"" },
+    { fx:"fadeout", ms:2400 }, { sets:"b1_done" }, { fx:"fadein", ms:800 }
   ],
   b1_mads_porch_final: ["Mads looks at you for a second longer than he has all week. Then back at the ground."],
   b1_coll_bench8: ["Coll: Dad found half a loaf somewhere. Have some. You ought to eat something before you go out there.", "Coll: Go on and beat him. I'd like to say I lost to the one who won."],
@@ -1285,15 +1392,6 @@ Object.assign(RPG_TEXT, {
   b1_sowerby_case_after: ["The glass case. Pell's deck is in it now, every card face up. The prices are gone. A card propped against the glass says NOT FOR SALE."],
 
   /* ---- Chapter 9: Four Tins ---- */
-  b1_badges: [
-    "Hattie: Four new Tins for the Brindle Ford hall. Step up when I call your name, and not before.",
-    "Hattie: Ada Quill. Coll Barrow. Pell Varrane.",
-    "Hattie: Wren Calder.",
-    "She pins the tin badge on you. It's lighter than you thought it would be.",
-    { sets:["b1_badges", "b1_licensed"] },
-    "You look for Jessa in the crowd. She isn't there.",
-    "Then you see her, right at the back."
-  ],
   b1_hattie_badge: ["Hattie: Tin. Lowest licence there is. You'll be clearing rats out of woodpiles by Thursday."],
   b1_pell_badge: ["Pell: Tin. The very bottom. Good. I'd like to see how it's done from here."],
   b1_coll_badge: ["Coll: Dad's going to nail this to the front of the wagon. I know he is. I can't stop him."],
@@ -1306,17 +1404,6 @@ Object.assign(RPG_TEXT, {
   b1_crowd_badge3: ["Where's Mads got to? He was here a minute ago."],
   b1_crowd_badge4: ["I saw it, the night of the fire. The miller's one, standing in front of the little one. I saw it with my own eyes."],
   b1_mads_home: ["Mads and Dad at the kitchen table with a jug of cider. Flour prices. The roads. The weather."],
-  b1_home9: [
-    "That night, Mads comes up to the mill at last.",
-    "He and Dad sit at the kitchen table with a jug of cider and talk about flour prices, and the state of the roads.",
-    "They don't talk about the fire.",
-    "You listen from the stairs.",
-    { wait:900 },
-    "At the door, Mads stops and looks back at the kitchen.",
-    "Mads: I might stay the season. If the hall will have me.",
-    "Dad: The hall will have you.",
-    { sets:"b1_done" }
-  ],
   b1_end_card: ["The Trials. End of Book 1.", "The gates of Brindle Ford are open. The Hearthvale is yours to explore."],
 
   /* ---- Folk in the town, by chapter ---- */
