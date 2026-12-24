@@ -129,3 +129,14 @@ The duelling ground, the judge, Teo's table, Mads on the porch, the benches and 
 | A flashback (tint plus two frames, or the battle's last turns replayed) | P5b | why Pell knows |
 | Coin props, a counting loop | P6 | the deck sold |
 | The glass case changing contents | P6 | Pell's deck behind glass, for good, marked NOT FOR SALE (no shop, no price) |
+
+## As built (#210, v0.178; words moved in the restage loop)
+
+Accepted as Game Dev built it:
+- The counter scene is now **Chapter 9 P2**, that night in the hall after the badges (`b1_ch9_counter`); `b1_ch9_badges` wraps `b1_badges`, then "That night, there's still a lamp burning in the hall."
+- No faked poses: Coll's shoulder-roll is a step back, a look round and a step in; his father's lift is a line; Pell's bow is narration; the crowd cheer is a sound plus people surging to the ropes.
+- P5b's replay is the fallback: two narration lines over a blue tint with flashes (the battle screen doesn't record turns). The lines are element-neutral, because Wren's element is the player's pick.
+- The final's build: music and crowd cut as Wren steps onto the west mark; one camera pass finds Jessa; Pell walks the length of the square, squares up, the crest fans out; the rival theme comes in on "Let's not drag this out."
+- No coin props yet: Sowerby counts with card sounds. The badge-thread close-up and coins come with the Chapter 9 pass.
+
+Keys in story data: `b1_ch8_semi`, `b1_ch8_semi_win`, `b1_ch8_final`, `b1_ch8_won`, `b1_ch8_lost`, `b1_ch9_badges`, `b1_ch9_counter`, `b1_mads_porch_final`, `b1_coll_bench8`, `b1_coll_dad`, `b1_pell_wait`, `b1_sowerby_case_after`; `b1_coll_semi`, `b1_ada_sq`, `b1_badges` reused as inserts. `b1_pell_final` stays as a one-line talk. Retired: `b1_coll_win`, `b1_pell_win`, `b1_pell_lose`, `b1_pell_counter`.
