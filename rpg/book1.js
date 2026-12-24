@@ -159,12 +159,13 @@
                                   [16, 90, 51, "b1_fire_lane", "b1_hid"], [17, 91, 51, "b1_fire_lane", "b1_hid"], [18, 92, 51, "b1_fire_lane", "b1_hid"],   // the inn's back, on the bank
                                   [12, 75, 52, "b1_fire_lane", "b1_hid"], [13, 75, 55, "b1_fire_lane", "b1_hid"], [14, 75, 57, "b1_fire_lane", "b1_hid"]])
     town({ id:"fire_" + i, x, y, px:"fx_fire", when:"b1_bell", unless:u, talk:t });
-  // P7: dawn at the mill
-  for (const [i, x, y] of [[1, 80, 42], [2, 76, 44], [3, 77, 44]])   // round the mill's east corner, by the door, on the step
+  // P7: dawn at the mill. The Stag comes from the village: behind the palisade at the right, over it onto the strip, then into the yard
+  // from the south (designer, 2026-12-24: not through the mill wheel).
+  for (const [i, x, y] of [[1, 80, 43], [2, 76, 44], [3, 77, 44]])   // round the mill's east corner, by the door, on the step
     town({ id:"hound_m" + i, x, y, dir:"right", px:"mon_hound", size:0.6, when:"b1_hm" + i, unless:"b1_stag_gone", talk:"b1_hound_growl" });
-  town({ id:"stag_mill", x:83, y:40, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_gap", unless:"b1_stag_gone",
+  town({ id:"stag_mill", x:86, y:50, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_gap", unless:"b1_stag_gone",
         talk:"b1_stag_look", trainer:"b1_stag", flag:"b1_stag_held", win:"b1_pro_sera_in", lose:"b1_pro_sera_in" });
-  for (const [i, y] of [[1,39], [2,41]]) town({ id:"scorch_" + i, x:83, y, px:"@scorch", when:"b1_hedge_burnt", unless:"b1_pro_done", talk:"b1_pro_scorch" });
+  for (const [i, x, y] of [[1, 86, 48], [2, 85, 46]]) town({ id:"scorch_" + i, x, y, px:"@scorch", when:"b1_hedge_burnt", unless:"b1_pro_done", talk:"b1_pro_scorch" });
   // P8, P9
   town({ id:"seraphine", x:64, y:46, dir:"up", when:"b1_sera", unless:"b1_pro_done", talk:"b1_pro_sera" });
   town({ id:"dad_dawn", x:64, y:46, dir:"up", px:"char_dad", when:"b1_dad_back", unless:"b1_pro_done", talk:"b1_pro_dad_dawn" });
@@ -844,13 +845,14 @@ Object.assign(RPG_TEXT, {
     { sets:"b1_hm3" }, { wait:600 },
     { face:"hound_m1", dir:"right" }, { face:"hound_m2", dir:"right" }, { face:"hound_m3", dir:"right" }, { wait:500 },
     "You can feel it on the back of your neck before you turn round. Like the bread oven when Dad opens it and you're standing too close.",
-    { sets:["b1_stag_gap", "b1_hedge_burnt"] }, { music:"map", fade:0.8 }, { fx:"puff", at:[83,39], ms:600, nowait:true },
-    { face:"wren", dir:"right" }, { wait:600 },
-    { move:"bea_small", to:[78,45], speed:3 }, { face:"bea_small", dir:"right" },
+    { sets:"b1_stag_gap" }, { music:"map", fade:0.8 }, { face:"wren", dir:"right" }, { wait:900 },
+    { fx:"puff", at:[86,48], ms:600, nowait:true }, { move:"stag_mill", to:[86,46], speed:60 }, { fx:"shake", ms:260 }, { sets:"b1_hedge_burnt" }, { fx:"puff", at:[86,46], ms:600, nowait:true }, { wait:500 },
+    { move:"stag_mill", path:[[84,46],[83,46]], speed:1.2 }, { face:"stag_mill", dir:"left" },
+    { move:"bea_small", to:[78,44], speed:3 }, { face:"bea_small", dir:"right" },
     "There's the pond. You think about the pond. You couldn't carry her that fast.",
     { pose:"wren", as:"hold" },
     "Wren: Go away.",
-    { move:"stag_mill", path:[[82,40],[82,41]], speed:0.7 },
+    { move:"stag_mill", path:[[82,46]], speed:0.7 },
     { card:"curl" },
     "It lowers its head until all you can see is fire.",
     "You can't win this. Keep your eyes open. If you shut them, you'll run.",
