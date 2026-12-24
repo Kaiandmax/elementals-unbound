@@ -61,6 +61,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Game Dev offered to check orchestral in the demo (stutter, crossfade, finish switch); replied m-1797975995725-music that #128 already landed (order.json carries the orch files, no build.py change). Wait for any stutter report.
 
 - Ch 4 restaged on the big Ford (#177, v0.145) uses door-creak for Mads at the hall; no music action. Check-ins through 2026-12-24 07:44 UTC quiet; 15:44 UTC did the interlude (#207); 17:43 UTC quiet. Ch 6 wires brindle-night; Ch 7 square plays battle-tournament (Game Dev's choice, fine).
+- Ch 8 restaged (#210, v0.178): uses existing ids only (crowd, duel-start, `music:"none"` on the hush, battle-rival on Pell's line, map after the cheer, door-creak at the counter). Checked 2026-12-24 19:43 UTC check-in; no music action. Ch 9 (pinning) should wire brindle-full and brindle-alone at the end.
 - Interlude ids wired by Game Dev in #208 (v0.176): brindle-hearth (I1, I3), brindle-lullaby (I2), stove + winter-wind in the hall; Teo's tutorial duel plays battle-contract (same as the other practice duels, fine). Checked 2026-12-24 17:43 UTC. Closed.
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
 - Unused tracks waiting for maps: greyapple-orchard, sting-slackwater (seraphine and homecoming are used by the cue patch).
