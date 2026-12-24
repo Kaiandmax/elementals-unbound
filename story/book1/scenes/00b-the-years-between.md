@@ -328,3 +328,13 @@ Wren is earnest, quick, curious, and too proud of small wins (Synopsis). At seve
 ## Book 1 prose
 
 The interlude is drafted here first, as the sheets were. Its prose (`story/book1/00b-the-years-between.md`) comes with the second draft from the designer's notes.
+
+## As built (Game Dev, #208, v0.176)
+
+Accepted as built. Story's words are in `story/data/book1.js` (the interlude block at the end); his drafts are replaced and his steps are copied unchanged.
+
+- **I1:** the table runs along row 6 (x 4-8, one box per tile), Hattie at its head (9,6), Teo below it (5,7), Wren's seat across from him (5,5), reached by a fade cut. The taken box leaves the table (no carry pose). If Wren took Earth, Jessa walks to Hattie for the second box (the Earth lid now mentions a second box on the shelf). "Sorry, I ran" sends Wren to the stove. Sim now speaks while choosing (`b1_int_sim_wait`: Teo says Earth is best).
+- **I2:** Bea's bed 5,6, Wren's 7,6; Wren sits up behind the blanket; Dad stands between the beds, not on the end of Wren's. The sill is the window over 4,1.
+- **I3:** the map covers x 4-10 of the back wall; the Hearthvale is two pokes. The pegs are at 12,1 (the door is in the bottom wall). Hattie steps aside to 11,2. Teo's raised hand and the badge tap are pauses. The quiz plays when Wren walks into the door. The sweep is Wren walking back and forth with dust.
+- **I4:** Wren comes down the north lane to 69,63; carter 65,62 by his cart (64,63), Pruett 66,63, Hesk at the tally post (67,62), Tilly 68,62, the washer 70,62, three stalls. After the fade to white the Chapter 1 card says "Spring, ten years after the fire." and then "Morning at Calder Mill...". "Ten years later." is gone.
+- Retired from story data now that Jessa's duels are rewired and the setup screen no longer picks the element: `b1_pick_deck`, `b1_teach1_turn/creature/attack`, `b1_teach2_charge/manifest`.
