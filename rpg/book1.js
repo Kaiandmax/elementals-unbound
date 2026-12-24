@@ -21,7 +21,8 @@
                b1_bound + b1_jar_<el> (the jar, remembered) · b1_runner_in · b1_ada_done (b1_helped_ada: remembered) · b1_dusk · b1_ch5_done
      Ch 6      b1_bk1-4 (the bracket chalked) · b1_drawn · b1_jessa_out6 · b1_inn6 (the inn after the draw) · b1_dad_down / b1_dad_up (the stairs) · b1_ch7 (home)
      Ch 7      b1_jessa_beaten · b1_jessa_follow | b1_jessa_letbe (remembered) · b1_ch7_done · b1_ch8 (home)
-     Ch 8      b1_coll_beaten · b1_final (b1_pell_beaten | b1_pell_won) · b1_ch8_done
+     Ch 8      b1_sf1_on · b1_coll_beaten · b1_sf_cut · b1_semi2 · b1_hush8 · b1_glimpse8(_x) · b1_final_sq · b1_cheer8 · b1_final (b1_pell_beaten | b1_pell_won) + b1_ch8_done
+     Ch 9      b1_badges · b1_deck_sold · b1_case_full · b1_counter (Pell at the counter, after the badges) · b1_done
      Ch 9      b1_badges (= b1_licensed, the Tin rank) · b1_done (end of Book 1; the gates open) */
 
 (function(){
@@ -48,7 +49,6 @@
     { when:"b1_rules", unless:"b1_ch5_done", mode:"morning" },
     { when:"b1_ch5_done", unless:"b1_ch7", mode:"night" },
     { when:"b1_qf_late", unless:"b1_ch8", mode:"afternoon" },   // Ch 7: the other quarter-finals, an afternoon later
-    { when:"b1_final", unless:"b1_ch8_done", mode:"night" },
     { when:"b1_badges", unless:"b1_done", mode:"night" },
     { when:"b1_ch8_done", unless:"b1_done", mode:"dusk" },
   ];
@@ -70,8 +70,8 @@
   M.house.musicBy = [ { when:"b1_drawn", unless:"b1_ch7", music:"none" }, { when:"b1_badges", unless:"b1_done", music:"homecoming" }, { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning" } ];
   const lamplit = list => list.map(([when, unless]) => ({ when, unless, mode:"lamplit" }));
   M.house.tod = [ { when:"b1_drawn", unless:"b1_ch7", mode:"candle" }, ...lamplit([["b1_landed", "b1_ch5"], ["b1_ch7_done", "b1_ch8"], ["b1_badges", "b1_done"]]) ];
-  M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
-  M.inn_ford.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]]);
+  M.hall_ford.tod = lamplit([["b1_ch5_done", "b1_ch7"], ["b1_badges", "b1_done"]]);
+  M.inn_ford.tod = lamplit([["b1_landed", "b1_ch5"], ["b1_ch5_done", "b1_ch7"], ["b1_badges", "b1_done"]]);
   M.tanner_house.tod = [{ mode:"lamplit" }];
 
   // Gates: a sign on the gate tile is solid, so a closed gate is a sign with words.
@@ -353,14 +353,14 @@
   [ [65,61,"right"], [66,62,"right"], [64,62,"right"], [66,63,"right"], [64,64,"right"], [66,64,"right"], [65,65,"right"], [64,66,"right"], [66,66,"right"], [65,67,"right"],   // west
     [67,68,"up"], [69,68,"up"], [71,68,"up"], [72,69,"up"], [68,69,"up"], [76,68,"up"], [77,69,"up"], [78,68,"up"], [80,68,"up"], [81,69,"up"], [70,69,"up"],       // south
     [81,61,"left"], [82,62,"left"], [81,63,"left"], [83,64,"left"], [81,65,"left"], [82,66,"left"], [84,62,"left"], [83,67,"left"] ]                                // east
-    .forEach(([x, y, dir], i) => town({ id:"crowd_sq" + i, x, y, dir, px:folk(i), ...sq7, talk:sqTalk(i) }));
-  town({ id:"dad_sq", x:74, y:68, dir:"up", px:"char_dad", ...sq7, talk:"b1_dad_sq" });
+    .forEach(([x, y, dir], i) => town({ id:"crowd_sq" + i, x, y, dir, px:folk(i), ...sq7, ...(i === 21 ? { unless:["b1_final", "b1_ch8"] } : {}), talk:sqTalk(i) }));
+  town({ id:"dad_sq", x:74, y:68, dir:"up", px:"char_dad", ...sq7, talk:[ { when:"b1_ch8", text:"b1_dad_ch8" }, { text:"b1_dad_sq" } ] });
   town({ id:"tilly_sq", float:true, x:74, y:67.1, dir:"up", px:"char_tilly", size:KID, layer:1.2, pose:[ { unless:"b1_jessa_gone7", as:"lift" } ], ...sq7, talk:"b1_tilly_sq" });   // up on Dad's shoulders
   town({ id:"hattie_sq", x:72, y:59, dir:"down", px:"char_hattie", ...sq7, talk:days([["b1_ch8", D("hattie_ch8")]], "b1_hattie_sq") });
   town({ id:"teo_sq", x:74, y:59, dir:"down", px:"char_teo", ...ground, talk:"b1_ch6_board" });
   town({ id:"table_sq", x:73, y:60, px:"furn_table", size:0.9, still:true, ...ground, talk:"b1_ch6_board" });
   town({ id:"board_sq", float:true, x:75.3, y:60, px:"@chalkboard", easel:true, still:true, ...ground, talk:"b1_ch6_board" });
-  town({ id:"mads_sq7", x:68, y:59, dir:"down", px:"char_mads", ...sq7, talk:"b1_mads_porch" });
+  town({ id:"mads_sq7", x:68, y:59, dir:"down", px:"char_mads", ...sq7, talk:[ { when:"b1_semi2", text:"b1_mads_porch_final" }, { text:"b1_mads_porch" } ] });
   // P1b: two at the back of the west crowd, facing the ground
   town({ id:"thatcher", x:63, y:63, dir:"right", px:"char_folk3", ...sq7, talk:"b1_thatcher_ch7" });
   town({ id:"netmaker", x:63, y:64, dir:"right", px:"char_folk4", ...sq7, talk:"b1_netmaker_ch7" });
@@ -393,9 +393,34 @@
   HV.ambBy.push({ when:"b1_ch7", unless:"b1_ch7_done", loops:["crowd"], vel:0.85, rect:[58,55,92,72] },
     { when:"b1_hush", unless:"b1_ch7_heard", loops:["crowd"], vel:0.35, rect:[58,55,92,72] },
     { when:"b1_squared", unless:"b1_jessa_beaten", loops:["crowd"], vel:0.3, rect:[58,55,92,72] });
-  town({ id:"coll_semi", x:69, y:62, dir:"down", when:"b1_ch8", unless:"b1_coll_beaten", talk:"b1_coll_semi", trainer:"b1_coll", flag:"b1_coll_beaten", win:"b1_coll_win" });
-  town({ id:"pell_final", x:71, y:62, dir:"left", when:"b1_coll_beaten", unless:"b1_final", talk:"b1_pell_final", trainer:"b1_pell", flag:"b1_pell_beaten", lostFlag:"b1_pell_won", win:"b1_pell_win", lose:"b1_pell_lose" });
-  town({ id:"ada_sq", x:74, y:61, dir:"left", when:"b1_ch8", unless:"b1_final", talk:"b1_ada_sq" });
+  /* Chapter 8 (08-the-final.md) on Chapter 7's duelling ground, day three. P1 b1_ch8_semi (stepping up to the ground: Coll on the
+     east mark; battle b1_coll) · win b1_ch8_semi_win: the handshake, Coll's father, then a cut to P2 (Pell v Ada watched from the
+     benches, four exchanges, Pell's far bigger) · P3 free on the square (Coll on the bench, Ada by the hall, Pell alone by the
+     landing) · P4 b1_ch8_final (stepping onto the west mark: the crowd goes quiet, one camera pass finds Jessa at the back, Pell
+     walks the length of the square and squares up properly, the crest fan; battle b1_pell) · P5a b1_ch8_won / P5b b1_ch8_lost,
+     both ending in the Chapter 9 card at dusk. Story's order (sheet 08 P6 note): the counter scene follows the badges, in Chapter 9.
+     Flags: b1_sf1_on · b1_sf_cut · b1_semi2 · b1_hush8 · b1_glimpse8(_x) · b1_final_sq · b1_cheer8 · then b1_final + b1_ch8_done. */
+  const d8 = { when:"b1_ch8", unless:"b1_final" };
+  town({ id:"coll_semi", x:79, y:64, dir:"left", px:"char_coll", when:"b1_ch8", unless:"b1_sf_cut", talk:"b1_coll_semi", trainer:"b1_coll", flag:"b1_coll_beaten", win:"b1_ch8_semi_win" });
+  town({ id:"coll_dad", x:81, y:64, dir:"left", px:"char_folk1", ...d8, talk:"b1_coll_dad" });   // a big man in a carter's coat
+  town({ id:"coll_bench8", x:71, y:67, dir:"up", px:"char_coll", pose:"sit", when:"b1_sf_cut", unless:"b1_final", talk:"b1_coll_bench8" });
+  town({ id:"pell_sf", x:76, y:67, dir:"up", px:"char_pell", pose:[ { unless:"b1_sf_cut", as:"sit" } ], when:"b1_ch8", unless:"b1_semi2", talk:"b1_pell_draw" });
+  town({ id:"ada_sf", x:78, y:67, dir:"up", px:"char_ada", pose:[ { unless:"b1_sf_cut", as:"sit" } ], when:"b1_ch8", unless:"b1_semi2", talk:"b1_ada_draw" });
+  town({ id:"ada_sq", x:74, y:61, dir:"left", px:"char_ada", when:"b1_semi2", unless:"b1_final", talk:"b1_ada_sq" });
+  town({ id:"pell_wait", x:88, y:62, dir:"right", px:"char_pell", when:"b1_semi2", unless:"b1_final_sq", talk:"b1_pell_wait" });   // P3: alone, looking at the river
+  town({ id:"pell_final", x:79, y:64, dir:"left", px:"char_pell", when:"b1_final_sq", unless:"b1_final", talk:"b1_pell_final", trainer:"b1_pell", flag:"b1_pell_beaten", lostFlag:"b1_pell_won", win:"b1_ch8_won", lose:"b1_ch8_lost" });
+  town({ id:"jessa_glimpse", x:62, y:66, dir:"right", px:"char_jessa", when:"b1_glimpse8", unless:"b1_glimpse8_x", talk:"b1_jessa_cold" });   // P4: one camera pass, then gone
+  for (const [id, x, px, size] of [["pell_mon8", 71, "mon_fire3", 0.8], ["ada_mon8", 77, "mon_lightning1", 0.6], ["pell_monf", 77, "mon_fire3", 0.8]])
+    town({ id, x, y:64, dir:x < 74 ? "right" : "left", px, size, when:"b1_m_" + id, unless:"b1_m_" + id + "_x", talk:"b1_ch7_cards" });
+  // the crowd at its biggest: half the Toll Road has come in, filling the landing end too (crowd_sq21 makes way for Pell's walk)
+  [ [85,63,"left"], [86,64,"left"], [87,65,"left"], [88,64,"left"], [85,65,"left"], [86,66,"left"], [89,60,"down"], [90,61,"left"], [84,65,"left"], [87,67,"left"] ]
+    .forEach(([x, y, dir], i) => town({ id:"crowd8_" + i, x, y, dir, px:folk(i + 2), ...d8, talk:sqTalk(i + 3) }));
+  HV.scenes.push(
+    { id:"b1_ch8_semi", area:[67,59,80,66], when:"b1_ch8", unless:"b1_sf1_on", text:"b1_ch8_semi" },
+    { id:"b1_ch8_final", area:[68,63,70,65], when:"b1_semi2", unless:"b1_final_sq", text:"b1_ch8_final" },
+  );
+  HV.ambBy.push({ when:"b1_ch8", unless:["b1_hush8", "b1_ch8_done"], loops:["crowd"], vel:0.9, rect:[58,55,92,72] },
+    { when:"b1_cheer8", unless:"b1_ch8_done", loops:["crowd"], vel:1, rect:[58,55,92,72] });
   // the badges at dusk
   crowd("crowd_badge", "b1_ch8_done", "b1_done", [[67,61,"right","b1_crowd_badge1"], [65,61,"right","b1_crowd_badge2"], [75,63,"left","b1_crowd_badge3"], [76,61,"left","b1_crowd_badge4"]]);
   town({ id:"hattie_badge", x:70, y:60, dir:"down", when:"b1_ch8_done", unless:"b1_done", talk:"b1_hattie_badge" });
@@ -403,7 +428,7 @@
   town({ id:"coll_badge", x:72, y:62, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:"b1_coll_badge" });
   town({ id:"ada_badge", x:73, y:62, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:[ { when:"b1_helped_ada", text:"b1_ada_badge_helped" }, { text:"b1_ada_badge" } ] });
   town({ id:"jessa_back", x:63, y:59, dir:"up", when:"b1_ch8_done", unless:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_back_warm" }, { text:"b1_jessa_back" } ] });
-  HV.scenes.push({ id:"b1_badges", area:[64,59,90,70], when:"b1_ch8_done", unless:"b1_badges", text:"b1_badges" });
+  HV.scenes.push({ id:"b1_badges", area:[64,59,90,70], when:"b1_ch8_done", unless:"b1_badges", text:"b1_ch9_badges" });
   // after Book 1
   town({ id:"jessa_after", x:64, y:64, dir:"down", when:"b1_done", talk:[ { when:"b1_jessa_follow", text:"b1_jessa_after_warm" }, { text:"b1_jessa_after" } ] });
   town({ id:"pell_after", x:87, y:60, dir:"down", when:"b1_done", talk:"b1_pell_after" });
@@ -466,7 +491,7 @@
   npc(H, { id:"stairs", x:1, y:6, px:"@stairs", still:true, layer:-5, when:"b1_pro_done", talk:[ { when:"b1_drawn", unless:"b1_ch7", text:"b1_ch6_stairs_look" }, { text:"b1_stairs" } ] });
   npc(H, { id:"candle_table", x:4, y:3, px:"@candle", still:true, layer:1.6, candle:true, when:"b1_drawn", unless:"b1_ch7", talk:"b1_ch6_stairs_look" });
   npc(H, { id:"dad_night", x:2, y:2, dir:"down", px:"char_dad", candle:true, when:["b1_drawn", "b1_dad_down"], unless:["b1_ch7", "b1_dad_up"], talk:"b1_ch6_stairs_look" });
-  npc(H, { id:"mads_home", x:7, y:3, dir:"left", when:"b1_badges", unless:"b1_done", talk:"b1_mads_home" });
+  npc(H, { id:"mads_home", x:7, y:3, dir:"left", when:"b1_counter", unless:"b1_done", talk:"b1_mads_home" });
   M.house.scenes.push(
     { id:"b1_ch1_wake", now:true, when:"b1_pro_done", unless:"b1_dad_talk1", text:"b1_ch1_wake" },
     { id:"b1_ch1_tilly", now:true, when:["b1_job_hopper", "b1_job_sacks", "b1_job_sluice"], unless:"b1_tilly_in", text:"b1_ch1_tilly" },
@@ -474,7 +499,7 @@
     { id:"b1_ch4_home", when:["b1_landed", "b1_inn"], unless:"b1_ch5", text:"b1_ch4_home" },
     { id:"b1_home6", when:"b1_drawn", unless:"b1_ch7", text:"b1_ch6_stairs" },
     { id:"b1_home7", when:"b1_ch7_done", unless:"b1_ch8", text:"b1_ch7_home" },
-    { id:"b1_home9", when:"b1_badges", unless:"b1_done", text:"b1_home9", end:"b1_end_card" },
+    { id:"b1_home9", when:"b1_counter", unless:"b1_done", text:"b1_home9", end:"b1_end_card" },
   );
 
   /* ---- The branch hall ---- */
@@ -492,11 +517,16 @@
     npc(B, { id, x, y, dir, px, when:"b1_ch5_done", unless:"b1_ch7", talk:"b1_" + id });
   npc(B, { id:"jessa_draw", x:5, y:6, dir:"up", when:"b1_ch5_done", unless:["b1_ch7", "b1_jessa_out6"], talk:[ { when:"b1_drawn", text:"b1_ch6_jessa" }, { text:"b1_jessa_draw" } ] });
   npc(B, { id:"chalkboard", x:4, y:1, px:"@chalkboard", still:true, layer:-1, when:"b1_pro_done", talk:[ { when:"b1_drawn", unless:"b1_ch8_done", text:"b1_ch6_board" }, { text:"b1_board" } ] });
-  npc(B, { id:"pell_counter", x:9, y:4, dir:"up", when:"b1_final", unless:"b1_ch8_done", talk:"b1_pell_counter" });
+  /* Ch 9 P2 (sheet 08 P6, moved after the badges: Story's order, agreed): Pell at Sowerby's counter that night, the academy deck
+     in rows on the wood; he pushes it across, Sowerby locks it in the glass case behind him (11,1), scenery for good. */
+  npc(B, { id:"pell_counter", x:9, y:4, dir:"up", px:"char_pell", when:"b1_badges", unless:"b1_counter", talk:"b1_ch9_counter" });
+  npc(B, { id:"deck_counter", float:true, x:9.2, y:3.05, px:"@cards", rows:2, cols:5, still:true, layer:1.6, when:"b1_badges", unless:"b1_deck_sold", talk:"b1_ch9_counter" });
+  npc(B, { id:"deck_case", float:true, x:11, y:1.05, px:"@cards", rows:2, cols:4, still:true, layer:1.6, when:"b1_case_full", talk:"b1_sowerby_case_after" });
   M.hall_ford.scenes.push(
     { id:"b1_hall_first", when:"b1_flour", unless:"b1_signed", text:"b1_ch2_hall" },
     { id:"b1_ch6_bind", when:"b1_ch5_done", unless:"b1_drawn", text:"b1_ch6_bind" },   // Ch 6 P0, chains into the draw
     { id:"b1_draw", when:["b1_ch5_done", "scene_b1_ch6_bind"], unless:"b1_drawn", text:"b1_ch6_draw" },
+    { id:"b1_ch9_counter", when:"b1_badges", unless:"b1_counter", text:"b1_ch9_counter" },   // Ch 9 P2, on entering the hall that night
   );
 
   /* ---- Chapter 2 restaged from Story's scene sheet (story/book1/scenes/02-the-notice-board.md, v0.118): P1 the town after the fire
@@ -512,7 +542,7 @@
   town({ id:"jessa_well", x:71, y:62, dir:"left", when:"b1_jessa_met", unless:"b1_ch3", talk:"b1_jessa_hall_again" });
   // the queue at Teo's desk (P4): three hopefuls who sign and leave while Wren waits
   for (const [i, y] of [[1,4], [2,5], [3,6]]) npc(B, { id:"hope_q" + i, x:3, y, dir:"up", when:"b1_flour", unless:"b1_q" + i, talk:"b1_queue_hopeful" });
-  M.hall_ford.signs.push({ x:11, y:1, hide:true, when:"b1_pro_done", text:"b1_sowerby_case" });
+  M.hall_ford.signs.push({ x:11, y:1, hide:true, when:"b1_pro_done", unless:"b1_case_full", text:"b1_sowerby_case" }, { x:11, y:1, hide:true, when:"b1_case_full", text:"b1_sowerby_case_after" });
   M.hall_ford.signs[0].text = "b1_ch2_notice";
   HV.ambBy.push(
     { when:"b1_pro_done", unless:"b1_ch4", loops:["market"], vel:0.5, rect:[53,48,90,70] },   // the square by day
@@ -663,6 +693,17 @@ function rpgB1Watch(w, e, wm, em, rounds, westWins = true){
   st.push({ fx:"flare", on:[win] }, { sfx:"attack" }, { fx:"shake", ms:180 }, { sfx:"destroy" }, { fx:"smoke", on:lose }, { sets:gone(lose) }, { wait:500 },
     { fx:"puff", on:[win] }, { sets:gone(win) }, { pose:[w, e], as:"" }, { wait:300 });
   return st;
+}
+// Ch 8: the crowd surges in toward the ropes when the final ends (moves only: no cheering frames), and the cut to Chapter 9 at dusk.
+function rpgB1Surge(){
+  return [[3, 67, 63], [6, 67, 65], [11, 69, 67], [12, 70, 67], [15, 76, 67], [18, 80, 67], [23, 80, 63], [25, 80, 65]]
+    .map(([i, x, y]) => ({ move:"crowd_sq" + i, to:[x, y], speed:3, nowait:true }));
+}
+function rpgB1Dusk(){
+  return [ { fx:"fadeout", ms:1400 }, { freeze:false }, { sets:["b1_final", "b1_ch8_done"] }, { pose:"wren", as:"" },
+    { move:"wren", to:"#duel_west:6,-2", speed:60 }, { face:"wren", dir:"up" }, { cam:"wren", speed:60 },
+    { chapter:"Chapter 9", title:"Four Tins" }, { fx:"fadein", ms:1200 },
+    "Dusk. The whole town is in the square for the badges." ];
 }
 // Chapter 5's sun: each fight in the fields (and stopping for Ada) moves it one step. Checked latest first, so only one step is taken.
 const RPG_B1_SUN = [ { when:"b1_sun2", unless:"b1_sun3", text:[{ sets:"b1_sun3" }] }, { when:"b1_sun1", unless:"b1_sun2", text:[{ sets:"b1_sun2" }] }, { unless:"b1_sun1", text:[{ sets:"b1_sun1" }] } ];
@@ -1974,6 +2015,144 @@ Object.assign(RPG_TEXT, {
   ],
 
   /* ---- Chapter 8: The Final ---- */
+  /* ---- Chapter 8 restaged (sheet 08 on the duelling ground; Story's lines quoted as written, // draft marks mine) ---- */
+  // P1: stepping up to the ground; Coll on the east mark (into battle b1_coll)
+  b1_ch8_semi: [
+    { sets:["b1_sf1_on", "scene_b1_ch8_semi"] },
+    { move:"wren", path:["#duel_west:5,-3"], speed:2.6 }, { face:"wren", dir:"down" },
+    { cam:"#square:-2,0", speed:4 },
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: Calder. Barrow. Squared up.",
+    { pose:"hattie_sq", as:"" },
+    { move:"wren", path:["#duel_west:5,-1", "#duel_west"], speed:1.8 }, { face:"wren", dir:"right" },
+    // Coll loosening up like a wagon driver before a long haul: a step back, a look round, a step in (no frames for the shoulders)
+    { move:"coll_semi", to:"#duel_east:0.4,0", speed:1.4 }, { face:"coll_semi", dir:"up" }, { wait:350 }, { face:"coll_semi", dir:"down" }, { wait:350 },
+    { move:"coll_semi", to:"#duel_east", speed:1.4 }, { face:"coll_semi", dir:"left" }, { wait:300 },
+    { text:"b1_coll_semi" },
+    { pose:["wren", "coll_semi"], as:"ready" }, { wait:600 },
+    { battle:"coll_semi" }
+  ],
+  // P1 after (coll_semi's win), then a cut to P2: Pell v Ada, watched from the benches
+  b1_ch8_semi_win: [
+    { cam:"#square:-2,0", speed:8 }, { pose:["wren", "coll_semi"], as:"" },
+    { move:"coll_semi", to:"@wren", speed:2.2 }, { face:"wren", dir:"@coll_semi" }, { face:"coll_semi", dir:"@wren" },
+    { pose:["wren", "coll_semi"], as:"hand" }, { wait:1400 }, { pose:["wren", "coll_semi"], as:"" },
+    "Coll: That's fair. That was fair. I'm still licensed, though? Top four?",
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: You are, Barrow. Go and tell your father.",
+    { pose:"hattie_sq", as:"" },
+    { move:"coll_semi", path:["#duel_east:0,0", "#duel_east:1,0"], speed:3, nowait:true }, { cam:"coll_semi", speed:4 },
+    { move:"coll_dad", to:"@coll_semi", speed:2.4 }, { face:"coll_dad", dir:"@coll_semi" }, { face:"coll_semi", dir:"@coll_dad" },
+    { sfx:"crowd" }, { wait:500 },
+    "His father, a big man in a carter's coat, picks Coll clean up off the ground.",   // draft: the hug is a line until there are frames for it
+    { wait:600 },
+    { fx:"fadeout", ms:900 }, { sets:"b1_sf_cut" }, { move:"wren", to:[72,67], speed:60 }, { face:"wren", dir:"up" }, { cam:"#square:-2,0", speed:60 }, { fx:"fadein", ms:900 },
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: Varrane. Quill. Squared up.",
+    { pose:"hattie_sq", as:"" },
+    { move:"ada_sf", path:["#duel_east:0,2", "#duel_east"], speed:2, nowait:true },
+    { move:"pell_sf", path:["#duel_west:4,2", "#duel_west:1,1", "#duel_west"], speed:1.3 }, { face:"pell_sf", dir:"right" }, { face:"ada_sf", dir:"left" },
+    { pose:"ada_sf", as:"ready" }, { wait:900 },   // Ada squares up properly; Pell doesn't, he just stands there
+    { sfx:"duel-start" }, { pose:["pell_sf", "ada_sf"], as:"hold" }, { sfx:"card-play" },
+    { sets:"b1_m_pell_mon8" }, { fx:"rise", on:"pell_mon8" }, { wait:250 }, { sets:"b1_m_ada_mon8" }, { fx:"rise", on:"ada_mon8" }, { wait:400 },
+    // four exchanges, counted: each of Pell's is a big fire flash, each of Ada's a small one; the fourth ends it
+    ...[1, 2, 3, 4].flatMap(i => [
+      { fx:"flare", on:["pell_mon8"], ms:900 }, { sfx:"attack" }, { fx:"spark", from:"pell_mon8", to:"ada_mon8", ms:600 }, { fx:"flash", ms:260 },
+      { fx:"sparks", at:"ada_mon8", ms:1500, nowait:true }, { sfx:"hit" }, { fx:"shake", ms:i === 4 ? 360 : 200 }, { wait:450 },
+      ...(i < 4 ? [ { fx:"flare", on:["ada_mon8"], ms:450 }, { sfx:"attack" }, { fx:"spark", from:"ada_mon8", to:"pell_mon8", ms:800 }, { wait:350 } ]
+                : [ { sfx:"destroy" }, { fx:"smoke", on:"ada_mon8" }, { sets:"b1_m_ada_mon8_x" } ]) ]),
+    // he puts his cards away before Ada has lowered hers
+    { fx:"puff", on:["pell_mon8"] }, { sets:"b1_m_pell_mon8_x" }, { pose:"pell_sf", as:"" }, { sfx:"card-draw" }, { wait:1300 }, { pose:"ada_sf", as:"" }, { wait:500 },
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: The final! Calder and Varrane!",
+    { pose:"hattie_sq", as:"" }, { face:"teo_sq", dir:"right" }, { sfx:"chalk" }, { wait:700 }, { face:"teo_sq", dir:"down" },
+    { fx:"fadeout", ms:900 }, { sets:"b1_semi2" }, { move:"wren", to:"#duel_west:4,-3", speed:60 }, { face:"wren", dir:"right" }, { cam:"wren", speed:60 }, { fx:"fadein", ms:900 },
+    { text:"b1_ada_sq" }
+  ],
+  // P4: stepping onto the west mark. The crowd goes quiet; one pass finds Jessa at the back; Pell walks the length of the square (into battle b1_pell)
+  b1_ch8_final: [
+    { sets:["b1_hush8", "scene_b1_ch8_final"] }, { music:"none" }, { freeze:true },
+    { move:"wren", to:"#duel_west", speed:1.6 }, { face:"wren", dir:"right" }, { wait:600 },
+    { sets:"b1_glimpse8" }, { cam:"#square_west:-4,2", speed:3 }, { wait:1100 },
+    { cam:"#square", speed:4 }, { sets:"b1_glimpse8_x" },
+    { move:"pell_wait", path:[[85,61], [75,61], [75,62], "#duel_east"], speed:1.5, nowait:true }, { cam:"pell_wait", speed:4 },
+    { face:"pell_wait", dir:"left" }, { wait:500 },
+    { pose:"pell_wait", as:"ready" }, { wait:1100 },   // this time he squares up properly
+    { sets:"b1_final_sq" }, { pose:"pell_final", as:"hold" }, { sfx:"card-draw" }, { wait:450 }, { sfx:"card-draw" }, { wait:450 },
+    { show:"crest", n:5, title:"Pell's deck: every card new" },
+    "Pell shuffles. Every card has Cindergate's academy crest on the back, and they're all new.",
+    { music:"battle-rival" },
+    "Pell: Let's not drag this out.",
+    { pose:["wren", "pell_final"], as:"ready" }, { cam:"#square:-2,0", speed:6 }, { wait:300 },
+    { battle:"pell_final" }
+  ],
+  // P5a: Wren wins (pell_final's win)
+  b1_ch8_won: [
+    { cam:"#square:-2,0", speed:8 }, { pose:"wren", as:"" }, { pose:"pell_final", as:"hold" },
+    { sets:"b1_m_pell_monf" }, { wait:500 }, { sfx:"destroy" }, { fx:"smoke", on:"pell_monf" }, { sets:"b1_m_pell_monf_x" },
+    { music:"none" }, { freeze:true }, { wait:2000 },
+    { show:"crest", n:4, title:"Pell's hand, unplayed" },
+    "Pell stares at the cards in his hand. Every one of them the best the academy had.",
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: Calder takes the final!",
+    { pose:"hattie_sq", as:"" }, { sets:"b1_cheer8" }, { sfx:"crowd" }, { music:"map" },
+    ...rpgB1Surge(),
+    { pose:"pell_final", as:"" }, { face:"pell_final", dir:"@wren" }, { wait:900 },
+    "Pell bows to you, very correctly, and leaves before the cheering stops.",
+    { move:"pell_final", path:[[80,61], "#inn_alley:0,3", "#inn_alley", "#inn_alley:0,-4"], speed:2.2, offcam:true, nowait:true }, { wait:3200 },
+    ...rpgB1Dusk()
+  ],
+  // P5b: Pell wins (pell_final's lose)
+  b1_ch8_lost: [
+    { cam:"#square:-2,0", speed:8 }, { pose:["wren", "pell_final"], as:"" },
+    { sfx:"destroy" }, { fx:"shake", ms:240 }, { wait:700 },
+    { pose:"hattie_sq", as:"lift" },
+    "Hattie: Varrane takes the final!",   // draft
+    { pose:"hattie_sq", as:"" }, { sets:"b1_cheer8" }, { sfx:"crowd" }, { music:"map" },
+    ...rpgB1Surge(),
+    "Pell takes the cheers. He even bows.",
+    { cam:"pell_final", speed:4 }, { face:"pell_final", dir:"down" }, { pose:"pell_final", as:"hold" }, { wait:1500 },
+    "But afterwards you catch his face, and he isn't smiling. He's counting something.",
+    // the replay in his head: two narration lines over a tint (the battle screen doesn't record turns yet)
+    { tint:"#4a5a8a", a:0.45, ms:600 }, { fx:"flash", ms:300 },
+    "Two turns from the end, you had him. Then he drew the one card in his deck that could answer it.",   // draft
+    { fx:"flash", ms:300 },
+    "The very next turn, you had him again. And again his deck had something.",   // draft
+    { tint:"none", ms:800 },
+    "You had him twice. Twice his cards got him out of it, and you both know it.",
+    { pose:"pell_final", as:"" }, { cam:"wren", speed:4 },
+    ...rpgB1Dusk()
+  ],
+  // the badges at dusk, then the lamp in the hall (Story's order: the counter now follows the badges)
+  b1_ch9_badges: [
+    { text:"b1_badges" },
+    { fx:"fadeout", ms:1200 }, { fx:"fadein", ms:1200 },
+    "That night, there's still a lamp burning in the hall."
+  ],
+  // Ch 9 P2 (sheet 08 P6): Pell at Sowerby's counter
+  b1_ch9_counter: [
+    { move:"wren", path:[[6,7]], speed:1.6 }, { face:"wren", dir:"up" }, { wait:500 },
+    "Pell's at Sowerby's counter. The academy deck is laid out on the wood, and Sowerby is counting it.",
+    "Pell: Good evening. If you've come to gloat, you'll have to wait. Mr Sowerby is very slow.",
+    { pose:"sowerby", as:"work" }, { sfx:"card-draw" }, { wait:700 }, { sfx:"card-draw" }, { wait:700 }, { pose:"sowerby", as:"" },
+    "Sowerby: Forty-eight. Fifty. That's the lot.",
+    { pose:"pell_counter", as:"hand" }, { sfx:"deck-remove" }, { sets:"b1_deck_sold" }, { wait:900 }, { pose:"pell_counter", as:"" },   // pushed across all at once, like a plate
+    "Pell: They gave me those the day I enrolled. I tore off the badges when I left. I didn't think to give the cards back.",
+    "Pell: Tomorrow I'll go out past the wall and draw something off myself. Then I'll have one card that's mine.",
+    { move:"sowerby", to:[11,2], speed:1.2 }, { face:"sowerby", dir:"up" }, { pose:"sowerby", as:"work" }, { wait:900 }, { sets:"b1_case_full" }, { sfx:"door-creak" }, { wait:500 },
+    { pose:"sowerby", as:"" }, { move:"sowerby", to:[10,2], speed:1.2 }, { face:"sowerby", dir:"down" },
+    "Pell: Your Reactions are sloppy, by the way. You held Energy back and never used it. Just saying.",
+    { face:"pell_counter", dir:"down" }, { wait:400 },
+    { move:"pell_counter", path:[[9,6], [7,7], [7,8]], speed:1.8 }, { face:"wren", dir:"@pell_counter" },
+    { move:"pell_counter", path:[[7,9]], speed:1.8, offcam:true, nowait:true }, { sfx:"door-creak" }, { wait:800 },
+    "That was advice. It's the nearest Pell gets to thank you.",
+    { sets:"b1_counter" }
+  ],
+  b1_mads_porch_final: ["Mads looks at you for a second longer than he has all week. Then back at the ground."],
+  b1_coll_bench8: ["Coll: Dad's telling everyone. He's told people who were standing next to him and saw it.", "Coll: Go on. Beat him."],   // draft
+  b1_coll_dad: ["A big man in a carter's coat. He hasn't stopped grinning since this morning."],   // draft
+  b1_pell_wait: ["Pell's at the end of the landing with his back to the square, looking at the river. He doesn't turn round."],   // draft
+  b1_sowerby_case_after: ["The glass case. Pell's deck is in it now, every card face up. The price strings are gone. A card propped against the glass says NOT FOR SALE."],
   b1_coll_semi: ["Coll: I'm not going to win, am I. I'm going to try, though. Here goes."],
   b1_coll_win: [
     "Coll: That's fair. That's fair. I'm still licensed, aren't I? Top four?",

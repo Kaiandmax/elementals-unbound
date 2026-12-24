@@ -58,7 +58,7 @@
      happens (Jessa teaching as you play; src.html teachTick): your first turn, your first creature on the board, your first attack,
      the first enemy attack, your first charge, a Manifest you can afford.
    Since v0.141 (Chapter 4): a move's limp:true walks in a stepped rhythm (two steps, a hitch on the bad leg, the stick: Mads
-     since the beam). { show:"crest" } is the back of Pell's academy deck (the crowned flame). Pose "shuffle" (sitting, turning
+     since the beam). { show:"crest" } is the back of Pell's academy deck (the crowned flame; n:5 fans out that many, Ch 8). Pose "shuffle" (sitting, turning
      a deck over and over in the hands). Props "@plate" (a plate on a table) and "@bowl" (a bowl of stew).
    Since v0.154 (Chapter 5): a trainer's myDeck:"hall" (on the NPC or in RPG_TRAINERS) lends you the branch hall's deck of your
      element for that duel (RPG_HALL_DECKS in collection.js). An NPC's layer:n draws people n tiles later too (folk on the wall walk,
@@ -391,6 +391,9 @@ function rpgShowHTML(r){
     return `<div class="dbox${r.open ? " open" : ""}" role="img" aria-label="${r.open ? "The old deck box with its string untied and its lid lifted: worn cards inside" : "An old card box, its corner mended with string tied in a knot"}"><i class="db-lid"></i><i class="db-body"></i><i class="db-cards"></i><i class="db-mend"></i><i class="db-string"></i></div>`;
   }
   if (r.show === "crest"){   // Ch 4: the back of Pell's academy deck: Cindergate's crowned flame, gold edges, new
+    const one = (st = "") => `<div class="crest"${st}><i class="cr-flame"></i><i class="cr-crown"></i></div>`, n = Math.min(7, Math.max(1, +r.n || 1));
+    if (n > 1)   // Ch 8: a fan of them (Pell's deck shuffled, his hand unplayed)
+      return `<div class="crest-fan" role="img" aria-label="${n} playing cards fanned out, every back crimson and new gold with a crowned flame">${[...Array(n)].map((_, i) => one(` style="transform:rotate(${((i - (n - 1) / 2) * 11).toFixed(1)}deg)"`)).join("")}</div>`;
     return `<div class="crest" role="img" aria-label="The back of a playing card: crimson, edged in new gold, with a crowned flame in the middle"><i class="cr-flame"></i><i class="cr-crown"></i></div>`;
   }
   if (r.show === "scrap"){   // Ch 6: a scrap of paper out of Hattie's hat, a name in Teo's neat hand (n)

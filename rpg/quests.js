@@ -62,11 +62,11 @@ const RPG_QUESTS = [
   ] },
   { id:"b1_ch8", kind:"main", title:"Chapter 8: The Final", start:"b1_ch8", steps:[
     { done:"b1_coll_beaten", text:"Semi-final: Coll, in the square.", at:{ map:"hearthvale", x:69, y:63 } },
-    { done:"b1_final",       text:"The final: Pell.", at:{ map:"hearthvale", x:71, y:63 } },
-    { done:"b1_ch8_done",    text:"That night, the hall.", at:{ map:"hall_ford", x:9, y:4 } },
+    { done:"b1_final",       text:"The final: step onto the west mark.", at:{ map:"hearthvale", x:69, y:64 } },
   ] },
   { id:"b1_ch9", kind:"main", title:"Chapter 9: Four Tins", start:"b1_ch8_done", steps:[
     { done:"b1_badges",      text:"Dusk. The badges, in the square.", at:B1_SQUARE },
+    { done:"b1_counter",     text:"That night, a lamp in the hall.", at:{ map:"hall_ford", x:9, y:4 } },
     { done:"b1_done",        text:"Go home.", at:B1_HOME },
   ] },
   { id:"hv_barrow", kind:"side", title:"The Breathing Barrow", start:"scene_met_barrow", steps:[
