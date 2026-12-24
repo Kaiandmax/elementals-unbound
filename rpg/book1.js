@@ -27,6 +27,7 @@
 (function(){
   const HV = RPG_REGIONS.hearthvale, M = RPG_MAPS;
   const npc = (list, o) => list.push(o);
+  const KID = 28;   // children's drawn height (adults are 42 before PX_PEOPLE_K): Tilly, Bea in the Prologue; Wren at seven is KID / 42 (designer, 2026-12-24)
   const town = o => npc(HV.npcs, o);
   // Ambient townsfolk say something about the day; `days` is [flag, key] pairs, latest first.
   const days = (pairs, last) => [...pairs.map(([f, k]) => ({ when:f, text:k })), ...(last ? [{ text:last }] : [])];
@@ -98,7 +99,7 @@
   /* ---- Prologue: the harvest fair, the fire, the reeds, dawn. Restaged from Story's scene sheet (story/book1/scenes/00-prologue.md,
      v0.104): P1 fair · P2 Mads's light (b1_pro_light) · P3 the attack (b1_pro_attack) · P4 Dad (b1_pro_dadgo) · P5 the way home
      (player) · P6 the reeds (b1_pro_reeds) · P7 dawn (b1_pro_dawn) · P8 Seraphine (b1_pro_sera_in) · P9 Dad and Mads (b1_pro_home). ---- */
-  HV.wrenSize = [ { unless:"b1_pro_done", k:0.72 } ];   // Wren is seven
+  HV.wrenSize = M.house.wrenSize = [ { unless:"b1_pro_done", k:KID / 42 } ];   // Wren is seven
   HV.ambBy = [
     { unless:"b1_alarm", loops:["crowd"], vel:0.8 },
     { when:"b1_alarm", unless:"b1_gate_out", loops:["bell-alarm"] },   // the bell stops as Wren steps out of the north gate (P5)
@@ -109,7 +110,7 @@
   ];
   HV.young = [ { unless:"b1_pro_done", who:["wren", "bea"] } ];   // no grown-up faces for the children (port_<name>_young when drawn)
   HV.strings = [ { a:[71,58], b:[87,59], unless:"b1_stag_in" }, { a:[87,59], b:[71,62], unless:"b1_stag_in" }, { a:[65,59], b:[71,58], unless:"b1_stag_in" } ];
-  town({ id:"bea_small", x:68, y:59, dir:"up", px:"char_bea", size:30, unless:"b1_pro_done", talk:"b1_pro_bea",
+  town({ id:"bea_small", x:68, y:59, dir:"up", px:"char_bea", size:KID, unless:"b1_pro_done", talk:"b1_pro_bea",
          follow:{ speed:3.3, leash:2.3, text:"b1_pro_wait", when:"b1_dad_gone" }, ambient:{ text:"b1_pro_bea_bark", unless:"b1_card" } });
   // P1: the fair
   // P1 marks from Story's big-Ford sheet (#170): Dad at the end of the cider table, Hob and Ilse with the lantern between the hall
@@ -186,7 +187,7 @@
            ambient:{ text:"b1_bark_hattie" }, talk:days([["b1_ch4", D("hattie_ch4")], ["b1_ch3", D("hattie_ch3")]], D(id === "hattie_town2" ? "hattie_ch2" : "hattie_ch1")) });   // Story #153: signed-up Hattie has her own line until Ch 3
   for (const [when, unless] of [["b1_ch5_done", "b1_ch7"], ["b1_final", "b1_ch8_done"]])   // Ch 7-8: she's the judge on the hall steps (hattie_sq)
     town({ id:"hattie_late", x:70, y:60, dir:"down", when, unless, talk:days([["b1_ch8", D("hattie_ch8")]], D("hattie_ch6")) });
-  town({ id:"tilly_town", x:68, y:60, dir:"right", when:"b1_flour", unless:"b1_ch4",
+  town({ id:"tilly_town", x:68, y:60, dir:"right", size:KID, when:"b1_flour", unless:"b1_ch4",
          route:{ pts:[[68,60],[72,60],[72,63],[68,63]], loop:true, wait:300, speed:2.2 }, ambient:{ text:"b1_bark_tilly" }, talk:days([["b1_ch3", D("tilly_ch3")]], D("tilly_ch2")) });
   town({ id:"hesk", x:66, y:59, dir:"down", when:"b1_pro_done", talk:[ ...days([["b1_ch7", D("hesk_ch7")], ["b1_ch5", D("hesk_ch5")]]), { unless:"b1_hesk2", text:"b1_ch2_hesk", sets:"b1_hesk2" }, { text:D("hesk_ch2") } ] });
   town({ id:"carter", x:99, y:66, dir:"right", when:"b1_pro_done", route:{ pts:[[99,66],[110,66]], wait:2200, speed:1.1 },
@@ -249,7 +250,7 @@
   town({ id:"fisher", x:88, y:61, dir:"right", ...land, talk:"b1_fisher" });   // P1a: side by side in the middle of the crowd
   town({ id:"baker", x:87, y:61, dir:"right", ...land, talk:"b1_baker_land" });
   town({ id:"hattie_land", x:90, y:60, dir:"down", px:"char_hattie", ...land, route:{ pts:[[90,60],[90,64]], wait:1800, speed:0.9 }, talk:"b1_hattie_ch4" });
-  town({ id:"tilly_land", x:89, y:62, dir:"right", size:32, ...land, talk:"b1_tilly_land" });
+  town({ id:"tilly_land", x:89, y:62, dir:"right", size:KID, ...land, talk:"b1_tilly_land" });
   town({ id:"jessa_land", x:87, y:64, dir:"right", ...land, talk:"b1_jessa_land" });
   town({ id:"barge_arrive", float:true, x:94, y:46, dir:"down", px:"deco_barge", size:0.72, when:"b1_ch4", unless:"b1_barge_in", talk:"b1_barge" });
   town({ id:"barge", float:true, x:95.2, y:62, dir:"down", px:"deco_barge", size:0.72, when:"b1_barge_in", unless:"b1_ch5_done", talk:"b1_barge" });
@@ -353,7 +354,7 @@
     [81,61,"left"], [82,62,"left"], [81,63,"left"], [83,64,"left"], [81,65,"left"], [82,66,"left"], [84,62,"left"], [83,67,"left"] ]                                // east
     .forEach(([x, y, dir], i) => town({ id:"crowd_sq" + i, x, y, dir, px:folk(i), ...sq7, talk:sqTalk(i) }));
   town({ id:"dad_sq", x:74, y:68, dir:"up", px:"char_dad", ...sq7, talk:"b1_dad_sq" });
-  town({ id:"tilly_sq", float:true, x:74, y:67.1, dir:"up", px:"char_tilly", size:32, layer:1.2, pose:[ { unless:"b1_jessa_gone7", as:"lift" } ], ...sq7, talk:"b1_tilly_sq" });   // up on Dad's shoulders
+  town({ id:"tilly_sq", float:true, x:74, y:67.1, dir:"up", px:"char_tilly", size:KID, layer:1.2, pose:[ { unless:"b1_jessa_gone7", as:"lift" } ], ...sq7, talk:"b1_tilly_sq" });   // up on Dad's shoulders
   town({ id:"hattie_sq", x:72, y:59, dir:"down", px:"char_hattie", ...sq7, talk:days([["b1_ch8", D("hattie_ch8")]], "b1_hattie_sq") });
   town({ id:"teo_sq", x:74, y:59, dir:"down", px:"char_teo", ...ground, talk:"b1_ch6_board" });
   town({ id:"table_sq", x:73, y:60, px:"furn_table", size:0.9, still:true, ...ground, talk:"b1_ch6_board" });
@@ -447,8 +448,8 @@
   for (const [i, x] of [[1, 4], [2, 5]]) npc(H, { id:"cup7_" + i, x, y:3, px:"@cup", still:true, layer:1.6, when:"b1_cup7", unless:"b1_ch8", talk:"b1_ch7_home_look" });
   for (const [when, unless] of [["b1_pro_done", "b1_drawn"], ["b1_ch7", "b1_ch7_done"], ["b1_ch8", null]])   // Ch 6: asleep upstairs the night of the draw (and Ch 7's evening)
   npc(H, { id:"bea", x:6, y:4, dir:"left", when, unless, pose:[ { unless:"b1_tilly_done", as:"work" } ], talk:days([["b1_done", D("bea_after")], ["b1_ch8", D("bea_ch8")], ["b1_ch7", D("bea_ch7")], ["b1_ch5", D("bea_ch5")], ["b1_ch3", D("bea_ch3")], ["b1_tilly_done", D("bea_ch1b")]], D("bea_ch1")) });
-  npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:32, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
-  npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:32, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
+  npc(H, { id:"tilly_run", x:4, y:8, dir:"up", size:KID, when:"b1_tilly_in", unless:"b1_tilly_done", talk:"b1_tilly_house" });
+  npc(H, { id:"tilly_kitchen", x:5, y:5, dir:"right", size:KID, when:"b1_tilly_done", unless:"b1_flour", talk:"b1_tilly_house" });
   // outside: the sluice gate, and Dad with the oil can once it's freed
   town({ id:"millwheel", x:81, y:41, px:"@wheel", still:true, layer:0.4, talk:"b1_millwheel" });   // the wheel (kit town: the mill painting had it)
   town({ id:"sluice", x:81, y:38, px:"@sluice", still:true, when:"b1_pro_done", unless:"b1_job_sluice", talk:[ { unless:"b1_dad_talk1", text:"b1_sluice_early" }, { text:"b1_ch1_sluice" } ] });

@@ -14,7 +14,7 @@ const RPGPX = { ready:false, loading:false, failed:false, img:{}, canvas:null, c
 const PX_T = 32, PX_CH = 16, PX_CHUNK_MAX = 48;
 // Sprite sizes (designer, 2026-12-23: "sprites are too small"): people (char_*, Wren) draw about 64 px tall (2 tiles) on 32 px tiles,
 // monsters (mon_*) 1.6x their old scale. Every explicit size (an NPC's size, wrenSize, a mob's scale) is multiplied by these.
-const PX_PEOPLE_K = 64 / 42, PX_MON_K = 1.6;   // designer, 2026-12-23: people about 64 px (2 tiles), monsters to match
+const PX_PEOPLE_K = 54 / 42, PX_MON_K = 1.35;   // designer: 2026-12-23 people about 64 px; 2026-12-24 "a bit too large for the style": about 54 px, monsters to match
 function rpgPxSizeK(id){ return id && id.startsWith("mon_") ? PX_MON_K : id && (id.startsWith("char_") || id.startsWith("walk_")) ? PX_PEOPLE_K : 1; }
 // Ground texture per tile, with an optional tint (multiply) for variants that reuse a texture.
 const PX_GROUND = {
@@ -850,7 +850,7 @@ function rpgPxDraw(now){
     if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 34 : 28), here ? "goal" : "hunt"); } });
   }
   const step = rpgStepFrame(), p = rpgPos();
-  const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = 80, FEET = 72, HK = 0.72 * PX_PEOPLE_K;   // both looks: 80 px frames, feet at 72 (look A redone at look B's height, 2026-12-24)
+  const look = rpgWren().look, sheet = rpgPxImg((look === "b" ? PX_WALK_B : PX_WALK)[s.dir]), FS = 80, FEET = 72, HK = 0.69 * PX_PEOPLE_K;   // both looks: 80 px frames, feet at 72 (look A redone at look B's height, 2026-12-24)
   const heroDraw = () => {
     if (!sheet) return person(fx, fy, (look === "b" ? PX_HERO_B : PX_HERO)[s.dir] || "char_hero", s.dir, step === 1 ? 2 : 0, 42, inGrass(fx, fy));
     const f = RPG.moving ? Math.floor((RPG.walk || 0) * 3.4) % 8 : 0, k = HK * rpgWrenSize(), [px, py] = P(fx, fy), pose = RPG.wpose || rpgWrenPose();
