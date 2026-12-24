@@ -57,10 +57,14 @@
    Since v0.141 (Chapter 4): a move's limp:true walks in a stepped rhythm (two steps, a hitch on the bad leg, the stick: Mads
      since the beam). { show:"crest" } is the back of Pell's academy deck (the crowned flame). Pose "shuffle" (sitting, turning
      a deck over and over in the hands). Props "@plate" (a plate on a table) and "@bowl" (a bowl of stew).
+   Since v0.154 (Chapter 5): a trainer's myDeck:"hall" (on the NPC or in RPG_TRAINERS) lends you the branch hall's deck of your
+     element for that duel (RPG_HALL_DECKS in collection.js). An NPC's layer:n draws people n tiles later too (folk on the wall walk,
+     drawn over the palisade). Time of day "morning" / "afternoon" / "evening" for a day that passes (Ch 5's sun: RPG_B1_SUN in
+     book1.js, one step per field fight). rpgB1Wild(id, el, filled, away) builds a field wild's win: the first fills the jar.
    Doors: a door tile ("D") with no open warp is locked; walking into it or pressing A at it plays the map's
      doors:{ "x,y": text spec } entry (else "gd_door_locked") and steps Wren back. An exit (">") with no open warp is locked only
      if doors names it (Ch 1: "Dad'll want you on the sacks first"; Wren steps back up into the room).
-   Time of day: a map's tod:[{ when, unless, mode }] (first match) picks "day" | "dawn" | "dusk" | "night" | "fire";
+   Time of day: a map's tod:[{ when, unless, mode }] (first match) picks "day" | "dawn" | "dusk" | "night" | "fire" | "morning" | "afternoon" | "evening" (Ch 5's moving sun);
      interiors use "lamplit" at night. The pixel view lights the scene to match (worldpx.js). */
 
 const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze"];

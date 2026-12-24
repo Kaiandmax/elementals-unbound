@@ -17,7 +17,8 @@
      Ch 3      b1_ch3_up (Jessa off the rail) · b1_duel1 · b1_duel2 · b1_sprite_out · b1_sprite_gone · b1_hopefuls · b1_jessa_left ·
                b1_ch3_done · b1_ch4
      Ch 4      scene_b1_ch4_waiting · b1_barge_in · b1_crowd_home · b1_mads_in · b1_landed · b1_inn (the inn scene) · b1_plate · b1_plate_back · b1_ch5 (home)
-     Ch 5      b1_rules · b1_bound · b1_ada_done (b1_helped_ada: remembered) · b1_ch5_done (dusk bell)
+     Ch 5      b1_rush (the yard empties) · b1_doors · b1_rules (gate open) · b1_gone · b1_sun1-3 (the sun) · <wild>_beaten / <wild>_gone ·
+               b1_bound + b1_jar_<el> (the jar, remembered) · b1_runner_in · b1_ada_done (b1_helped_ada: remembered) · b1_dusk · b1_ch5_done
      Ch 6      b1_drawn · b1_ch7 (home)
      Ch 7      b1_jessa_beaten · b1_jessa_follow | b1_jessa_letbe (remembered) · b1_ch7_done · b1_ch8 (home)
      Ch 8      b1_coll_beaten · b1_final (b1_pell_beaten | b1_pell_won) · b1_ch8_done
@@ -38,6 +39,12 @@
     { when:"b1_ch3", unless:"b1_duel1", mode:"dawn" },   // Ch 3 P1: early morning in the meadow, mist on the grass
     { when:"b1_landed", unless:"b1_ch5", mode:"night" },
     { when:"b1_ch4", unless:"b1_ch5", mode:"dusk" },
+    { when:"b1_ch5", unless:"b1_rules", mode:"dawn" },          // Ch 5: the yard at dawn, then the sun moves one step per fight
+    { when:["b1_rules", "b1_dusk"], unless:"b1_ch5_done", mode:"dusk" },
+    { when:"b1_sun3", unless:"b1_ch5_done", mode:"evening" },
+    { when:"b1_sun2", unless:"b1_ch5_done", mode:"afternoon" },
+    { when:"b1_sun1", unless:"b1_ch5_done", mode:"day" },
+    { when:"b1_rules", unless:"b1_ch5_done", mode:"morning" },
     { when:"b1_ch5_done", unless:"b1_ch7", mode:"night" },
     { when:"b1_final", unless:"b1_ch8_done", mode:"night" },
     { when:"b1_badges", unless:"b1_done", mode:"night" },
@@ -236,7 +243,7 @@
   crowd("crowd_land", "b1_ch4", "b1_crowd_home", [[89,60,"right","b1_crowd_land1"], [86,60,"right","b1_crowd_land2"], [87,62,"right","b1_crowd_land3"], [88,63,"right","b1_crowd_land4"],
         [86,63,"right","b1_crowd_land5"], [85,61,"right","b1_crowd_land6"], [84,67,"right","b1_crowd_land7"]]);
   town({ id:"fisher", x:88, y:61, dir:"right", ...land, talk:"b1_fisher" });   // P1a: side by side in the middle of the crowd
-  town({ id:"baker", x:87, y:61, dir:"right", ...land, talk:"b1_baker_after" });
+  town({ id:"baker", x:87, y:61, dir:"right", ...land, talk:"b1_baker_land" });
   town({ id:"hattie_land", x:90, y:60, dir:"down", px:"char_hattie", ...land, route:{ pts:[[90,60],[90,64]], wait:1800, speed:0.9 }, talk:"b1_hattie_ch4" });
   town({ id:"tilly_land", x:89, y:62, dir:"right", size:32, ...land, talk:"b1_tilly_land" });
   town({ id:"jessa_land", x:87, y:64, dir:"right", ...land, talk:"b1_jessa_land" });
@@ -251,23 +258,74 @@
   );
   HV.ambBy.push({ when:"b1_ch4", unless:"b1_crowd_home", loops:["crowd"], vel:0.35, rect:[74,56,96,72] }, { when:"b1_ch4", unless:"b1_ch5", loops:["river"], vel:0.4, rect:[84,56,96,70] });
 
-  /* ---- Chapter 5: day one, the bound-wild test ---- */
-  crowd("hope_", "b1_ch5", "b1_rules", [[65,62,"up","b1_hopeful1"], [67,61,"up","b1_hopeful2"], [72,62,"up","b1_hopeful3"], [74,62,"up","b1_hopeful4"]]);
-  town({ id:"hattie_rules", x:70, y:60, dir:"down", when:"b1_ch5", unless:"b1_rules", talk:"b1_hattie_rules" });
-  town({ id:"jessa_rules", x:68, y:62, dir:"up", when:"b1_ch5", unless:"b1_rules", talk:"b1_jessa_rules" });
-  town({ id:"pell_rules", x:73, y:61, dir:"left", when:"b1_ch5", unless:"b1_rules", talk:"b1_pell_rules" });
-  town({ id:"coll_rules", x:72, y:61, dir:"up", when:"b1_ch5", unless:"b1_rules", talk:"b1_coll_rules" });
-  town({ id:"ada_rules", x:71, y:63, dir:"up", when:"b1_ch5", unless:"b1_rules", talk:"b1_ada_rules" });
-  HV.scenes.push({ id:"b1_rules", area:[64,59,90,70], when:"b1_ch5", unless:"b1_rules", text:"b1_rules" });
-  town({ id:"mads_wall", x:70, y:64, dir:"down", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_mads_wall" });
-  town({ id:"hattie_gate", x:71, y:64, dir:"down", when:"b1_rules", unless:"b1_ch5_done",
-         talk:[ { when:"b1_bound", text:"b1_hattie_back" }, { text:"b1_hattie_notyet" } ] });
-  town({ id:"reed_sprite", x:88, y:92, dir:"left", px:"mon_water3", sprite:"blob", when:"b1_rules", unless:"b1_bound", talk:"b1_reed", trainer:"b1_reed", flag:"b1_reed_beaten", win:"b1_reed_win" });
-  town({ id:"ada_hurt", x:74, y:95, dir:"right", when:"b1_rules", unless:"b1_ada_done", talk:"b1_ada_hurt" });
-  town({ id:"pell_field", x:68, y:87, dir:"down", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_pell_field" });
-  town({ id:"jessa_field", x:98, y:99, dir:"up", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_jessa_field" });
-  town({ id:"coll_field", x:108, y:86, dir:"left", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_coll_field" });
-  town({ id:"jessa_late", x:84, y:86, dir:"up", when:"b1_bound", unless:"b1_ch5_done", talk:"b1_jessa_field" });
+  /* ---- Chapter 5 restaged from Story's scene sheet (story/book1/scenes/05-day-one.md, big-Ford marks): P1 the yard at dawn, Teo's
+     hand-out walk, Hattie's rules and the rush (b1_ch5_rules) · P1b the town sees them off down the south lane, Mads apart on the wall
+     (b1_ch5_wall, chained) · P2 Hattie ticks Wren through the gate; Mads above it (b1_ch5_tick) · P3 the open day: five wilds, one
+     jar (the first wild drawn off fills it: b1_bound + b1_jar_<element>), the sun moving one step per fight and for helping Ada
+     (b1_sun1 noon, b1_sun2 afternoon + b1_ch5_sun, b1_sun3 evening + the warning bell), three hopefuls failing (runner, stile,
+     argument) · P4 the reed sprite's essence into the jar (b1_ch5_reed_win) · P5 Ada at the west hedge (b1_ch5_hedge, b1_ch5_ada)
+     · P6 the dusk bell at the gate (b1_ch5_back). Every field wild is fought with the hall deck (trainer myDeck:"hall"). The card
+     comes at Sowerby's counter that night (b1_ch6_bind, Chapter 6 P0). ---- */
+  const ch5yard = { when:"b1_ch5", unless:"b1_gone" };
+  // P1: sixteen hopefuls in three loose rows facing the hall steps (twelve townsfolk plus the four)
+  [[66,62], [68,62], [72,62], [74,62], [76,62], [69,63], [71,63], [75,63], [66,64], [68,64], [70,64], [72,64]].forEach(([x, y], i) =>
+    town({ id:"hope_" + i, x, y, dir:"up", ...ch5yard, talk:"b1_hopeful" + (i % 4 + 1) }));
+  town({ id:"jessa_rules", x:67, y:63, dir:"up", ...ch5yard, talk:"b1_jessa_rules" });
+  town({ id:"coll_rules", x:70, y:62, dir:"up", ...ch5yard, talk:"b1_coll_rules" });
+  town({ id:"ada_rules", x:73, y:63, dir:"up", ...ch5yard, talk:"b1_ada_rules" });
+  town({ id:"pell_rules", x:75, y:64, dir:"left", ...ch5yard, talk:"b1_pell_rules" });
+  town({ id:"hattie_rules", x:71, y:59, dir:"down", when:"b1_ch5", unless:"b1_rush", talk:"b1_hattie_rules" });
+  town({ id:"teo_yard", x:72, y:59, dir:"down", px:"char_teo", when:"b1_ch5", unless:"b1_rules", talk:"b1_teo_ch5" });
+  // P1b: the town up at dawn to watch: the washer and the baker at the lane mouth, doors open on the gate road, folk on the wall walk
+  town({ id:"washer_rush", x:79, y:71, dir:"left", px:"char_folk4", when:"b1_ch5", unless:"b1_rules", talk:"b1_washer_rush" });
+  town({ id:"baker_rush", x:81, y:72, dir:"left", px:"char_folk5", when:"b1_ch5", unless:"b1_rules", talk:"b1_baker_rush" });
+  for (const [i, x] of [[1, 84], [2, 88]]) town({ id:"door_rush" + i, x, y:77, dir:"down", when:"b1_doors", unless:"scene_b1_ch5_tick", talk:"b1_door_rush" });
+  [78, 80, 82, 86, 87, 89].forEach((x, i) => town({ id:"wall_folk" + i, x, y:84, dir:"down", layer:1.2, when:"b1_ch5", unless:"scene_b1_ch5_tick", talk:"b1_wall_folk" }));
+  // Mads on the wall walk all day, chin on his stick, drawn over the wall so he's seen from the fields
+  town({ id:"mads_field", float:true, x:90, y:84, dir:"down", layer:1.2, pose:"lean", when:"b1_ch5", unless:"b1_ch5_done", talk:"b1_mads_wall" });
+  // P2 / P6: Hattie at the gate with her ledger (and the hand bell), from the moment the yard empties
+  town({ id:"hattie_gate", x:85, y:83, dir:"down", px:"char_hattie", when:"b1_rush", unless:"b1_ch5_done", talk:[ { when:"b1_bound", text:"b1_ch5_back" }, { text:"b1_hattie_notyet" } ] });
+  HV.scenes.push(
+    { id:"b1_ch5_rules", area:[64,59,90,70], when:"b1_ch5", unless:"b1_rules", text:"b1_ch5_rules" },
+    { id:"b1_ch5_tick", area:[82,85,86,87], when:"b1_rules", unless:"b1_ch5_done", text:"b1_ch5_tick" },
+  );
+  // P3: the wilds, one per element (design/book1.md). Each stays through its win scene, then goes free (b1_<wild>_gone).
+  const ch5wild = (id, x, y, px, sprite, trainer, talk, size) => town({ id, x, y, dir:"left", px, sprite, size, when:"b1_rules", unless:["b1_ch5_done", id + "_gone"], talk, trainer, flag:id + "_beaten", win:"b1_ch5_" + id + "_win" });
+  ch5wild("mouse", 88, 91, "mon_mouse", "bird", "b1_mouse", "b1_mouse", 0.5);          // near fields, either side of the south road
+  ch5wild("beetle", 106, 92, "mon_beetle", "blob", "b1_beetle", "b1_beetle", 0.42);  // east fields, by Coll
+  ch5wild("reed", 115, 93, "mon_water3", "blob", "b1_reed", "b1_reed");           // the reeds by the Brindle (stands in the shallows)
+  ch5wild("thornback", 56, 94, "mon_earth3", "blob", "b1_hedge", "b1_hedge");     // the west hedgerows, the one that hurt Ada
+  ch5wild("smoulder", 90, 104, "mon_smoulder", "blob", "b1_smoulder", "b1_smoulder", 0.72); // on Pruett's hayrick
+  town({ id:"sim_pruett", x:82, y:107, dir:"right", px:"char_folk3", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_smoulder_hint" });
+  // the cohort in the fields; they move as the sun does
+  town({ id:"pell_field", x:86, y:88, dir:"down", pose:"perch", when:"b1_rules", unless:["b1_ch5_done", "b1_sun1"], talk:"b1_pell_field" });
+  town({ id:"pell_noon", x:91, y:103, dir:"down", when:"b1_sun1", unless:"b1_ch5_done", talk:"b1_pell_field" });
+  town({ id:"coll_field", x:104, y:91, dir:"down", pose:"hold", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_coll_field" });
+  town({ id:"jessa_field", x:104, y:101, dir:"left", when:"b1_rules", unless:["b1_ch5_done", "b1_sun2"], talk:"b1_jessa_field" });
+  town({ id:"jessa_deep", x:102, y:102, dir:"left", when:"b1_sun2", unless:["b1_ch5_done", "b1_bound"], talk:"b1_jessa_field" });
+  // hopefuls failing: the runner up the south road, the one on the stile, the two arguing
+  town({ id:"hope_runner", x:84, y:99, dir:"up", when:"b1_rules", unless:"b1_runner_in", talk:"b1_hopeful_run" });
+  town({ id:"runner_wild", x:84, y:101, dir:"up", px:"mon_wind2", sprite:"bird", when:"b1_rules", unless:"b1_runner_in", talk:"b1_mouse" });
+  town({ id:"hope_stile", x:70, y:92, dir:"down", pose:"sit", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_hopeful_quit" });
+  town({ id:"hope_argue1", x:98, y:95, dir:"right", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_hopeful_argue" });
+  town({ id:"hope_argue2", x:99, y:95, dir:"left", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_hopeful_argue" });
+  // P5: Ada at the bottom of the west hedge; walked back to the field path if Wren stops
+  town({ id:"ada_hurt", x:60, y:95, dir:"right", pose:[ { unless:"b1_helped_ada", as:"sit" } ], when:"b1_rules", unless:"b1_ada_done", talk:"b1_ch5_ada" });
+  town({ id:"ada_track", x:60, y:92, dir:"down", pose:"sit", when:["b1_ada_done", "b1_helped_ada"], unless:"b1_ch5_done", talk:"b1_ada_track" });
+  town({ id:"ada_hedge", x:60, y:95, dir:"right", pose:"sit", when:"b1_ada_done", unless:["b1_helped_ada", "b1_ch5_done"], talk:"b1_ada_track" });
+  // P6: back at the gate: hopefuls against the inside of the wall, a few with glowing jars; Jessa still out in the fields
+  [78, 80, 82, 86, 88, 90].forEach((x, i) => town({ id:"hope_back" + i, x, y:83, dir:i < 3 ? "right" : "left", pose:"sit", when:"b1_bound", unless:"b1_ch5_done", talk:"b1_hopeful_back" + (i % 2 + 1) }));
+  town({ id:"jessa_late", x:86, y:94, dir:"up", when:"b1_bound", unless:"b1_ch5_done", talk:"b1_jessa_field" });
+  HV.scenes.push(
+    { id:"b1_ch5_runner", area:[82,89,86,95], when:"scene_b1_ch5_tick", unless:"b1_runner_in", text:"b1_ch5_runner" },
+    { id:"b1_ch5_stile", area:[67,91,73,93], when:"b1_rules", unless:"b1_ch5_done", text:"b1_ch5_stile" },
+    { id:"b1_ch5_argue", area:[95,93,102,97], when:"b1_rules", unless:"b1_ch5_done", text:"b1_ch5_argue" },
+    { id:"b1_ch5_hedge", area:[57,91,66,97], when:"b1_rules", unless:["b1_ada_done", "b1_ch5_done"], text:"b1_ch5_hedge" },
+    { id:"b1_ch5_sun", now:true, when:"b1_sun2", unless:"b1_ch5_done", text:"b1_ch5_sun" },
+    { id:"b1_ch5_bell", now:true, when:"b1_sun3", unless:"b1_ch5_done", text:"b1_ch5_bell" },
+    { id:"b1_ch5_back", area:[80,82,88,83], when:"b1_bound", unless:"b1_ch5_done", text:"b1_ch5_back" },
+  );
+  HV.ambBy.push({ when:"b1_rules", unless:"b1_ch5_done", loops:["larks"], vel:0.35, rect:[44,85,132,112] });
 
   /* ---- Chapters 7-9: the bracket in the square, the badges ---- */
   crowd("crowd_sq", "b1_ch7", "b1_final", [[68,60,"down","b1_crowd_sq1"], [65,63,"right","b1_crowd_sq2"], [67,60,"down","b1_crowd_sq3"], [74,63,"left","b1_crowd_sq4"], [76,62,"left","b1_crowd_sq5"], [68,59,"up","b1_crowd_sq6"]]);
@@ -335,8 +393,8 @@
   town({ id:"sluice_open", x:81, y:38, px:"@sluice_open", still:true, when:"b1_job_sluice", talk:"b1_sluice_done" });
   town({ id:"dad_out", x:76, y:44, dir:"down", px:"char_dad", when:"b1_dad_out", unless:"b1_dad_oiling", talk:"b1_ch1_dad_nod" });
   town({ id:"dad_yard", x:80, y:39, dir:"right", px:"char_dad", pose:"kneel", when:"b1_dad_oiling", unless:"b1_dad_in", talk:"b1_dad_oil" });
-  // Ch 4 P4: two places set at the table; the third plate goes down at the empty end and back onto the shelf (b1_plate)
-  for (const [i, x, y] of [[1, 5, 3], [2, 5, 4]]) npc(H, { id:"plate_" + i, x, y, px:"@plate", still:true, layer:1.6, when:"b1_inn", unless:"b1_ch5", talk:"b1_plate" });
+  // Ch 4 P4: three places set at the table (Dad, Bea, Wren); a fourth plate goes down at the empty end and back onto the shelf (b1_plate)
+  for (const [i, x, y] of [[1, 5, 3], [2, 5, 4], [4, 4, 3]]) npc(H, { id:"plate_" + i, x, y, px:"@plate", still:true, layer:1.6, when:"b1_inn", unless:"b1_ch5", talk:"b1_plate" });
   npc(H, { id:"plate_3", x:4, y:4, px:"@plate", still:true, layer:1.6, when:"b1_plate", unless:"b1_plate_back", talk:"b1_plate" });
   npc(H, { id:"mads_home", x:7, y:3, dir:"left", when:"b1_badges", unless:"b1_done", talk:"b1_mads_home" });
   M.house.scenes.push(
@@ -362,7 +420,8 @@
   npc(B, { id:"pell_counter", x:9, y:4, dir:"up", when:"b1_final", unless:"b1_ch8_done", talk:"b1_pell_counter" });
   M.hall_ford.scenes.push(
     { id:"b1_hall_first", when:"b1_flour", unless:"b1_signed", text:"b1_ch2_hall" },
-    { id:"b1_draw", when:"b1_ch5_done", unless:"b1_drawn", text:"b1_draw" },
+    { id:"b1_ch6_bind", when:"b1_ch5_done", unless:"b1_drawn", text:"b1_ch6_bind" },   // Ch 6 P0, chains into the draw
+    { id:"b1_draw", when:["b1_ch5_done", "scene_b1_ch6_bind"], unless:"b1_drawn", text:"b1_draw" },
   );
 
   /* ---- Chapter 2 restaged from Story's scene sheet (story/book1/scenes/02-the-notice-board.md, v0.118): P1 the town after the fire
@@ -414,7 +473,17 @@
   M.tanner_house.scenes.push({ id:"b1_tanner", when:"b1_jessa_follow", unless:"b1_ch7_done", text:"b1_jessa_home" });
 })();
 
-/* ---------------- Book 1 words: GAME DEV DRAFTS from Story's chapter plan, for Story to rewrite ----------------
+// Chapter 5's sun: each fight in the fields (and stopping for Ada) moves it one step. Checked latest first, so only one step is taken.
+const RPG_B1_SUN = [ { when:"b1_sun2", unless:"b1_sun3", text:[{ sets:"b1_sun3" }] }, { when:"b1_sun1", unless:"b1_sun2", text:[{ sets:"b1_sun2" }] }, { unless:"b1_sun1", text:[{ sets:"b1_sun1" }] } ];
+// A field wild's win (Ch 5): the first one drawn off fills the jar and is remembered (b1_jar_<el>); later ones are practice.
+function rpgB1Wild(id, el, filled, away){
+  return [ { fx:"spark", from:id, to:"wren", ms:1300 }, { wait:300 },
+    { when:"b1_bound", text:[ "The glare comes off it, but your jar's already full. It thins away into the air.", ...away, { sets:id + "_gone" } ] },
+    { unless:"b1_bound", text:[ ...filled(away), { sets:[id + "_gone", "b1_bound", "b1_jar_" + el] }, "The south gate's a long walk back, and the bell won't wait for you." ] },
+    ...RPG_B1_SUN ];
+}
+
+/* ---------------- Book 1 words: GAME DEV DRAFTS/* ---------------- Book 1 words: GAME DEV DRAFTS from Story's chapter plan, for Story to rewrite ----------------
    Lines quoted in the plan are kept as written there. Scene steps ({ move }, { sets }, ...) sit between the lines. */
 Object.assign(RPG_TEXT, {
   b1_intro: [
@@ -1218,63 +1287,169 @@ Object.assign(RPG_TEXT, {
   b1_jessa_land: ["Jessa: So that's the examiner.", "She doesn't say anything else."],
   b1_mads_hall: ["Mads is writing in the hall ledger. He looks up, and then back down. Not yet."],
 
-  /* ---- Chapter 5: Day One ---- */
-  b1_rules: [
-    "Twenty-three hopefuls in the hall yard, every one with the same weak hall deck.",
-    "Hattie: Right! Listen, because I'm only shouting it once more.",
-    "Hattie: Out past the wall. Beat a wild. Bind something from it. Back through the south gate before the dusk bell.",
-    "Hattie: No binding, no bracket. No exceptions, Teo.",
-    "Hattie: South gate's open. Go on, then!",
-    { sets:"b1_rules" }
+  /* ---- Chapter 5: Day One. Restaged from sheet 05 on the big Ford; lines quoted from the sheet and Story's #181 data, the rest
+     marked "draft". Old keys b1_rules / b1_reed_win / b1_ada_hurt / b1_hattie_back are no longer played. ---- */
+  b1_ch5_rules: [
+    { move:"wren", to:[71,65], speed:3 }, { face:"wren", dir:"up" }, { move:"hesk", to:[66,61], speed:3, nowait:true },
+    { move:"teo_yard", path:[[72,61],[66,61]], speed:2.4 },
+    { pose:["hope_0", "hope_1", "coll_rules", "hope_2", "hope_3", "hope_4"], as:"hand" },
+    { move:"teo_yard", path:[[76,61],[77,61],[77,65],[72,65]], speed:2.4 },
+    { pose:["hope_0", "hope_1", "coll_rules", "hope_2", "hope_3", "hope_4"], as:"" }, { face:"wren", dir:"@teo_yard" },
+    { move:"teo_yard", path:[[66,65],[65,65],[65,60],[72,60],[72,59]], speed:2.6 }, { face:"teo_yard", dir:"down" }, { face:"wren", dir:"up" },
+    "Twenty-three hopefuls in the hall yard, every one of them holding the same tired hall deck and an empty glass jar.",
+    "The same tired hall decks as every year. You get the one with your element on the lid, because Teo bothered to sort them.",
+    "Hattie: Right! Listen, because I'm only shouting this once more.",
+    { pose:"hattie_rules", as:"hand" },
+    "Hattie: Out past the wall. Find a raging wild, beat it, and draw its essence off into that jar.",
+    { pose:"hattie_rules", as:"" },
+    "Hattie: Back through the south gate before the dusk bell. Empty jar, no bracket. No exceptions. That means you too, Teo.",
+    { move:"teo_yard", to:[73,59], speed:1.2 }, { face:"teo_yard", dir:"down" },
+    "Hattie: And nobody kills anything. You beat it, you draw it off, you let it go. If I hear different, you're done here. For good.",
+    { wait:1400 },
+    "Hattie: South gate's open. Well? Go!",
+    { text:"b1_ch5_wall" }
   ],
-  b1_hattie_rules: ["Hattie: Rules first. Questions never."],
-  b1_jessa_rules: ["Jessa: Same deck as everyone. Good. Then it's fair."],
-  b1_pell_rules: ["Pell: Hall decks. How quaint."],
-  b1_coll_rules: ["Coll: My hands are shaking. Are yours shaking?"],
-  b1_ada_rules: ["Ada: I've read the rules four times. They're very short."],
-  b1_hopeful1: ["My gran says the fields are worse this year. She says it every year."],
-  b1_hopeful2: ["Twenty-three of us. Four places. I've done the sums and I wish I hadn't."],
-  b1_hopeful3: ["Hattie shouted the rules three times already."],
-  b1_hopeful4: ["Is that the examiner? On the wall?"],
-  b1_mads_wall: ["Mads watches the fields from the wall. He says nothing at all today."],
-  b1_hattie_notyet: ["Hattie: Back already? With nothing? Out you go. The bell's a long way off yet."],
-  b1_reed: ["A reed sprite, quick and small, ducking in and out of the rushes."],
-  b1_reed_win: [
-    "The sprite is beaten. As it slips back into the water, something stays behind in your hand.",
-    { give:"water_deflect" },
-    "It's the trick it used to duck your blow: a binding. Your first.",
-    { sets:"b1_bound" },
-    "The south gate's a long walk back. The bell won't wait."
+  // P1b, straight after the rush: the camera runs ahead down the south lane; the town is out on its walls
+  b1_ch5_wall: [
+    { sfx:"feet-rush" },
+    ...[[0,66,62,3.4], [1,68,62,3.2], [2,72,62,3.5], [3,74,62,3.3], [4,76,62,3.6], [5,69,63,3.1], [6,71,63,3.4], [7,75,63,3.2], [8,66,64,3.0], [9,68,64,3.3], [10,70,64,3.5], [11,72,64,3.1]]
+      .map(([i, x, y, sp]) => ({ move:"hope_" + i, path:[[x,66],[79 + i % 3,69],[79 + i % 3,82],[84,83],[84,90]], speed:sp, nowait:true })),
+    { move:"jessa_rules", path:[[67,66],[80,69],[80,82],[84,83],[84,90]], speed:3.8, nowait:true },
+    { move:"ada_rules", path:[[73,66],[81,69],[81,82],[84,83],[84,90]], speed:3.0, nowait:true },
+    { move:"coll_rules", path:[[70,66],[80,69],[80.6,71.6],[80,82],[84,83],[84,90]], speed:3.2, nowait:true },
+    { move:"pell_rules", path:[[76,66],[80,69],[80,82],[84,83],[84,90]], speed:1.2, nowait:true },
+    { sfx:"chalk" }, { wait:500 },
+    { cam:[80,70], speed:7 }, { sets:["b1_rush", "b1_doors"] }, { sfx:"door-creak" }, { wait:900 },
+    "Washer: Is that another one?",
+    "Hesk: Pruett's again, in the night. The fox.",
+    { pose:"baker_rush", as:"hand" }, { wait:900 }, { pose:"baker_rush", as:"" },
+    "Coll: Thank you! I'll pay you back! I won't, but thank you!",
+    { cam:[84,81], speed:6 }, { sfx:"crowd" },
+    "From the wall: \"Go on, then!\" \"Bring something back!\" \"Mind Pruett's fox!\"",
+    { cam:[88,83], speed:3 }, { wait:1800 },
+    { cam:"wren", speed:9 }, { move:"wren", path:[[78,66],[80,69],[80,82],[83,83]], speed:4.6 },
+    { sets:["b1_rules", "b1_gone"] }, { face:"wren", dir:"down" }
   ],
-  b1_ada_hurt: [
-    "Ada Quill is sitting in the hedge bottom, holding her ankle. Something in the hedge got her.",
+  // P2: through the gate; Mads above it, looking out over the fields
+  b1_ch5_tick: [
+    { face:"hattie_gate", dir:"@wren" }, { sfx:"pen-scratch" },
+    "Hattie: Calder. Tick.",
+    { face:"wren", dir:"up" }, { cam:[90,84], speed:4 }, { wait:2000 }, { cam:"wren", speed:6 }
+  ],
+  b1_hopeful_back1: ["(draft) Empty. I had it. I had it right there."],
+  b1_hopeful_back2: ["(draft) She holds her jar in both hands. It's glowing a faint green, and she won't put it down."],
+  b1_washer_rush: ["Washer: Out in my nightdress, at my age. Don't you look."],
+  b1_baker_rush: ["Baker: Yesterday's heels. They'll need something in them."],
+  b1_door_rush: ["(draft) Go on. Go on, then. Bring something back."],
+  b1_wall_folk: ["(draft) Go on, then! Bring something back!"],
+  // P3: the wilds (talk and win lines from the sheet's table)
+  b1_mouse: ["A harvest mouse the size of a cat. It sits up in the stubble and looks at you as if you're slow."],
+  b1_beetle: ["A beetle as big as your fist. Little blue sparks keep running along its shell and going out."],
+  b1_hedge: ["Something in the hedge the size of a sheepdog, all quills. A thornback. It doesn't move. It doesn't need to."],
+  b1_smoulder: ["An old fox with a coat like banked coals, sitting on Pruett's hayrick. Its tail is smoking."],
+  b1_smoulder_hint: ["Sim: Dad's been after that fox since before the fire. It's had every hen we own. Don't go near the rick."],
+  b1_ch5_mouse_win: rpgB1Wild("mouse", "wind", away => [
+    "The mouse is beaten. The pale glare pours off it into your jar,", { text:away }, "and it streaks off into the stubble, an ordinary mouse.",
+    "The jar's cool and restless in your hand, like the dash it made at your ankles." ], [{ move:"mouse", path:[[92,91]], speed:6 }]),
+  b1_ch5_beetle_win: rpgB1Wild("beetle", "lightning", away => [
+    "The beetle's beaten. Its sparks crackle off into your jar,", { text:away }, "and it trundles away into the furrow, just a beetle.",
+    "The jar snaps at your fingers when you pick it up. Like the beetle did." ], [{ move:"beetle", path:[[109,92]], speed:1 }]),
+  // P4: the reed sprite, the story's first essence: the glare pours into the jar, the sprite slips back into the water, calm
+  b1_ch5_reed_win: rpgB1Wild("reed", "water", away => [
+    "The sprite's beaten. The blue glare pours off it into your jar, and it goes still.",
+    { text:away }, "Just a reed sprite now, small and tired. It slips back into the water.",
+    "The jar's warm in your hand, and you can feel a shape in it: the twist the sprite used to slip your last blow.",
+    "That's what Sowerby will bind it into. Your first card that's truly yours.",
+    { face:"wren", dir:"left" }, { cam:[90,85], speed:4 }, { wait:1800 }, { cam:"wren", speed:6 } ], [{ move:"reed", path:[[116,94],[117,95]], speed:1.2 }]),
+  b1_ch5_thornback_win: rpgB1Wild("thornback", "earth", away => [
+    "The thornback's beaten. A slow brown glare seeps off it into your jar,", { text:away }, "and it trundles back under the hedge.",
+    "The jar's heavy, heavier than it should be. It sits in your hand the way the thornback sat in the hedge." ], [{ move:"thornback", path:[[55,94],[54,95]], speed:0.8 }]),
+  b1_ch5_smoulder_win: rpgB1Wild("smoulder", "fire", away => [
+    "Smoulder's beaten. The coal-light pours off it into your jar,", { text:away }, "and an old grey fox drops off the rick and limps away under the hedge.",
+    "The jar's too hot to hold for long. Every snap it threw back at you is in there." ], [{ move:"smoulder", path:[[93,104],[95,106]], speed:1.6, limp:true }]),
+  // the clock: afternoon, then Hattie's warning bell
+  b1_ch5_sun: ["The sun's past the top of the sky. The shadows are starting to lean toward the wall."],
+  b1_ch5_bell: [ { sfx:"bell-hand" }, { wait:900 }, "One bell from the town. Hattie's warning. An hour to dusk." ],
+  // hopefuls failing, seen not told
+  b1_ch5_runner: [
+    { move:"hope_runner", path:[[84,85]], speed:5, nowait:true }, { move:"runner_wild", path:[[84,92]], speed:5, nowait:true }, { wait:700 },
+    "Hopeful: Don't go in the long grass by the stile! Don't!",
+    { move:"runner_wild", path:[[86,93],[89,95]], speed:5 }, { sets:"b1_runner_in" }
+  ],
+  b1_hopeful_run: ["Hopeful: Don't go in the long grass by the stile! Don't!"],
+  b1_ch5_stile: [ { face:"hope_stile", dir:"@wren" }, { text:"b1_hopeful_quit" } ],
+  b1_hopeful_quit: [
+    "Hopeful: I beat it. I beat it, and the glare came off it, and I didn't get the lid off in time. It just went. Into the air.",
+    "There's an empty jar on the step of the stile beside them."
+  ],
+  b1_ch5_argue: [ { text:"b1_hopeful_argue" } ],
+  b1_hopeful_argue: [
+    "(draft) Hopeful: I had it first! It was down! I had it down!",
+    "(draft) Hopeful: You fell on it. Falling on it isn't beating it.",
+    "Both their jars are empty."
+  ],
+  // P5: Ada at the hedge. The thornback crashes out and back; her deck's in the grass.
+  b1_ch5_hedge: [
+    { fx:"rustle", at:[57,94] }, { move:"thornback", path:[[58,95],[59,96]], speed:5 }, { fx:"puff", at:[59,96] },
+    { move:"thornback", path:[[57,95],[56,94]], speed:5 }, { face:"thornback", dir:"right" },
+    { cam:"ada_hurt", speed:5 }, { wait:400 }, { cam:"wren", speed:6, nowait:true },
+    { text:"b1_ch5_ada" }
+  ],
+  b1_ch5_ada: [
+    "Ada Quill is sitting in the bottom of the hedge, holding her ankle. Her deck's all over the grass. Something in the hedge got her.",
     "Ada: I'm fine. Go on. You'll lose time.",
     { choose:[
-      { label:"Stop and help her.", sets:["b1_helped_ada", "b1_ada_done"], then:[
-        "You bind the ankle with your scarf and get her up, and walk her back to the track. It takes a long time.",
-        "Ada: You didn't have to do that.",
-        "Ada: I won't forget it." ] },
-      { label:"Keep going.", sets:"b1_ada_done", then:[
+      { label:"Stop and help her.", sets:"b1_helped_ada", then:[
+        { move:"wren", to:"@ada_hurt", speed:3 }, { pose:"wren", as:"kneel" }, { wait:1100 },
+        "You pick her cards out of the grass, strap the ankle with your scarf, and get her up.",
+        { pose:"wren", as:"" },
+        { move:"ada_hurt", path:[[60,93],[60,92]], speed:0.7, limp:true, nowait:true }, { move:"wren", path:[[61,93],[61,92]], speed:0.7 },
+        "You walk her back to the track, one hop at a time. It takes a long while.",
+        "Ada: You didn't have to.",
+        "Ada: I won't forget it.",
+        { sets:"b1_ada_done" }, ...RPG_B1_SUN ] },
+      { label:"Keep going.", then:[
         "Ada: Go. I mean it. I'll manage.",
-        "You leave her there. You look back once." ] } ] }
+        { move:"wren", path:[[63,94],[64,93]], speed:2.4 }, { face:"wren", dir:"@ada_hurt" }, { pose:"ada_hurt", as:"hand" }, { wait:1100 },
+        "You leave her there. You look back once, and she waves you on.",
+        { sets:"b1_ada_done" } ] } ] }
   ],
-  b1_pell_field: ["Pell: Three bindings by noon. Is there anything harder out here, or is this it?"],
-  b1_jessa_field: ["Jessa is deep in the reeds, soaked to the knee, and hasn't bound anything yet.", "Jessa: Don't. Just don't."],
-  b1_coll_field: ["Coll: I bound a beetle! A big one! Is that allowed? Hattie didn't say it wasn't."],
-  b1_hattie_back: [
-    "Hattie looks at your binding, then at you.",
-    "Hattie: That'll do. In you come.",
-    { wait:500 },
+  b1_ada_track: ["(draft) Ada: Go on. I'll get myself back. I've read the rules; nobody said you had to walk."],
+  // P6: the dusk bell at the gate (Jessa through first, then Hattie's count: Story's ask, m-1798063056451-story)
+  b1_ch5_back: [
+    { face:"hattie_gate", dir:"@wren" }, { face:"wren", dir:"@hattie_gate" }, { pose:"hattie_gate", as:"hold" },
+    "Hattie holds your jar up to the light, then looks at you, for longer than you'd like.",
+    { pose:"hattie_gate", as:"" },
+    "Hattie: That'll do. In.",
+    { sfx:"pen-scratch" }, { wait:600 },
+    { pose:"hattie_gate", as:"lift" }, { sfx:"bell-hand" }, { sets:"b1_dusk" }, { wait:1200 }, { pose:"hattie_gate", as:"" },
     "The dusk bell starts to ring.",
-    "Hattie: Eight! Eight out of twenty-three. Gates!",
-    { move:"jessa_late", path:[[84,85],[84,82],[80,82],[80,76],[79,70],[72,64]], speed:4 },
-    "Jessa is the last one through the gate, soaked and furious, with something wriggling in her hand.",
+    { cam:[84,86], speed:6 },
+    { move:"jessa_late", path:[[84,94],[84,84],[84,83],[83,83]], speed:5.5 }, { face:"jessa_late", dir:"right" },
+    "Jessa comes through as the gate swings shut, soaked and furious, with a jar in her fist that's only just glowing.",
     "Jessa: Don't. Say. Anything.",
+    { face:"hattie_gate", dir:"@jessa_late" }, { pose:"hattie_gate", as:"hold" }, { wait:1100 }, { pose:"hattie_gate", as:"" },
+    "Hattie: Eight! Eight out of twenty-three! Shut the gates!",
+    { sfx:"door-bang" }, { fx:"shake", ms:250 },
+    { cam:[86,84], speed:4 }, { pose:"mads_field", as:"" }, { wait:700 },
+    { move:"mads_field", path:[[86,84],[78,84],[74,84]], speed:1.2, limp:true },
     { sets:"b1_ch5_done" },
     { fx:"fadeout", ms:1200 },
     { chapter:"Chapter 6", title:"The Draw" },
     { fx:"fadein", ms:1200 },
     "The draw is tonight, at the hall."
+  ],
+  // Chapter 6 P0 (06-the-draw.md): the first binding at Sowerby's counter, then the draw (b1_draw)
+  b1_ch6_bind: [
+    "Sowerby's cleared his counter. There's a row of blank cards on it, cut and lettered by hand. The eight queue for it, jars in hand.",
+    { sfx:"card-reveal" },
+    "(draft) Coll goes first. Sowerby uncorks his jar over a blank, and the yellow light runs into it. Coll holds his card up to the lamp.",
+    { wait:500 }, { sfx:"charge" },
+    ...[["water", "water_deflect"], ["wind", "wind_swift_courier"], ["lightning", "lightning_shock_reflex"], ["earth", "earth_stone_sentry"], ["fire", "fire_backdraft"]]
+      .map(([el, card]) => ({ when:"b1_jar_" + el, text:[{ give:card }] })),
+    "Sowerby: First one's on the hall. After this, you pay like everybody else.",
+    "The card's warm. It hums, very faintly, if you hold it to your ear.",
+    { text:"b1_draw" }
   ],
 
   /* ---- Chapter 6: The Draw ---- */
