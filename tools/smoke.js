@@ -144,7 +144,7 @@ let bad = 0;
       for (const p of Array.isArray(e.path) ? e.path : []) if (typeof p === "string" && (p[0] !== "#" || !marks.has(p.slice(1).split(":")[0]))) E(`${where}: path names an unknown mark: ${p}`);
       if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke", "toss", "rustle"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
       if (e.card && !["spent", "curl", "burnt"].includes(e.card)) E(`${where}: unknown card ${e.card}`);
-      if (e.show && !["tally", "notice", "nine", "box", "crest", "scrap", "bracket", "lid", "first"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
+      if (e.show && !["tally", "notice", "nine", "box", "crest", "scrap", "bracket", "lid", "first", "badge"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
       if (e.give && !S.LIB[e.give]) E(`${where}: gives a missing card ${e.give}`);
       if (e.warp && (!M[e.warp.map] || !S.RPG_TILE[(M[e.warp.map].rows[e.warp.y] || "")[e.warp.x]])) E(`${where}: warps onto a solid tile`);
       for (const o of S.rpgList(e.choose)) walkSteps(o.then, where); } };
