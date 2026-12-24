@@ -210,7 +210,7 @@ function rpgAction(){
 
 /* ---- Battles ---- */
 function rpgPick(list){ const tot = list.reduce((a,e)=>a+(e.w||1),0); let r = Math.random()*tot; for (const e of list){ r -= (e.w||1); if (r<0) return e; } return list[list.length-1]; }
-function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, hall:(t.myDeck || n.myDeck) === "hall", boss:t.boss, contract:t.contract, name:t.name || n.name, music:t.music || n.music || "battle-contract", barks:rpgBarks(n.barks), teach:rpgTeach(n.teach), grace:3 }), reduceMotion() ? 150 : 700); }
+function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, hall:(t.myDeck || n.myDeck) === "hall", boss:t.boss, contract:t.contract, name:t.name || n.name, music:t.music || n.music || "battle-contract", musicHalf:t.musicHalf || n.musicHalf, barks:rpgBarks(n.barks), teach:rpgTeach(n.teach), grace:3 }), reduceMotion() ? 150 : 700); }
 // In-battle teaching on an NPC: { turn:"key", ... } -> { turn:[lines], ... } (src.html teachTick shows each once).
 function rpgTeach(t){ if (!t) return null; const o = {}; for (const [k, key] of Object.entries(t)) if (RPG_TEXT[key]) o[k] = rpgText(key).filter(x => typeof x === "string"); return o; }
 // Boss barks on an NPC: { crown:"key", breaks:["key", ...], held:"key" } -> the lines themselves.
@@ -220,7 +220,7 @@ function rpgBattle(b){
   if (!DECK_BY_ID[b.deck] || !mine) { RPG.fade = null; return rpgSay(["(Missing deck: "+b.deck+")"]); }
   b.myDeck = mine; RPG.battle = b; cancelAnimationFrame(RPG.raf); RPG.raf = 0; RPG.fade = null;
   rpgMusic(b.music, 0.9);
-  newGame(mine, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks, survive:b.survive, teach:b.teach });
+  newGame(mine, b.deck, 15 + b.lifeMod, [3, b.level], { boss:b.boss, name:b.name, barks:b.barks, survive:b.survive, teach:b.teach, musicHalf:b.musicHalf });
 }
 /* ---- Rewards: a won duel gives essence of the enemy deck's element (see RPG_DROPS) ---- */
 function rpgEssenceRoll(deckId, kind, o){

@@ -206,7 +206,7 @@ function rpgMusic(id, fade){ if (id === "none"){ if (rpgHasMusic()) try { Music.
 globalThis.onCrewWin = () => rpgSting("sting-crew-win");
 // Orchestral tracks render in the background the first time they're asked for (Music.prepare); start a trainer's battle
 // music while the pre-fight dialogue plays so the duel opens on the orchestra rather than the synth fallback.
-function rpgMusicPrep(t){ if (!t || !t.music || !rpgHasMusic() || !rpgSoundOn() || !Music.prepare) return; try { Music.prepare([t.music]); } catch(e){} }
+function rpgMusicPrep(t){ if (!t || !t.music || !rpgHasMusic() || !rpgSoundOn() || !Music.prepare) return; try { Music.prepare([t.music, t.musicHalf].filter(Boolean)); } catch(e){} }
 function rpgSting(id){ if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.stinger(id); } catch(e){} }
 function rpgSoundOn(){ try { return localStorage.getItem("eu.sound") !== "off"; } catch(e){ return true; } }
 function rpgToggleSound(){

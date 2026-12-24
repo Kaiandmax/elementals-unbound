@@ -74,7 +74,12 @@
    Since v0.155 (Chapter 6): { show:"scrap", n:"J. Tanner" } a scrap of paper with a name; { show:"bracket", rows:[[a, b], ...] } the
      bracket chalked on a board (quarter-finals, then blank semis and final). Props "@chalkboard" (the hall's board; flags b1_bk1-4
      chalk the pairs), "@stairs" (Calder Mill's flight up the left wall: use layer:-5 so people sit on it) and "@candle". An NPC
-     with candle:true casts a small warm pool of light; time of day "candle" is a room after midnight lit only by those. */
+     with candle:true casts a small warm pool of light; time of day "candle" is a room after midnight lit only by those.
+   Since v0.160 (Chapter 7): a map's ropes:[{ rect:[x0,y0,x1,y1], marks:[[x,y]], gap:[x0,x1], when, unless }] ropes out a ground on posts
+     (chalk crosses on the marks; no rope across the gap on the north side). strings may take bunting:true (cloth pennants, no light).
+     Props "@cards" (rows / cols on a table, or scatter:true on the ground), "@box" (Hob's box, open), "@coat" (a coat on a peg high
+     on the wall), "@cup"; "@chalkboard" with easel:true stands on legs. rpgB1Watch(w, e, wm, em, rounds) in book1.js stages a duel
+     watched from the crowd. A trainer's musicHalf:"trackId" crossfades the battle music when the enemy is down to half life. */
 
 const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze"];
 const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300, toss:650, rustle:700 };   // world-space effects and their default length (ms)

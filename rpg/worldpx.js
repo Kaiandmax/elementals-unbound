@@ -726,7 +726,7 @@ function rpgPxLight(c, an, m, camX, camY, VW, VH, now, tod, p){
   for (const n of m.npcs || []) if (n.px === "fx_fire" && rpgOk(n)) pool(n.x * T + T/2, n.y * T + T/2, 90 * flick, "255,120,40", 0.9);
   for (const n of m.npcs || []) if (n.candle && rpgOk(n)){ const [cx, cy] = rpgNpcXY(n); pool(cx * T + T/2, cy * T + T * 0.2, 96 * (0.96 + 0.04 * Math.sin(now / 90 + cx)), "255,196,120", 0.95); }
   for (const n of m.npcs || []) if (n.px === "@beam" && rpgOk(n)) pool(n.x * T + T/2, n.y * T + T/2, 60 * flick, "255,120,40", 0.8);
-  for (const st of m.strings || []) if (rpgOk(st)) for (const [lx, ly] of rpgPxStringPts(st)) pool(lx, ly + 4, 30, "255,190,110", 0.75 * Math.max(0.6, L.lamp));
+  for (const st of m.strings || []) if (rpgOk(st) && !st.bunting) for (const [lx, ly] of rpgPxStringPts(st)) pool(lx, ly + 4, 30, "255,190,110", 0.75 * Math.max(0.6, L.lamp));
   if (L.hero) pool(p.x * T, p.y * T - 10, 80, "255,220,170", L.hero);
   c.save(); c.globalCompositeOperation = "multiply"; c.drawImage(cv, 0, 0); c.restore();
   // a soft bloom over the brightest sources
@@ -784,6 +784,7 @@ function rpgPxDraw(now){
       c.fillStyle = ch === "L" ? "rgba(255,220,120,.8)" : `rgba(235,248,255,${((ph - 0.55) * 1.6).toFixed(2)})`; c.fillRect(gx, gy, 4, 1); c.fillRect(gx + 1, gy - 1, 2, 1); }
   }
   for (const f of an.flat || []){ const im = rpgPxImg(f.img); if (im) c.drawImage(im, Math.round(f.L) - camX, Math.round(f.Y) - camY, Math.round(f.w), Math.round(f.h)); }
+  for (const r of (m.ropes || []).filter(o => rpgOk(o))) rpgPxRopes(c, r, camX, camY);   // Ch 7-9: the duelling ground roped out on the square
   // standing things, back to front by their feet
   const items = [], inView = (x0t, x1t, y0t, y1t) => x1t >= cx - 1 && x0t <= cx + RPG_VW + 1 && y1t >= cy - 1 && y0t <= cy + RPG_VH + 1;
   for (const o of an.objs){
@@ -968,7 +969,8 @@ function rpgPxProp(c, kind, px, py, now, n){
     const k = ["b1_bk1", "b1_bk2", "b1_bk3", "b1_bk4"].filter(f => rpgFlagOn(f) && !rpgFlagOn("b1_ch8_done")).length;
     c.fillStyle = "rgba(236,236,226,.85)";
     for (let i = 0; i < k; i++){ const y = Y + 5 + i * 6; c.fillRect(L + 4, y, 9 + (i * 3) % 5, 1); c.fillRect(L + 16, y, 2, 1); c.fillRect(L + 21, y, 8 + (i * 5) % 4, 1); c.fillRect(L + 31, y - 2, 1, 4); }
-    c.fillStyle = "#4a3220"; c.fillRect(L - 2, Y + H + 2, W + 4, 3); c.fillStyle = "#e8e6dc"; c.fillRect(L + W - 12, Y + H, 5, 2); }
+    c.fillStyle = "#4a3220"; c.fillRect(L - 2, Y + H + 2, W + 4, 3); c.fillStyle = "#e8e6dc"; c.fillRect(L + W - 12, Y + H, 5, 2);
+    if (n && n.easel){ c.fillStyle = "#4a3220"; c.fillRect(L + 3, Y + H + 3, 3, T * 0.9); c.fillRect(L + W - 6, Y + H + 3, 3, T * 0.9); c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(L + 2, py + T - 3, W - 2, 3); } }
   else if (kind === "@stairs"){   // Calder Mill: a flight up the left wall, bottom step on this tile, going up out of the room at the top
     const L = px - 2, W = T * 1.62, top = py - T * 4 + 4, bot = py + T - 2, n = 9, h = (bot - top) / n;
     c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(L + W, top + 6, 4, bot - top - 6);
@@ -992,9 +994,49 @@ function rpgPxProp(c, kind, px, py, now, n){
     const x = px + T/2, y = py + T/2 + 2; c.fillStyle = "#6a4a2a"; c.beginPath(); c.ellipse(x, y, 5, 2.4, 0, 0, Math.PI*2); c.fill();
     c.fillStyle = "#efe6cc"; c.fillRect(x - 1.5, y - 9, 3, 9); const fl = Math.sin(now / 80) * 0.8;
     c.fillStyle = "#ffb847"; c.beginPath(); c.ellipse(x + fl * 0.3, y - 12, 1.8, 3.2, 0, 0, Math.PI*2); c.fill(); c.fillStyle = "#fff6c8"; c.fillRect(x - 0.5, y - 12, 1, 2); }
+  else if (kind === "@cards"){   // Hob's cards: laid out in rows on a table (n.rows, n.cols), or a scatter on the ground (n.scatter)
+    const rows = n && n.rows || 2, cols = n && n.cols || 4, sc = n && n.scatter;
+    for (let i = 0; i < rows * cols; i++){ const r = Math.floor(i / cols), k = i % cols;
+      const x = sc ? px + 2 + rpgHash(i, 7, 11) * (T * 1.3) : px + 3 + k * 12, y = sc ? py + 6 + rpgHash(i, 9, 13) * (T * 0.8) : py + 4 + r * 14;
+      c.save(); c.translate(Math.round(x) + 4, Math.round(y) + 6); if (sc) c.rotate((rpgHash(i, 3, 5) - 0.5) * 1.6);
+      c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(-3, -5, 9, 12); c.fillStyle = "#2a1e14"; c.fillRect(-4, -6, 9, 12); c.fillStyle = "#d9c9a2"; c.fillRect(-3, -5, 7, 10);
+      c.fillStyle = ["#7a5a34", "#5a7a3a", "#8a6a3e"][i % 3]; c.fillRect(-2, -4, 5, 4); c.restore(); } }
+  else if (kind === "@box"){   // Hob's deck box, open, lid back (string trailing)
+    const x = px + T/2, y = py + T/2 + 4; c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(x - 7, y + 3, 15, 3);
+    c.fillStyle = "#3a2716"; c.fillRect(x - 8, y - 5, 15, 9); c.fillStyle = "#6a4a2c"; c.fillRect(x - 7, y - 4, 13, 7); c.fillStyle = "#241810"; c.fillRect(x - 6, y - 3, 11, 5);
+    c.fillStyle = "#5a3e24"; c.fillRect(x - 8, y - 11, 15, 6); c.fillStyle = "#d8c8a0"; c.fillRect(x + 6, y - 2, 6, 1); c.fillRect(x + 11, y - 1, 1, 3); }
+  else if (kind === "@coat"){   // a hunter's coat on a peg, high on the wall above this tile (Hob's, never moved)
+    const x = px + T/2, top = py - T * 0.55; c.fillStyle = "#2a1e14"; c.fillRect(x - 1, top - 4, 3, 4);
+    c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(x - 8, top + 2, 18, 26); c.fillStyle = "#4a3a26"; c.fillRect(x - 9, top, 18, 25);
+    c.fillStyle = "#5e4a30"; c.fillRect(x - 9, top, 5, 25); c.fillRect(x + 4, top, 5, 25); c.fillStyle = "#3a2c1c"; c.fillRect(x - 1, top + 2, 2, 23); c.fillStyle = "#b08a4a"; c.fillRect(x - 4, top + 9, 2, 2); c.fillRect(x - 4, top + 15, 2, 2); }
+  else if (kind === "@cup"){   // a cup of tea on the table (Ch 7, home)
+    const x = px + T/2, y = py + T/2 + 2; c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x + 1, y + 3, 5, 2, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = "#cfc6b0"; c.fillRect(x - 4, y - 5, 8, 8); c.fillRect(x + 4, y - 3, 2, 4); c.fillStyle = "#6a4426"; c.fillRect(x - 3, y - 5, 6, 2);
+    if (Math.sin(now / 500) > -0.3){ c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(x - 1, y - 10 - (now / 240 % 4), 1, 3); } }
   else if (kind === "@scorch"){ const g = c.createRadialGradient(px + T/2, py + T/2, 2, px + T/2, py + T/2, T * 0.75); g.addColorStop(0, "rgba(16,10,8,.92)"); g.addColorStop(0.7, "rgba(40,22,12,.7)"); g.addColorStop(1, "rgba(40,22,12,0)");
     c.fillStyle = g; c.fillRect(px - T * 0.3, py - T * 0.6, T * 1.6, T * 1.9);
     for (let i = 0; i < 7; i++){ if (Math.sin(now / 160 + i * 2.3 + px) < 0.2) continue; c.fillStyle = i % 2 ? "#ff8a3a" : "#ffcf6a"; c.fillRect(px + 4 + rpgHash(i, px, 3) * 24, py - 8 + rpgHash(i, py, 4) * 34, 2, 2); } }
+  c.restore();
+}
+// A roped-out ground (a map's ropes:[{ rect:[x0,y0,x1,y1], marks:[[x,y], ...], gap:[x0,x1], when, unless }]): posts at the corners and
+// every few tiles, a sagging rope between them (none across the gap on the north side, the way in), a chalk cross on each mark.
+function rpgPxRopes(c, r, camX, camY){
+  const T = PX_T, [x0, y0, x1, y1] = r.rect, L = x0 * T - camX, Tp = y0 * T - camY, R = (x1 + 1) * T - camX, B = (y1 + 1) * T - camY;
+  c.save(); c.strokeStyle = "rgba(240,236,220,.55)"; c.lineWidth = 2;
+  for (const [mx, my] of r.marks || []){ const x = mx * T + T/2 - camX, y = my * T + T/2 - camY; c.beginPath(); c.moveTo(x - 7, y - 4); c.lineTo(x + 7, y + 4); c.moveTo(x + 7, y - 4); c.lineTo(x - 7, y + 4); c.stroke(); }
+  c.strokeStyle = "rgba(240,236,220,.22)"; c.lineWidth = 1; c.strokeRect(L + 6, Tp + 6, R - L - 12, B - Tp - 12);
+  const nx = Math.max(1, Math.round((R - L) / (T * 2.5))), ny = Math.max(1, Math.round((B - Tp) / (T * 2.5)));
+  const xs = [...Array(nx + 1)].map((_, i) => L + (R - L) * i / nx), ys = [...Array(ny + 1)].map((_, i) => Tp + (B - Tp) * i / ny);
+  const gap = r.gap ? [r.gap[0] * T - camX, (r.gap[1] + 1) * T - camX] : null, inGap = x => gap && x > gap[0] + 1 && x < gap[1] - 1;
+  const seg = (ax, ay, bx, by) => { c.strokeStyle = "#8a6a3e"; c.lineWidth = 2; c.beginPath(); c.moveTo(ax, ay - 12); c.quadraticCurveTo((ax + bx) / 2, (ay + by) / 2 - 7, bx, by - 12); c.stroke(); };
+  for (let i = 1; i < xs.length; i++){ const ax = xs[i - 1], bx = xs[i];
+    if (gap){ if (bx > gap[0] && ax < gap[1]){ if (ax < gap[0]) seg(ax, Tp, gap[0], Tp); if (bx > gap[1]) seg(gap[1], Tp, bx, Tp); } else seg(ax, Tp, bx, Tp); } else seg(ax, Tp, bx, Tp);
+    seg(ax, B, bx, B); }
+  for (const x of [L, R]) for (let i = 1; i < ys.length; i++) seg(x, ys[i - 1], x, ys[i]);
+  const post = (x, y) => { x = Math.round(x); y = Math.round(y); c.fillStyle = "rgba(0,0,0,.28)"; c.fillRect(x - 1, y - 2, 6, 3); c.fillStyle = "#3a2716"; c.fillRect(x - 2, y - 15, 4, 15); c.fillStyle = "#6a4a2c"; c.fillRect(x - 2, y - 15, 4, 2); };
+  for (const x of xs){ if (!inGap(x)) post(x, Tp); post(x, B); }
+  if (gap){ post(gap[0], Tp); post(gap[1], Tp); }
+  for (const y of ys.slice(1, -1)){ post(L, y); post(R, y); }
   c.restore();
 }
 // Lantern strings between two points (a map's `strings`): the sagging line and its lanterns, in world pixels.
@@ -1008,6 +1050,11 @@ function rpgPxString(c, st, camX, camY, now){
   const T = PX_T, ax = st.a[0] * T + T/2 - camX, ay = st.a[1] * T - T * 0.9 - camY, bx = st.b[0] * T + T/2 - camX, by = st.b[1] * T - T * 0.9 - camY;
   const sag = Math.min(26, Math.hypot(bx - ax, by - ay) * 0.12);
   c.save(); c.strokeStyle = "rgba(30,20,14,.85)"; c.lineWidth = 1; c.beginPath(); c.moveTo(ax, ay); c.quadraticCurveTo((ax + bx) / 2, (ay + by) / 2 + sag * 2, bx, by); c.stroke();
+  if (st.bunting){ const fl = ["#c8423a", "#e8c25a", "#3f7fb8", "#e9e2cf", "#4f9a52"];   // by day: cloth pennants instead of lanterns
+    rpgPxStringPts(st).forEach(([x, y], i) => { const sx = Math.round(x - camX), sy = Math.round(y - camY), sw = Math.round(Math.sin(now / 520 + i * 1.7) * 1.5);
+      c.fillStyle = "rgba(20,12,8,.6)"; c.beginPath(); c.moveTo(sx - 5, sy - 1); c.lineTo(sx + 5, sy - 1); c.lineTo(sx + sw, sy + 10); c.closePath(); c.fill();
+      c.fillStyle = fl[i % fl.length]; c.beginPath(); c.moveTo(sx - 4, sy); c.lineTo(sx + 4, sy); c.lineTo(sx + sw, sy + 8); c.closePath(); c.fill(); });
+    c.restore(); return; }
   const cols = ["#ffcf6a", "#ff8a4a", "#ffe9a0", "#ff6a5a"];
   rpgPxStringPts(st).forEach(([x, y], i) => { const sx = Math.round(x - camX), sy = Math.round(y - camY), sw = Math.round(Math.sin(now / 700 + i) * 1);
     c.fillStyle = "#2a1e14"; c.fillRect(sx - 2 + sw, sy, 5, 7); c.fillStyle = cols[i % cols.length]; c.fillRect(sx - 1 + sw, sy + 1, 3, 5); });
