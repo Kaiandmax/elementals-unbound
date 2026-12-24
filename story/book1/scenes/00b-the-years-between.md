@@ -4,6 +4,8 @@
 
 *v2, same day, from the designer's notes on v1: keep the name **the Seven Exalted**; make the world-building clear, even through Dad, who is normally short on words; no clipped one-line replies (v1's "Count them." and the like). Every line below has been rewritten to that brief: people explain things fully, in plain words, the way they would to a child or a class.*
 
+*v3, same day: the designer wants Wren to have **their own voice and answer people**, with **small dialogue options that only change the next reply or two**. Only a few choices in the book carry real weight (Ada in Chapter 5, Jessa in Chapter 7). See "Wren's voice" below; every scene now has Wren talking and one to three small choices.*
+
 Four short scenes across the ten years, played between Prologue P9 and Chapter 1. Each opens on a time card. Together they run about 15 minutes and contain one battle.
 
 | # | When | Wren's age | Where | Kind | What the player learns |
@@ -22,6 +24,16 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 - **Chapter 3's duels stop being the first lesson.** Jessa's in-battle lines become a refresher plus the next layer (TCG's call, below). Wren and Jessa have been classmates since they were seven, which makes the Chapter 7 break hurt more.
 - **Teo was in the class.** Chapter 2's "Wren Calder. I know. I have to ask." now has ten years behind it.
 - **"The one with your element on the lid"** (Chapter 5's hall decks) pays off I1: Wren's practice box has had their name chalked on it since they were seven.
+
+## Wren's voice
+
+Wren is earnest, quick, curious, and too proud of small wins (Synopsis). At seven Wren asks questions; at thirteen and fifteen Wren has opinions and says them. Wren answers when spoken to, and asks the questions the player is wondering about, so the world-building comes out as conversation instead of lectures.
+
+**Small choices.** Written as `choose` steps (the format of `b1_ch5_hedge`): three options, each a line Wren says (one may be staying quiet), each followed by a reply of a line or two that fits it, then the scene carries on the same way for all three. They change words, not the plot. A few set a flavour flag (named below) that a later line may nod to; nothing locks or unlocks.
+
+- **Wren's lines follow the picked pronouns** and avoid needing them: Wren speaks in the first person, and others use "Calder" or the `{son|daughter|child}` token.
+- **Labels are what Wren says**, in full. The reply follows straight after; Wren's line isn't printed twice.
+- **The weighty choices stay rare.** In Book 1 they are still the two in the chapter plan: help Ada or not (Chapter 5), go after Jessa or let her be (Chapter 7).
 
 ## Cast
 
@@ -51,12 +63,20 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 1. SEE: Wren in the doorway, snow on their shoulders. Everyone turns to look, then away.
 2. SEE: Hattie gets up, crosses to the stove to warm her hands and comes back, slowly, favouring one leg, then sits with care. `b1_int_class_open`:
    - "Hattie: Shut the door behind you, Calder, you're letting the snow in. Sit wherever there's room."
+   - **Choice** (`b1_int_class_door`):
+     - "Sorry. I ran all the way here." → "Hattie: I can see that. You're dripping all over my floor. Stand by the stove for a minute, then sit."
+     - "Is this where you learn to be a hunter?" → "Hattie: It's where you start, if you're willing to work at it. Sit down and we'll soon find out."
+     - (Shut the door and sit down.) → "Hattie: Good. At least one of you can come into a room without a fuss."
    - "Hattie: Right. Every one of you was in this town on the night of the fair, so I won't tell you what happened. You saw it."
    - "Hattie: The Ford had three hunters that night. Ilse and Hob died in the square, and Mads will never walk properly again."
    - "Hattie: Hollin's Cross will lend us a hunter when they can spare one, and that won't be often. So this town has to look after itself."
    - "Hattie: I can't go out into the fields on this knee any more. But I can teach, and every one of you is old enough to learn."
    - SEE: she looks at Wren.
    - "Hattie: Wren Calder stood in front of that Stag holding a spent card, and that took nerve.", "Hattie: Next time, whoever stands there will know how to use one."
+   - **Choice** (`b1_int_class_stag`):
+     - "I'd do it again." (sets `b1_int_bold`) → "Hattie: I believe you would. That's exactly why you're going to learn what the cards do first."
+     - "I didn't know what else to do." → "Hattie: Nobody did that night, Calder, grown hunters included. By the spring, you will."
+     - "It didn't do anything, though. The card was spent." → "Hattie: It kept you standing there long enough for help to come. Next time I want the card to do the work."
    - "Hattie: Hunters fight wilds with cards. Every card holds a little essence, the power a wild carries, bound into it by a card binder."
    - "Hattie: Every deck is built on one element: fire, water, earth, wind or lightning. Each one fights in its own way."
    - "Hattie: These five boxes are the hall's practice decks, one for each element. Look at the lids, listen to what I tell you, then pick one."
@@ -87,6 +107,10 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
    - "Hattie: Calder, you're across from Teo. He's played three games already, so he'll tell you he's an expert."
    - "Teo: I've read the whole rule card as well, both sides. There's a lot more on it than people think."
    - "Hattie: Then you can show Calder how a game goes, and I'll tell you both when you've got something wrong."
+   - **Choice** (`b1_int_pair_wren`):
+     - "Go easy on me, Teo." → "Teo: I'm not allowed to. Hattie says going easy teaches you nothing. I'll play properly, but I'll play slowly."
+     - "I'm going to beat you." (sets `b1_int_bold`) → "Teo: Everyone says that before their first game. Then they find out about charge."
+     - "What happens if I lose?" → "Teo: Nothing happens. You shuffle and play again. That's what practice decks are for."
 6. **Battle:** the tutorial duel against Teo (`b1_int_teo`). Wren plays the picked box; Teo plays a practice box (TCG's pick, below) at the lowest AI. Hattie teaches from her chair: one bark per trigger, the first time it happens (`teach`, as built for Chapter 3 in #156):
 
 | Trigger | Key | Line |
@@ -100,9 +124,11 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 
 7. Result.
    - Win (`b1_int_teo_win`):
+     - "Wren: I won! Can we play again straight away? I want to try it a different way."
      - "Teo: You're not meant to win your first game. I'm almost sure it says that somewhere on the rule card."
      - "Hattie: It says nothing of the sort, Teo. Calder played well. Shake hands and set the cards out again."
    - Lose (`b1_int_teo_lose`):
+     - "Wren: I nearly had you at the end. I know I did. I just ran out of cards."
      - "Teo: Don't feel bad. I lost my first game, and my second. Losing is how you find out what the rules really mean."
      - "Hattie: He's right, for once. Shake hands, and you can both have another go tomorrow night."
 8. SEE: Hattie takes a stub of chalk and writes on the lid of Wren's box; a close-up shows the lid with "CALDER" chalked across it. `b1_int_class_close`:
@@ -132,20 +158,25 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
    - "Dad: Wilds are animals with too much of their element in them. A fox with fire in it, an eel full of river water, that kind of thing."
    - "Dad: Most of them are harmless. But if too much essence floods into one, it goes mad with it. Hunters call that raging."
    - "Dad: A raging wild will go through a fence or set a barn alight. That stag at the fair was raging worse than anything I've heard of."
-   - "Wren: The lady didn't kill it, though. It ran off into the trees."
+   - **Choice** (`b1_int_bed_q`):
+     - "The lady didn't kill the stag, though. It ran off into the trees." → (straight on to "That's the job.")
+     - "Could more hunters have stopped it sooner?" → "Dad: Maybe, if we'd had more of them. We had three, and it was bigger than all three put together." / "Dad: The lady stopped it in the end, and she didn't kill it either. It ran off into the trees."
+     - "Does it hurt the wild, when a hunter beats it?" → "Dad: Hattie says it's like a fever breaking. The animal's tired and sore afterwards, but it's itself again."
    - "Dad: That's the job. A hunter beats the wild with cards, draws the extra essence off into a jar, and lets the animal go home calm."
    - "Dad: Hunters never kill one. It's the oldest rule they have, and Hattie would throw anyone out of that hall for breaking it."
    - "Dad: The essence they bring back goes to a card binder, like old Sowerby at the hall.", "Dad: He binds it into new cards. That's where every card in a hunter's deck comes from."
    - "Dad: The hunters belong to a guild called the Covenant. There's a hall in every town big enough for a notice board, and ours is Hattie's."
    - "Dad: Jobs go up on the board, ranked from Tin at the bottom up through Gold and beyond. A hunter takes the jobs their rank allows."
    - "Dad: It's a lot of walking. Out to a farm in the rain, a fight, a long walk home. And nobody gets rich doing it."
-   - "Wren: Mads is a hunter."
-   - "Dad: He is, and a good one. He's out on the roads now, taking the work that nobody else wants or can manage."
+   - **Choice** (`b1_int_bed_mads`):
+     - "Mads is a hunter." → "Dad: He is, and a good one. He's out on the roads now, taking the work that nobody else wants or can manage."
+     - "Is that why Mads went away? To find harder work?" → "Dad: Partly. He couldn't stay where Hob and Ilse died. So he goes where the work's hardest, and he's very good at it."
 3. SEE: Dad turns his head to the window. Hold two seconds. `b1_int_bed2`:
    - "Dad: Hob and Ilse were hunters too. Sometimes the wild is bigger than anybody expected, and the hunter doesn't come home."
-   - "Wren: I'm still going to be one."
-   - SEE: a beat. Dad doesn't look round at once.
-   - "Dad: I know you are. I've known since the morning after the fire. I wanted you to hear all of it from me first, that's all."
+   - SEE: a beat. Wren sits up straighter.
+   - **Choice** (`b1_int_bed_vow`):
+     - "I'm still going to be one, Dad." → SEE: Dad doesn't look round at once. "Dad: I know you are. I've known since the morning after the fire. I wanted you to hear all of it from me first."
+     - "Would you mind, if I became one?" → "Dad: I'd worry every day you were out there. But I wouldn't stop you, and I'd be proud of you at the same time."
 4. SEE: Dad takes the card, props it on the windowsill where Wren can see it from the pillow, and pinches the candle out. Dark, with the window's light. `b1_int_bed3`:
    - "Wren: Will you tell me the dam story?"
    - "Dad: Not tonight. It's a long one, and you've Hattie's class tomorrow. Another night, I promise."
@@ -190,6 +221,10 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
    - "Hattie: Because a hunter who's worked in every nation doesn't belong to any one of them, so no king can order them about."
    - "Hattie: When Holdfast shuts its gates, a hunter who's worked a season in Deepgate still gets let through. That's worth a great deal."
    - "Hattie: At Silver you come off the Circuit and choose a hall to call home. Most come back to where they started, if they can."
+   - **Choice** (`b1_int_map_circuit`):
+     - "So I'd have to leave the Ford too, for years?" → "Hattie: Every hunter does, Calder. The mill will still be here, and so will your dad. I'd bet on that wheel outlasting all of us."
+     - "I'd go. I want to see every one of those places." (sets `b1_int_bold`) → "Hattie: You say that now. Wait till you're sleeping in a wet barn in Holdfast. But yes, it's worth seeing."
+     - "Do the nations like that? Hunters they can't order about?" → "Hattie: They hate it, and they put up with it, because when a crowned wild comes down on them, the Covenant is who they send for."
 5. SEE: Teo looks over at the coat pegs by the door. Hattie follows his look.
    - "Teo: How many hunters work out of this hall now, Hattie? Real ones, I mean. Not you."
    - "Hattie: None, Teo, not since the fire. Hollin's Cross lends us one in a bad winter, and the rest of the year it's me and the town wall."
@@ -212,8 +247,14 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 - Talk:
   - Teo (`b1_int_teo_map`): "Teo: I've copied the whole map onto my slate. I'm sitting the trials at seventeen, and Hattie says I'll pass if I stop worrying."
   - Jessa (`b1_int_jessa_map`): "Jessa: Five winters, and you still haven't beaten me at cards. You can try again after the map, if you like."
-  - Hattie (`b1_int_hattie_map`): "Hattie: I'll be asking you where Cindergate is, Calder, and who rules it. Get it wrong and you're sweeping the hall."
-- Leaving by the door ends the scene: fade.
+  - Hattie (`b1_int_hattie_map`): "Hattie: Look properly, Calder. I'll be asking you something about that map before you go home, and wrong answers sweep the hall."
+- **The question at the door** (`b1_int_quiz`): when Wren goes to leave, Hattie stops them.
+  - "Hattie: Not so fast, Calder. Where's Cindergate, and who rules it?"
+  - **Choice:**
+    - "In the Pyrrhen Dominion. The Regent rules it, with his army." (sets `b1_int_quiz_right`) → "Hattie: Correct. You can go home without a broom tonight. Mind the steps."
+    - "In the Tidewater League, by the canals?" → "Hattie: That's Saltmere you're thinking of. Cindergate is the Dominion's, and the Regent rules it. The broom's behind the door." SEE: Wren sweeps the hall floor (a short sweep pose, a few seconds).
+    - "Somewhere with a lot of soldiers?" → "Hattie: That's half an answer. It's in the Pyrrhen Dominion, and the Regent rules it. Half a sweep, then: just the front step."
+  - Then fade.
 
 **Must have:** the Hearthvale is everyone's road and nobody's help; five nations, each with its element, capital and ruler; the Covenant answers to none of them; ranks for hunters and wilds; the Seven Exalted at the top; the Circuit and why; the Ford has no hunters of its own, and Hattie hopes her class will stay.
 **Needs:** a map on the hall wall with six poke tiles; the coat pegs.
@@ -246,6 +287,10 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
    - SEE: everyone looks at Pruett. Hold a second.
    - "Washer: Keep your voice down saying things like that in this square, Pruett. People lost family here."
    - "Pruett: I lost a barn and half a flock. I'm only saying there are seven of them for the whole world, and we come a long way down the list."
+   - **Choice** (`b1_int_seven_wren`): Wren is close enough to be heard.
+     - "She came as fast as anyone could have. I was there." (sets `b1_int_defended`) → "Pruett: Maybe so, Calder. You were closer to it than I was. I'm only saying how it looked from my farm." / "Washer: There. Now leave it be, the pair of you."
+     - "Pruett's got a point. Nobody's come to help since, either." → "Washer: Don't you start as well, Wren Calder. Your dad would have something to say about that." / "Pruett: The miller's {son|daughter|child} has more sense than most of this square."
+     - (Keep listening.) → (no reply; the scene goes on.)
    - "Carter: It says here the Skyreach princes are bidding for Aeris Calloway again, as if he were a prize horse at a fair."
    - "Pruett: There, you see? Princes pay for them, the League pays for them, and a town like ours waits its turn."
 4. SEE: Hesk turns to his post and chalks one stroke. `b1_int_seven_end`:
@@ -254,7 +299,7 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 5. SEE: Wren hitches the flour sack and walks on toward the landing. Fade to white.
 6. Then Chapter 1's card ("Chapter 1 / Spring") and its opening, as now. *Change:* the narration after the card says "Spring, ten years after the fire." in place of "Ten years later." (Game Dev's line in the warp today, so he decides where it lives).
 
-**Must have:** what the Seven Exalted are and how a seat is filled, said plainly to a child; three of them by name, two with a deed; the League paying for their help and the princes bidding for them; Seraphine loved, and one person who isn't sure; Hesk's tally starting small (Chapter 2 has thirty-one).
+**Must have:** Wren's chance to speak up; what the Seven Exalted are and how a seat is filled, said plainly to a child; three of them by name, two with a deed; the League paying for their help and the princes bidding for them; Seraphine loved, and one person who isn't sure; Hesk's tally starting small (Chapter 2 has thirty-one).
 **Needs:** a printed news sheet prop on the cart (or the carter holding paper); the market stalls up.
 **Point:** the Seven Exalted are legends far above the Ford, the nations try to buy them, and the town's gratitude to Seraphine has a crack in it.
 
@@ -268,7 +313,8 @@ Four short scenes across the ten years, played between Prologue P9 and Chapter 1
 3. The Prologue battle (`b1_stag`) needs a fixed deck, since the element isn't picked yet (TCG's pick, below).
 4. Mads's first card (I2) is one of the picked element's five Starter basics; the nine in the tin are unchanged.
 5. The props and pokes listed under each scene's Needs.
-6. Restage under the keys above, quoting my lines and marking your own `// draft`, as in the restage loop. I'll then move the words into story data.
+6. The small choices are ordinary `choose` steps (as in `b1_ch5_hedge`): each option's label is Wren's line, its `then` holds the reply, and the scene carries on the same afterwards. Flavour flags: `b1_int_bold`, `b1_int_quiz_right`, `b1_int_defended` (nothing reads them yet). One new pose: a short sweep for the wrong quiz answer (optional).
+7. Restage under the keys above, quoting my lines and marking your own `// draft`, as in the restage loop. I'll then move the words into story data.
 
 **TCG Design**
 1. Teo's practice box for the tutorial (the lowest AI level; a new player should usually win), and whether Wren's box is that element's Starter deck or its hall deck (my suggestion: the Starter deck, so the cards the player learns on are the ones Mads sends).
