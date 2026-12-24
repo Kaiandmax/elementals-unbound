@@ -87,9 +87,74 @@ Story's five suit the two duels: first turn (Energy 3 a turn, bank up to 3), fir
 
 **As built (#156, confirmed 2026-12-23):** a trainer field `teach:{ turn, creature, attack, hit, charge, manifest }`, one bark per trigger the first time it happens. Duel 1 uses turn, creature, attack, hit (the enemy attack); Duel 2 uses charge and manifest. Later candidates if a chapter needs them: first Reaction you can play, first Overcharge.
 
+**Superseded 2026-12-24 by the interlude** (below): Duel 1 now uses `hit` only, Duel 2 `overcharge` and `reaction`; the six core triggers are Hattie's in I1.
+
 ### Balance pre-check with the Quake Starter (2026-12-23, `m-1798003313445-balance`)
 
 Player AI level 3 on each hall deck, 300 games a cell. Mouse, beetle and reed sprite 100% for everyone. Hedge wild: fire 89, water 75, earth 98, wind 86, lightning 83 (turns 2.7-2.9; earth 4.4, **water 6.6**). Farm wild: fire 90, water 85, earth 88, **wind 40**, lightning 74.
 
 - **Kept as written.** Water stalls against walls with `water_tide` whatever the wild's life; a Water player only meets the hedge wild by choice (the reed sprite is theirs). Wind's 40% at the farm is the optional off-element risk (the mouse is theirs). Both match the design: easy own-element wild, harder optional ones.
 - If playtests show Water players picking the hedge and stalling, the fix is the Water hall deck, not the wild.
+
+## Interlude (I1-I2): the practice boxes, Teo, the Stag, Mads's first card (2026-12-24)
+
+Answers Story's `m-1798100004951-story` and `m-1798101900002-story` for `story/book1/scenes/00b-the-years-between.md`. Existing cards and decks only. Numbers are Balance's to confirm.
+
+### Wren's box is the element's hall deck
+
+The five practice boxes in I1 hold the **hall decks** (the table under Chapter 5), not the Starters.
+
+- **One box all the way through.** Chapter 5's "the one with your element on the lid" is the box Hattie chalked CALDER on in I1. If I1 used the Starter, the same box would hold a different list in Chapter 5.
+- **Mads's cards stay a gift.** The Starter is Mads's nine plus the five basics Wren saved for. Learning on it at seven would hand the player the deck ten years before Mads finishes sending it, and the Chapter 1 tin would hold nothing new. Hall deck in the classroom and on day one, own deck in the bracket: the power step is felt twice.
+- **Simpler cards for a first game.** The hall decks have no Overcharge, few Reactions, and almost no Ignite or Chain. The Starters carry all of those. At the lowest AI level, both seats random, the hall decks win 36-86% where the Starters win 17-60% (same opponents).
+- **Engine:** the tutorial trainer uses `myDeck:"hall"`, as day one does (#186). The step that sets the element in I1 sets the element (and so which hall deck and which Mads set); the Starter collection still arrives with the Chapter 1 tin.
+
+### Teo's practice box: `water_tide`, AI level 1, life change 0
+
+Teo's own box, already in front of him when Wren comes in (not one of the five on the table, so taking a box never clashes with his). Water fits his line ("Earth is the best, or Water", and Jessa takes Earth), and it is the gentlest opponent: big Drain blockers, no Haste, no burn, so a new player is never rushed and always has something to attack into. AI level 1 plays random cards, attacks at random and never uses Reactions.
+
+Sim, 40 games per element, hall deck vs `water_tide` L1:
+
+| Player stands in as | Player wins | Turns a side | Charge | Manifest castable | Teo attacks (`hit`) |
+|---|---|---|---|---|---|
+| AI level 2 | 100% (every element) | 3.9 | 100% | 100% | 67% |
+| AI level 1 (random play) | 42% (Lightning 8, Earth 68) | 9.2 | 100% | 100% | 99% |
+
+A human who has heard Hattie's lines plays far better than random, so the player should win nearly always; the game is long enough for all six teaching barks to fire (`hit` is the one that may not: Teo sometimes never attacks). Other boxes tried: `earth_roots` (shorter, 3.6 turns, but Earth is Jessa's moment), `fire_swarm` (Teo's hasty tokens attack on turn 1, too harsh), `wind_flock` (flyers can't be blocked, which contradicts Hattie's "block it or take it" line). If Balance prefers a shorter game, life change -3 gives 3.4 turns.
+
+### The Prologue's fixed deck: `wind_starter`
+
+The Stag battle (`b1_stag`) comes before any lesson, so the player plays it on a fixed deck: the **Wind Starter**. Mads's spent card was a finch, so the deck Wren holds up is a flock of small birds. The element pick comes later, in I1, and the Stag battle changes nothing about it. Held rate (survive 3 Stag turns, `fire_fury` L2, +10 life, 80 games): 81% at player AI level 3 (today's tuning, ~79% across Starters, stays the same), 30% at random play. The story goes on either way (`lossOk`). Water would be easier to hold for a player who knows no rules (46% random, 95% at L3), but the finch is the point of the scene.
+
+- **Engine:** a trainer field that fixes the player's deck to a deck id, e.g. `myDeck:"wind_starter"` (today `myDeck` only takes `"hall"`).
+
+### Mads's first card (I2), one per element
+
+A creature (something a child can hold up and look at), cheap enough to play early, and the element in one card:
+
+| Element | First card | Why |
+|---|---|---|
+| Fire | Pyre Dancer | a dancer made of fire; not Cinder Hound, given what the hounds did at the fair |
+| Water | Riverbank Sage | a patient teacher that draws you a card |
+| Earth | Stonecaller | small and sturdy, and the charge it gives is how Earth gets big |
+| Wind | Featherfall Hawk | a bird that bites when it lands, the finch's replacement |
+| Lightning | Volt Runner | quick, cheap, attacks at once |
+
+All five are in Mads's nine (table above), so the tin is unchanged.
+
+### Hattie's element lines (I1): checked
+
+All five describe the element correctly (against the identities in `design/elements.md`). Two small notes for Story, both optional:
+
+- **Water**'s second line says how it wins slowly but not what beats it. The identity's weakness is flyers and fast attackers before it settles, e.g. "It doesn't win quickly, and a fast deck can beat it before it settles. Given time, it wears the other side down."
+- **Wind**'s weakness can include spells that hit every creature at once (Earth Quake in the Earth Starter does exactly that), e.g. "A deck built to stop flyers, or a spell that hits all of them at once, will knock them out of the sky."
+
+### Chapter 3 becomes the next layer
+
+With all six core barks in I1 (Hattie), Jessa's meadow duels refresh one rule and add the next layer:
+
+- **Duel 1** (`b1_jessa1`, hall deck): `hit` only, the reminder that damage stays on creatures. No Reaction here: the Fire and Wind hall decks have none.
+- **Duel 2** (`b1_jessa2`, Wren's own deck, Mads's nine): two new triggers.
+  - `overcharge`: the first time, on your own turn, you hold an Overcharge card you can play and have the charge to pay its Overcharge. Every Starter has Overcharge (Pyre Dancer, Fireball, Tidal Insight, Rockslide, Cyclone Kick, Static Bolt). Fires in 45-85% of games (player L3, 80 games per element).
+  - `reaction`: the first time you hold a Reaction you could play right now. Fires for Water nearly always, Lightning 45%, Fire and Wind ~20% (their Reactions are attack pumps used in your own combat), never for Earth (the Earth Starter has no Reaction). A bonus line: when it doesn't come up, nothing is lost.
+- **Engine (Game Dev):** add `reaction` and `overcharge` to `teach`, checked like the others (one bark, the first time). Duel 1's `turn`, `creature` and `attack` keys are dropped.
