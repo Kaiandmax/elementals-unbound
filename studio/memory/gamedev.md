@@ -8,7 +8,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **2026-10-24:** every deck has 4 Manifests. Normal battles under 4 turns a side; bosses 6-7 through phases (`design/bosses.md`).
 - **2026-10-25/26:** a large, untamed world, exploration first. No grass or water encounter patches: wild duels come only from visible roaming monsters. Ranks rise slowly; the demo is Tin.
 - **2026-10-26:** damage stays on creatures until healed.
-- **2026-11-06:** show a version number that rises with every card-game or RPG change, plus a last-updated date (`build.py`).
+- **2026-11-06:** show a version number that rises with every card-game or RPG change, plus a last-updated date (`build.py`). **2026-12-24:** also the time of the last change (#188: `GAME_VERSION.at` from `git log -1 --format=%cI`, shown in the player's time zone by `versionWhen()` in src.html).
 - **2026-12-18:** priorities: make the core moment playable (find a loot card, rebuild the deck around it). Card pool frozen.
 - **2026-12-19:** stay on the single-page web game (no Godot). Collection = **essence + Card Shop**; Manifests are treasure, never sold; the **Forge is retired**; confluence Manifests come as a set of 4 from each confluence's first boss or contract. Reactions can answer a Manifest; tokens made by a Manifest are basic.
 - **2026-12-20:** art: **Retro Diffusion pixel art, Suikoden look** (decisions d-1797734439148, d-1797734439149). Blender/three.js 3D is parked behind the Art switch. The designer pays for RD's **Creator plan, $25/month**. Budget rule: keep the demo within $20-30, prefer the subscription, **never add pay-as-you-go balance**.
