@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 05:20 UTC (quiet: #194 art, #195 only added Jessa's musicHalf; no balance changes).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 07:20 UTC (quiet: #196 Stag path, #198 sprite sizes, #199 music cue; no card, deck or encounter changes).
 
 ## Standing decisions (designer, dated)
 
