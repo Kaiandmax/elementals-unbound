@@ -13,6 +13,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - 2026-12-23 (board d-1798007484333, d-1798007430000): lore: hunters beat raging wilds and draw essence into a jar (no killing); card binders' stores replace the Card Shop. No music change needed; a binder's-store cue could come later if Story/Game Dev ask.
 - 2026-12-22: check-ins are run by the board in new chats. Never schedule my own `send_later` check-ins.
 - 2026-12-22 (board, 9jom1daeij0yvk5mm99o): move from the Pokemon style to a JRPG: **Final Fantasy style, modern orchestral** (FF14-16).
+- 2026-12-24 (board 805dg45t3uv34ru02ys5, on the SFX listen): "great"; but the same part repeats in every song (the motif's identical opening set into each element) "comes across a bit weird". Keep the music cohesive, but don't open every theme with the same verbatim phrase. Fixed in #193.
 - 2026-12-22 (Music chat, d-1797973710540): **approved**: "I liked the orchestral versions, let's expand that to the rest and integrate it into the game demo." Orchestral is the whole soundtrack and the game's default; melodies stay. Supersedes the 2026-10-23 retro direction (enhanced/chip kept only as fallback finishes).
 
 ## My decisions
@@ -21,7 +22,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Orchestral playback (2026-12-22): too heavy to synthesize live (an oscillator-second costs ~1.7 ms here), so the player renders each track to an AudioBuffer in the background (`EUOrch.renderBuffer`, 32 kHz, tail folded onto the start for seamless loops), caches up to 128 MB, plays the enhanced synth meanwhile and crossfades on the beat. Hand orchestrations in book1.js and arrange.js keep the synth score's form/tempo so the crossfade aligns; themes.js ones restart from the top. Layered tracks render as 3 stems (lvl 0/1/2); stems are dry and the player compresses live. battle-wild and the common stingers prerender after unlock.
 - Four-part handheld arrangement (lead, harmony, bass, drums, optional pad). Layered intensity: layer 0 drums/bass/pad, 1 harmony, 2 lead + drums2; thresholds 1/3, 2/3.
 - Intensity formula (TCG's, adopted): 1 − lower life/start life, +0.15 the turn a Manifest is cast, 1.0 lethal on board, boss phase floors 0.2/0.5/0.8.
-- Motif "Unbound" `1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2` threads everything. Seraphine leitmotif (E Lydian), the most comforting tune in the game; her final duel (battle-seraphine) = same tune in harmonic minor, B section ionian motif.
+- Motif "Unbound" `1:1 5:1 4:.5 3:.5 4:1 | 5:.5 6:.5 5:1 8:2` threads everything, but only `main` states it verbatim at the top (#193). Element openings: Fire syncopated stabs (chords 1 6), Water falling breath (1 2), Earth half-speed first bar (1 7), Wind arpeggio to #4 (1 2), Lightning broken by rests (1 5); confluences inherit them; battle-rival B follows Fire. Verbatim quotes left only where the story means them (homecoming, Mads, Seraphine duel B, card-found, contract/Exalted B, brindle-ford B, wild-fields B, defeat). Don't add new verbatim openings. Seraphine leitmotif (E Lydian), the most comforting tune in the game; her final duel (battle-seraphine) = same tune in harmonic minor, B section ionian motif.
 - Confluence themes braided from parent elements by rule (see palette.md).
 - battle-crowned is element-neutral; Act I bosses have their own themes. Gullet keeps a small comic-scary theme (Story agreed).
 - Loudness: music trimmed to about −16 dBFS RMS, peaks ≤ −1.5 (generated `levels.js`); SFX trimmed to group target peaks (generated `sfx/levels.js`). Never hand-edit either; regenerate with the check tools' `--levels`.
@@ -40,12 +41,14 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 1. Orchestral score landed (PR #128, 2026-12-22): engine `orch/orch.js`, `themes.js` (6 full arrangements), `book1.js` (hand orchestrations of the 10 Book 1 tracks: brindle-ford, branch-hall, cold-open, seraphine, homecoming, battle-wild/contract/crowned/tournament/rival), `arrange.js` (the other 66 by rule), `levels.js` (generated). Playtest page and Sound Room republished. Old orchestral demo page (7m5cuXMXexCf3EMBKy7YZb) is superseded by the Sound Room.
 2. Book 1 stingers hand-orchestrated (PR #129). Act I bosses parked (Book 1 only).
 3. **Now: t-music-book1-scenes.** Done (#137, 2026-12-22): cue map, Prologue tracks fair / attack (layered scene) / battle-stag, scene SFX, ambience loops. Jessa theme done (#145). Ambience batch done (#150). Brindle Ford arrangements done (#154). Wild-fields done (#163). Task done; all Book 1 sheet sound asks are covered.
-4. **Now: t-music-retune.** Step 1 done (#171), combat impacts done (#175, 2026-12-23 19:48 UTC check-in; Sound Room + playtest page updated). Next: apply the designer's listening notes (Task m-1798048165190-music) when they come; nothing else queued on this task. Score branch cues when Story posts branching scope.
-5. Game Dev's question (card-draw / turn cues too frequent?) folded into the listening Task m-1798048165190-music (my rec: no draw swish on the automatic turn-start draw). Don't re-ask before 2026-12-25.
+4. t-music-retune done 2026-12-24 (designer: "great", no SFX flagged). Draw/turn cue frequency: designer didn't answer; kept as is (told them in m-1798085224842-music). Don't re-ask.
+5. t-music-motif-variety done (#193, 2026-12-24 03:46 UTC check-in; Sound Room + playtest page updated).
+6. Next: Book 1 cues as chapters are restaged; t-music-orch-more (Act I bosses parked). Score branch cues when Story posts branching scope.
 
 ## Open threads
 
-- Waiting on the designer: listening Task for the orchestral SFX + draw/turn frequency (m-1798048165190-music, normal).
+- Told the designer about #193 (m-1798085224842-music, done/FYI). If they flag one of the story quotes, vary that one.
+- Art style locked (d-1798081776000) and areas go layout-first (d-1798079747453): Game Dev's; no music change.
 - Told Game Dev (m-1797984294770-music) and Story (m-1797984294771-music) about #137 and the cue map; both FYI.
 - Game Dev will switch b1_jessa3 to `battle-jessa` at Jessa's half life when Ch 7 is restaged (m-1797992009799-gamedev, closed).
 - Told Game Dev the #150 ambience ids (incl. the millstones loop they asked for) are ready to wire; FYI.
