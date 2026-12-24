@@ -210,6 +210,19 @@
         bed(k, { type: "bandpass", f0: 1200, q: .7, gain: .025, seed: .29 }, 2.6, .6);
         for (let i = 0; i < 6; i++) k.noise({ type: "highpass", f0: 2200 + (i * 911) % 2600, q: .9, at: .15 + i * .41 + (i * 31 % 7) * .02, dur: .02, gain: .025 + (i % 3) * .01 });
         k.noise({ type: "lowpass", f0: 500, q: .8, at: 1.7, dur: .1, gain: .05 }); return 2.6; } },
+    "stove":      { group: "ambience", loop: true, desc: "An iron stove going in a closed room (the branch hall on a winter evening, interlude I1 and I3): a low muffled roar behind the iron and the metal ticking now and then as it heats.",
+      play: (k) => { bed(k, { type: "lowpass", f0: 220, q: .5, gain: .16, seed: .53 }, 3, .6);
+        bed(k, { type: "bandpass", f0: 700, q: .8, gain: .02, seed: .67 }, 3, .6);
+        [[.35, 2300], [1.1, 1900], [1.42, 2600], [2.25, 2100]].forEach(([at, f], i) => {
+          k.tone({ type: "sine", f0: f, f1: f * .99, at, dur: .07, gain: .035 - i % 2 * .01 });
+          k.noise({ type: "bandpass", f0: f * 1.8, q: 3, at, dur: .015, gain: .04 }); });
+        return 3; } },
+    "winter-wind": { group: "ambience", loop: true, desc: "Winter wind outside, heard through the walls and the window (interlude I1): a low moan that rises in a gust or two with a thin whistle at the top, then settles.",
+      play: (k) => { bed(k, { type: "bandpass", f0: 380, q: .9, gain: .16, seed: .91 }, 4.4, .8);
+        k.noise({ type: "bandpass", f0: 420, f1: 760, q: 1.6, at: .6, dur: 2.2, gain: .12, atk: 1, hold: .2 });
+        k.noise({ type: "bandpass", f0: 1150, f1: 1450, q: 14, at: 1.1, dur: 1.5, gain: .05, atk: .6, hold: .2 });
+        k.noise({ type: "bandpass", f0: 520, f1: 640, q: 1.4, at: 3, dur: 1.1, gain: .06, atk: .4 });
+        return 4.4; } },
     "feet-rush":  { group: "ambience", loop: true, desc: "Many feet running on packed earth (Chapter 5 P1b, the hopefuls' rush to the gate): uneven steps, near and far.",
       play: (k) => { [[.29, 1, 0], [.33, .8, .07], [.27, .6, .15], [.37, .45, .21], [.31, .35, .11]].forEach(([T, v, off], r) => {
           for (let t = off; t < 2; t += T) { const j = ((r * 7 + Math.round(t * 100)) % 5) * .006;

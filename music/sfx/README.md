@@ -69,6 +69,8 @@ Scene sheets ask for sounds as scene steps. One-shots play with `Music.sfx(id)`;
 | `hearth` ⟳ | a small fire in the hearth: the inn, Ch 6 P3b (with `river` at low `vel` when the door swings) |
 | `feet-rush` ⟳ | many feet running: the hopefuls' rush to the gate, Ch 5 P1b |
 | `larks` ⟳ | skylarks over the wild fields, Ch 5 |
+| `stove` ⟳ | an iron stove going, muffled roar and the iron ticking: the branch hall on winter evenings, interlude I1 and I3 |
+| `winter-wind` ⟳ | winter wind outside the walls, a gust and a thin whistle: the hall, interlude I1 (low `vel` once the door is shut) |
 
 Ambience beds peak at -20 dBFS (under the music); scene one-shots at -9 (the crash -6, pen and chalk -16).
 

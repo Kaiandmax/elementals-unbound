@@ -10,7 +10,9 @@
      (the day running out); the second strain carries the motif. Never resolves home at the end of a strain.
    - brindle-morning / -market / -night / -full / -alone: the Brindle Ford theme (zones.js) in the arrangements the
      scene sheets ask for (Ch 1 and 3 morning, Ch 2 market, Ch 6 night, Ch 9 the pinning and the last beat). Same
-     tune and chords as `brindle-ford` (the day arrangement); only tempo, feel and orchestra change. */
+     tune and chords as `brindle-ford` (the day arrangement); only tempo, feel and orchestra change.
+   - brindle-hearth / -lullaby (the interlude, 00b): the hall on a winter evening (I1, I3) and Dad at Wren's bedside
+     (I2). The lullaby is one harp and nothing else, so `brindle-alone` (one clarinet) stays the book's last word. */
 (function (g) {
   const T = (g.EU_TRACKS = g.EU_TRACKS || []), find = (id) => T.find((t) => t.id === id);
   const add = (t) => T.push(Object.assign({ book: 1 }, t));
@@ -98,5 +100,14 @@
   add({ id: "brindle-alone", name: "Brindle Ford, Alone", group: "scene", sound: "main", tonic: "G3", mode: "ionian", bpm: 92,
     desc: "Ch 9, the last beat of Book 1: the town's tune alone for the first time since the Prologue's fair. One clarinet, then one flute for the motif; nothing underneath. The game fades it out over the end card.",
     p1: { duty: .5, env: { vol: 11, dir: -1, step: 10 }, vib: { delay: .3, rate: 5, cents: 12 } },
+    p2: { style: "none" }, bass: { style: "none" }, drums: "", pad: false, sections: BF() });
+  add({ id: "brindle-hearth", name: "Brindle Ford, Winter Evening", group: "zone", sound: "main", tonic: "G3", mode: "ionian", bpm: 84,
+    desc: "Interlude I1 and I3: Hattie's class in the branch hall on a winter evening, lamps lit, the stove going, children at the long table. The town's tune small and indoors: celli low and warm over a slow harp and thin violas, a celesta now and then like lamplight; a flute takes the motif in the second half with a clarinet under it. No drums, no brass, nothing big.",
+    p1: { duty: .5, env: { vol: 10, dir: -1, step: 10 }, vib: { delay: .35, rate: 4.8, cents: 12 } },
+    p2: { style: "arp", div: 4, duty: .125, env: { vol: 5, dir: -1, step: 3 } }, bass: { style: "whole", wave: "soft" },
+    drums: "", pad: true, sections: BF() });
+  add({ id: "brindle-lullaby", name: "Brindle Ford, Bedtime", group: "scene", sound: "main", tonic: "G3", mode: "ionian", bpm: 66,
+    desc: "Interlude I2: a year after the fire, Dad on the end of Wren's bed with the first card. The town's tune slowed to a lullaby on one harp, the melody alone and then the motif with the harp's low strings under it. Under the night wheel through the wall.",
+    p1: { duty: .25, env: { vol: 10, dir: -1, step: 4 }, vib: { delay: .5, rate: 4, cents: 6 } },
     p2: { style: "none" }, bass: { style: "none" }, drums: "", pad: false, sections: BF() });
 })(typeof window !== "undefined" ? window : globalThis);

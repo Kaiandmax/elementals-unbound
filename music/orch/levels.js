@@ -25,6 +25,8 @@
   "brindle-alone": 9.6,
   "brindle-ford": 6.4,
   "brindle-full": 2.8,
+  "brindle-hearth": 11.2,
+  "brindle-lullaby": 12,
   "brindle-market": 7.9,
   "brindle-morning": 8.9,
   "brindle-night": 12,
