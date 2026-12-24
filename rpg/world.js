@@ -11,8 +11,11 @@ const RPG_DIRS = { up:[0,-1], down:[0,1], left:[-1,0], right:[1,0] };
 const RPG = { active:false, save:null, held:[], pos:null, moving:false, walk:0, dlg:null, reveal:null, fade:null, battle:null,
   canvas:null, ctx:null, raf:0, last:0, cam:null, grace:0, eraseArm:false, pad:{}, toast:null, card:null, cue:null, introShown:false, mobs:[], mobsMap:null, panel:null, banner:null };
 
+// el: the starting element. Book 1 picks it in the story (the interlude, RPG_STORY.pickInStory): a new save then starts on
+// a stand-in (wind) with picked:false until the { element } scene step sets it.
 function rpgNewSave(el){
-  return { v:1, starter:el, deck:el+"_starter", map:RPG_START.map, x:RPG_START.x, y:RPG_START.y, dir:RPG_START.dir,
+  const picked = !!el; el = el || "wind";
+  return { v:1, starter:el, deck:el+"_starter", picked, map:RPG_START.map, x:RPG_START.x, y:RPG_START.y, dir:RPG_START.dir,
     flags:{}, opened:{}, collection:[], decks:[], beat:{}, wins:0, losses:0, steps:0, seen:{}, created:Date.now(),
     wren: Object.assign({ look:"a", pron:"they" }, RPG.newWren || {}) };
 }
@@ -22,7 +25,9 @@ function rpgLoad(){ try { const s = JSON.parse(localStorage.getItem(RPG_SAVE_KEY
 function rpgFixSave(s){
   if (!s || s.v !== 1 || typeof s.deck !== "string") return null;
   if (!RPG_MAPS[s.map] || !RPG_TILE[rpgTile(RPG_MAPS[s.map], s.x, s.y)]) Object.assign(s, { map:RPG_START.map, x:RPG_START.x, y:RPG_START.y, dir:RPG_START.dir });
-  s.seen = s.seen || {}; s.decks = s.decks || []; s.beat = s.beat || {}; return s;
+  s.seen = s.seen || {}; s.decks = s.decks || []; s.beat = s.beat || {};
+  if (RPG_STORY.saveFix) RPG_STORY.saveFix(s);   // the story's own upgrades (Book 1: saves from before the interlude skip it)
+  return s;
 }
 function rpgStore(){ if (!RPG.save) return; try { localStorage.setItem(RPG_SAVE_KEY, JSON.stringify(RPG.save)); } catch(e){} }
 function rpgMap(){ return RPG_MAPS[RPG.save.map]; }
@@ -210,13 +215,13 @@ function rpgAction(){
 
 /* ---- Battles ---- */
 function rpgPick(list){ const tot = list.reduce((a,e)=>a+(e.w||1),0); let r = Math.random()*tot; for (const e of list){ r -= (e.w||1); if (r<0) return e; } return list[list.length-1]; }
-function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, hall:(t.myDeck || n.myDeck) === "hall", boss:t.boss, contract:t.contract, name:t.name || n.name, music:t.music || n.music || "battle-contract", musicHalf:t.musicHalf || n.musicHalf, barks:rpgBarks(n.barks), teach:rpgTeach(n.teach), grace:3 }), reduceMotion() ? 150 : 700); }
+function rpgTrainer(n){ const t = RPG_TRAINERS[n.trainer]; if (!t) return; RPG.held = []; rpgFade(()=>rpgBattle({ kind:"trainer", npc:n.id, flag:n.flag, win:n.win || n.id+"_win", lossOk:!!(t.lossOk || n.lossOk), lose:n.lose || n.id+"_lose", lostFlag:n.lostFlag, survive:t.survive, deck:t.deck, level:t.level, lifeMod:t.lifeMod||0, hall:(t.myDeck || n.myDeck) === "hall", lend:DECK_BY_ID[t.myDeck || n.myDeck] ? (t.myDeck || n.myDeck) : null, boss:t.boss, contract:t.contract, name:t.name || n.name, music:t.music || n.music || "battle-contract", musicHalf:t.musicHalf || n.musicHalf, barks:rpgBarks(n.barks), teach:rpgTeach(n.teach), grace:3 }), reduceMotion() ? 150 : 700); }
 // In-battle teaching on an NPC: { turn:"key", ... } -> { turn:[lines], ... } (src.html teachTick shows each once).
 function rpgTeach(t){ if (!t) return null; const o = {}; for (const [k, key] of Object.entries(t)) if (RPG_TEXT[key]) o[k] = rpgText(key).filter(x => typeof x === "string"); return o; }
 // Boss barks on an NPC: { crown:"key", breaks:["key", ...], held:"key" } -> the lines themselves.
 function rpgBarks(k){ if (!k) return null; const L = key => key && RPG_TEXT[key] ? rpgText(key) : null; return { crown:L(k.crown), breaks:(k.breaks||[]).map(L), held:L(k.held) }; }
 function rpgBattle(b){
-  const mine = b.hall ? rpgHallDeck(RPG.save) : rpgUseDeck(RPG.save);   // myDeck:"hall": the branch hall's deck of your element (Ch 3, Ch 5)
+  const mine = b.lend || (b.hall ? rpgHallDeck(RPG.save) : rpgUseDeck(RPG.save));   // myDeck:"hall": the branch hall's deck of your element (Ch 3, Ch 5); myDeck:"<deck id>": that deck (the Prologue's Stag)
   if (!DECK_BY_ID[b.deck] || !mine) { RPG.fade = null; return rpgSay(["(Missing deck: "+b.deck+")"]); }
   b.myDeck = mine; RPG.battle = b; cancelAnimationFrame(RPG.raf); RPG.raf = 0; RPG.fade = null;
   rpgMusic(b.music, 0.9);
@@ -505,12 +510,13 @@ function renderWorld(){
     const wren = `<div class="wren-pick" role="group" aria-label="Who is Wren?"><h2 style="margin:0;font-size:20px">Who is Wren?</h2>
       <div class="row">${["a","b"].map((l, i) => `<button class="btn look" data-wren="look:${l}" aria-pressed="${w.look === l}">${img(l === "a" ? "char_hero" : "char_hero_b")}<span>Look ${i + 1}</span></button>`).join("")}</div>
       <div class="row"><span class="muted">Pronouns:</span>${["she","he","they"].map(p => `<button class="btn" data-wren="pron:${p}" aria-pressed="${w.pron === p}">${p}</button>`).join("")}</div></div>`;
-    return `<div class="setup rpg-start"><header><h1 style="font-size:30px">Adventure</h1></header>${wren}<p>${prompt}</p>
-      <div class="tiles">${tiles}</div><div class="row"><button class="btn" data-btn="rpg-quit">Back to playtest menu</button><label class="btn rpg-file">Load a save file<input type="file" accept=".json,application/json" data-rpgimport hidden></label></div>${RPG.toast ? `<p class="muted">${esc(RPG.toast)}</p>` : ""}</div>`;
+    const pick = RPG_STORY.pickInStory ? `<div class="row"><button class="btn primary" data-rpgstart="story">Begin</button></div>` : `<p>${prompt}</p><div class="tiles">${tiles}</div>`;
+    return `<div class="setup rpg-start"><header><h1 style="font-size:30px">Adventure</h1></header>${wren}
+      ${pick}<div class="row"><button class="btn" data-btn="rpg-quit">Back to playtest menu</button><label class="btn rpg-file">Load a save file<input type="file" accept=".json,application/json" data-rpgimport hidden></label></div>${RPG.toast ? `<p class="muted">${esc(RPG.toast)}</p>` : ""}</div>`;
   }
   const m = rpgMap(), dk = rpgDeckOf(s);
   return `<div class="rpg">
-    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><button class="btn" data-btn="rpg-3d" title="Switch the map art: pixel art, classic or 3D">${rpgView() === "3d" ? (RPG3D.ready ? "Art: 3D" : RPG3D.failed ? "Art: 3D (failed)" : "Art: loading 3D…") : rpgView() === "2d" ? "Art: classic" : RPGPX.ready ? "Art: pixel" : "Art: loading…"}</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
+    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><div class="row"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><button class="btn" data-btn="rpg-3d" title="Switch the map art: pixel art, classic or 3D">${rpgView() === "3d" ? (RPG3D.ready ? "Art: 3D" : RPG3D.failed ? "Art: 3D (failed)" : "Art: loading 3D…") : rpgView() === "2d" ? "Art: classic" : RPGPX.ready ? "Art: pixel" : "Art: loading…"}</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${s.picked === false ? "none yet" : esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
       <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button><button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
       <button class="btn" data-btn="rpg-new">${RPG.eraseArm ? "Click again to erase" : "New adventure"}</button><button class="btn" data-btn="rpg-quit">Playtest menu</button></div></div>
     <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk (hold Shift to run), Enter or Space to talk."></canvas><div id="rpgui"></div></div>
@@ -560,7 +566,7 @@ function rpgMount(){
 }
 function rpgClick(el){
   const ds = el.dataset;
-  if (ds.rpgstart){ rpgBegin(ds.rpgstart); return true; }
+  if (ds.rpgstart){ rpgBegin(ds.rpgstart === "story" ? null : ds.rpgstart); return true; }
   if (ds.build && RPG.battle){ const id = ds.build; rpgEndBattle(false); rpgBuildAround(id); return true; }
   if (rpgDecksClick(el)) return true;
   if (ds.choice!=null){ rpgChoose(+ds.choice); return true; }

@@ -1008,6 +1008,47 @@ function rpgPxProp(c, kind, px, py, now, n){
     const x = px + T/2, y = py + T/2 + 2; c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x + 1, y + 3, 5, 2, 0, 0, Math.PI*2); c.fill();
     c.fillStyle = "#cfc6b0"; c.fillRect(x - 4, y - 5, 8, 8); c.fillRect(x + 4, y - 3, 2, 4); c.fillStyle = "#6a4426"; c.fillRect(x - 3, y - 5, 6, 2);
     if (Math.sin(now / 500) > -0.3){ c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(x - 1, y - 10 - (now / 240 % 4), 1, 3); } }
+  else if (kind === "@cbox"){   // the interlude: one length of Hattie's class table (n.end "l" / "r" has legs), with the hall's practice box of n.el on it
+    const top = py + T * 0.3, H = T * 0.36, L = px - 1, W = T + 2;
+    c.fillStyle = "rgba(0,0,0,.28)"; c.fillRect(L + 2, py + T * 0.86, W, 4);
+    c.fillStyle = "#4a3220"; c.fillRect(L, top + H, W, 6); c.fillStyle = "#7a5634"; c.fillRect(L, top, W, H); c.fillStyle = "#8f6a42"; c.fillRect(L, top, W, 3);
+    c.fillStyle = "#3a2616"; if (n && n.end === "l") c.fillRect(L + 2, top + H, 4, T * 0.36); if (n && n.end === "r") c.fillRect(L + W - 6, top + H, 4, T * 0.36);
+    const el = n && n.el, gone = !el || rpgFlagOn("b1_el_" + el) || (el === "earth" && rpgFlagOn("b1_int_jessa_took"));
+    if (!gone){ const col = { fire:"#d0502a", water:"#3a86c8", earth:"#9a7040", wind:"#5abfa0", lightning:"#d8b830" }[el] || "#888", x = px + T/2 - 9, y = top - 7;
+      c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(x + 2, y + 12, 18, 3); c.fillStyle = "#3a2616"; c.fillRect(x - 1, y - 1, 20, 14); c.fillStyle = "#6a4a2c"; c.fillRect(x, y + 4, 18, 8);
+      c.fillStyle = col; c.fillRect(x, y, 18, 5); c.fillStyle = "rgba(255,248,230,.85)"; c.fillRect(x + 7, y + 1, 4, 3); } }
+  else if (kind === "@bedb" || kind === "@bed"){   // a child's bed (the interlude, the mill at night): head against the wall; "@bed" has a sleeper (Bea), "@bedb" is the
+    const L = px + 1, W = T - 2, head = py - T * 0.55, foot = py + T * 0.9;   // back half for someone sitting up in it (its blanket is "@bedf", drawn in front)
+    c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(L + 3, foot - 2, W, 4);
+    c.fillStyle = "#3a2616"; c.fillRect(L - 1, head - 4, W + 2, T * 0.42); c.fillStyle = "#6a4a2c"; c.fillRect(L + 1, head - 2, W - 2, T * 0.36);
+    c.fillStyle = "#3a2616"; c.fillRect(L - 1, head + T * 0.3, W + 2, foot - head - T * 0.3); c.fillStyle = "#d8ccb0"; c.fillRect(L + 1, head + T * 0.32, W - 2, foot - head - T * 0.36);
+    c.fillStyle = "#efe6d2"; c.fillRect(L + 4, head + T * 0.36, W - 8, 8);
+    if (kind === "@bed"){ c.fillStyle = "#5a3a22"; c.beginPath(); c.ellipse(px + T/2, head + T * 0.36 + 5, 5, 4, 0, 0, Math.PI * 2); c.fill();
+      const br = Math.sin(now / 900) * 0.6; c.fillStyle = "#7a4a58"; c.fillRect(L + 2, head + T * 0.36 + 9 - br, W - 4, foot - head - T * 0.36 - 11 + br);
+      c.fillStyle = "#94606e"; c.fillRect(L + 2, head + T * 0.36 + 9 - br, W - 4, 3); } }
+  else if (kind === "@bedf"){   // the blanket of "@bedb", over whoever sits up in the bed (the feet point is about py + 0.62 tile)
+    const L = px + 1, W = T - 2, top = py + T * 0.12, foot = py + T * 0.9;
+    c.fillStyle = "#3a2616"; c.fillRect(L - 1, top - 1, W + 2, foot - top + 1); c.fillStyle = "#4a6a8a"; c.fillRect(L + 1, top, W - 2, foot - top - 2);
+    c.fillStyle = "#5e80a2"; c.fillRect(L + 1, top, W - 2, 3); c.fillStyle = "#3e5a76"; for (let i = 1; i < 4; i++) c.fillRect(L + 1, top + i * 5, W - 2, 1); }
+  else if (kind === "@sillcard"){   // the first card propped on the windowsill, in the moonlight
+    const x = px + T/2, y = py - T * 0.5; c.fillStyle = "rgba(200,220,255,.18)"; c.beginPath(); c.ellipse(x, y + 4, 14, 8, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#4a3220"; c.fillRect(x - 12, y + 8, 24, 3); c.fillStyle = "#2a1e14"; c.fillRect(x - 5, y - 6, 10, 14); c.fillStyle = "#efe6cc"; c.fillRect(x - 4, y - 5, 8, 12);
+    c.fillStyle = { fire:"#d0502a", water:"#3a86c8", earth:"#9a7040", wind:"#5abfa0", lightning:"#d8b830" }[RPG.save && RPG.save.starter] || "#888"; c.fillRect(x - 3, y - 4, 6, 5); }
+  else if (kind === "@pegs"){   // eight coat pegs on the wall by the door, high above this tile; only Hattie's has a coat
+    const L = px - 6, Y = py - T * 0.62; c.fillStyle = "#4a3220"; c.fillRect(L, Y, T + 12, 4);
+    for (let i = 0; i < 8; i++){ c.fillStyle = "#2a1e14"; c.fillRect(L + 2 + i * 5.4, Y + 3, 2, 4); }
+    c.fillStyle = "#5a4a3a"; c.fillRect(L + 1, Y + 6, 7, 18); c.fillStyle = "#6e5c48"; c.fillRect(L + 1, Y + 6, 2, 18); c.fillStyle = "#b0b4bc"; c.fillRect(L + 5, Y + 10, 2, 2); }
+  else if (kind === "@wallmap"){   // Hattie's map of Aster on the hall's back wall, x 4-10 from this tile (the wall row y 0): Pyrrhen Dominion, Holdfast, the Hearthvale
+    const L = px + 2, W = T * 7 - 4, top = py + T * 0.12, H = T * 0.78;   // (two tiles, the Brindle down the middle), the Tidewater League, Skyreach, the Stormcourt of Vol
+    c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(L + 3, top + 3, W, H); c.fillStyle = "#5a3e24"; c.fillRect(L - 2, top - 2, W + 4, H + 4); c.fillStyle = "#e2d2a8"; c.fillRect(L, top, W, H);
+    const reg = (i, w, col) => { c.fillStyle = col; c.fillRect(L + 3 + i * T, top + 4, w * T - 6, H - 8); };
+    reg(0, 1, "#c8724a"); reg(1, 1, "#9a948a"); reg(2, 2, "#8fb46a"); reg(4, 1, "#6aa0c8"); reg(5, 1, "#a8d4c4"); reg(6, 1, "#c8b45a");
+    c.fillStyle = "#8a2a1a"; c.fillRect(L + T * 0.45, top + 7, 4, 10); c.fillRect(L + T * 0.45 + 4, top + 7, 5, 3);   // Cindergate's tower and flag
+    c.fillStyle = "#5a5650"; for (let i = 0; i < 3; i++){ c.beginPath(); c.moveTo(L + T + 5 + i * 8, top + H - 6); c.lineTo(L + T + 9 + i * 8, top + 7); c.lineTo(L + T + 13 + i * 8, top + H - 6); c.fill(); }
+    c.fillStyle = "#3a6ab0"; c.fillRect(L + T * 3 - 2, top + 4, 3, H - 8); c.fillStyle = "#6a4a2c"; c.fillRect(L + T * 3 - 5, top + H * 0.55, 3, 3);   // the Brindle; the Ford
+    c.fillStyle = "#2a5a98"; for (let i = 0; i < 4; i++) c.fillRect(L + T * 4 + 6 + i * 5, top + H - 12 + (i % 2) * 3, 4, 2);   // Saltmere's canals
+    c.fillStyle = "#f2ece0"; for (let i = 0; i < 3; i++){ c.beginPath(); c.ellipse(L + T * 5 + 8 + i * 8, top + 8 + (i % 2) * 6, 4, 2, 0, 0, Math.PI * 2); c.fill(); }   // Highcourt's islands
+    c.fillStyle = "#5a5a6a"; c.beginPath(); c.ellipse(L + T * 6.5, top + 9, 9, 4, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#f4e070"; c.fillRect(L + T * 6.5 - 1, top + 12, 2, 8); }
   else if (kind === "@scorch"){ const g = c.createRadialGradient(px + T/2, py + T/2, 2, px + T/2, py + T/2, T * 0.75); g.addColorStop(0, "rgba(16,10,8,.92)"); g.addColorStop(0.7, "rgba(40,22,12,.7)"); g.addColorStop(1, "rgba(40,22,12,0)");
     c.fillStyle = g; c.fillRect(px - T * 0.3, py - T * 0.6, T * 1.6, T * 1.9);
     for (let i = 0; i < 7; i++){ if (Math.sin(now / 160 + i * 2.3 + px) < 0.2) continue; c.fillStyle = i % 2 ? "#ff8a3a" : "#ffcf6a"; c.fillRect(px + 4 + rpgHash(i, px, 3) * 24, py - 8 + rpgHash(i, py, 4) * 34, 2, 2); } }

@@ -82,9 +82,16 @@
      (chalk crosses on the marks; no rope across the gap on the north side). strings may take bunting:true (cloth pennants, no light).
      Props "@cards" (rows / cols on a table, or scatter:true on the ground), "@box" (Hob's box, open), "@coat" (a coat on a peg high
      on the wall), "@cup"; "@chalkboard" with easel:true stands on legs. rpgB1Watch(w, e, wm, em, rounds) in book1.js stages a duel
-     watched from the crowd. A trainer's musicHalf:"trackId" crossfades the battle music when the enemy is down to half life. */
+     watched from the crowd. A trainer's musicHalf:"trackId" crossfades the battle music when the enemy is down to half life.
+   Since v0.176 (the interlude, sheet 00b): { element:"fire" } sets the starting element mid-story (rpgPickElement: s.starter, the
+     deck, flag b1_el_<el>; RPG_STORY.pickInStory hides the setup screen's element tiles). { show:"lid" } is Wren's practice box lid
+     with CALDER chalked on it; { show:"first" } is Mads's first card (RPG_MADS_FIRST, by element). A trainer's myDeck may be a deck
+     id (the Prologue's Stag: wind_starter). teach also takes overcharge / reaction (TCG #205). Props "@cbox" (one length of a table
+     with the practice box of n.el; n.end "l"/"r"), "@bed" (with a sleeper), "@bedb" + "@bedf" (a bed someone sits up in: back half
+     behind them with a negative layer, blanket in front), "@sillcard", "@pegs", "@wallmap" (Hattie's map, x 4-10 on the hall's back
+     wall). Interiors can have marks too (hall_ford, house). */
 
-const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze"];
+const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze", "element"];
 const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300, toss:650, rustle:700 };   // world-space effects and their default length (ms)
 function rpgIsAct(e){ return !!e && typeof e === "object" && !e.choose && e.text == null && RPG_ACT_KEYS.some(k => e[k] != null); }
 
@@ -122,8 +129,10 @@ function rpgActStart(d, e){
   if (e.music != null){ RPG.cue = e.music === "map" ? null : e.music; rpgMusic(RPG.cue || rpgMapMusic(), e.fade != null ? e.fade : e.music === "none" ? 0.15 : 1.2); e.done = true; return; }
   if (e.card){ RPG.reveal = { prop:e.card, title:e.title, t:Date.now() }; rpgSfx("card-reveal"); setTimeout(rpgUI, 0); return; }
   if (e.show === "nine"){ RPG.reveal = { set:rpgMadsNine(RPG.save), title:e.title || "The nine cards Mads sent" }; rpgSfx("card-reveal", { el:RPG.save.starter }); setTimeout(rpgUI, 0); return; }
+  if (e.show === "first"){ const c = LIB[RPG_MADS_FIRST[RPG.save.starter]]; if (!c){ e.done = true; return; } RPG.reveal = { show:"first", card:c, title:e.title, t:Date.now() }; rpgSfx("card-reveal", { el:c.el }); setTimeout(rpgUI, 0); return; }
   if (e.show){ const n = Array.isArray(e.n) ? (e.n.find(rpgOk) || {}).n : e.n; RPG.reveal = { show:e.show, n, was:e.was, open:e.open, rows:e.rows, title:e.title, t:Date.now() }; setTimeout(rpgUI, 0); return; }
   if (e.freeze != null){ RPG.freeze = !!e.freeze; e.done = true; return; }
+  if (e.element){ rpgPickElement(e.element); e.done = true; return; }
   if (e.cam != null){ const f = rpgCamFocus(); RPG.camAt = { x:f[0], y:f[1] };
     e.cn = typeof e.cam === "string" && e.cam !== "wren" ? rpgNpcById(m, e.cam) : null; e.cto = e.cam === "wren" ? null : rpgActPoint(m, e.cam); if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; } return; }
   if (e.tint != null){ const now = performance.now(), cur = rpgTintNow(now), to = e.tint === "none" ? [cur[0], cur[1], cur[2], 0] : [...rpgHex(e.tint), e.a != null ? e.a : 0.35];
@@ -353,7 +362,20 @@ function rpgSpentCardHTML(state){
 }
 
 /* ---- Close-ups ({ show } step): Hesk's chalk tally on the hall wall, the trials notice ---- */
+// The interlude's element pick (Book 1, Hattie's class): a { element:"fire" } step sets the starting element, as the old setup
+// screen did. The hall deck and Mads's cards follow it; the Starter collection still comes with Chapter 1's tin.
+function rpgPickElement(el){
+  const s = RPG.save; if (!s || !BASE_ELS.includes(el)) return;
+  s.starter = el; s.deck = el + "_starter"; s.picked = true; rpgSetFlag("b1_el_" + el); rpgStore();
+}
+// Mads's first card, a year after the fire (TCG #205): one of the picked element's Starter basics, and one of the nine in the tin.
+const RPG_MADS_FIRST = { fire:"pyre_dancer", water:"riverbank_sage", earth:"stonecaller", wind:"featherfall_hawk", lightning:"volt_runner" };
 function rpgShowHTML(r){
+  if (r.show === "first") return cardHTML(r.card, { cls:"bigcard" });
+  if (r.show === "lid"){   // the interlude: Wren's practice box, the element's colour and sign on the lid, CALDER chalked across it
+    const el = RPG.save ? RPG.save.starter : "wind";
+    return `<div class="plid el-${el}" role="img" aria-label="The lid of a wooden card box painted ${esc(ELS[el])} with its sign, and CALDER chalked across it"><i class="pl-sign"></i><b>CALDER</b></div>`;
+  }
   if (r.show === "tally"){
     const gates = n => { let h = ""; for (let i = 0; i < n; i += 5){ const k = Math.min(5, n - i); h += `<i class="tg">${"<b></b>".repeat(Math.min(4, k))}${k === 5 ? "<s></s>" : ""}</i>`; } return h; };
     const n = r.n || 31;
