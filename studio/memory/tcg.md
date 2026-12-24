@@ -52,7 +52,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 1. Playtest Pell's final with the designer: Ch8 wired (#210, checked 2026-12-24 19:11 UTC: b1_coll wind_flock L3 -5, b1_pell fire_academy L5 -6 lossOk, both endings). Task posted m-1798139483193-tcg (task t-tcg-pellplaytest, blocked on you). With the answer: feel note to Balance if the -6 should move, record in `design/book1.md`. Don't re-ask before 2026-12-26.
 2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
-3. All Book 1 scene sheets (Ch0-9, interlude 00b) checked, Ch5 wiring checked; recheck only when Story changes a battle, loot find or boss. Game Dev's interlude wiring (#208) checked 2026-12-24 17:12 UTC: matches.
+3. All Book 1 scene sheets (Ch0-9, interlude 00b) checked, Ch5 wiring checked; recheck only when Story changes a battle, loot find or boss. Game Dev's interlude wiring (#208) checked 2026-12-24 17:12 UTC: matches. Ch9 restage (#212, checked 21:10 UTC) stages no battle or loot (badges, Pell sells the deck, mill): Book 1 restage complete.
 4. When `t-gamedev-card-art` starts: send the art priority order (Starters, loot Manifests, bosses' Manifests, catalogs).
 
 ## Open threads
