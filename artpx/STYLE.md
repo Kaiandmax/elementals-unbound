@@ -1,6 +1,6 @@
 # Elementals Unbound: art style guide (pixel view)
 
-*Game Dev, 2026-12-24. Board decision d-1798079747453 (option A). This file is the locked style. Every new image follows it, and an image that breaks it gets redone, not kept. Status: **draft until the designer confirms the look** from the style test (`tools/art/kit-test/mock.png`).*
+*Game Dev, 2026-12-24. Board decision d-1798079747453 (option A). This file is the locked style. Every new image follows it, and an image that breaks it gets redone, not kept. Status: **locked**. The designer confirmed the look from the style test (`tools/art/kit-test/mock.png`) on 2026-12-24 (decision d-1798081776000).*
 
 ## Why
 
@@ -21,7 +21,7 @@ The anchor is the character sprites we already have: Wren look B (`char_hero_b`)
 3. **Shading:** flat and soft, two or three tones per material, with light from the **top left**. No noise, dithering or texture speckle on large areas. Ground gets a few tufts and stones, not grain.
 4. **Palette:** one master palette, `artpx/palette.png` (to build from the confirmed test images; about 48 colours). Every image is mapped to it after generation, so greens, browns and skin tones match across the whole game.
 5. **Pixel density:** one art pixel is one screen pixel at 32 px tiles. Nothing is scaled up in the game. Sprites are generated at the size they're drawn: people about 56-64 px tall, which is 1.8-2 tiles. `PX_PEOPLE_K` and `PX_MON_K` go back to 1 as sprites are redone.
-6. **Proportions:** people are about 4.5-5 heads tall, as with look B and Dad. Children are shorter, not bigger-headed. Wren's look A gets redone to these proportions.
+6. **Proportions:** people are about 4.5-5 heads tall, as with look B and Dad. Children are shorter, not bigger-headed. Wren's look A was redone to these proportions (#191).
 7. **Scale between things:** a door is at least as tall as a person. A cottage is about 6-8 tiles wide (192-256 px) and a two-storey hall about 10-12. Trees are 2-3 tiles wide. Monsters keep their rank sizes, drawn at native size.
 8. **Mood by light, not by repainting:** night, dusk, fire and candle are the renderer's lighting (`PX_TOD`), over the same daytime art.
 
