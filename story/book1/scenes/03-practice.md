@@ -77,15 +77,12 @@ The meadow and the mill only moved (+22); these replace every older tile number 
 
 ### Teaching (in the two duels)
 
-*For Game Dev and TCG Design.* The plan says Duel 1 teaches Energy, creatures and attacking, and Duel 2 teaches charge and a Manifest. Jessa should do the teaching in her own voice, in short lines that appear in the battle at the moment they're needed, not as a rules screen before. Story will write these lines once the battle screen has a hook for them (a line shown on a trigger: first turn, first creature played, first attack, first charge gained, first Manifest castable). Draft for Duel 1:
-- First turn: "Three Energy a turn. Spend it or bank it. Spend it."
-- First creature: "Good. Now it sits there and looks at me."
-- First attack: "Hit me, then. That's the idea."
-- First time the enemy attacks (TCG Design's addition, #141: blocking, and damage that stays): "Block it or take it. Whatever blocks keeps the bruise, too, till something mends it."
-Draft for Duel 2:
-- First charge: "That's charge. Your basics make it. Save it up."
-- Manifest castable: "That's enough for the big one. Go on. Show me what Mads sent you."
-**Needs:** in-battle lines on triggers (the hook; TCG Design should agree the triggers).
+**Changed 2026-12-24 by the interlude** (sheet 00b; TCG's triggers, #205). Hattie teaches the six core rules in I1, years earlier, so the meadow is a refresher plus the next layer. Jessa's lines are barks on triggers (`teach`, #156); the words live in `story/data/book1.js`.
+- **Duel 1** (`b1_jessa1`, hall deck): `hit` only. First time the enemy attacks (`b1_teach1_hit`): "Jessa: Remember what Hattie used to say? Whatever blocks keeps the damage, and it stays on the creature until something heals it."
+- **Duel 2** (`b1_jessa2`, Wren's own deck, the first with Mads's cards): two new triggers Game Dev adds.
+  - First playable Overcharge (`b1_teach2_overcharge`): "Jessa: That card has Overcharge. If you've got the charge to spare, pay the extra and it does more. The hall boxes never had those."
+  - First playable Reaction (`b1_teach2_reaction`, a bonus; never comes up for Earth): "Jessa: That one's a Reaction. You don't wait for your own turn with it: you play it the moment a fight starts, yours or mine."
+- Retired once Game Dev rewires the trainers: `b1_teach1_turn`, `b1_teach1_creature`, `b1_teach1_attack`, `b1_teach2_charge`, `b1_teach2_manifest` (their rules are Hattie's now).
 
 ### P2. Between duels (cutscene)
 

@@ -87,9 +87,9 @@ Wren is earnest, quick, curious, and too proud of small wins (Synopsis). At seve
 | Box | Key | Hattie on it |
 |---|---|---|
 | Fire (red, a flame) | `b1_int_box_fire` | "Hattie: Fire hits hard and fast: burning spells, and creatures that can attack the turn they arrive. The idea is to finish it quickly." / "Hattie: The trouble is it spends everything early. If the other side is still standing after a few turns, a fire deck runs short." |
-| Water (blue, a wave) | `b1_int_box_water` | "Hattie: Water is patient. It freezes creatures in place, sends them back to the hand, and answers on the other player's turn." / "Hattie: It doesn't win quickly. It wears the other side down until they've nothing left that works." |
+| Water (blue, a wave) | `b1_int_box_water` | "Hattie: Water is patient. It freezes creatures in place, sends them back to the hand, and answers on the other player's turn." / "Hattie: It doesn't win quickly. It wears the other side down, so a fast deck that hits it before it settles is its worst enemy." |
 | Earth (brown, a mountain) | `b1_int_box_earth` | "Hattie: Earth is slow to start, but its creatures are the biggest you'll see, and they keep growing. It has walls to hide behind, too." / "Hattie: What it hates is anything that flies over those walls, or freezes its big creatures before they get going." |
-| Wind (pale green, a feather) | `b1_int_box_wind` | "Hattie: Wind fights from the air. Most of its creatures fly, so they're hard to block, and they can pull back to the hand and come again." / "Hattie: They're small and light, though. A deck built to stop flyers will knock them out of the sky." |
+| Wind (pale green, a feather) | `b1_int_box_wind` | "Hattie: Wind fights from the air. Most of its creatures fly, so they're hard to block, and they can pull back to the hand and come again." / "Hattie: They're small and light, though. A deck built to stop flyers, or one spell that hits them all at once, knocks them down." |
 | Lightning (yellow, a fork) | `b1_int_box_lightning` | "Hattie: Lightning is cheap and quick: small spells one after another, each setting up the next, with plenty of damage at the end." / "Hattie: Play it well and it's over before the other side has settled. Play it badly and you've run out of cards in three turns." |
 
 - After each box: a `choose` of two: "Take this box" / "Look at the others". Taking it sets the player's element (*ask*: a step that sets the element and the starting deck, the way the setup screen does today), then beat 4.
@@ -111,7 +111,7 @@ Wren is earnest, quick, curious, and too proud of small wins (Synopsis). At seve
      - "Go easy on me, Teo." → "Teo: I'm not allowed to. Hattie says going easy teaches you nothing. I'll play properly, but I'll play slowly."
      - "I'm going to beat you." (sets `b1_int_bold`) → "Teo: Everyone says that before their first game. Then they find out about charge."
      - "What happens if I lose?" → "Teo: Nothing happens. You shuffle and play again. That's what practice decks are for."
-6. **Battle:** the tutorial duel against Teo (`b1_int_teo`). Wren plays the picked box; Teo plays a practice box (TCG's pick, below) at the lowest AI. Hattie teaches from her chair: one bark per trigger, the first time it happens (`teach`, as built for Chapter 3 in #156):
+6. **Battle:** the tutorial duel against Teo (`b1_int_teo`). Wren plays the picked box, which is that element's hall deck (`myDeck:"hall"`, the same box Chapter 5 hands out). Teo plays his own Water box (`water_tide`), already in front of him when Wren sits down, at AI level 1, life unchanged (TCG and Balance, #205: a new player wins nearly every game, about four turns a side). Hattie teaches from her chair: one bark per trigger, the first time it happens (`teach`, as built for Chapter 3 in #156):
 
 | Trigger | Key | Line |
 |---|---|---|
@@ -149,7 +149,7 @@ Wren is earnest, quick, curious, and too proud of small wins (Synopsis). At seve
 **On stage:** Wren sitting up in bed, holding a card. Bea asleep in the other bed. Dad on the end of Wren's bed, sleeves down, a folded paper in his hand.
 
 **Beats:**
-1. SEE: a close-up of the card in Wren's hands: the first of Mads's nine, one of the picked element's five Starter basics (TCG's pick per element). New and sharp-cornered, nothing like the spent one. `b1_int_card`:
+1. SEE: a close-up of the card in Wren's hands: the first of Mads's nine, one of the picked element's five Starter basics (TCG, #205): Fire **Pyre Dancer**, Water **Riverbank Sage**, Earth **Stonecaller**, Wind **Featherfall Hawk**, Lightning **Volt Runner**. New and sharp-cornered, nothing like the spent one. `b1_int_card`:
    - "The parcel came this afternoon, on the day the fair would have been. String, brown paper, and one new card."
    - "The note says: Hattie wrote and told me which box you picked. Good choice. I'll send you one of these every year. Mads."
 2. SEE: Wren looks up at Dad. `b1_int_bed`:
@@ -310,18 +310,18 @@ Wren is earnest, quick, curious, and too proud of small wins (Synopsis). At seve
 **Game Dev**
 1. Play the interlude between Prologue P9 and Chapter 1 (the warp at the end of the Prologue goes to I1, and I4 ends on Chapter 1's card).
 2. Move the element pick from the setup screen to I1: a step that sets the element and the starting deck, and the setup screen shows only "Who is Wren?". `b1_pick_deck` is retired once that's built.
-3. The Prologue battle (`b1_stag`) needs a fixed deck, since the element isn't picked yet (TCG's pick, below).
-4. Mads's first card (I2) is one of the picked element's five Starter basics; the nine in the tin are unchanged.
+3. The Prologue battle (`b1_stag`) needs a fixed deck, since the element isn't picked yet: the Wind Starter (`wind_starter`, TCG #205; `myDeck` takes a deck id). It fits the spent card, a finch: Wren holds up a flock of small birds.
+4. Mads's first card (I2) per element: Pyre Dancer, Riverbank Sage, Stonecaller, Featherfall Hawk, Volt Runner (TCG #205); the nine in the tin are unchanged. Taking a box sets the element and the hall deck only; the Starter collection still comes with Chapter 1's tin.
 5. The props and pokes listed under each scene's Needs.
 6. The small choices are ordinary `choose` steps (as in `b1_ch5_hedge`): each option's label is Wren's line, its `then` holds the reply, and the scene carries on the same afterwards. Flavour flags: `b1_int_bold`, `b1_int_quiz_right`, `b1_int_defended` (nothing reads them yet). One new pose: a short sweep for the wrong quiz answer (optional).
 7. Restage under the keys above, quoting my lines and marking your own `// draft`, as in the restage loop. I'll then move the words into story data.
 
-**TCG Design**
-1. Teo's practice box for the tutorial (the lowest AI level; a new player should usually win), and whether Wren's box is that element's Starter deck or its hall deck (my suggestion: the Starter deck, so the cards the player learns on are the ones Mads sends).
-2. The Prologue's fixed deck for the Stag battle.
-3. Chapter 3's teaching: with the core rules taught in I1, Jessa's duels in the meadow become a refresher plus the next layer. Suggestion: Duel 1 keeps one reminder (damage stays on creatures) and adds the first Reaction; Duel 2 adds Overcharge if the deck has it. The lines are mine once you pick the triggers.
-4. Mads's first card per element (one of the five basics).
-5. Check that Hattie's two lines per element (I1) describe each element correctly.
+**TCG Design: answered (#205, `design/book1.md` "Interlude (I1-I2)")**
+1. Wren's box is the element's **hall deck**, not the Starter (it's Chapter 5's box with the element on the lid; the Starter is Mads's nine plus Wren's five, so it stays the tin's payoff; hall decks are simpler). Teo: `water_tide`, AI level 1, life 0.
+2. The Stag battle: the fixed Wind Starter.
+3. Chapter 3: Duel 1 keeps only `hit`; Duel 2 adds `overcharge` and `reaction` (new triggers, Game Dev builds them). Lines in sheet 03 and `story/data/book1.js`.
+4. Mads's first card as listed under I2.
+5. Hattie's lines are right. Water's and Wind's second lines now name what beats them (TCG's two optional notes).
 
 **Music:** an indoor, small arrangement for the hall at night (I1, I3); the melody alone for I2, if it suits.
 

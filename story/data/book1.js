@@ -573,9 +573,12 @@ Object.assign(RPG_TEXT, {
   b1_teach1_turn: ["Jessa: Three Energy a turn. Spend it or bank it. Spend it."],
   b1_teach1_creature: ["Jessa: Good. Now it sits there and looks at me."],
   b1_teach1_attack: ["Jessa: Hit me, then. That's the idea."],
-  b1_teach1_hit: ["Jessa: Block it or take it. Whatever blocks keeps the bruise, too, till something mends it."],
+  b1_teach1_hit: ["Jessa: Remember what Hattie used to say? Whatever blocks keeps the damage, and it stays on the creature until something heals it."],
   b1_teach2_charge: ["Jessa: That's charge. Your basics make it. Save it up."],
   b1_teach2_manifest: ["Jessa: That's enough for the big one. Go on. Show me what Mads sent you."],
+  // Duel 2's new teaching (TCG #205): first playable Overcharge, first playable Reaction. Bonus lines: Earth never sees the Reaction one.
+  b1_teach2_overcharge: ["Jessa: That card has Overcharge. If you've got the charge to spare, pay the extra and it does more. The hall boxes never had those."],
+  b1_teach2_reaction: ["Jessa: That one's a Reaction. You don't wait for your own turn with it: you play it the moment a fight starts, yours or mine."],
   b1_jessa_m3: ["Jessa: Next time we draw the essence off properly. When we're allowed."],
   b1_sprite: ["The sprite hisses at you like a kettle coming to the boil."],
   b1_coll_meadow: ["Coll: Nice meadow. It's all mud where I'm from. Mud and wagons. And more mud."],
