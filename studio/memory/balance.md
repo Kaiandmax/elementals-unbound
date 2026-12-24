@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 21:20 UTC (quiet: Chapter 9 restaged in #212 with no battles, loot or encounter changes; Book 1 restage done).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-24 23:20 UTC (quiet: #213/#214 are Ch 9 story data and scene checks, no fights, cards or loot).
 
 ## Standing decisions (designer, dated)
 
