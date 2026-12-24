@@ -7,7 +7,7 @@
    Exit code 1 if a key in STRICT (below) has a problem; the rest are reported for the restage loop. */
 require(require("path").join(__dirname, "../engine.js"));
 const S = globalThis.__sim, M = S.RPG_MAPS, T = S.RPG_TEXT, TILE = S.RPG_TILE;
-const STRICT = /^(b1_pro_(light|attack|dadgo|reeds|dawn|sera_in|home)|b1_ch7_(overheard|qf2|duel|out|tanner|letbe|home))$/;   // restaged with marks: must be clean
+const STRICT = /^(b1_pro_(light|attack|dadgo|reeds|dawn|sera_in|home)|b1_ch7_(overheard|qf2|duel|out|tanner|letbe|home)|b1_int_[a-z0-9_]+)$/;   // restaged with marks: must be clean
 const VW = 21 / 2, VH = 13 / 2;   // the view in tiles (half sizes)
 const prefix = process.argv[2] || "";
 // Which map a key plays on: the map whose NPCs it moves most, else whose scenes/NPC talk name it.
@@ -23,8 +23,9 @@ const crosses = (m, a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n
     if (!walk(m, x, y)){ const k = Math.floor(x) + "," + Math.floor(y); if (!bad.includes(k)) bad.push(k); } } return bad; };
 // Keys named by a map's scenes, NPC talk or signs (and the keys those chain to with { text }) play on that map.
 const keyMap = {};
+// A key chained after a warp step plays on the warp's map (the interlude: hall -> mill -> hall -> square).
 const claim = (k, mid, seen = new Set()) => { if (typeof k !== "string" || seen.has(k)) return; seen.add(k); if (!(k in keyMap)) keyMap[k] = mid;
-  for (const e of T[k] || []) if (e && typeof e === "object" && typeof e.text === "string") claim(e.text, mid, seen); };
+  let at = mid; for (const e of T[k] || []){ if (e && e.warp && M[e.warp.map]) at = e.warp.map; if (e && typeof e === "object" && typeof e.text === "string") claim(e.text, at, seen); } };
 for (const [mid, m] of Object.entries(M)){ for (const sc of m.scenes || []) claim(sc.text, mid);
   for (const n of m.npcs || []) for (const k of S.rpgSpecKeys(n.talk)) claim(k, mid); for (const sg of m.signs || []) claim(sg.text, mid); }
 let problems = 0, strictBad = 0;

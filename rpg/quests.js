@@ -12,7 +12,15 @@ const RPG_QUESTS = [
     { done:"b1_hid",         text:"Take Bea home to the mill, along the outside of the wall.", at:{ map:"hearthvale", x:76, y:44 } },
     { done:"b1_pro_done",    text:"Stand in front of Bea.", at:{ map:"hearthvale", x:79, y:45 } },
   ] },
-  { id:"b1_ch1", kind:"main", title:"Chapter 1: Spring", start:"b1_pro_done", steps:[
+  { id:"b1_int", kind:"main", title:"The Years Between", start:"b1_pro_done", steps:[   // Story's interlude (#202); objective lines are Game Dev drafts
+    { done:"b1_int_box",     text:"Look at the five boxes on Hattie's table, and pick one.", at:{ map:"hall_ford", x:6, y:5 } },
+    { done:"b1_int2",        text:"Play your first game, against Teo.", at:{ map:"hall_ford", x:5, y:7 }, unless:"b1_int2" },
+    { done:"b1_im_hearth",   text:"Find the Hearthvale on Hattie's map.", at:{ map:"hall_ford", x:6, y:2 }, when:"b1_int3" },
+    { done:"b1_im_two",      text:"Look at two of the five nations on the map.", at:{ map:"hall_ford", x:8, y:2 }, when:"b1_int3" },
+    { done:"b1_int4",        text:"Head home. Hattie's watching the door.", at:{ map:"hall_ford", x:6, y:8 }, when:"b1_int3" },
+    { done:"b1_int_done",    text:"Market day in the square.", at:{ map:"hearthvale", x:69, y:63 }, when:"b1_int4" },
+  ] },
+  { id:"b1_ch1", kind:"main", title:"Chapter 1: Spring", start:"b1_int_done", steps:[
     { done:"b1_dad_talk1",   text:"Morning at the mill. Talk to Dad.", at:{ map:"house", x:8, y:4 } },
     { done:"b1_job_hopper",  text:"Fill the hopper: a sack of grain from the stack by the wall.", at:{ map:"house", x:8, y:6 }, when:"b1_dad_talk1", unless:"b1_grain" },
     { done:"b1_job_hopper",  text:"Tip the grain into the hopper.", at:{ map:"house", x:9, y:4 }, when:"b1_grain" },

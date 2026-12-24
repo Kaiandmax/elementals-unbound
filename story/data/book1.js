@@ -232,12 +232,10 @@ Object.assign(RPG_TEXT, {
     { card:"burnt", title:"Mads's card" },
     "The top corner has burned away. There's a brown thumbprint on it where you held on.",
     { fx:"fadeout", ms:1600 },
-    { sets:"b1_pro_done" },
-    { warp:{ map:"house", x:5, y:6, dir:"up" } },
-    { chapter:"Chapter 1", title:"Spring" },
-    { fx:"fadein", ms:1400 },
-    "Ten years later.",
-    "Morning at Calder Mill. The wheel's turning, the sluice is sticking, and there's flour in everything."
+    // Game Dev (#202 ask 1): on into the interlude in the hall; Chapter 1's card and opening lines now close I4 (b1_int_seven_end)
+    { sets:["b1_pro_done", "b1_int"] },
+    { warp:{ map:"hall_ford", x:6, y:8, dir:"up" } },
+    { text:"b1_int_start" }
   ],
   // Not reached in the restaged Prologue (the scene runs straight on), kept for the NPCs that still name them.
   b1_pro_sera: ["Seraphine: Stay with your sister. Your father's coming. I can hear him shouting your names from here."],
