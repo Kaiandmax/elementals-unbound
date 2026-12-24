@@ -58,6 +58,7 @@
     { when:"b1_sera", unless:"b1_pro_done", music:"seraphine" },
     { when:"b1_stag_gap", unless:"b1_pro_done", music:"battle-stag" },
     { when:"b1_reeds", unless:"b1_pro_done", music:"none" },
+    { when:"b1_rules", unless:"b1_ch5_done", music:"wild-fields", rect:[44,85,132,110] },   // Ch 5 P3: the fields on day one (Music, m-1798092300000-music)
     { when:"b1_drawn", unless:"b1_ch7", music:"brindle-night", rect:[44,33,132,112] },   // Ch 6 P3: the town at night
     // Chapters 1-3 (Music's #154 arrangements, music/tracks/README.md): the mill and meadow in the morning, the square on market day
     { when:"b1_pro_done", unless:"b1_flour", music:"brindle-morning", rect:[74,33,83,47] },
