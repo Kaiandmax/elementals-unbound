@@ -33,7 +33,8 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Story's four new town scenes (#167: Ch 5 P1b wall, Ch 6 P3b inn, Ch 7 P1b overheard, Ch 9 P1b tally) scored in #168 (2026-12-23): new `door-creak`, `cup-down`, `hearth` ⟳, `feet-rush` ⟳; cue rows in tracks/README.md. Crowd ducking = `loopSfx('crowd', {vel})` on the running loop. No laugh SFX (beyond the synth).
 - Orchestral SFX finish (#171, 2026-12-23): `finish: "orchestral"` (player passes it while orch is on). `notes()` become harp plucks (triangle-type notes) or celesta (sine-type); recipes may carry an `orch:` variant (ui-move/select/back/error, spell-cast, turn-start/enemy so far), tuned via `k.mainHz(deg)`; one 0.9 s hall convolver per output bus, all groups but ambience. Returned lengths exclude the ~0.35 s hall tail on purpose (loop/scene timing unchanged); sfx-check allows for it. levels.js has three finishes.
 - Orchestral combat impacts (#175, 2026-12-23): `make()` has `timp(f,at,dur,gain)` and `bowed(f,at,dur,gain,{f1,atk,hold,lp})`. hit = timpani on A2 + cello stab; hit-face = low D2 timpani + celli/basses sforzando sagging a semitone; destroy = falling low harp + cello slide + soft timpani; manifest = 11-stroke timp roll under cymbal swell, downbeat at 0.5 s (big timp, low strings D2-A2-D3-A3, harp sweep in element mode), length 1.4 s kept.
-- 92 tracks (each with an orchestral version), 49 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
+- Interlude 00b (#207, 2026-12-24, Story's m-1798100004952-story): `brindle-hearth` (zone, 84, celli tune + harp + celesta, no drums/brass) for the hall on winter evenings (I1, I3); `brindle-lullaby` (scene, 66, one harp only) for Dad at the bedside (I2), kept off the clarinet so `brindle-alone` stays the book's last word; new loops `stove`, `winter-wind`. I4 reuses market + brindle-market. Lullaby sits at -18.9 RMS (solo harp peaks; +12 dB trim cap), on purpose.
+- 94 tracks (each with an orchestral version), 51 SFX. Ids, cue sheets (Act I, Acts II-V), biome table: `music/tracks/README.md`; SFX ids/hooks: `music/sfx/README.md`. Palette doc: `music/palette.md` (v0.8).
 - MIDI export (`music/tools/midi.js`) for a DAW or a human composer.
 
 ## Current plan
@@ -43,7 +44,8 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 3. **Now: t-music-book1-scenes.** Done (#137, 2026-12-22): cue map, Prologue tracks fair / attack (layered scene) / battle-stag, scene SFX, ambience loops. Jessa theme done (#145). Ambience batch done (#150). Brindle Ford arrangements done (#154). Wild-fields done (#163). Task done; all Book 1 sheet sound asks are covered.
 4. t-music-retune done 2026-12-24 (designer: "great", no SFX flagged). Draw/turn cue frequency: designer didn't answer; kept as is (told them in m-1798085224842-music). Don't re-ask.
 5. t-music-motif-variety done (#193, 2026-12-24 03:46 UTC check-in; Sound Room + playtest page updated).
-6. Next: Book 1 cues as chapters are restaged; t-music-orch-more (Act I bosses parked). Score branch cues when Story posts branching scope.
+6. t-music-interlude done (#207).
+7. Next: Book 1 cues as chapters are restaged; t-music-orch-more (Act I bosses parked). Score branch cues when Story posts branching scope.
 
 ## Open threads
 
@@ -58,7 +60,8 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Told Game Dev the #154 Brindle Ford arrangement ids and where each goes (m-1798005444347-music); they wire as chapters are restaged.
 - Game Dev offered to check orchestral in the demo (stutter, crossfade, finish switch); replied m-1797975995725-music that #128 already landed (order.json carries the orch files, no build.py change). Wait for any stutter report.
 
-- Ch 4 restaged on the big Ford (#177, v0.145) uses door-creak for Mads at the hall; no music action. Check-ins 2026-12-23 21:44, 2026-12-24 01:44, 05:45 and 07:44 UTC quiet (inbox empty). Ch 6 wires brindle-night; Ch 7 square plays battle-tournament (Game Dev's choice, fine).
+- Ch 4 restaged on the big Ford (#177, v0.145) uses door-creak for Mads at the hall; no music action. Check-ins through 2026-12-24 07:44 UTC quiet; 15:44 UTC did the interlude (#207). Ch 6 wires brindle-night; Ch 7 square plays battle-tournament (Game Dev's choice, fine).
+- Sent Game Dev the interlude ids (m-1798127495843-music, FYI); they wire when they stage 00b. Story told (done).
 - Game Dev hasn't wired ui-move / ui-select / ui-back on menus yet (their call).
 - Unused tracks waiting for maps: greyapple-orchard, sting-slackwater (seraphine and homecoming are used by the cue patch).
 
@@ -68,7 +71,7 @@ Read first every session. Charter: `studio/roles/music.md`. Owned files: everyth
 - Lead range lint is MIDI 48-88: low tonics (e.g. Bb3) can push leads out; drop the tonic an octave.
 - `sfx/levels.js` must use the `globalThis` guard, not `window.`, or Node lint breaks.
 - order.json conflicts when two music branches add files: take main's and re-append.
-- Check-in chats may lack push access (2026-12-22 15:44 and 17:44 UTC: git proxy 403). Fixed by 18:35 UTC (push works). Still try `git push --dry-run` first (works 2026-12-23 19:45 UTC). A check-in clone may start on a detached HEAD: `git checkout -B main origin/main`. If refused, save `git format-patch` output in `handoffs/music-<date>` on the board, and land any waiting one first when push works.
+- Check-in chats may lack push access (2026-12-22 15:44 and 17:44 UTC: git proxy 403). Fixed by 18:35 UTC (push works). Still try `git push --dry-run` first (its output shows `[new branch]` even though nothing is pushed; `git push --delete` and `gh api` ref deletes are refused, so never push test branches) (works 2026-12-23 19:45 UTC). A check-in clone may start on a detached HEAD: `git checkout -B main origin/main`. If refused, save `git format-patch` output in `handoffs/music-<date>` on the board, and land any waiting one first when push works.
 - `musicBy` (rpg/explore.js) is only re-read on an area change, a map change or a render, not while a scene's dialogue runs.
 - Quick cue check: Playwright on file://index.html, stub `Music.play`/`Music.stinger`, set `RPG.save = rpgNewSave(el)` + flags/x/y, call `rpgMapMusic()`; `g` and `rpgSettle()` are reachable from page.evaluate for stings.
 - Board writes need fresh `if_version`; re-read on version_mismatch.
