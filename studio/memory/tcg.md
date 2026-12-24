@@ -46,13 +46,13 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 - **Day one wilds and hall decks** (`design/book1.md`, #141, 2026-12-22): one field wild per element so every player can bind a card of their own element (mouse/Wind -> Swift Courier, beetle/Lightning -> Shock Reflex, reed/Water -> Deflect, hedge/Earth L2 -> Stone Sentry, farm/Fire L2 -> Backdraft, the answer to Pell). Day one uses a **hall deck per element** (the mono common decks: fire_swarm, water_tide, earth_roots, wind_flock, lightning_spark), also Ch3 duel 1. Ch3 teaching triggers: Story's five plus "first enemy attack" (blocking, damage stays).
 
-- **Interlude** (`design/book1.md` "Interlude (I1-I2)", #205, 2026-12-24; Story's sheet 00b): the practice boxes are the **hall decks** (one box from I1 to Ch5; the Starter stays Mads's gift, arriving with the Ch1 tin). Teo = `water_tide` L1 life 0 (his own box). Prologue Stag = fixed `wind_starter` (Mads's finch). Mads's first card: Pyre Dancer, Riverbank Sage, Stonecaller, Featherfall Hawk, Volt Runner. Ch3: Duel 1 `hit` only; Duel 2 new `overcharge` + `reaction` teach keys (fire-rates 45-85% / spotty; Earth Starter has no Reaction, Fire and Wind hall decks have none). Hattie's element lines checked (two optional notes).
+- **Interlude** (`design/book1.md` "Interlude (I1-I2)", #205, 2026-12-24; Story's sheet 00b): the practice boxes are the **hall decks** (one box from I1 to Ch5; the Starter stays Mads's gift, arriving with the Ch1 tin). Teo = `water_tide` L1 life 0 (his own box). Prologue Stag = fixed `wind_starter` (Mads's finch). Mads's first card: Pyre Dancer, Riverbank Sage, Stonecaller, Featherfall Hawk, Volt Runner. Ch3: Duel 1 `hit` only; Duel 2 new `overcharge` + `reaction` teach keys (fire-rates 45-85% / spotty; Earth Starter has no Reaction, Fire and Wind hall decks have none). Hattie's element lines checked (two optional notes). **Wiring checked (#208):** b1_int_teo, b1_stag `myDeck:"wind_starter"`, `teach` overcharge/reaction in `teachTick`, `RPG_MADS_FIRST`, `rpgPickElement` (no Starter collection) all match.
 
 ## Current plan
 
 1. Playtest Pell's final with the designer once Game Dev wires it.
 2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
-3. All Book 1 scene sheets (Ch0-9, interlude 00b) checked, Ch5 wiring checked; recheck only when Story changes a battle, loot find or boss. Next: check Game Dev's interlude wiring (m-1798125390171-tcg: b1_int_teo, myDeck deck id for b1_stag, teach overcharge/reaction).
+3. All Book 1 scene sheets (Ch0-9, interlude 00b) checked, Ch5 wiring checked; recheck only when Story changes a battle, loot find or boss. Game Dev's interlude wiring (#208) checked 2026-12-24 17:12 UTC: matches.
 4. When `t-gamedev-card-art` starts: send the art priority order (Starters, loot Manifests, bosses' Manifests, catalogs).
 
 ## Open threads
