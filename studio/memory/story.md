@@ -101,7 +101,7 @@ Read this first every session. Charter: `studio/roles/story.md`. Lane: world, pl
 
 ## Current plan
 
-- **LIVE SESSION, 23 Dec 12:55-15:00 PT** (session_01R5au6grhmhsVN3Fa5Mbs1T): the designer asked to "work through as much of the first half of the story as you can" (so Part One is open for drafting, Book 1 still the priority). **A scheduled check-in before 3 pm PT must not start prose or plans**: heartbeat, answer small board items, stop.
+- **Live session of 23 Dec 12:55-15:00 PT is over** (Book 1 prose, Book 2-3 plans, Ch 4 loop all landed). 24 Dec 01:31 UTC check-in: inbox empty; waiting on the designer's notes and Game Dev's Ch 5. Quiet check-ins don't start the second draft without notes.
 
 - **2026-12-22:** the designer said (board) "move forward with integrating the new Book 1 into the game demo". Game Dev built it (v0.90, `rpg/book1.js`: maps, scenes, flags, draft words). Story's words are in **`story/data/book1.js`** (#117, merged), which overrides every `b1_*` key by name. Edit words there, never in `rpg/book1.js`; keep scene steps (`move`, `sets`, `fx`, `warp`, `give`, `choose`) exactly where Game Dev placed them.
 1. Wait for the designer's playtest notes (Game Dev's Task `m-1797930499204-gamedev`) and polish the words from them.
