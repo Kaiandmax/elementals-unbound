@@ -37,6 +37,7 @@ Renderer: `rpg/worldpx.js`. Collision in this view comes from the drawn silhouet
 | `tex_cobble` | The square's cobbles, redrawn 2026-12-24: seamless jittered stones, 3 tones, dark joints | drawn in code (no RD) |
 | `tex_field` | The Ford fields ('F'), redrawn 2026-12-25: seamless crop rows (16 px), stalk strokes in the palette's golds, earth furrows, a little green | drawn in code by `tools/art/field.py` (no RD) |
 | `tex_sand` | Sand and bank ground (':', tinted 'N' / 'K', the marsh blend), redrawn 2026-12-25: seamless warm sand in palette tones, dithered damp patches, wind ripples, outlined pebbles. The unused `tex_heather` was removed | drawn in code by `tools/art/sand.py` (no RD) |
+| `tex_cliff` | Rock of cliff faces (outdoor '^' / 'G' faces, cave rock walls), redrawn 2026-12-25: fractured facets stretched into ledges, lit top edges, dark cracks, dithered shading, a little moss; the rocks' palette greys | drawn in code by `tools/art/cliff.py` (no RD) |
 
 ## Card art (cardart/)
 
