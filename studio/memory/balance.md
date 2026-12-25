@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-25 05:20 UTC (quiet: only #218 field fences since, no fights, cards or loot).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-25 07:19 UTC (quiet: only #219 lanes since, no fights, cards or loot).
 
 ## Standing decisions (designer, dated)
 
