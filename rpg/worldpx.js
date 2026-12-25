@@ -28,7 +28,7 @@ const PX_GROUND = {
   "n":["grass"], "U":["cobble"]
 };
 // Objects drawn standing on a tile (sorted with characters by their feet). Fences are drawn by code (connected runs).
-const PX_OBJ = { "#":["tree_oak1","tree_oak2","tree_pine1"], "P":["tree_pine1","tree_pine2"], "Q":["tree_oak2"], "T":["tree_dead"],
+const PX_OBJ = { "#":["tree_oak1","tree_oak2","tree_oak3","tree_pine1"], "P":["tree_pine1","tree_pine2"], "Q":["tree_oak2","tree_oak3"], "T":["tree_dead"],
   "o":["rock1","rock2"], "B":["rock2"], "I":["stone_standing"], "n":["tent"] };
 // Landmarks: connected groups of a tile drawn as one image (V is a dungeon wall in generated dungeons, a vault door elsewhere).
 const PX_STRUCT = { "V":"struct_vault" };
@@ -94,7 +94,7 @@ const PX_DECO = {
   bed:{ img:"deco_bed", w:1.2, solid:0.8 }, rug:{ img:"deco_rug", w:2.6, flat:true }, wardrobe:{ img:"deco_wardrobe", w:1.15, solid:0.3 },
   dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:1.25, solid:0.3 },
   hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:1.1, solid:0.45 },
-  barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:2.1, solid:0.12 }, pine:{ img:"tree_pine2", w:1.7, solid:0.12 },
+  barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:78/32, solid:0.12 }, pine:{ img:"tree_pine2", w:58/32, solid:0.12 }, bush:{ img:"bush", w:40/32, solid:0.5 }, bush2:{ img:"bush2", w:39/32, solid:0.5 },
   stall:{ img:"deco_stall", w:1.9, solid:0.4 }, stall2:{ img:"deco_stall2", w:1.9, solid:0.4 }, reeds:{ img:"deco_reeds", w:1.15, solid:0 },
   reeds2:{ img:"deco_reeds2", w:1.1, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
   tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
@@ -292,11 +292,11 @@ function rpgPxAnalyse(m, id){
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     const ch = m.rows[y][x], Ls = PX_OBJ[ch]; if (!Ls) continue;
     const img = Ls[Math.floor(rpgHash(x, y, 9) * Ls.length)], tree = img.startsWith("tree"), im = rpgPxImg(img); if (!im) continue;
-    const sc = tree ? 1.05 + rpgHash(x, y, 11) * 0.3 : 0.9 + rpgHash(x, y, 11) * 0.25;
+    const sc = tree ? 1 : 0.9 + rpgHash(x, y, 11) * 0.25;   // kit trees (#215) are drawn at native size (artpx/STYLE.md)
     const jx = (rpgHash(x, y, 12) - 0.5) * (tree ? 12 : 8), jy = (rpgHash(x, y, 13) - 0.5) * (tree ? 8 : 4);
     const W2 = im.width * sc, H2 = im.height * sc, L = x*T + T/2 - W2/2 + jx, Y = y*T + T - H2 + jy + (tree ? 5 : 1);
     spr({ img, L, Y, w: W2, h: H2, flip: rpgHash(x, y, 14) < 0.5, foot: y + 0.88 + jy/T, band: tree ? null : [Y + H2 * 0.55, Y + H2 - 1], tree });
-    an.shadows.push({ kind:"ell", x: x*T + 16 + jx + (tree ? 5 : 3), y: y*T + 27 + jy, rx: (tree ? 15 : 11) * sc, ry: (tree ? 6 : 4) * sc });
+    an.shadows.push({ kind:"ell", x: x*T + 16 + jx + (tree ? 5 : 3), y: y*T + 27 + jy, rx: (tree ? W2 * 0.3 : 11 * sc), ry: (tree ? 6 : 4 * sc) });
   }
   // hand-placed decorations (wells, lamps, beds...): x is the centre and y the feet line, in tiles
   an.flat = []; an.lights = an.lights || [];
@@ -314,6 +314,11 @@ function rpgPxAnalyse(m, id){
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     if (!PX_FENCE.includes(m.rows[y][x])) continue;
     const f = (dx, dy) => PX_FENCE.includes(rpgTile(m, x+dx, y+dy));
+    if (m.rows[y][x] === "X"){   // the town wall: a palisade of pointed stakes (#215)
+      const X = (dx, dy) => rpgTile(m, x+dx, y+dy) === "X", side = (dx, dy) => X(dx - 1, dy) || X(dx + 1, dy);
+      an.objs.push({ kind:"pal", x0: x, x1: x + 2, y0: y - 2, y1: y + 2, foot: y + 0.86, x, y, l: X(-1, 0), r: X(1, 0), dv: X(0, 1) && !side(0, 1), solo: !X(-1, 0) && !X(1, 0) });
+      an.shadows.push({ kind:"rect", x: x*T + (X(-1, 0) ? 0 : 10), y: y*T + 26, w: X(1, 0) ? T + (X(-1, 0) ? 0 : -10) : 14, h: 4 });
+      continue; }
     an.objs.push({ kind:"fence", x0: x, x1: x + 1, y0: y - 1, y1: y + 1, foot: y + 0.86, x, y, r: f(1, 0), d: f(0, 1) });
     an.shadows.push({ kind:"ell", x: x*T + 18, y: y*T + 28, rx: 6, ry: 2.5 });
     if (f(1, 0)) an.shadows.push({ kind:"rect", x: x*T + 18, y: y*T + 28, w: T, h: 2 });
@@ -665,6 +670,25 @@ function rpgPxFence(c, px, py, o){
   if (o.r){ rail(vx + 4, vy + 4, PX_T - 4); rail(vx + 4, vy + 12, PX_T - 4); }
   post(vx, vy);
 }
+// The town wall (X tiles): sharpened log stakes, 8 px apart, about a grown-up and a half tall, lashed with two ropes.
+// Outlined and shaded from the top left like the kit (artpx/STYLE.md). Runs across the screen show the stakes' faces;
+// runs down the screen show a column of stakes, each one 8 px lower than the last.
+function rpgPxPalisade(c, px, py, o){
+  const stake = (cx, foot, h, seed) => {
+    const x = Math.round(cx) - 4, top = Math.round(foot - h), H = foot - top;
+    c.fillStyle = "#24160c"; c.fillRect(x, top + 3, 9, H - 2); c.fillRect(x + 1, top + 1, 7, 3); c.fillRect(x + 3, top - 1, 3, 2);   // outline and point
+    c.fillStyle = "#7c5530"; c.fillRect(x + 1, top + 4, 7, H - 5); c.fillRect(x + 2, top + 2, 5, 2); c.fillRect(x + 4, top, 1, 2);
+    c.fillStyle = "#a87a48"; c.fillRect(x + 1, top + 4, 2, H - 5); c.fillRect(x + 2, top + 2, 2, 2);                                // lit left side
+    c.fillStyle = "#53371d"; c.fillRect(x + 6, top + 4, 2, H - 5); c.fillRect(x + 6, top + 2, 1, 2);                                // shaded right side
+    c.fillStyle = "#c99a62"; c.fillRect(x + 3, top + 1, 2, 1);                                                                       // the cut point catches the light
+    if (seed > 0.55){ c.fillStyle = "#53371d"; c.fillRect(x + 3, top + 10 + Math.floor(seed * 14), 2, 3); }                         // a knot
+    for (const ry of [top + 9, foot - 12]){ c.fillStyle = "#3a2814"; c.fillRect(x, ry, 9, 3); c.fillStyle = "#b59a64"; c.fillRect(x + 1, ry, 7, 1); }   // rope
+  };
+  const h = (i) => 44 + Math.floor(rpgHash(o.x * 4 + i, o.y, 31) * 6), cx = px + 16, foot = py + 28;
+  const n = o.r ? 4 : 1;
+  if (o.dv) for (let k = 0; k < 4; k++) stake(cx, foot + k * 8, h(k + 7), rpgHash(o.x, o.y * 4 + k, 33));   // down the screen, back to front
+  else for (let k = 0; k < n; k++) stake(cx + k * 8, foot, h(k), rpgHash(o.x * 4 + k, o.y, 33));
+}
 function rpgPxSign(c, px, py, indoor){
   if (indoor){   // a notice board on the wall
     c.fillStyle = "#2a1a10"; c.fillRect(px + 3, py - 4, 26, 20); c.fillStyle = "#7a5232"; c.fillRect(px + 4, py - 3, 24, 18); c.fillStyle = "#b98d5c"; c.fillRect(px + 6, py - 1, 20, 14);
@@ -794,6 +818,7 @@ function rpgPxDraw(now){
         const src = o.age && rpgOk(o.age) ? rpgPxAged(o, im, w, h) : im;
         if (o.flip){ c.save(); c.translate(L + w, Y); c.scale(-1, 1); c.drawImage(src, 0, 0, w, h); c.restore(); } else c.drawImage(src, L, Y, w, h); } }); }
     else if (o.kind === "fence") items.push({ y: o.foot, draw: () => { const [px, py] = P(o.x, o.y); rpgPxFence(c, px, py, o); } });
+    else if (o.kind === "pal") items.push({ y: o.foot, draw: () => { const [px, py] = P(o.x, o.y); rpgPxPalisade(c, px, py, o); } });
     else if (o.kind === "paint"){ const oc = an.paintOcc && an.paintOcc[o.img]; if (!oc) continue; const a = o.area, q = T / a.k, r = o.run;   // masked strips of the painting
       const x0 = r.x - r.wide, top = r.ya - r.lift, w = 1 + 2 * r.wide, n = r.yb + 1 - r.ya;
       items.push({ y: o.foot, draw: () => {
