@@ -662,13 +662,35 @@ function rpgPxShadows(an, ctx, ox, oy, S){
 }
 
 /* ---- Standing things ---- */
+// Field fences (| tiles, #218): split-rail posts in the kit style (artpx/STYLE.md): dark outline, lit from the top left,
+// a weathered cap, two rails across the screen. Runs down the screen show the rails edge-on between posts. Posts lean and
+// vary a little by tile (rpgHash), so long runs don't look ruled.
 function rpgPxFence(c, px, py, o){
-  const post = (x, y) => { c.fillStyle = "#2a1a10"; c.fillRect(x - 1, y - 1, 6, 22); c.fillStyle = "#7a5232"; c.fillRect(x, y, 4, 20); c.fillStyle = "#a8784a"; c.fillRect(x, y, 1, 20); c.fillStyle = "#c9a06a"; c.fillRect(x, y, 4, 2); };
-  const rail = (x, y, w) => { c.fillStyle = "#2a1a10"; c.fillRect(x, y - 1, w, 5); c.fillStyle = "#8a5e36"; c.fillRect(x, y, w, 3); c.fillStyle = "#b8885a"; c.fillRect(x, y, w, 1); };
-  const vx = px + 14, vy = py + 8;
-  if (o.d){ c.fillStyle = "#2a1a10"; c.fillRect(vx - 1, vy + 4, 6, PX_T + 2); c.fillStyle = "#8a5e36"; c.fillRect(vx, vy + 4, 4, PX_T + 2); c.fillStyle = "#b8885a"; c.fillRect(vx, vy + 4, 1, PX_T + 2); c.fillStyle = "#5e3e22"; c.fillRect(vx, vy + 4 + PX_T/2, 4, 2); }
-  if (o.r){ rail(vx + 4, vy + 4, PX_T - 4); rail(vx + 4, vy + 12, PX_T - 4); }
-  post(vx, vy);
+  const OL = "#24160c", MID = "#7c5530", LIT = "#a87a48", SH = "#53371d", CAP = "#c99a62";
+  const hs = rpgHash(o.x, o.y, 41), lean = hs > 0.8 ? 1 : 0, ph = 22 + Math.floor(hs * 3);
+  const post = (x, foot) => { const top = foot - ph;
+    c.fillStyle = OL; c.fillRect(x - 1, top + 1, 9, ph); c.fillRect(x, top, 7, 1);
+    c.fillStyle = MID; c.fillRect(x, top + 1, 7, ph - 2);
+    c.fillStyle = LIT; c.fillRect(x, top + 2, 2, ph - 3);
+    c.fillStyle = SH; c.fillRect(x + 5, top + 2, 2, ph - 3);
+    c.fillStyle = CAP; c.fillRect(x + 1, top + 1, 5, 1);
+    if (hs > 0.5){ c.fillStyle = SH; c.fillRect(x + 3, top + 8 + Math.floor(hs * 8), 2, 2); }   // a knot
+    c.fillStyle = "rgba(40,60,20,0.55)"; c.fillRect(x, foot - 3, 7, 2);                        // grass round the foot
+  };
+  const rail = (x, y, w, k) => {   // a split rail across: outline, lit top edge, shaded underside, a crack now and then
+    c.fillStyle = OL; c.fillRect(x, y - 1, w, 6);
+    c.fillStyle = MID; c.fillRect(x, y, w, 4);
+    c.fillStyle = LIT; c.fillRect(x, y, w, 1);
+    c.fillStyle = SH; c.fillRect(x, y + 3, w, 1);
+    if (k > 0.4){ c.fillStyle = SH; c.fillRect(x + 6 + Math.floor(k * (w - 14)), y + 1, 5, 1); }
+  };
+  const vx = px + 13, foot = py + 30, top = foot - ph;
+  if (o.d){   // down the screen: rails edge-on, a lit side and a shadow side, joining this post to the next one below
+    for (const dy of [5, 13]){ const y0 = top + dy, h = PX_T;
+      c.fillStyle = OL; c.fillRect(vx + 1, y0, 5, h); c.fillStyle = MID; c.fillRect(vx + 2, y0, 3, h); c.fillStyle = LIT; c.fillRect(vx + 2, y0, 1, h); }
+  }
+  if (o.r){ rail(vx + 6, top + 5, PX_T - 5, rpgHash(o.x, o.y, 43)); rail(vx + 6, top + 13, PX_T - 5, rpgHash(o.x, o.y, 47)); }
+  post(vx + lean, foot);
 }
 // The town wall (X tiles): sharpened log stakes, 8 px apart, about a grown-up and a half tall, lashed with two ropes.
 // Outlined and shaded from the top left like the kit (artpx/STYLE.md). Runs across the screen show the stakes' faces;
