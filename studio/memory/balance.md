@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-25 19:20 UTC (quiet: only #222 Jessa/Pell art since, no fights, cards or loot).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-25 21:20 UTC (quiet: only #223 Ford fields texture since, no fights, cards or loot).
 
 ## Standing decisions (designer, dated)
 
