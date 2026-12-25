@@ -757,7 +757,6 @@ Object.assign(RPG_TEXT, {
     "Brindle Ford. The last walled town before the wild country.",
     "Ten years ago, late summer. The night of the harvest fair."
   ],
-  b1_pick_deck: ["Pick the element of the cards Wren will grow up with."],
   b1_lost: ["You wake at the mill. Dad has left bread by the bed and said nothing about it."],
   gd_door_locked: ["Locked."],
 
@@ -1438,12 +1437,7 @@ Object.assign(RPG_TEXT, {
     "Evening. Half the town has gone down to the landing to see which Gold is on the barge."
   ],
   /* In-battle teaching (a trainer's `teach`: one line each, the first time it happens; src.html teachTick). Story's drafts, sheet 03. */
-  b1_teach1_turn: ["Jessa: Three Energy a turn. Spend it or bank it. Spend it."],
-  b1_teach1_creature: ["Jessa: Good. Now it sits there and looks at me."],
-  b1_teach1_attack: ["Jessa: Hit me, then. That's the idea."],
   b1_teach1_hit: ["Jessa: Block it or take it. Whatever blocks keeps the bruise, too, till something mends it."],
-  b1_teach2_charge: ["Jessa: That's charge. Your basics make it. Save it up."],
-  b1_teach2_manifest: ["Jessa: That's enough for the big one. Go on. Show me what Mads sent you."],
   b1_ada_meadow: ["Ada: An inn. With hot water. That's all I want."],
 
   /* ---- Chapter 4: The Examiner ---- */

@@ -33,7 +33,7 @@
 /* Story setup: the cold open before the first map, the deck-pick prompt, hunter ranks (first match wins) and their stinger.
    Book 1 (v0.89): you start as a hopeful and earn the Tin licence at the trials. */
 const RPG_STORY = {
-  intro: "b1_intro", introMusic: "cold-open", pickPrompt: "b1_pick_deck", startText: null,
+  intro: "b1_intro", introMusic: "cold-open", startText: null,
   firstRank: "Hopeful", ranks: [ { flag:"b1_licensed", name:"Tin" } ], rankStinger: "sting-rankup"
 };
 // Book 1 opens on the night of the fire: the harvest fair in Brindle Ford's square (rpg/book1.js has the story).
