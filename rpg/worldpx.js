@@ -15,6 +15,9 @@ const PX_T = 32, PX_CH = 16, PX_CHUNK_MAX = 48;
 // Sprite sizes (designer, 2026-12-23: "sprites are too small"): people (char_*, Wren) draw about 64 px tall (2 tiles) on 32 px tiles,
 // monsters (mon_*) 1.6x their old scale. Every explicit size (an NPC's size, wrenSize, a mob's scale) is multiplied by these.
 const PX_PEOPLE_K = 54 / 42, PX_MON_K = 1.35;   // designer: 2026-12-23 people about 64 px; 2026-12-24 "a bit too large for the style": about 54 px, monsters to match
+// Sprites redone at native size (artpx/STYLE.md rule 5): drawn one art pixel per screen pixel at the default adult size (42),
+// so PX_PEOPLE_K doesn't scale them. Other sizes (KID, teen) still scale. Add each person here as their sprite is redone.
+const PX_NATIVE = new Set(["char_jessa", "char_pell"]);
 function rpgPxSizeK(id){ return id && id.startsWith("mon_") ? PX_MON_K : id && (id.startsWith("char_") || id.startsWith("walk_")) ? PX_PEOPLE_K : 1; }
 // Ground texture per tile, with an optional tint (multiply) for variants that reuse a texture.
 const PX_GROUND = {
@@ -874,7 +877,7 @@ function rpgPxDraw(now){
   for (const sg of (m.signs||[]).filter(ok)) if (!sg.hide && inView(sg.x, sg.x, sg.y, sg.y)) items.push({ y: sg.y + 0.9, draw: () => { const [px, py] = P(sg.x, sg.y); rpgPxSign(c, px, py, an.indoor); } });
   // size: a number below 4 is a scale; otherwise the height in pixels to draw at (people come out of the generator at different heights)
   // o (scenes): { pose, alpha, rise:0..1 (coming up out of the ground), smoke:0..1 (going out) }
-  const person = (x, y, id, dir, bob, size, grass, o) => { const im = rpgPxImg(id); if (!im) return; const sc = (!size ? 1 : size < 4 ? size : size / im.height) * rpgPxSizeK(id), w = im.width*sc, h = im.height*sc;
+  const person = (x, y, id, dir, bob, size, grass, o) => { const im = rpgPxImg(id); if (!im) return; const sc = size === 42 && PX_NATIVE.has(id) ? 1 : (!size ? 1 : size < 4 ? size : size / im.height) * rpgPxSizeK(id), w = im.width*sc, h = im.height*sc;
     o = o || {}; const [px, py] = P(x, y), footX = px + T/2, footY = py + T - 1, lying = o.pose === "down" || o.pose === "carried";
     c.save(); if (o.smoke) c.globalAlpha = Math.max(0, 1 - o.smoke);
     if (o.pose === "carried"){ c.fillStyle = "#5a3e24"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 14), Math.round(h*1.24), 9); c.fillStyle = "#3a2716"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 6), Math.round(h*1.24), 2); }
