@@ -34,3 +34,6 @@ Renderer: `rpg/worldpx.js`. Collision in this view comes from the drawn silhouet
 | `kit_*` | Brindle Ford, Calder Mill and Pruett's Farm buildings in the locked style (artpx/STYLE.md), one per footprint, native size; recipe in tools/art/kit/README.md | `rd_core__topdown` img2img from flat colour plans (strength 0.6-0.78), `char_dad` as style reference; `kit_ruin` by `image_edit` |
 | `tex_cobble` | The square's cobbles, redrawn 2026-12-24: seamless jittered stones, 3 tones, dark joints | drawn in code (no RD) |
 
+## Card art (cardart/)
+
+Card illustrations for the card game, 160x96, generated with Retro Diffusion (`rd_lite__fantasy`) on the designer's subscription from prompts built by `tools/art/cards/prompts.js`; recipe and progress in `tools/art/cards/README.md` (2026-12-25).

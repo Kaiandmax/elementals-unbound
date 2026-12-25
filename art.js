@@ -948,10 +948,21 @@ function drawCreature(F, fig, role, x, R, words, el, d){
     default: artPlace(F, fig, x, R, el);
   }
 }
+// Painted card art (Retro Diffusion, 160x96, cardart/<id>.png, inlined by build.py as CARD_IMG): one blob URL per card, made
+// on first use, so the page's HTML stays small. Cards without a painting (confluences, fused cards) keep the drawn SVG below.
+const CARD_IMG_URL = new Map();
+function cardImgUrl(id){
+  if (typeof CARD_IMG === "undefined" || !CARD_IMG[id]) return null;
+  if (!CARD_IMG_URL.has(id)){ let u; try { const b = atob(CARD_IMG[id]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    u = URL.createObjectURL(new Blob([a], { type:"image/png" })); } catch(e){ u = "data:image/png;base64," + CARD_IMG[id]; } CARD_IMG_URL.set(id, u); }
+  return CARD_IMG_URL.get(id);
+}
 function cardArt(d, cls){
   if (!d || !d.name) return "";
   const key = d.id + "|" + (cls||"");
   if (ART_CACHE.has(key)) return ART_CACHE.get(key);
+  const url = cardImgUrl(d.id);
+  if (url){ const h = `<img class="art px ${cls||""}" src="${url}" alt="" draggable="false">`; ART_CACHE.set(key, h); return h; }
   const R = artRng(artHash(d.id || d.name));
   const words = artWords(d);
   const parents = CONFLUENCE_SAFE[d.el] || [d.el];
