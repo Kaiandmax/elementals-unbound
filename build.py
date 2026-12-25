@@ -14,7 +14,7 @@ import subprocess, json
 def _git(*a):
     try: return subprocess.run(['git','-C',d]+list(a), capture_output=True, text=True, check=True).stdout.strip()
     except Exception: return None
-TCG_PATHS=['cards','src.html','art.js']; RPG_PATHS=['rpg','story','music','art3d','artpx']
+TCG_PATHS=['cards','src.html','art.js','cardart']; RPG_PATHS=['rpg','story','music','art3d','artpx']
 ver={'v':'dev','tcg':0,'rpg':0,'dirty':False,'date':''}
 if _git('rev-parse','--is-shallow-repository')=='false':
     n=lambda ps: int(_git('rev-list','--count','HEAD','--',*ps) or 0)
@@ -48,6 +48,8 @@ lib=open(os.path.join(ad,'vendor','three.js')).read()
 mods={f[:-4]: base64.b64encode(open(os.path.join(ad,'models',f),'rb').read()).decode() for f in sorted(os.listdir(os.path.join(ad,'models'))) if f.endswith('.glb')}
 assert s.count('/*__LIB3D__*/')==1 and '</script' not in lib
 pxd=os.path.join(d,'artpx'); pximg={f[:-4]: base64.b64encode(open(os.path.join(pxd,f),'rb').read()).decode() for f in sorted(os.listdir(pxd)) if f.endswith('.png')}
-s=s.replace('/*__LIB3D__*/', lib+'\nvar RPG_MODELS='+json.dumps(mods)+';\nvar RPG_PX_IMG='+json.dumps(pximg)+';')
+# Card art (owner: Game Dev, art by Retro Diffusion): cardart/<card id>.png, used by cardArt() in art.js where it exists.
+cad=os.path.join(d,'cardart'); cardimg={f[:-4]: base64.b64encode(open(os.path.join(cad,f),'rb').read()).decode() for f in sorted(os.listdir(cad)) if f.endswith('.png')} if os.path.isdir(cad) else {}
+s=s.replace('/*__LIB3D__*/', lib+'\nvar RPG_MODELS='+json.dumps(mods)+';\nvar RPG_PX_IMG='+json.dumps(pximg)+';\nvar CARD_IMG='+json.dumps(cardimg)+';')
 open(os.path.join(d,'index.html'),'w').write(s.replace('/*__CARDS__*/','\n'.join(parts)))
 print("built", len(s))
