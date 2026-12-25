@@ -29,7 +29,7 @@ const PX_GROUND = {
 };
 // Objects drawn standing on a tile (sorted with characters by their feet). Fences are drawn by code (connected runs).
 const PX_OBJ = { "#":["tree_oak1","tree_oak2","tree_oak3","tree_pine1"], "P":["tree_pine1","tree_pine2"], "Q":["tree_oak2","tree_oak3"], "T":["tree_dead"],
-  "o":["rock1","rock2"], "B":["rock2"], "I":["stone_standing"], "n":["tent"] };
+  "o":["rock1","rock2","rock3"], "B":["rock2"], "I":["stone_standing"], "n":["tent"] };
 // Landmarks: connected groups of a tile drawn as one image (V is a dungeon wall in generated dungeons, a vault door elsewhere).
 const PX_STRUCT = { "V":"struct_vault" };
 const PX_FENCE = "|X";
@@ -292,11 +292,11 @@ function rpgPxAnalyse(m, id){
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     const ch = m.rows[y][x], Ls = PX_OBJ[ch]; if (!Ls) continue;
     const img = Ls[Math.floor(rpgHash(x, y, 9) * Ls.length)], tree = img.startsWith("tree"), im = rpgPxImg(img); if (!im) continue;
-    const sc = tree ? 1 : 0.9 + rpgHash(x, y, 11) * 0.25;   // kit trees (#215) are drawn at native size (artpx/STYLE.md)
+    const rock = img.startsWith("rock"), sc = tree || rock ? 1 : 0.9 + rpgHash(x, y, 11) * 0.25;   // kit trees (#215) and rocks (tools/art/rocks.py) are drawn at native size (artpx/STYLE.md)
     const jx = (rpgHash(x, y, 12) - 0.5) * (tree ? 12 : 8), jy = (rpgHash(x, y, 13) - 0.5) * (tree ? 8 : 4);
     const W2 = im.width * sc, H2 = im.height * sc, L = x*T + T/2 - W2/2 + jx, Y = y*T + T - H2 + jy + (tree ? 5 : 1);
     spr({ img, L, Y, w: W2, h: H2, flip: rpgHash(x, y, 14) < 0.5, foot: y + 0.88 + jy/T, band: tree ? null : [Y + H2 * 0.55, Y + H2 - 1], tree });
-    an.shadows.push({ kind:"ell", x: x*T + 16 + jx + (tree ? 5 : 3), y: y*T + 27 + jy, rx: (tree ? W2 * 0.3 : 11 * sc), ry: (tree ? 6 : 4 * sc) });
+    an.shadows.push({ kind:"ell", x: x*T + 16 + jx + (tree ? 5 : 3), y: y*T + 27 + jy, rx: (tree ? W2 * 0.3 : rock ? W2 * 0.42 : 11 * sc), ry: (tree ? 6 : 4 * sc) });
   }
   // hand-placed decorations (wells, lamps, beds...): x is the centre and y the feet line, in tiles
   an.flat = []; an.lights = an.lights || [];
