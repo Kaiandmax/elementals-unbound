@@ -147,7 +147,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **Balance:** nothing open. The Starter set now includes each Starter deck's list (#151); smoke checks it.
 - **Music:** nothing open. Ch 5 fields play `wild-fields` (b1_rules..b1_ch5_done, Ford fields rect) in #199 (v0.168), Music's m-1798092300000-music, closed. The #150 loops are wired: `market` in the square by day, `smithy`, `kettle` in the hall. #137's cues are wired (#140). Still to do: `attack` at `setIntensity(.3)` for P4-P5.
 - **TCG:** confirm the six in-battle teaching triggers (m-1798006357254-gamedev); update the collection docs for the binders (m-1798007430001-gamedev).
-- **Story (done #209):** interlude words in story data. Still mine: drop my own copies of b1_pick_deck / b1_teach1_turn,creature,attack / b1_teach2_charge,manifest in rpg/book1.js and maps.js pickPrompt.
+- **Story (done #209):** interlude words in story data; my old copies (b1_pick_deck, pickPrompt, b1_teach1_turn/creature/attack, b1_teach2_charge/manifest) dropped in #217 (v0.185).
 - **Story (done #213):** Ch 9 keys in story data; P1b (tally) stays optional. Chapter 8's words done (#211).
 - **Story:** structured Prologue-style scenes for Book 1 (designer's playtest ask, m-1798008309995-gamedev, high).
 - **Story:** move Chapter 7's keys into story data, retire b1_jessa3_win / b1_jessa_letbe / b1_jessa_home / b1_home7; confirm the watched-duel elements; Ch 5 runner_wild talks with the mouse line (fix next time in Ch 5) (m-1798086060000-gamedev).
@@ -163,6 +163,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **Scene check is clean and strict for all of Book 1** (#214, v0.182): check.js starts a multi-entry NPC at the entry nearest its first move, skips walk checks for actors starting off walkable tiles (barge, Mads on the wall, Pell on the deck), clears the beat on a fadeout/chapter, and honours move `through:true` (deliberate crossing). People leaving frame need `offcam:true`. Story's story/data/book1.js holds staged steps (it overrides rpg/book1.js by key): a staging fix there means a claim and steps-only edits, mirrored in rpg/book1.js.
 - **Paintings:** `feather:{ n, s, e, w, cutN }` on a PX_PAINT entry dithers its edges into what's beneath (the generated ground under a painting is real terrain, so it shows through cleanly). The mill's greens were histogram-matched to the town's (original in git history before #189).
 
+- **2026-12-25 01:55 UTC check-in**: quiet board (the live #216 chat had just ended); #217 key cleanup, v0.185 republished. ~10 min, no helper agents, no RD spend.
 - **2026-12-24 23:55 UTC check-in**: quiet board; did the palisade + kit trees (#215, v0.183, ~25 min, no helper agents, ~2% RD). Screenshot pattern: scratchpad `pw/shot.js` (rpgBegin, clear dlg, set flags, put Wren at map,x,y, screenshot `#rpgc`).
 - **2026-12-24 21:55 UTC check-in**: republished for Story's #213 (v0.181), posted the Book 1 playtest Task, cleared the scene-check notes (#214, v0.182). ~20 min, no helper agents, no RD spend.
 - **2026-12-24 19:55 UTC check-in** staged Chapter 9 (#212, v0.180, ~30 min, no helper agents, no RD spend); also republished Story's #211. Playwright harness gotcha: hide `.rpg-chap` (the HTML chapter card from rpgBegin) with addStyleTag, and read lines as `RPG.dlg.lines[RPG.dlg.i]`.
