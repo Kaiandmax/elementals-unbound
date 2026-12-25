@@ -528,16 +528,29 @@ function rpgPxBake(an, m, cx, cy){
   const S = PX_CH * PX_T, M = 12, SW = S + 2*M, T = PX_T, ox = cx * S, oy = cy * S, { W, H, grid, classes } = an;
   const warpA = rpgPxNoise(32, 1), warpB = rpgPxNoise(32, 2), fine = rpgPxNoise(8, 3), colN = rpgPxNoise(64, 4);
   const clsAt = (tx, ty) => (tx < 0 || ty < 0 || tx >= W || ty >= H) ? an.outside : grid[ty*W + tx];
+  // lanes ('=') get rounded corners (radius 13 px) before the warp, so they bend instead of stair-stepping tile by tile
+  const isLane = (tx, ty) => classes[clsAt(tx, ty)].ch === "=", LR = 13;
+  const clsRound = (px, py) => {
+    const tx = Math.floor(px / T), ty = Math.floor(py / T), base = clsAt(tx, ty);
+    if (!classes[base].natural) return base;
+    const lx = px - tx*T, ly = py - ty*T, qx = lx < T/2 ? -1 : 1, qy = ly < T/2 ? -1 : 1;
+    const dx = qx < 0 ? lx : T-1-lx, dy = qy < 0 ? ly : T-1-ly;
+    if (dx >= LR || dy >= LR || (LR-dx)*(LR-dx) + (LR-dy)*(LR-dy) <= LR*LR) return base;
+    const self = classes[base].ch === "=", a = isLane(tx+qx, ty), b = isLane(tx, ty+qy);
+    if (self && !a && !b){ const n = clsAt(tx+qx, ty); return classes[n].natural ? n : base; }      // outer corner: cut
+    if (!self && a && b && isLane(tx+qx, ty+qy)) return clsAt(tx+qx, ty);                            // inner corner: fill
+    return base;
+  };
   // pass 1: which ground class each pixel shows (with a margin so edges can look at neighbours)
   const cl = new Uint8Array(SW * SW);
   for (let y = 0; y < SW; y++){ const gy = oy + y - M;
     for (let x = 0; x < SW; x++){ const gx = ox + x - M;
-      const tx = Math.floor(gx / T), ty = Math.floor(gy / T), base = clsAt(tx, ty), bc = classes[base];
+      const base = clsRound(gx, gy), bc = classes[base];
       let c = base;
       if (bc.natural){
         const ni = ((gy & 255) << 8) | (gx & 255), nj = (((gy + 97) & 255) << 8) | ((gx + 53) & 255);
         const wx = gx + warpA[ni] * 9 + fine[nj] * 3, wy = gy + warpB[ni] * 9 + fine[ni] * 3;
-        const c2 = clsAt(Math.floor(wx / T), Math.floor(wy / T)); if (classes[c2].natural) c = c2;
+        const c2 = clsRound(Math.floor(wx), Math.floor(wy)); if (classes[c2].natural) c = c2;
       }
       cl[y*SW + x] = c;
     }
@@ -559,6 +572,13 @@ function rpgPxBake(an, m, cx, cy){
           if (c.ch === "w"){ const t = rpgPxPixels("sand"), ti = (((gy % t.h) * t.w) + (gx % t.w)) * 4; r = r*0.72 + t.d[ti]*0.28; gg = gg*0.8 + t.d[ti+1]*0.2; b = b*0.9 + t.d[ti+2]*0.1; }
           if (st > 0.62){ r += 34; gg += 34; b += 30; } else if (st < -0.7){ r -= 10; gg -= 12; b -= 8; }
           r *= c.tint[0]; gg *= c.tint[1]; b *= c.tint[2];
+        } else if (c.ch === "="){   // country lane in the kit style: packed earth in three dithered tones, grassy wear, pebbles
+          const q = (gx >> 1), w2 = (gy >> 1), bay = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][((w2 & 3) << 2) | (q & 3)] / 16 - 0.47;
+          const n = colN[((gy >> 2) & 255) * 256 + ((gx >> 2) & 255)] * 0.55 + colN[(((gy >> 4) + 13) & 255) * 256 + (((gx >> 4) + 7) & 255)] * 0.45 + bay * 0.16;
+          [r, gg, b] = n > 0.28 ? [198, 174, 122] : n > -0.22 ? [174, 148, 100] : [148, 122, 82];
+          const cx4 = gx >> 2, cy4 = gy >> 2, hsh = rpgHash(cx4, cy4, 41), lx4 = gx & 3, ly4 = gy & 3;
+          if (hsh < 0.022 && lx4 > 0 && ly4 > 0){ if (ly4 === 3 || lx4 === 3){ r = 118; gg = 92; b = 64; } else { r = 214; gg = 196; b = 160; } }   // a pebble
+          else if (hsh > 0.985 && ly4 > 1){ r = 112; gg = 136; b = 62; }                                                                       // a tuft of grass
         } else if (c.ch === ">"){   // the doormat: a red rug with a gold border (no border where two mats meet)
           const tx = Math.floor(gx / T), ty = Math.floor(gy / T), lx = gx - tx*T, ly = gy - ty*T, mat = (dx, dy) => rpgTile(m, tx+dx, ty+dy) === ">";
           const bL = !mat(-1, 0) && lx < 4, bR = !mat(1, 0) && lx > 27, bT = !mat(0, -1) && ly < 4, bB = !mat(0, 1) && ly > 27, n = fine[((gy & 255) << 8) | (gx & 255)];
