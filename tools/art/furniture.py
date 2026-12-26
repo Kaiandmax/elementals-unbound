@@ -8,7 +8,7 @@ above. Colours come from artpx/palette.png; light from the top left; a one-pixel
 the table-tile groups they fill so they draw at about scale 1 (rpg/worldpx.js furniture loop and PX_DECO).
 Deterministic.
 
-    python3 tools/art/furniture.py            # writes artpx/furn_table, furn_counter, furn_cabinet, furn_shelf, furn_plant
+    python3 tools/art/furniture.py            # writes artpx/furn_table, furn_counter, furn_cabinet, furn_shelf, furn_plant, deco_rug
     python3 tools/art/furniture.py --sheet S  # also writes a 4x preview sheet to S (next to Dad)
 
 furn_table   = a plank table with a cloth runner (2x2 't' groups: the mill house, the inn, the tanner's).
@@ -18,7 +18,7 @@ furn_cabinet = a chest of three drawers with a jug on top (one tile against a wa
 furn_shelf   = a bookcase: books, a jar and rolled papers (one tile against a wall).
 furn_plant   = a potted fern (PX_DECO plant).
 """
-import os, sys
+import math, os, sys
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -276,9 +276,46 @@ def plant():
     return cv.image(LINE)
 
 
+def rug():
+    """A braided rag rug lying on the floor (PX_DECO rug, flat): concentric oval bands seen from above,
+    a twisted braid round the edge and a small diamond-weave centre. Replaces the off-palette RD rug."""
+    W, H = 82, 56
+    cv = Canvas(W, H)
+    cx, cy = (W - 1) / 2, (H - 1) / 2
+    rx, ry = W / 2 - 0.5, H / 2 - 0.5
+    # bands from the edge inward: (outer radius fraction, tones dark/mid/light)
+    bands = [(1.00, None), (0.86, RED), (0.74, CREAM), (0.66, RED), (0.56, BLUE), (0.47, RED),
+             (0.39, OCHRE), (0.31, RED), (0.22, None)]
+    for y in range(H):
+        for x in range(W):
+            dx, dy = (x - cx) / rx, (y - cy) / ry
+            d = (dx * dx + dy * dy) ** 0.5
+            if d > 1.0:
+                continue
+            ang = math.atan2(dy * ry, dx * rx)
+            sp = ang * 30                                       # arc position in about pixels
+            rp = d * ry                                         # radius in about pixels (short axis)
+            if d > 0.86:                                        # the braid: slanted strands, cream and red
+                t = (sp + rp * 1.6) % 6
+                strand = CREAM if (sp - rp * 1.6) % 12 < 6 else RED
+                c = strand[2] if t < 2.2 else strand[1] if t < 4.5 else strand[0]
+            elif d <= 0.22:                                     # centre: a diamond weave
+                k = (abs(x - round(cx)) + abs(y - round(cy))) % 4
+                c = (OCHRE[1], RED[2], CREAM[1], RED[1])[k]
+            else:
+                tones = next(b[1] for i, b in enumerate(bands[1:-1], 1) if d > bands[i + 1][0])
+                lit = -(dx + dy * 0.8)                          # lit top left, shaded bottom right
+                c = tones[2] if lit > 0.45 else tones[0] if lit < -0.6 else tones[1]
+                coil = int(rp / 2)                              # coils 2 px wide; stitches step along each
+                if (int(sp / 3) + coil) % 2 == 0 and c is tones[1]:
+                    c = tones[2] if coil % 2 else tones[0]
+            cv.put(x, y, c)
+    return cv.image(LINE)
+
+
 def main():
     out = {"furn_table": table(), "furn_counter": counter(), "furn_cabinet": cabinet(),
-           "furn_shelf": shelf(), "furn_plant": plant()}
+           "furn_shelf": shelf(), "furn_plant": plant(), "deco_rug": rug()}
     for n, im in out.items():
         im.save(os.path.join(ART, n + ".png"))
         print(n, im.size)
