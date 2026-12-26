@@ -92,11 +92,11 @@ const PX_FURN_AT = { house: { "2,1":"furn_hearth", "5,1":"furn_shelf", "9,1":"fu
 // flat ones (rugs) lie under everything; hang ones are on a wall and never block.
 const PX_DECO = {
   well:{ img:"deco_well", w:1.6, solid:0.4 }, lamp:{ img:"deco_lamp", w:0.46, solid:0.1 }, bench:{ img:"deco_bench", w:1.5, solid:0.45 },
-  planter:{ img:"deco_planter", w:1.35, solid:0.55 }, barrels:{ img:"deco_barrels", w:1.3, solid:0.45 }, cart:{ img:"deco_cart", w:1.7, solid:0.4 },
+  planter:{ img:"deco_planter", w:1.35, solid:0.55 }, barrels:{ img:"deco_barrels", w:1.3, solid:0.45 }, cart:{ img:"deco_cart", w:58/32, solid:0.4 },
   woodpile:{ img:"deco_woodpile", w:1.25, solid:0.45 }, laundry:{ img:"deco_laundry", w:2.6, solid:0.12 }, hedge:{ img:"deco_hedge", w:1, solid:0.6 },
   bed:{ img:"deco_bed", w:1.2, solid:0.8 }, rug:{ img:"deco_rug", w:2.6, flat:true }, wardrobe:{ img:"deco_wardrobe", w:1.15, solid:0.3 },
   dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:1.25, solid:0.3 },
-  hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:1.1, solid:0.45 },
+  hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:42/32, solid:0.45 },
   barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:78/32, solid:0.12 }, pine:{ img:"tree_pine2", w:58/32, solid:0.12 }, bush:{ img:"bush", w:40/32, solid:0.5 }, bush2:{ img:"bush2", w:39/32, solid:0.5 },
   stall:{ img:"deco_stall", w:66/32, solid:0.4 }, stall2:{ img:"deco_stall2", w:66/32, solid:0.4 }, reeds:{ img:"deco_reeds", w:35/32, solid:0 },
   reeds2:{ img:"deco_reeds2", w:27/32, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
