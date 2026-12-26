@@ -7,11 +7,12 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `tex_*` | 64×64 seamless ground textures (one covers 2×2 tiles) | `rd_pro__fantasy`, tiling on, cropped to 64 px |
 | `chest`, `fence` | Props, trimmed, transparent | `rd_core__fantasy`, background removed |
 | `rock1`-`rock3` | Rocks in the kit style, native size | Drawn in code by `tools/art/rocks.py` (no Retro Diffusion), 2026-12-25 |
+| `deco_stall`, `deco_stall2`, `tent` | Market stalls (fruit and veg; bread and cheese) and the fair tent, front-facing, native size | Drawn in code by `tools/art/stall.py` (no Retro Diffusion), 2026-12-26 |
 | `tree_oak1-3`, `tree_pine1-2`, `tree_dead`, `bush`, `bush2` | Kit trees and bushes in the locked style (artpx/STYLE.md), native size, drawn unscaled (2026-12-24, #215). Prompt: "a single leafy oak tree / tall evergreen pine / small round shrub / dead leafless tree ..., seen from the front in top-down oblique projection like a 16-bit JRPG town map, clean dark outlines, flat soft shading with light from the top left, on a plain white background, no ground, no shadow"; oaks 80x96, pines 64x104, bushes 48x40, dead 72x88; 16-colour `char_dad` as the reference image | `rd_core__topdown`, background removed, trimmed |
 | `house_*` | Buildings, scaled to their map footprint | `rd_pro__fantasy` |
 | `char_*` | Hero (front, back, side from `rd_advanced_animation__rotate`), clerk, townsfolk | `rd_core__fantasy` |
 | `furn_*` | Indoor furniture, placed on table tiles by group shape | `rd_core__fantasy`, background removed |
-| `struct_*`, `stone_standing`, `tent` | Landmarks (vault door, standing stones, camp tents) | `rd_core__fantasy`, background removed |
+| `struct_*`, `stone_standing` | Landmarks (vault door, standing stones, camp tents) | `rd_core__fantasy`, background removed |
 | `deco_*` | Town and indoor decorations (well, lamps, benches, planters, beds, rug, banners...), placed by hand per map | `rd_core__fantasy`, background removed |
 | `walk_*` | Hero walk cycles, 8 frames in a 4×2 sheet per facing, 80×80 frames with the feet at 72 for both looks (look 1 redone 2026-12-24 at look 2's height: `rd_core__default` img2img from `char_hero_b` at strength 0.5, then `rd_advanced_animation__rotate` for the side and back stills) | `rd_advanced_animation__walking`, looped |
 | `mon_*` | Wild monsters, 3 per base element; `mon_stag` (the Burning Stag) and `mon_hound` (cinder hound) for Book 1's Prologue | `rd_core__fantasy`, background removed |
@@ -19,7 +20,7 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `char_mads`... | Book 1's named cast (Mads, Dad, Bea, Tilly, Seraphine, Hattie, Teo, Coll, Ada, Sowerby), v0.89 | `rd_core__fantasy`, background removed |
 | `port_*` | Dialogue portraits, 128×128, from Story's briefs (m-1797922900000-story): `port_wren_a` / `port_wren_b` (the two looks), Mads, Dad, Jessa, Hattie, Pell, Bea, Ada, Tilly, Teo, Brann, Dove, Hesk, Sowerby, Seraphine, Coll. `port_<name>` is the neutral face; expressions go in `port_<name>_<expr>` (v0.90) | `rd_pro__painterly` |
 | `house_hall`, `house_smithy`, `house_barn`, `house_ruin`, `house_thatch` | Brindle Ford's branch hall, smithy, hall barn, the house burnt in the fire, thatched cottages (v0.89) | `rd_pro__fantasy`, background removed |
-| `deco_stall*`, `deco_barge`, `deco_reeds*`, `deco_garden*`, `deco_tower` | Market stalls, the Hollin's Cross barge, millpond reeds, cottage gardens, the watchtower with the alarm bell (v0.89) | `rd_core__fantasy`, background removed |
+| `deco_barge`, `deco_reeds*`, `deco_garden*`, `deco_tower` | The Hollin's Cross barge, millpond reeds, cottage gardens, the watchtower with the alarm bell (v0.89) | `rd_core__fantasy`, background removed |
 
 | `furn_millstones`, `deco_sacks` | Calder Mill's millstones with the hopper and flour chute, and a stack of grain sacks (Chapter 1's morning work; the carried sack is the top of `deco_sacks`) (v0.116) | `rd_core__fantasy`, background removed |
 

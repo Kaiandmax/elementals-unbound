@@ -133,8 +133,8 @@
   town({ id:"folk_fair4", x:89, y:63, dir:"right", unless:"b1_bell", talk:"b1_pro_folk4" });
   town({ id:"keeper_fair", x:100, y:66, dir:"down", unless:"b1_bell", talk:"b1_pro_folk5" });
   town({ id:"fiddler", x:67, y:60, dir:"up", px:"char_folk2", unless:"b1_bell", talk:"b1_pro_fiddler" });
-  town({ id:"apples", x:65, y:60, px:"deco_stall", size:0.85, unless:"b1_bell", talk:"b1_pro_folk3" });
-  town({ id:"apples_down", x:65, y:60, px:"deco_stall", size:0.85, pose:"tipped", when:"b1_bell", unless:"b1_pro_done", talk:"b1_pro_apples_down" });
+  town({ id:"apples", x:65, y:60, px:"deco_stall", unless:"b1_bell", talk:"b1_pro_folk3" });
+  town({ id:"apples_down", x:65, y:60, px:"deco_stall", pose:"tipped", when:"b1_bell", unless:"b1_pro_done", talk:"b1_pro_apples_down" });
   for (const [i, x, y, d] of [[1, 94, 66, "right"], [2, 93, 66, "left"], [3, 95, 66, "left"], [4, 94, 67, "up"]])   // a crowd on the ford
     town({ id:"bridge_crowd" + i, x, y, dir:d, unless:"b1_bell", look:{ hair: i % 2 ? "#ddd" : "#333" }, talk:"b1_pro_bridge_fair" });
   // P3: the attack. Hounds pour in from the east gate, then hold the square and the street (touching one turns Wren back).
