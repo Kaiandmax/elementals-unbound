@@ -98,7 +98,7 @@ const PX_DECO = {
   dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:1.25, solid:0.3 },
   hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:1.1, solid:0.45 },
   barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:78/32, solid:0.12 }, pine:{ img:"tree_pine2", w:58/32, solid:0.12 }, bush:{ img:"bush", w:40/32, solid:0.5 }, bush2:{ img:"bush2", w:39/32, solid:0.5 },
-  stall:{ img:"deco_stall", w:1.9, solid:0.4 }, stall2:{ img:"deco_stall2", w:1.9, solid:0.4 }, reeds:{ img:"deco_reeds", w:35/32, solid:0 },
+  stall:{ img:"deco_stall", w:66/32, solid:0.4 }, stall2:{ img:"deco_stall2", w:66/32, solid:0.4 }, reeds:{ img:"deco_reeds", w:35/32, solid:0 },
   reeds2:{ img:"deco_reeds2", w:27/32, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
   tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
   cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:1.35, solid:0.5 },
@@ -295,7 +295,7 @@ function rpgPxAnalyse(m, id){
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     const ch = m.rows[y][x], Ls = PX_OBJ[ch]; if (!Ls) continue;
     const img = Ls[Math.floor(rpgHash(x, y, 9) * Ls.length)], tree = img.startsWith("tree"), im = rpgPxImg(img); if (!im) continue;
-    const rock = img.startsWith("rock"), sc = tree || rock ? 1 : 0.9 + rpgHash(x, y, 11) * 0.25;   // kit trees (#215) and rocks (tools/art/rocks.py) are drawn at native size (artpx/STYLE.md)
+    const rock = img.startsWith("rock"), sc = tree || rock || img === "tent" ? 1 : 0.9 + rpgHash(x, y, 11) * 0.25;   // kit trees (#215) and rocks (tools/art/rocks.py) and the tent (tools/art/stall.py) are drawn at native size (artpx/STYLE.md)
     const jx = (rpgHash(x, y, 12) - 0.5) * (tree ? 12 : 8), jy = (rpgHash(x, y, 13) - 0.5) * (tree ? 8 : 4);
     const W2 = im.width * sc, H2 = im.height * sc, L = x*T + T/2 - W2/2 + jx, Y = y*T + T - H2 + jy + (tree ? 5 : 1);
     spr({ img, L, Y, w: W2, h: H2, flip: rpgHash(x, y, 14) < 0.5, foot: y + 0.88 + jy/T, band: tree ? null : [Y + H2 * 0.55, Y + H2 - 1], tree });
