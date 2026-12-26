@@ -83,7 +83,7 @@ const PX_HOUSE_WHEN = { hearthvale: { "82,78":[ { unless:"b1_pro_done", img:"kit
 const PX_HOUSE_DOOR = { kit_mill:0.3, kit_weaver:0.3, kit_barn:0.417, kit_singer:0.375, kit_hall:0.5, kit_smithy:0.375, kit_inn:0.643, kit_cat:0.5, kit_bakery:0.583, kit_gatehouse:0.5, kit_tanners:0.167, kit_notbuying:0.625, kit_snoring:0.375, kit_boots:0.312, kit_burnt:0.625, kit_pruett:0.5, kit_ruin:0.625,
   house_cottage1:0.3, house_cottage2:0.33, house_shop:0.5, house_tavern:0.33, house_mill:0.3, house_hall:0.365, house_smithy:0.31,
   house_barn:0.4, house_ruin:0.58, house_thatch:0.2 };
-// Furniture for groups of table tiles ("t"): by the group's shape. Wall pieces stand against a back wall.
+// Furniture for groups of table tiles ("t"): by the group's shape (table, counter, cabinet, shelf drawn by tools/art/furniture.py, sized to the groups so they draw at about scale 1). Wall pieces stand against a back wall.
 const PX_FURN = { one:["furn_barrel","furn_crates","furn_plant","furn_cabinet"], wide:"furn_counter", block:"furn_table", wall:["furn_shelf","furn_hearth"] };
 // Named furniture per map (top-left tile of a table group).
 const PX_FURN_AT = { house: { "2,1":"furn_hearth", "5,1":"furn_shelf", "9,1":"furn_cabinet" }, hall_ford: { "2,1":"furn_shelf", "11,1":"furn_shelf" },
@@ -95,13 +95,13 @@ const PX_DECO = {
   planter:{ img:"deco_planter", w:1.35, solid:0.55 }, barrels:{ img:"deco_barrels", w:1.3, solid:0.45 }, cart:{ img:"deco_cart", w:58/32, solid:0.4 },
   woodpile:{ img:"deco_woodpile", w:1.25, solid:0.45 }, laundry:{ img:"deco_laundry", w:2.6, solid:0.12 }, hedge:{ img:"deco_hedge", w:1, solid:0.6 },
   bed:{ img:"deco_bed", w:1.2, solid:0.8 }, rug:{ img:"deco_rug", w:2.6, flat:true }, wardrobe:{ img:"deco_wardrobe", w:1.15, solid:0.3 },
-  dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:1.25, solid:0.3 },
-  hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:42/32, solid:0.45 },
+  dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:34/32, solid:0.3 },
+  hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:32/32, solid:0.4 }, crates:{ img:"furn_crates", w:42/32, solid:0.45 },
   barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:78/32, solid:0.12 }, pine:{ img:"tree_pine2", w:58/32, solid:0.12 }, bush:{ img:"bush", w:40/32, solid:0.5 }, bush2:{ img:"bush2", w:39/32, solid:0.5 },
   stall:{ img:"deco_stall", w:66/32, solid:0.4 }, stall2:{ img:"deco_stall2", w:66/32, solid:0.4 }, reeds:{ img:"deco_reeds", w:35/32, solid:0 },
   reeds2:{ img:"deco_reeds2", w:27/32, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
-  tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
-  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:54/32, solid:0.5 },
+  tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:100/32, solid:0.45 }, table:{ img:"furn_table", w:68/32, solid:0.5 },
+  cabinet:{ img:"furn_cabinet", w:34/32, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:54/32, solid:0.5 },
   stove:{ img:"deco_stove", w:1.05, solid:0.22 }
 };
 // [deco, x centre, y feet] per map. Brindle Ford (v0.89): the square has the well, stalls and benches where the fire was;
