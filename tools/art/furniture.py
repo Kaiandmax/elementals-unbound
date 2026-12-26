@@ -8,7 +8,7 @@ above. Colours come from artpx/palette.png; light from the top left; a one-pixel
 the table-tile groups they fill so they draw at about scale 1 (rpg/worldpx.js furniture loop and PX_DECO).
 Deterministic.
 
-    python3 tools/art/furniture.py            # writes artpx/furn_table, furn_counter, furn_cabinet, furn_shelf, furn_plant, deco_rug
+    python3 tools/art/furniture.py            # writes artpx/furn_table, furn_counter, furn_cabinet, furn_shelf, furn_plant, deco_rug, deco_bed, deco_wardrobe, deco_banner
     python3 tools/art/furniture.py --sheet S  # also writes a 4x preview sheet to S (next to Dad)
 
 furn_table   = a plank table with a cloth runner (2x2 't' groups: the mill house, the inn, the tanner's).
@@ -313,9 +313,126 @@ def rug():
     return cv.image(LINE)
 
 
+def bed():
+    """A wooden bed seen from above (PX_DECO bed): headboard against the wall at the top, the mattress running
+    down the screen with a pillow and a patchwork quilt, a low footboard at the bottom. The old RD bed was
+    drawn at an angle (the wrong projection for the kit)."""
+    W, H = 34, 54
+    cv = Canvas(W, H)
+    # headboard: posts with round caps and a panel between them, standing up from the wall
+    cv.rect(0, 2, W - 1, 11, WOOD[2])
+    cv.rect(0, 2, W - 1, 2, WOOD[4])
+    for px in (0, W - 4):
+        cv.rect(px, 0, px + 3, 13, WOOD[3])
+        cv.rect(px, 0, px, 13, WOOD[4]); cv.rect(px + 3, 0, px + 3, 13, WOOD[1])
+        cv.rect(px + 1, 0, px + 2, 0, WOOD[4])
+    panel(cv, 5, 4, W - 6, 10)
+    # frame sides seen from above, mattress between
+    m0, m1 = 12, H - 8
+    cv.rect(0, m0, 1, m1 + 2, WOOD[3]); cv.rect(W - 2, m0, W - 1, m1 + 2, WOOD[1])
+    cv.rect(2, m0, W - 3, m1, CREAM[1])
+    cv.rect(2, m0, 2, m1, CREAM[2])
+    # pillow
+    cv.rect(5, m0 + 1, W - 6, m0 + 7, CREAM[2])
+    cv.rect(5, m0 + 7, W - 6, m0 + 7, CREAM[0])
+    cv.rect(W - 6, m0 + 1, W - 6, m0 + 7, CREAM[0])
+    cv.rect(9, m0 + 4, W - 10, m0 + 4, CREAM[1])                # its dent
+    # quilt: folded back edge, then patchwork squares, lit left
+    q0 = m0 + 10
+    cv.rect(2, q0, W - 3, q0 + 2, CREAM[2])
+    cv.rect(2, q0 + 2, W - 3, q0 + 2, CREAM[0])
+    patches = [RED, BLUE, OCHRE, GREEN, [CREAM[0], CREAM[1], CREAM[2]]]
+    sz = 6
+    for y in range(q0 + 3, m1 + 1):
+        for x in range(2, W - 2):
+            i = ((x - 2) // sz) + ((y - q0 - 3) // sz) * 2
+            col = patches[(i * 3 + (y - q0 - 3) // sz) % len(patches)]
+            c = col[1]
+            if (x - 2) % sz == 0 or (y - q0 - 3) % sz == 0:
+                c = col[0]                                      # the seams
+            elif x < 6:
+                c = col[2] if len(col) > 2 else col[1]
+            cv.put(x, y, c)
+    cv.rect(W - 3, q0 + 3, W - 3, m1, (39, 20, 14))             # quilt hangs over the right edge: shade
+    # footboard: a low rail across the bottom with two short posts
+    f0 = m1 + 1
+    cv.rect(0, f0, W - 1, H - 3, WOOD[2])
+    cv.rect(0, f0, W - 1, f0, WOOD[4])
+    cv.rect(0, f0 + 1, W - 1, f0 + 1, WOOD[3])
+    for px in (0, W - 4):
+        cv.rect(px, f0 - 1, px + 3, H - 1, WOOD[3])
+        cv.rect(px, f0 - 1, px, H - 1, WOOD[4]); cv.rect(px + 3, f0 - 1, px + 3, H - 1, WOOD[1])
+    cv.rect(4, H - 3, W - 5, H - 3, WOOD[1])
+    return cv.image(LINE)
+
+
+def wardrobe():
+    """A tall two-door wardrobe against the wall (PX_DECO wardrobe), front-facing like the cabinet."""
+    W, H = 36, 58
+    cv = Canvas(W, H)
+    cv.rect(0, 0, W - 1, 5, WOOD[3])                            # cornice, top seen from above
+    cv.rect(0, 0, W - 1, 1, WOOD[4])
+    cv.rect(0, 5, W - 1, 5, WOOD[1])
+    b0, b1 = 6, H - 5
+    cv.rect(1, b0, W - 2, b1, WOOD[2])
+    cv.rect(1, b0, 2, b1, WOOD[3]); cv.rect(W - 3, b0, W - 2, b1, WOOD[1])
+    mid = W // 2
+    for x0, x1 in ((4, mid - 1), (mid + 1, W - 5)):             # two doors, each with two panels
+        panel(cv, x0, b0 + 3, x1, b0 + 20)
+        panel(cv, x0, b0 + 24, x1, b1 - 3)
+    cv.rect(mid, b0 + 1, mid, b1 - 1, WOOD[0])                  # the gap between the doors
+    for x in (mid - 3, mid + 2):                                # iron pulls
+        cv.rect(x, b0 + 20, x + 1, b0 + 25, IRON[1])
+        cv.put(x, b0 + 20, IRON[3])
+    cv.rect(0, b1 + 1, W - 1, b1 + 2, WOOD[3])                  # plinth
+    cv.rect(0, b1 + 1, W - 1, b1 + 1, WOOD[4])
+    for x in (1, W - 6):                                        # bun feet
+        cv.rect(x, b1 + 3, x + 4, H - 1, WOOD[1])
+        cv.put(x + 1, b1 + 3, WOOD[2])
+    return cv.image(LINE)
+
+
+def banner():
+    """A hunters' hall banner hanging on the wall (PX_DECO banner, hang): a pole with knobs, a green cloth
+    with an ochre border cut to a point, and a gold leaf-and-card mark (no lettering)."""
+    W, H = 26, 46
+    cv = Canvas(W, H)
+    cv.rect(0, 1, W - 1, 2, WOOD[3])                            # pole
+    cv.rect(0, 1, W - 1, 1, WOOD[4])
+    for x in (0, W - 2):
+        cv.rect(x, 0, x + 1, 3, OCHRE[1]); cv.put(x, 0, OCHRE[2])
+    x0, x1, top, sq = 2, W - 3, 3, H - 10
+    cx = (x0 + x1) / 2
+    for y in range(top, H):
+        half = (x1 - x0) / 2 if y < sq else (x1 - x0) / 2 * (H - 1 - y) / (H - 1 - sq)
+        for x in range(x0, x1 + 1):
+            d = abs(x - cx)
+            if d > half + 0.3:
+                continue
+            edge = d > half - 2.2 or y < top + 2
+            if edge:
+                c = OCHRE[2] if x < cx else OCHRE[1]
+            else:
+                fold = (x - x0) % 7                             # soft vertical folds
+                c = GREEN[2] if fold < 2 else GREEN[0] if fold == 6 else GREEN[1]
+            cv.put(x, y, c)
+    # the mark: a card with a leaf on it
+    mx, my = int(cx) - 5, 13
+    cv.rect(mx, my, mx + 8, my + 12, OCHRE[1])
+    cv.rect(mx, my, mx + 8, my, OCHRE[2]); cv.rect(mx, my, mx, my + 12, OCHRE[2])
+    cv.rect(mx + 8, my, mx + 8, my + 12, OCHRE[0]); cv.rect(mx, my + 12, mx + 8, my + 12, OCHRE[0])
+    for k in range(7):                                          # the leaf: a slanted oval with a vein
+        lx, ly = mx + 2 + k * 0.7, my + 9 - k
+        for dx in (-1, 0, 1):
+            cv.put(int(lx + dx + 1), int(ly), GREEN[2] if dx < 0 else GREEN[1])
+        cv.put(int(lx + 1), int(ly), CREAM[1] if k % 2 else GREEN[0])
+    return cv.image(LINE)
+
+
 def main():
     out = {"furn_table": table(), "furn_counter": counter(), "furn_cabinet": cabinet(),
-           "furn_shelf": shelf(), "furn_plant": plant(), "deco_rug": rug()}
+           "furn_shelf": shelf(), "furn_plant": plant(), "deco_rug": rug(),
+           "deco_bed": bed(), "deco_wardrobe": wardrobe(), "deco_banner": banner()}
     for n, im in out.items():
         im.save(os.path.join(ART, n + ".png"))
         print(n, im.size)
