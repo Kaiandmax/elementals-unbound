@@ -98,8 +98,8 @@ const PX_DECO = {
   dresser:{ img:"deco_dresser", w:1.3, solid:0.3 }, banner:{ img:"deco_banner", w:0.75, hang:true }, shelf:{ img:"furn_shelf", w:1.25, solid:0.3 },
   hearth:{ img:"furn_hearth", w:1.35, solid:0.3 }, plant:{ img:"furn_plant", w:1, solid:0.4 }, crates:{ img:"furn_crates", w:1.1, solid:0.45 },
   barrel:{ img:"furn_barrel", w:0.8, solid:0.45 }, tree:{ img:"tree_oak1", w:78/32, solid:0.12 }, pine:{ img:"tree_pine2", w:58/32, solid:0.12 }, bush:{ img:"bush", w:40/32, solid:0.5 }, bush2:{ img:"bush2", w:39/32, solid:0.5 },
-  stall:{ img:"deco_stall", w:1.9, solid:0.4 }, stall2:{ img:"deco_stall2", w:1.9, solid:0.4 }, reeds:{ img:"deco_reeds", w:1.15, solid:0 },
-  reeds2:{ img:"deco_reeds2", w:1.1, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
+  stall:{ img:"deco_stall", w:1.9, solid:0.4 }, stall2:{ img:"deco_stall2", w:1.9, solid:0.4 }, reeds:{ img:"deco_reeds", w:35/32, solid:0 },
+  reeds2:{ img:"deco_reeds2", w:27/32, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
   tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
   cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:1.35, solid:0.5 },
   stove:{ img:"deco_stove", w:1.05, solid:0.22 }
