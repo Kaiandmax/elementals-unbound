@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-26 19:20 UTC (quiet: only #231 interior furniture art since, no fights, cards or loot).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-26 21:20 UTC (quiet: only #232 rug art since, no fights, cards or loot).
 
 ## Standing decisions (designer, dated)
 
