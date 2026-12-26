@@ -91,7 +91,7 @@ const PX_FURN_AT = { house: { "2,1":"furn_hearth", "5,1":"furn_shelf", "9,1":"fu
 // Decorations placed by hand: w is the drawn width in tiles; solid is how much of the picture, from the bottom, blocks walking;
 // flat ones (rugs) lie under everything; hang ones are on a wall and never block.
 const PX_DECO = {
-  well:{ img:"deco_well", w:1.6, solid:0.4 }, lamp:{ img:"deco_lamp", w:0.46, solid:0.1 }, bench:{ img:"deco_bench", w:1.5, solid:0.45 },
+  well:{ img:"deco_well", w:1.6, solid:0.4 }, lamp:{ img:"deco_lamp", w:0.46, solid:0.1 }, bench:{ img:"deco_bench", w:50/32, solid:0.45 },
   planter:{ img:"deco_planter", w:1.35, solid:0.55 }, barrels:{ img:"deco_barrels", w:1.3, solid:0.45 }, cart:{ img:"deco_cart", w:58/32, solid:0.4 },
   woodpile:{ img:"deco_woodpile", w:1.25, solid:0.45 }, laundry:{ img:"deco_laundry", w:2.6, solid:0.12 }, hedge:{ img:"deco_hedge", w:1, solid:0.6 },
   bed:{ img:"deco_bed", w:1.2, solid:0.8 }, rug:{ img:"deco_rug", w:2.6, flat:true }, wardrobe:{ img:"deco_wardrobe", w:1.15, solid:0.3 },
@@ -101,7 +101,7 @@ const PX_DECO = {
   stall:{ img:"deco_stall", w:66/32, solid:0.4 }, stall2:{ img:"deco_stall2", w:66/32, solid:0.4 }, reeds:{ img:"deco_reeds", w:35/32, solid:0 },
   reeds2:{ img:"deco_reeds2", w:27/32, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
   tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:2.6, solid:0.45 }, table:{ img:"furn_table", w:1.9, solid:0.5 },
-  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:1.35, solid:0.5 },
+  cabinet:{ img:"furn_cabinet", w:1.1, solid:0.3 }, millstones:{ img:"furn_millstones", w:2.3, solid:0.45 }, sacks:{ img:"deco_sacks", w:54/32, solid:0.5 },
   stove:{ img:"deco_stove", w:1.05, solid:0.22 }
 };
 // [deco, x centre, y feet] per map. Brindle Ford (v0.89): the square has the well, stalls and benches where the fire was;

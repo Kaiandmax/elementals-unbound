@@ -9,6 +9,7 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `rock1`-`rock3` | Rocks in the kit style, native size | Drawn in code by `tools/art/rocks.py` (no Retro Diffusion), 2026-12-25 |
 | `deco_stall`, `deco_stall2`, `tent` | Market stalls (fruit and veg; bread and cheese) and the fair tent, front-facing, native size | Drawn in code by `tools/art/stall.py` (no Retro Diffusion), 2026-12-26 |
 | `furn_crates`, `deco_cart` | Two stacked crates with a grain sack; a two-wheeled hay cart seen from the side; front-facing, native size | Drawn in code by `tools/art/props.py` (no Retro Diffusion), 2026-12-26 |
+| `deco_bench`, `deco_sacks` | A plank bench with a backrest, facing the camera; a pile of three grain sacks (the carried sack is the top of `deco_sacks`); native size | Drawn in code by `tools/art/props.py` (no Retro Diffusion), 2026-12-26 |
 | `tree_oak1-3`, `tree_pine1-2`, `tree_dead`, `bush`, `bush2` | Kit trees and bushes in the locked style (artpx/STYLE.md), native size, drawn unscaled (2026-12-24, #215). Prompt: "a single leafy oak tree / tall evergreen pine / small round shrub / dead leafless tree ..., seen from the front in top-down oblique projection like a 16-bit JRPG town map, clean dark outlines, flat soft shading with light from the top left, on a plain white background, no ground, no shadow"; oaks 80x96, pines 64x104, bushes 48x40, dead 72x88; 16-colour `char_dad` as the reference image | `rd_core__topdown`, background removed, trimmed |
 | `house_*` | Buildings, scaled to their map footprint | `rd_pro__fantasy` |
 | `char_*` | Hero (front, back, side from `rd_advanced_animation__rotate`), clerk, townsfolk | `rd_core__fantasy` |
@@ -23,7 +24,7 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `house_hall`, `house_smithy`, `house_barn`, `house_ruin`, `house_thatch` | Brindle Ford's branch hall, smithy, hall barn, the house burnt in the fire, thatched cottages (v0.89) | `rd_pro__fantasy`, background removed |
 | `deco_barge`, `deco_reeds*`, `deco_garden*`, `deco_tower` | The Hollin's Cross barge, millpond reeds, cottage gardens, the watchtower with the alarm bell (v0.89) | `rd_core__fantasy`, background removed |
 
-| `furn_millstones`, `deco_sacks` | Calder Mill's millstones with the hopper and flour chute, and a stack of grain sacks (Chapter 1's morning work; the carried sack is the top of `deco_sacks`) (v0.116) | `rd_core__fantasy`, background removed |
+| `furn_millstones` | Calder Mill's millstones with the hopper and flour chute (Chapter 1's morning work) (v0.116) | `rd_core__fantasy`, background removed |
 
 | `deco_stove`, `deco_goat` | The branch hall's pot-bellied stove with its kettle, and the goat that got through the east gate (Chapter 2) (v0.118) | `rd_core__fantasy`, background removed, trimmed (the goat mirrored to face left) |
 
