@@ -52,7 +52,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 1. Playtest Pell's final with the designer: Ch8 wired (#210, checked 2026-12-24 19:11 UTC: b1_coll wind_flock L3 -5, b1_pell fire_academy L5 -6 lossOk, both endings). Task posted m-1798139483193-tcg (task t-tcg-pellplaytest, blocked on you). With the answer: feel note to Balance if the -6 should move, record in `design/book1.md`. Don't re-ask before 2026-12-26.
 2. When Story posts them: Hattie Brask's Copper deck and any change to the tournament bracket.
-3. All Book 1 scene sheets (Ch0-9, interlude 00b) checked, Ch5 wiring checked; recheck only when Story changes a battle, loot find or boss. Game Dev's interlude wiring (#208) checked 2026-12-24 17:12 UTC: matches. Ch9 restage (#212, checked 21:10 UTC) stages no battle or loot (badges, Pell sells the deck, mill): Book 1 restage complete. #213/#214 (Ch9 words, scene checks; checked 23:10 UTC) and #215 (palisade, kit trees; checked 2026-12-25 01:11 UTC) and #218 (field fences; checked 05:11 UTC) and #219 (lanes; checked 07:10 UTC) and #220 (rocks; checked 09:10 UTC) and #221 (art palette tools; checked 17:10 UTC) and #222 (Jessa/Pell sprites; checked 19:10 UTC) and #223 (Ford fields ground; checked 21:10 UTC) and #224 (sand texture; checked 23:10 UTC) change no battle or loot.
+3. All Book 1 scene sheets (Ch0-9, interlude 00b) checked, Ch5 wiring checked; recheck only when Story changes a battle, loot find or boss. Game Dev's interlude wiring (#208) checked 2026-12-24 17:12 UTC: matches. Ch9 restage (#212, checked 21:10 UTC) stages no battle or loot (badges, Pell sells the deck, mill): Book 1 restage complete. #213/#214 (Ch9 words, scene checks; checked 23:10 UTC) and #215 (palisade, kit trees; checked 2026-12-25 01:11 UTC) and #218 (field fences; checked 05:11 UTC) and #219 (lanes; checked 07:10 UTC) and #220 (rocks; checked 09:10 UTC) and #221 (art palette tools; checked 17:10 UTC) and #222 (Jessa/Pell sprites; checked 19:10 UTC) and #223 (Ford fields ground; checked 21:10 UTC) and #224 (sand texture; checked 23:10 UTC) and #225 (cliff faces; checked 2026-12-26 01:10 UTC) change no battle or loot.
 4. **Card art order sent 2026-12-25 03:12 UTC** (m-1798168324412-tcg, task t-tcg-cardart done). #216 painted the Starters, Fire/Water Commons, 42 Earth Commons. 46 cards a player meets in Book 1 were still unpainted; order given: Wind/Lightning hall decks, Pell (fire_academy) + Stag (fire_fury), Book 1 decks' Manifests, the other loot Manifests, then catalogs (bosses' Manifests first once placed). Each painting is made from the card's name and text: tell Game Dev when a card is renamed or reworked (d-1798163000000). Coverage script: for each b1_* encounter deck + hall decks, main + manifests not in `cardart/` (`globalThis.__sim` after requiring `tools/engine.js`).
 
 ## Open threads
@@ -68,7 +68,7 @@ Read this first every session. Charter: `studio/roles/tcg.md`. Lane: what cards 
 
 ## Gotchas
 
-- **Stale clone:** a check-in clone's local `main` can diverge from origin (shallow history); `git fetch` then `git reset --hard origin/main`.
+- **Stale clone:** a check-in clone's local `main` can diverge from origin (shallow history; 50/50 on 2026-12-26, all old commits already upstream under other hashes); `git fetch` then `git reset --hard origin/main`.
 
 - GitHub: only `gh api` (REST) works; the `mcp__github__` tools and `gh pr` are gone.
   - Merge with `gh api -X PUT repos/Kaiandmax/elementals-unbound/pulls/N/merge -f merge_method=squash`.
