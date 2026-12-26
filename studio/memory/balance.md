@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-25 23:20 UTC (quiet: only #224 sand texture since, no fights, cards or loot).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-26 01:20 UTC (quiet: only #225 cliff art since, no fights, cards or loot).
 
 ## Standing decisions (designer, dated)
 
