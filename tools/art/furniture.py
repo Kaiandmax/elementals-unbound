@@ -8,7 +8,8 @@ above. Colours come from artpx/palette.png; light from the top left; a one-pixel
 the table-tile groups they fill so they draw at about scale 1 (rpg/worldpx.js furniture loop and PX_DECO).
 Deterministic.
 
-    python3 tools/art/furniture.py            # writes artpx/furn_table, furn_counter, furn_cabinet, furn_shelf, furn_plant, deco_rug, deco_bed, deco_wardrobe, deco_banner
+    python3 tools/art/furniture.py            # writes artpx/furn_table, furn_counter, furn_cabinet, furn_shelf, furn_plant, deco_rug, deco_bed, deco_wardrobe, deco_banner,
+                                              # furn_hearth, furn_barrel, furn_millstones
     python3 tools/art/furniture.py --sheet S  # also writes a 4x preview sheet to S (next to Dad)
 
 furn_table   = a plank table with a cloth runner (2x2 't' groups: the mill house, the inn, the tanner's).
@@ -429,10 +430,217 @@ def banner():
     return cv.image(LINE)
 
 
+FIRE = [(106, 54, 24), (183, 102, 14), (239, 169, 36), (218, 209, 183)]   # flame, outside .. core
+SOOT = [(7, 4, 3), (44, 30, 26)]
+
+
+def stones(cv, x0, y0, x1, y1, seed, rows=5):
+    """Fieldstone courses: staggered blocks in the rock greys, lit top left, mortar lines between."""
+    for y in range(y0, y1 + 1):
+        r = (y - y0) // rows
+        k = (y - y0) % rows
+        off = (r * 5 + seed) % 9
+        for x in range(x0, x1 + 1):
+            if k == rows - 1:
+                c = STONE[0]                                    # mortar under each course
+            else:
+                bx = (x - x0 + off) // 9
+                kx = (x - x0 + off) % 9
+                if kx == 8:
+                    c = STONE[0]
+                else:
+                    shade = (bx * 7 + r * 3 + seed) % 4
+                    c = STONE[3] if k == 0 or kx == 0 else STONE[2] if shade else STONE[1]
+            cv.put(x, y, c)
+
+
+def hearth():
+    """A fieldstone hearth against the wall (PX_FURN wall pieces; the mill house and the inn): a chimney
+    breast, an oak mantel with two candles and a jug, the firebox with a pot on a crane over the flames.
+    The fire sits about 60% down, where rpg/worldpx.js puts the hearth's light pool."""
+    W, H = 32, 50
+    cv = Canvas(W, H)
+    stones(cv, 7, 0, W - 8, 13, 2, rows=4)                     # chimney breast
+    m = 14                                                      # the mantel: a beam seen from the front, top lit
+    cv.rect(0, m, W - 1, m + 3, WOOD[3])
+    cv.rect(0, m, W - 1, m, WOOD[4])
+    cv.rect(0, m + 3, W - 1, m + 3, WOOD[1])
+    for x in (3, 26):                                           # candles with flames
+        cv.rect(x, m - 5, x + 1, m - 1, CREAM[1])
+        cv.put(x, m - 5, CREAM[2])
+        cv.put(x, m - 7, FIRE[2]); cv.put(x, m - 6, FIRE[3]); cv.put(x + 1, m - 6, FIRE[1])
+    for y in range(m - 6, m):                                   # a small clay jug between the candles
+        half = [1, 1, 2, 2, 2, 1][y - (m - 6)]
+        for x in range(21 - half, 22 + half):
+            cv.put(x, y, CLAY[2] if x <= 21 else CLAY[1])
+    b0 = m + 4                                                  # the stone surround and the firebox
+    stones(cv, 0, b0, W - 1, H - 4, 5, rows=5)
+    fx0, fx1, fy0 = 6, W - 7, b0 + 6
+    for y in range(fy0, H - 4):                                 # arched opening, sooty inside
+        for x in range(fx0, fx1 + 1):
+            cx = (fx0 + fx1) / 2
+            if y < fy0 + 3 and abs(x - cx) > (fx1 - fx0) / 2 - (fy0 + 3 - y) * 1.4:
+                continue
+            cv.put(x, y, SOOT[1] if y < fy0 + 6 else SOOT[0])
+    cv.rect(fx0 + 1, fy0 + 1, fx1 - 1, fy0 + 1, SOOT[0])
+    # the crane and the pot
+    cv.rect(fx0 + 2, fy0 + 2, fx0 + 2, fy0 + 9, IRON[1])
+    cv.rect(fx0 + 2, fy0 + 2, fx0 + 11, fy0 + 2, IRON[1])
+    cv.put(fx0 + 11, fy0 + 3, IRON[2])
+    for y in range(fy0 + 4, fy0 + 11):                          # pot: a round iron belly with a rim
+        half = [4, 5, 6, 6, 6, 5, 4][y - fy0 - 4]
+        for x in range(fx0 + 11 - half, fx0 + 12 + half):
+            d = x - (fx0 + 11)
+            cv.put(x, y, IRON[3] if d < -half + 2 and y < fy0 + 8 else IRON[2] if d < 1 else IRON[1])
+    cv.rect(fx0 + 5, fy0 + 4, fx0 + 17, fy0 + 4, IRON[0])
+    # flames over the logs, shaped by a small fixed pattern (no randomness)
+    base = H - 6
+    for x in range(fx0 + 1, fx1):
+        t = x - fx0
+        h = [3, 5, 4, 7, 5, 8, 6, 9, 6, 7, 5, 6, 4, 5, 3, 3, 2][min(t, 16)] - 1
+        for k in range(h):
+            y = base - k
+            c = FIRE[3] if k < h * 0.3 and 5 < t < 13 else FIRE[2] if k < h * 0.6 else FIRE[1] if k < h - 1 else FIRE[0]
+            cv.put(x, y, c)
+    for x0, x1 in ((fx0 + 1, fx0 + 9), (fx0 + 8, fx1 - 1)):     # two crossed logs, embers under
+        cv.rect(x0, base + 1, x1, base + 1, WOOD[2])
+        cv.rect(x0, base + 1, x0, base + 1, WOOD[4])
+    for x in range(fx0 + 1, fx1, 3):
+        cv.put(x, base, RED[2])
+    cv.rect(0, H - 4, W - 1, H - 1, STONE[2])                  # hearthstone, seen from above
+    cv.rect(0, H - 4, W - 1, H - 4, STONE[3])
+    cv.rect(0, H - 1, W - 1, H - 1, STONE[1])
+    return cv.image(LINE)
+
+
+def barrel():
+    """An upright oak barrel (PX_DECO barrel, PX_FURN one): staves with a bulge, three iron hoops, the lid
+    seen from above."""
+    W, H = 24, 32
+    cv = Canvas(W, H)
+    cx = (W - 1) / 2
+    top = 6
+    half0 = W / 2 - 2
+    for y in range(top // 2, H):                                # staves, bulging at the middle
+        t = max(y - top, 0) / (H - 1 - top)
+        half = half0 + 2 * math.sin(math.pi * t)
+        for x in range(W):
+            d = x - cx
+            if abs(d) > half:
+                continue
+            u = (d + half) / (2 * half)
+            c = WOOD[4] if u < 0.28 else WOOD[3] if u < 0.62 else WOOD[2] if u < 0.86 else WOOD[1]
+            if (x - int(cx - half)) % 4 == 3 and 0.1 < u < 0.92:
+                c = WOOD[2] if u < 0.62 else WOOD[1]            # stave joints
+            cv.put(x, y, c)
+    ry = top / 2
+    for y in range(0, top + 1):                                 # the lid: an ellipse of boards seen from above
+        for x in range(W):
+            e = ((x - cx) / half0) ** 2 + ((y - ry) / ry) ** 2
+            if e > 1:
+                continue
+            c = WOOD[2] if e > 0.6 else WOOD[4] if (x // 4) % 2 else WOOD[3]
+            if e > 0.6 and y < ry:
+                c = WOOD[3]                                     # the far rim catches the light
+            cv.put(x, y, c)
+    for hy in (top + 2, top + 12, H - 4):                       # iron hoops
+        t = (hy - top) / (H - 1 - top)
+        half = W / 2 - 2 + 2 * math.sin(math.pi * t)
+        for x in range(int(cx - half + 0.5), int(cx + half + 0.5) + 1):
+            u = (x - cx + half) / (2 * half)
+            cv.put(x, hy, IRON[3] if u < 0.3 else IRON[2] if u < 0.7 else IRON[1])
+            cv.put(x, hy + 1, IRON[1] if u < 0.7 else IRON[0])
+    return cv.image(LINE)
+
+
+def millstones():
+    """The mill's grinding floor (PX_DECO millstones, the mill interior, Chapter 1): a pair of millstones in
+    a wooden casing (the vat), front-facing like the kit, on an oak frame; the hopper above on its shoe, and
+    a spout dropping meal into a sack at the front."""
+    W, H = 72, 70
+    cv = Canvas(W, H)
+    # oak frame (the hurst): two front posts, a top rail, a bottom rail
+    fy0 = 42
+    for x in (4, W - 9):
+        cv.rect(x, fy0, x + 4, H - 1, WOOD[2])
+        cv.rect(x, fy0, x, H - 1, WOOD[3]); cv.rect(x + 4, fy0, x + 4, H - 1, WOOD[1])
+    cv.rect(0, fy0, W - 1, fy0 + 4, WOOD[3])
+    cv.rect(0, fy0, W - 1, fy0, WOOD[4]); cv.rect(0, fy0 + 4, W - 1, fy0 + 4, WOOD[1])
+    cv.rect(4, H - 9, W - 5, H - 7, WOOD[2])
+    cv.rect(4, H - 9, W - 5, H - 9, WOOD[3])
+    # the vat: a round wooden casing round the stones, its top an ellipse seen from above
+    vx0, vx1, vtop, vbot = 10, W - 11, 24, fy0
+    cx = (vx0 + vx1) / 2
+    rx, ry = (vx1 - vx0) / 2, 7
+    for y in range(vtop, vbot + 1):
+        for x in range(vx0, vx1 + 1):
+            u = (x - vx0) / (vx1 - vx0)
+            c = WOOD[4] if u < 0.22 else WOOD[3] if u < 0.6 else WOOD[2] if u < 0.85 else WOOD[1]
+            if (x - vx0) % 6 == 5:
+                c = WOOD[2] if u < 0.6 else WOOD[1]
+            cv.put(x, y, c)
+    for hy in (vtop + ry + 3, vbot - 3):                         # iron bands round the vat
+        for x in range(vx0, vx1 + 1):
+            u = (x - vx0) / (vx1 - vx0)
+            cv.put(x, hy, IRON[3] if u < 0.3 else IRON[2] if u < 0.7 else IRON[1])
+    # the top: the vat's rim, and the runner stone inside it with its eye
+    cy = vtop
+    for y in range(cy - ry, cy + ry + 1):
+        for x in range(vx0, vx1 + 1):
+            e = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+            if e > 1:
+                continue
+            if e > 0.72:
+                c = WOOD[4] if y < cy else WOOD[2]              # rim
+            else:
+                ring = int(e * 7)
+                c = STONE[3] if (x - cx) + (y - cy) * 2 < -6 else STONE[2]
+                if ring in (2, 4) and (x + y) % 3 == 0:
+                    c = STONE[1]                                # dressing furrows
+                if e < 0.05:
+                    c = SOOT[1]                                 # the eye
+            cv.put(x, y, c)
+    # the hopper: an open wooden box tapering down to the eye, on a cross-beam
+    cv.rect(vx0 - 4, cy - 2, vx1 + 4, cy - 1, WOOD[2])
+    cv.rect(vx0 - 4, cy - 2, vx1 + 4, cy - 2, WOOD[3])
+    hx0, hx1, hy0, hy1 = int(cx) - 12, int(cx) + 12, 0, cy - 3
+    for y in range(hy0, hy1 + 1):
+        t = (y - hy0) / (hy1 - hy0)
+        a, b = hx0 + int(t * 7), hx1 - int(t * 7)
+        for x in range(a, b + 1):
+            u = (x - a) / max(b - a, 1)
+            c = WOOD[3] if u < 0.5 else WOOD[2]
+            if y < 3:
+                c = CREAM[1] if 2 < x - a < b - a - 2 and y > 0 else WOOD[4]   # grain heaped in the open top
+            if y >= 3 and (y - 3) % 5 == 4:
+                c = WOOD[1]                                     # board seams
+            cv.put(x, y, c)
+    # the spout and the sack catching meal at the front
+    sx, sy = int(cx) + 2, fy0 + 2
+    cv.rect(sx, sy, sx + 6, sy + 3, WOOD[3])
+    cv.rect(sx, sy, sx + 6, sy, WOOD[4])
+    for k in range(5):                                          # the falling meal
+        cv.put(sx + 4, sy + 4 + k * 2, CREAM[2])
+    sk0, sk1, ky0 = sx - 4, sx + 12, sy + 12
+    for y in range(ky0, H - 1):
+        t = (y - ky0) / (H - 2 - ky0)
+        half = (sk1 - sk0) / 2 * (0.75 + 0.25 * math.sin(math.pi * min(t * 1.2, 1)))
+        mid = (sk0 + sk1) / 2
+        for x in range(int(mid - half), int(mid + half) + 1):
+            u = (x - mid + half) / (2 * half)
+            c = CREAM[1] if u < 0.3 else CREAM[0] if u < 0.75 else STONE[2]
+            if (x * 3 + y * 5) % 11 == 0:
+                c = STONE[2] if u < 0.75 else STONE[1]          # sacking weave
+            cv.put(x, y, c)
+    cv.rect(sk0 + 3, ky0 + 2, sk1 - 3, ky0 + 2, WOOD[1])        # the cord round the mouth
+    return cv.image(LINE)
+
+
 def main():
     out = {"furn_table": table(), "furn_counter": counter(), "furn_cabinet": cabinet(),
            "furn_shelf": shelf(), "furn_plant": plant(), "deco_rug": rug(),
-           "deco_bed": bed(), "deco_wardrobe": wardrobe(), "deco_banner": banner()}
+           "deco_bed": bed(), "deco_wardrobe": wardrobe(), "deco_banner": banner(),
+           "furn_hearth": hearth(), "furn_barrel": barrel(), "furn_millstones": millstones()}
     for n, im in out.items():
         im.save(os.path.join(ART, n + ".png"))
         print(n, im.size)
