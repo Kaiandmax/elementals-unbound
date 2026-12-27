@@ -427,6 +427,18 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 .rpg-ess{color:var(--el);font-weight:700}
 .rpg-help{margin:0;font-size:13px}
 @media (pointer:coarse), (max-width:720px){.rpg-pad{display:flex}.rpg-help{display:none}}
+/* Phones: the header folds into a Menu button so the map gets the screen (Journal, Map, Decks and Run are on the touch pad) */
+.rpg-menu{display:none}
+@media (pointer:coarse), (max-width:720px){#app:has(.rpg){padding-inline:6px;padding-block:6px}.rpg{gap:6px}.rpg .top{gap:6px;flex-wrap:nowrap}.rpg .top h1{font-size:17px;min-width:0}.rpg .top .ver{font-size:11px;margin-left:4px}.rpg-menu{display:inline-flex;flex:none;padding:6px 12px}.rpg .rpg-tools{display:none}.rpg.menu-open .top{flex-wrap:wrap}.rpg.menu-open .rpg-tools{display:flex;width:100%}.rpg-stage{border-radius:4px}}
+@media (max-width:720px) and (orientation:portrait){.rpg .top .ver{display:block;margin:2px 0 0}}
+/* Landscape phones: d-pad left of the map, A and the small buttons right of it, the map as tall as the screen allows */
+@media (orientation:landscape) and (max-height:520px){
+.rpg{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;grid-template-areas:"top top top" "l s x" "l s a";align-items:center;column-gap:10px}
+.rpg .top{grid-area:top}.rpg .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpg>.rpg-stage{grid-area:s;align-self:start;max-width:min(1200px, calc((100vh - 52px) * 21 / 13), calc((100dvh - 52px) * 21 / 13))}
+.rpg-pad{display:contents}.rpg-pad .dpad{grid-area:l;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px)}
+.rpg-pad .padx{grid-area:x;align-self:end;grid-template-columns:1fr 1fr;gap:6px}.rpg-pad .padx button{padding:7px 8px}.rpg-pad .abtn{grid-area:a;justify-self:center;align-self:start}
+.rpg.menu-open .rpg-tools{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.rpg-reveal .rays,.rpg-reveal .rv-in,.rpg-dlg i{animation:none}}
 @media (max-width:960px){.game{grid-template-columns:minmax(0,1fr)}.rail{position:static}.log{max-height:280px}}
 @media (max-width:520px){.card{width:108px;min-height:150px}.cr,.crslot{--crw:104px;--crh:164px}.hand,.manis{gap:12px}}
