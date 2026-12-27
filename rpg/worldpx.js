@@ -102,7 +102,7 @@ const PX_DECO = {
   reeds2:{ img:"deco_reeds2", w:27/32, solid:0 }, garden:{ img:"deco_garden", w:2.5, solid:0.75 }, garden2:{ img:"deco_garden2", w:2.5, solid:0.75 },
   tower:{ img:"deco_tower", w:1.6, solid:0.2 }, counter:{ img:"furn_counter", w:100/32, solid:0.45 }, table:{ img:"furn_table", w:68/32, solid:0.5 },
   cabinet:{ img:"furn_cabinet", w:34/32, solid:0.3 }, millstones:{ img:"furn_millstones", w:74/32, solid:0.45 }, sacks:{ img:"deco_sacks", w:54/32, solid:0.5 },
-  stove:{ img:"deco_stove", w:1.05, solid:0.22 }
+  stove:{ img:"deco_stove", w:31/32, solid:0.22 }
 };
 // [deco, x centre, y feet] per map. Brindle Ford (v0.89): the square has the well, stalls and benches where the fire was;
 // lamps line the main street and the bridge; the landing has barrels and crates; houses have gardens, woodpiles and washing
