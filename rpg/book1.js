@@ -256,8 +256,8 @@
   town({ id:"hattie_land", x:90, y:60, dir:"down", px:"char_hattie", ...land, route:{ pts:[[90,60],[90,64]], wait:1800, speed:0.9 }, talk:"b1_hattie_ch4" });
   town({ id:"tilly_land", x:89, y:62, dir:"right", size:KID, ...land, talk:"b1_tilly_land" });
   town({ id:"jessa_land", x:87, y:64, dir:"right", ...land, talk:"b1_jessa_land" });
-  town({ id:"barge_arrive", float:true, x:94, y:46, dir:"down", px:"deco_barge", size:0.72, when:"b1_ch4", unless:"b1_barge_in", talk:"b1_barge" });
-  town({ id:"barge", float:true, x:95.2, y:62, dir:"down", px:"deco_barge", size:0.72, when:"b1_barge_in", unless:"b1_ch5_done", talk:"b1_barge" });
+  town({ id:"barge_arrive", float:true, x:94, y:46, dir:"down", px:"deco_barge", size:1, when:"b1_ch4", unless:"b1_barge_in", talk:"b1_barge" });
+  town({ id:"barge", float:true, x:95.2, y:62, dir:"down", px:"deco_barge", size:1, when:"b1_barge_in", unless:"b1_ch5_done", talk:"b1_barge" });
   town({ id:"mads_step", float:true, x:94, y:61.5, dir:"left", when:"b1_barge_in", unless:"b1_mads_in", talk:"b1_mads_silent" });
   town({ id:"pell_step", float:true, x:94.4, y:62.4, dir:"left", when:"b1_barge_in", unless:"b1_crowd_home", talk:"b1_pell_hotwater" });
   town({ id:"watch_inn", x:78, y:64, dir:"right", when:"b1_landed", unless:"b1_inn", talk:"b1_watch_inn" });   // points at the inn (sheet: optional; made required)
