@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-27 03:20 UTC (quiet: only #235 barge art since, no fights, cards or loot).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-27 05:20 UTC (quiet: only #236 hall stove art since, no fights, cards or loot).
 
 ## Standing decisions (designer, dated)
 
