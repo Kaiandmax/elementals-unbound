@@ -201,7 +201,11 @@ function rpgCheckScenes(onEnter){ const sc = rpgSceneHere(rpgMap(), onEnter); if
 /* ---- Music (music/player.js, loaded in its own script block; absent in headless sims) ---- */
 const rpgHasMusic = () => typeof Music !== "undefined";
 // fade: seconds of crossfade (the player fades the old track out over it and the new one in over half of it).
-function rpgMusic(id, fade){ if (id === "none"){ if (rpgHasMusic()) try { Music.stop({ fade: fade == null ? 0.4 : fade }); } catch(e){} return; } if (!id || !rpgHasMusic() || !rpgSoundOn()) return; try { Music.play(id, { fade: fade == null ? 1.6 : fade }); } catch(e){} }
+function rpgMusic(id, fade){ if (id === "none"){ if (rpgHasMusic()) try { Music.stop({ fade: fade == null ? 0.4 : fade }); } catch(e){} return; } if (!id || !rpgHasMusic() || !rpgSoundOn()) return;
+  // Outside battles, set the layer level first (a scene cue plays at 1; map music at its musicBy intensity): Music.play is a
+  // no-op on the track already playing, so a musicBy step from full to low intensity on the same track only moves the layers.
+  if (!RPG.battle) try { Music.setIntensity(RPG.cue ? 1 : RPG.mapIntensity != null ? RPG.mapIntensity : 1); } catch(e){}
+  try { Music.play(id, { fade: fade == null ? 1.6 : fade }); } catch(e){} }
 // A boss's side fight held by the crew (src.html calls this): Music's crew-win stinger.
 globalThis.onCrewWin = () => rpgSting("sting-crew-win");
 // Orchestral tracks render in the background the first time they're asked for (Music.prepare); start a trainer's battle

@@ -55,6 +55,7 @@
   ];
   HV.musicBy = [   // the Prologue follows Music's cue sheet (music/tracks/README.md, "Book 1 scene sheets")
     { unless:"b1_alarm", music:"fair" },
+    { when:"b1_mads_down", unless:"b1_reeds", music:"attack", intensity:0.3 },   // P4-P5, Dad and the way home: drums, bass and drone only (cue sheet)
     { when:"b1_bell", unless:"b1_reeds", music:"attack" },
     { when:"b1_sera", unless:"b1_pro_done", music:"seraphine" },
     { when:"b1_stag_gap", unless:"b1_pro_done", music:"battle-stag" },
