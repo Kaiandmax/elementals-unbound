@@ -7,6 +7,7 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `tex_*` | 64×64 seamless ground textures (one covers 2×2 tiles) | `rd_pro__fantasy`, tiling on, cropped to 64 px |
 | `chest`, `fence` | Props, trimmed, transparent | `rd_core__fantasy`, background removed |
 | `rock1`-`rock3` | Rocks in the kit style, native size | Drawn in code by `tools/art/rocks.py` (no Retro Diffusion), 2026-12-25 |
+| `struct_vault` | The Weir Vault's sealed door ('V', Hearthvale 86-88,10-11): a dressed-stone portal in a grassy bank, keystone lintel, a sealed slab carved with a blue-lit water spiral; front-facing, native size | Drawn in code by `tools/art/vault.py` (no Retro Diffusion), 2026-12-27 |
 | `stone_standing`, `stone_standing2`, `stone_standing3` | Standing stones (the `I` ring at the stones binder), native size | Drawn in code by `tools/art/stones.py` (no Retro Diffusion), 2026-12-27 |
 | `deco_stall`, `deco_stall2`, `tent` | Market stalls (fruit and veg; bread and cheese) and the fair tent, front-facing, native size | Drawn in code by `tools/art/stall.py` (no Retro Diffusion), 2026-12-26 |
 | `furn_crates`, `deco_cart` | Two stacked crates with a grain sack; a two-wheeled hay cart seen from the side; front-facing, native size | Drawn in code by `tools/art/props.py` (no Retro Diffusion), 2026-12-26 |
@@ -17,7 +18,7 @@ Overworld art in a Suikoden-style 16-bit look, generated with [Retro Diffusion](
 | `house_*` | Buildings, scaled to their map footprint | `rd_pro__fantasy` |
 | `char_*` | Hero (front, back, side from `rd_advanced_animation__rotate`), clerk, townsfolk | `rd_core__fantasy` |
 | `furn_*` | Indoor furniture, placed on table tiles by group shape | `rd_core__fantasy`, background removed |
-| `struct_*` | Landmarks (vault door, camp tents) | `rd_core__fantasy`, background removed |
+| `struct_*` | Landmarks (camp tents; the vault door is now code-drawn, above) | `rd_core__fantasy`, background removed |
 | `deco_*` | Town and indoor decorations (well, lamps, benches, planters, beds, rug, banners...), placed by hand per map | `rd_core__fantasy`, background removed |
 | `walk_*` | Hero walk cycles, 8 frames in a 4×2 sheet per facing, 80×80 frames with the feet at 72 for both looks (look 1 redone 2026-12-24 at look 2's height: `rd_core__default` img2img from `char_hero_b` at strength 0.5, then `rd_advanced_animation__rotate` for the side and back stills) | `rd_advanced_animation__walking`, looped |
 | `mon_*` | Wild monsters, 3 per base element; `mon_stag` (the Burning Stag) and `mon_hound` (cinder hound) for Book 1's Prologue | `rd_core__fantasy`, background removed |
