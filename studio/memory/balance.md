@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-27 15:20 UTC (quiet: only #238 Weir Vault door art since, no fights, cards or loot).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-27 17:36 UTC (#239 AI Reactions checked: no change at L3).
 
 ## Standing decisions (designer, dated)
 
@@ -45,6 +45,7 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - **Interlude fights** (TCG #205, checked 2026-12-24 15:20 UTC, m-1798125709079-balance): Teo tutorial `b1_int_teo` = water_tide L1 life 0, player L2 on hall decks 93-100%, 2.8-5.4 turns: keep. Stag on fixed `wind_starter`: 80% held (400 games): keep. `b1_jessa2` (Ch3 duel 2, earth_wall L2 -3, lossOk, player on own Starter), 300 a cell: fire 66 / water 93 / earth 73 / wind 43 / lightning 69 (earth 6.1t, water 5.1t). Life doesn't lift Wind (-5: 44, -7: 52 while others 80-98); it's the flyer matchup. Kept. wind_flock (hall) beats earth_wall 71%, so Wind steps down from duel 1 to 2: told TCG it's a deck-choice question for them. Wired in #208 as checked (Stag `myDeck:"wind_starter"`, Teo `myDeck:"hall"`); rerun 17:20 UTC, 300 a cell: Teo 93/100/100/100/99 (2.9-5.1t), Stag held 80%, jessa2 68/88/77/40/70 (earth 6.2t). No changes. Scratch int.js (fast engine) is easy to rebuild.
 - **The Burning Stag** (`b1_stag`, Prologue survive-3, lossOk) at level 2 (was 3): the fire:u lift (#123) dropped survival from 79% to ~50%; level 2 gives 78% on a Starter. Any EF change to fire:u, recheck it.
 - **fire_fury at L5** after fire:u 1.14: 66% vs uncommons, 50 vs rares (160 a cell); L3 56/46 and 77 vs commons. The 1.13 -> 1.14 step (Inferno Charger 6/7, Fury Unleashed gives 2 charge) is the only lift; 1.08-1.13 all read ~40 in tier at L3. Kept 1.14. wind_gale at L5: 46 vs uncommons, 36 vs rares (fine).
+- **#239 AI answers casts with Reactions (L3+)** checked 2026-12-27 17:36 UTC: `LV=3 N=40 node monochk.js` before/after on the same code base: fire 58/57, water 46/46, earth 50/51, wind 47/47, lightning 49/49. No grid rerun needed. Note monochk reads a 12-point L3 spread (fire 57-58 vs water 46), wider than the in-tier rr means (53.5/48/50/50/53.5); pre-existing, not from #239. Each monochk L3 run takes ~8 min here.
 - **Health floor** (#124): normalization never leaves a creature under 1 health. Storm Crow is written 2/0, now 2/1.
 
 ## Current plan
