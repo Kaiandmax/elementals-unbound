@@ -9,7 +9,7 @@ the table-tile groups they fill so they draw at about scale 1 (rpg/worldpx.js fu
 Deterministic.
 
     python3 tools/art/furniture.py            # writes artpx/furn_table, furn_counter, furn_cabinet, furn_shelf, furn_plant, deco_rug, deco_bed, deco_wardrobe, deco_banner,
-                                              # furn_hearth, furn_barrel, furn_millstones
+                                              # furn_hearth, furn_barrel, furn_millstones, deco_stove
     python3 tools/art/furniture.py --sheet S  # also writes a 4x preview sheet to S (next to Dad)
 
 furn_table   = a plank table with a cloth runner (2x2 't' groups: the mill house, the inn, the tanner's).
@@ -636,11 +636,86 @@ def millstones():
     return cv.image(LINE)
 
 
+def stove():
+    """A cast-iron pot-bellied stove (PX_DECO stove, the hall): a flue pipe up the wall, a round top plate
+    seen from above with a copper kettle on it, the belly with a barred door glowing, three splayed legs."""
+    W, H = 32, 58
+    cv = Canvas(W, H)
+    cx = 15.5
+    for y in range(0, 22):                                      # the flue pipe, lit on its left, a collar halfway
+        for x in range(12, 20):
+            cv.put(x, y, IRON[3] if x < 14 else IRON[2] if x < 17 else IRON[1])
+    for x in range(11, 21):
+        cv.put(x, 9, IRON[1] if x > 17 else IRON[2]); cv.put(x, 10, IRON[0])
+    t0 = 22                                                     # the top plate: an ellipse from above
+    for y in range(t0, t0 + 7):
+        for x in range(2, W - 2):
+            d = ((x - cx) / 13.5) ** 2 + ((y - t0 - 3) / 3.4) ** 2
+            if d <= 1:
+                cv.put(x, y, IRON[2] if d > 0.55 else IRON[1])
+    for x in range(4, W - 4):                                   # the plate's lit front lip
+        cv.put(x, t0 + 6, IRON[3] if x < 12 else IRON[2])
+    for y in range(t0 + 2, t0 + 5):                             # a lid ring on the plate
+        for x in range(6, 12):
+            if ((x - 8.5) / 3) ** 2 + ((y - t0 - 3.5) / 1.6) ** 2 <= 1:
+                cv.put(x, y, IRON[0] if y == t0 + 2 else IRON[3])
+    # a copper kettle on the right of the plate, beside the flue
+    ky = t0 - 5
+    for y in range(ky, t0 + 3):
+        half = [2, 3, 4, 5, 5, 5, 4, 3][y - ky]
+        for x in range(24 - half, 25 + half):
+            dx = x - 24
+            c = CLAY[3] if dx < -half + 2 and y < t0 else CLAY[2] if dx < 2 else CLAY[1]
+            cv.put(x, y, CLAY[0] if abs(dx) == half or y == t0 + 2 else c)
+    cv.rect(23, ky - 1, 25, ky - 1, CLAY[0]); cv.put(24, ky - 2, CLAY[3])      # lid and knob
+    for x, y in ((19, ky + 3), (18, ky + 2), (17, ky + 1)):     # the spout toward the flue
+        cv.put(x, y, CLAY[1])
+    cv.put(17, ky, CLAY[3])
+    for x in range(21, 28):                                     # the handle: a wire arch over the lid
+        cv.put(x, ky - 4, IRON[1])
+    for y in range(ky - 3, ky + 1):
+        cv.put(20, y, IRON[1]); cv.put(28, y, IRON[1])
+    b0, b1 = t0 + 7, H - 7                                      # the belly: widest a third of the way down
+    for y in range(b0, b1 + 1):
+        f = (y - b0) / (b1 - b0)
+        half = 9.5 + 4.5 * math.sin(math.pi * (0.15 + 0.85 * f))
+        for x in range(int(cx - half), int(cx + half) + 1):
+            lx = (x - cx) / half
+            c = IRON[3] if lx < -0.62 else IRON[2] if lx < 0.25 else IRON[1]
+            if y in (b0, b0 + 1):
+                c = IRON[1] if y == b0 else c                  # shadow under the plate
+            cv.put(x, y, c)
+    for x in range(3, W - 3):                                   # a band round the belly
+        if cv.px.get((x, b0 + 6)):
+            cv.put(x, b0 + 6, IRON[0] if x > 6 else IRON[2])
+    d0, d1, dx0, dx1 = b0 + 10, b1 - 4, 9, 22                   # the door: an arched frame, bars, fire behind
+    for y in range(d0, d1 + 1):
+        for x in range(dx0, dx1 + 1):
+            if y < d0 + 2 and abs(x - cx) > 4.5 + (y - d0) * 1.5:
+                continue
+            edge = x in (dx0, dx1) or y in (d0, d1) or (y < d0 + 2 and abs(x - cx) > 3.5 + (y - d0) * 1.5)
+            if edge:
+                cv.put(x, y, IRON[0])
+            else:
+                k = (d1 - y) / (d1 - d0)
+                c = FIRE[3] if k < 0.35 and 12 < x < 19 else FIRE[2] if k < 0.65 else FIRE[1]
+                if (x - dx0) % 3 == 0:
+                    c = IRON[0]                                 # bars across the grate
+                cv.put(x, y, c)
+    cv.put(dx1 + 1, d0 + 5, IRON[3]); cv.put(dx1 + 2, d0 + 5, IRON[2])   # the door latch
+    for x0, d in ((6, -1), (15, 0), (24, 1)):                   # three splayed legs on the floor
+        for k in range(6):
+            x = x0 + (d * k) // 2
+            cv.put(x, b1 + 1 + k, IRON[1]); cv.put(x + 1, b1 + 1 + k, IRON[2] if d < 1 else IRON[1])
+    return cv.image(LINE)
+
+
 def main():
     out = {"furn_table": table(), "furn_counter": counter(), "furn_cabinet": cabinet(),
            "furn_shelf": shelf(), "furn_plant": plant(), "deco_rug": rug(),
            "deco_bed": bed(), "deco_wardrobe": wardrobe(), "deco_banner": banner(),
-           "furn_hearth": hearth(), "furn_barrel": barrel(), "furn_millstones": millstones()}
+           "furn_hearth": hearth(), "furn_barrel": barrel(), "furn_millstones": millstones(),
+           "deco_stove": stove()}
     for n, im in out.items():
         im.save(os.path.join(ART, n + ".png"))
         print(n, im.size)
