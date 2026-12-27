@@ -315,7 +315,7 @@
   town({ id:"jessa_deep", x:102, y:102, dir:"left", when:"b1_sun2", unless:["b1_ch5_done", "b1_bound"], talk:"b1_jessa_field" });
   // hopefuls failing: the runner up the south road, the one on the stile, the two arguing
   town({ id:"hope_runner", x:84, y:99, dir:"up", when:"b1_rules", unless:"b1_runner_in", talk:"b1_hopeful_run" });
-  town({ id:"runner_wild", x:84, y:101, dir:"up", px:"mon_wind2", sprite:"bird", when:"b1_rules", unless:"b1_runner_in", talk:"b1_mouse" });
+  town({ id:"runner_wild", x:84, y:101, dir:"up", px:"mon_wind2", sprite:"bird", when:"b1_rules", unless:"b1_runner_in", talk:"b1_hopeful_run" });   // the wild chasing the runner: talking to it replays the shout, not the mouse line
   town({ id:"hope_stile", x:70, y:92, dir:"down", pose:"sit", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_hopeful_quit" });
   town({ id:"hope_argue1", x:98, y:95, dir:"right", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_hopeful_argue" });
   town({ id:"hope_argue2", x:99, y:95, dir:"left", when:"b1_rules", unless:"b1_ch5_done", talk:"b1_hopeful_argue" });
