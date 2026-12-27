@@ -1037,7 +1037,11 @@ async function castManifest(p, mi, t){
   render();
 }
 async function counterCheck(o, d, t, oc){
-  if (o.isAI){ if (d.manifest) return false; const hi = aiShouldCounter(o, d, t, oc); return hi>=0 ? doCounter(o, hi, d) : false; }
+  if (o.isAI){
+    if (!d.manifest){ const hi = aiShouldCounter(o, d, t, oc); if (hi>=0) return doCounter(o, hi, d); }
+    await aiRespond(o, d, t, oc);
+    return false;
+  }
   while (true){
     // A basic counter can't stop a Manifest; other Reactions can still answer it.
     const opts = o.hand.map((c,i)=>i).filter(i=>canPlayNow(o,o.hand[i],"respond") && (!o.hand[i].counter || (!d.manifest && counterOK(o.hand[i], d))));
@@ -1806,6 +1810,19 @@ function aiShouldCounter(o, d, t, oc){
   const vLet = simulate(()=>{ const P = g.P[ci]; const oc2 = oc && canOC(P,d); if (oc2) spendCharge(P,d.el,d.oc.cost); resolveCard(P,d,liveT(tr),oc2); finishCombat(); }, oi);
   const vCtr = simulate(()=>{ const O = g.P[oi], c = O.hand[hiC]; O.energy -= costOf(c,O); O.hand.splice(hiC,1); if (c.afterCounter) c.afterCounter({p:O, o:g.P[ci]}); afterPlay(O,c,null); checkDeaths(); finishCombat(); }, oi);
   return vCtr > vLet + 0.8 ? hiC : -1;
+}
+// Levels 3+: answer a cast (basic or Manifest) with a non-counter Reaction (buff, shield, freeze...) when playing it
+// before the card resolves scores better than letting the card resolve alone.
+async function aiRespond(o, d, t, oc){
+  if (levelOf(o)<3) return;
+  const ci = 1-o.i, tr = refT(t);
+  const fin = ()=>{ const P = g.P[ci]; const oc2 = oc && !d.manifest && canOC(P,d); if (oc2) spendCharge(P,d.el,d.oc.cost); resolveCard(P,d,liveT(tr),oc2); finishCombat(); };
+  for (let guard=0; guard<2; guard++){
+    const a = aiBest(o, "respond", fin);
+    if (!a) return;
+    if (!HEADLESS) log(`${o.name} answers ${d.name}.`);
+    await aiExec(o, a);
+  }
 }
 async function aiTurn(p){
   const L = levelOf(p);
