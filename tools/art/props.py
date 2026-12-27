@@ -7,13 +7,14 @@ down the screen and any top is seen from above. Colours come from artpx/palette.
 wood, cloth and straw tones); light from the top left; a one-pixel dark outline. Native size
 (drawn at scale 1: PX_DECO w = width / 32). Deterministic.
 
-    python3 tools/art/props.py            # writes artpx/furn_crates, deco_cart, deco_bench, deco_sacks
+    python3 tools/art/props.py            # writes artpx/furn_crates, deco_cart, deco_bench, deco_sacks, deco_barge
     python3 tools/art/props.py --sheet S  # also writes a 4x preview sheet to S (next to Dad)
 
 furn_crates = two stacked crates and a grain sack (houses, the hall, the stones binder, and a random
               pick for one-tile indoor furniture).
 deco_cart   = a two-wheeled hay cart seen from the side (the mill yard).
 deco_bench  = a plank bench with a backrest, facing the camera (the hall, Chapter 7's square).
+deco_barge  = the river barge (Chapter 4's arrival and the landing), seen from the side.
 deco_sacks  = a pile of three grain sacks (the mill); its top 22 rows are the sack Wren carries
               (rpgPxCarried in rpg/worldpx.js crops them), so the top sack must stay there.
 """
@@ -245,8 +246,117 @@ def sacks():
     return cv.image(LINE)
 
 
+def barrel_side(cv, cx, y0, w, h):
+    """A small upright barrel for the barge's cargo: staves, two hoops, a lid ellipse from above."""
+    half0 = w / 2 - 0.5
+    for y in range(y0 + 2, y0 + h):
+        t = (y - y0 - 2) / max(h - 3, 1)
+        half = half0 - 1 + 1.2 * (1 - (2 * t - 1) ** 2)
+        for x in range(int(cx - half - 1), int(cx + half + 2)):
+            d = x - cx
+            if abs(d) > half:
+                continue
+            u = (d + half) / (2 * half)
+            c = WOOD[4] if u < 0.3 else WOOD[3] if u < 0.65 else WOOD[2] if u < 0.88 else WOOD[1]
+            cv.put(x, y, c)
+    for y in range(y0, y0 + 4):
+        for x in range(int(cx - half0), int(cx + half0) + 1):
+            if ((x - cx) / half0) ** 2 + ((y - y0 - 1.5) / 2) ** 2 <= 1:
+                cv.put(x, y, WOOD[3] if y < y0 + 2 else WOOD[2])
+    for hy in (y0 + 5, y0 + h - 4):
+        for x in range(int(cx - half0), int(cx + half0) + 1):
+            cv.put(x, hy, IRON[3] if x < cx - 1 else IRON[2] if x < cx + 2 else IRON[1])
+
+
+def bale(cv, x0, y0, w, h):
+    """A load under a tied canvas tarp: a rounded block lit on top, ropes round it."""
+    CL = [(129, 122, 110), (163, 154, 137), (218, 209, 183), (231, 239, 237)]
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            # round the top corners
+            if y - y0 < 3 and (min(x - x0, x0 + w - 1 - x) < 3 - (y - y0)):
+                continue
+            k = y - y0
+            c = CL[3] if k < 2 else CL[2] if k < h * 0.45 else CL[1]
+            if x - x0 < 2 and k >= 2:
+                c = CL[2]
+            if x0 + w - 1 - x < 3:
+                c = CL[0] if k >= 2 else CL[1]
+            if (x + 2 * y) % 13 == 0 and 2 < k < h - 2:
+                c = CL[1]                                   # canvas folds
+            cv.put(x, y, c)
+    for rx in (x0 + w // 4, x0 + w * 3 // 4):               # ropes over it
+        for y in range(y0 + 1, y0 + h):
+            cv.put(rx, y, WOOD[2]); cv.put(rx + 1, y, WOOD[1])
+    for x in range(x0 + 1, x0 + w - 1):
+        cv.put(x, y0 + h // 2, WOOD[2] if (x // 2) % 2 else WOOD[1])
+
+
+def barge():
+    """The river barge (rpg/book1.js 'barge_arrive' and 'barge', Chapter 4-5): a flat-bottomed boat seen
+    from the side like the cart, its far gunwale and floor seen from above, loaded with a tarp bale,
+    crates, sacks and a barrel; a rope coil at the bow (right). Native size: drawn at scale 1 (size:1)."""
+    W, H = 112, 46
+    cv = Canvas(W, H)
+    def gun(x):                     # near gunwale top: low amidships, rising to bow (right) and stern
+        t = x / (W - 1)
+        return round(27 - 8 * max(0, (t - 0.8) / 0.2) ** 1.6 - 3 * max(0, (0.12 - t) / 0.12) ** 1.4)
+    def keel(x):                    # hull bottom, swept up at the bow
+        t = x / (W - 1)
+        return round(41 - 12 * max(0, (t - 0.82) / 0.18) ** 1.5 - 2 * max(0, (0.05 - t) / 0.05))
+    def bowcut(x):                  # the bow's stem: right end of each row
+        return x <= W - 1
+    # the far gunwale and the floor between the gunwales, seen from above
+    for x in range(2, W - 3):
+        far = gun(x) - 7
+        for y in range(far, gun(x)):
+            if y - far < 2:
+                c = WOOD[4] if y == far else WOOD[3]            # far rail, lit on top
+            elif y - far == 2:
+                c = WOOD[0]                                     # its shadow on the floor
+            else:
+                c = WOOD[2] if (y - far) % 3 else WOOD[1]       # floor boards
+            cv.put(x, y, c)
+    # cargo, standing on the floor (bottoms hidden by the near side drawn after)
+    bale(cv, 30, 5, 30, 22)
+    crate(cv, 62, 11, 17, 12, 4)
+    crate(cv, 64, 3, 13, 8, 3)
+    sack(cv, 80, 12, 12, 15)
+    sack(cv, 18, 13, 12, 14)
+    barrel_side(cv, 10.5, 12, 10, 15)
+    # the near side: tarred strakes lit on their top edge, a light rail on top
+    for x in range(0, W):
+        g, k = gun(x), keel(x)
+        if x >= W - 3 and k - g < 2:
+            continue
+        for y in range(g, k + 1):
+            r = (y - g)
+            if r < 2:
+                c = WOOD[4] if r == 0 else WOOD[3]              # the rail
+            elif y >= k - 1:
+                c = WOOD[0]                                     # wet bottom
+            else:
+                s = (r - 2) % 4
+                c = WOOD[2] if s == 0 else WOOD[0] if s == 3 else WOOD[1]
+            cv.put(x, y, c)
+    # ribs' nail lines, the stem post at the bow, the transom at the stern
+    for nx in range(10, W - 16, 12):
+        for y in range(gun(nx) + 3, keel(nx) - 1, 4):
+            cv.put(nx, y, IRON[3])
+    for y in range(gun(W - 3) - 2, keel(W - 3) + 1):
+        cv.put(W - 3, y, WOOD[3]); cv.put(W - 2, y, WOOD[2])
+    for y in range(gun(0), keel(0) + 1):
+        cv.put(0, y, WOOD[2]); cv.put(1, y, WOOD[1])
+    # a rope coil by the bow and a pole lying along the rail
+    cv.disc(99, gun(99) - 3, 3, [WOOD[1], SACK[1], SACK[2], SACK[3]])
+    cv.put(99, gun(99) - 3, WOOD[1])
+    for x in range(22, 96):
+        cv.put(x, gun(x) - 1, WOOD[3] if x % 9 else WOOD[2])
+    return cv.image(LINE)
+
+
 def main():
-    out = {"furn_crates": crates(), "deco_cart": cart(), "deco_bench": bench(), "deco_sacks": sacks()}
+    out = {"furn_crates": crates(), "deco_cart": cart(), "deco_bench": bench(), "deco_sacks": sacks(), "deco_barge": barge()}
     for n, im in out.items():
         im.save(os.path.join(ART, n + ".png"))
         print(n, im.size)
