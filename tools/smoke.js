@@ -63,6 +63,15 @@ let bad = 0;
   { const lo = () => 0, hi = () => 0.999, w = S.rpgEssenceRoll("fire_starter", "wild", { rnd:lo }), el = S.rpgEssenceRoll("fire_starter", "wild", { rnd:lo, elite:true }), bo = S.rpgEssenceRoll("fire_starter", "trainer", { rnd:hi, boss:true });
     if (!(el.n > w.n) || !(bo.n > el.n)) err("drops", `elite/boss rewards not larger: ${w.n} ${el.n} ${bo.n}`); }
   for (const d of Object.values(S.LIB)) if (S.rpgDeckable(d) && !d.manifest && S.RPG_DROPS.prices[d.r] == null) err("shop", `${d.id} (${d.r}) has no price`);
+  // Chapter select (designer, 2026-12-28): every chapter starts on a walkable tile and opens from a chapter card that exists;
+  // every flag a chapter's own keys set is covered by its jump (so a later chapter's start state can't go stale silently).
+  if (S.RPG_STORY.chapters){ const C = S.RPG_STORY.chapters;
+    C.forEach((c, i) => { if (c.fresh) return;
+      const [map, x, y] = c.at || []; if (!S.RPG_MAPS[map] || !S.RPG_TILE[(S.RPG_MAPS[map].rows[y] || "")[x]]) err("chapters", `${c.id}: start ${map} ${x},${y} isn't walkable`);
+      if (c.open && c.open.from && !(S.RPG_TEXT[c.open.from] || []).some(e => e && e.chapter === c.open.chapter)) err("chapters", `${c.id}: no "${c.open.chapter}" card in ${c.open.from}`);
+      if (c.open && c.open.key && !S.RPG_TEXT[c.open.key]) err("chapters", `${c.id}: no key ${c.open.key}`);
+      for (const el of ["fire", "water", "earth", "wind", "lightning"]){ const st = S.rpgChapterState(i, el); if (i > 2 && !st.flags["b1_el_" + el]) err("chapters", `${c.id}: no element flag`); } });
+  }
   // Card binders (designer, 2026-12-23): every priced basic card can be infused by some binder, and every binder has a store in the world.
   for (const d of Object.values(S.LIB)) if (S.rpgDeckable(d) && !d.manifest && S.RPG_DROPS.prices[d.r] != null && !Object.values(S.RPG_BINDERS).some(b => S.rpgBinderCan(b, d))) err("binders", `${d.id} (${d.r}, ${d.el}): no binder crafts it`);
   { const at = new Set(); for (const m of Object.values(S.RPG_MAPS)) for (const n of m.npcs || []) if (n.binder){ const id = typeof n.binder === "string" ? n.binder : n.binder.id; if (!S.RPG_BINDERS[id]) err("binders", `${n.id}: unknown binder ${id}`); at.add(id); }

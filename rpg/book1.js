@@ -621,7 +621,7 @@
   M.inn_ford.ambBy = [ { when:"b1_drawn", unless:"b1_ch7", loops:["hearth"], vel:0.4 } ];
   /* Ch 6 P3, the town at night: a watchman on the north gate (on the way home; the east gate's watch has the same line), the
      fisher at the landing, brindle-night over the town (Music's cue table). */
-  town({ id:"night_watch", x:62, y:49, dir:"down", px:"char_folk3", ...inn6, talk:"b1_night_watch" });
+  town({ id:"night_watch", x:64, y:50, dir:"left", px:"char_folk3", ...inn6, talk:"b1_night_watch" });
   town({ id:"night_fisher", x:89, y:62, dir:"right", ...inn6, talk:"b1_night_fisher" });
   HV.ambBy.push({ when:"b1_drawn", unless:"b1_ch7", loops:["river"], vel:0.35, rect:[84,56,96,70] });
 
@@ -1755,21 +1755,33 @@ Object.assign(RPG_TEXT, {
     { pose:"hattie_draw", as:"hold" },
     "Hattie: First out of the hat plays the second. Calder, you're first. In you go.",
     { move:"wren", to:[7,5], speed:2.2 }, { face:"wren", dir:"up" }, { pose:"wren", as:"hand" },
-    { wait:1300 },
+    { wait:700 },
     { pose:"wren", as:"" },
     { show:"scrap", n:"J. Tanner", title:"A scrap of paper" },
     "You draw Jessa.",
-    { pose:"mads_hall", as:"" }, { cam:[11,5], speed:5 }, { wait:1500 }, { pose:"mads_hall", as:"work" }, { wait:500 },
-    { cam:"wren", speed:5 },
-    { move:"teo", path:[[4,2]], speed:2 }, { face:"teo", dir:"up" }, { pose:"teo", as:"work" }, { sfx:"chalk" }, { sets:"b1_bk1" }, { wait:900 }, { pose:"teo", as:"" },
+    { pose:"mads_hall", as:"" }, { cam:[11,5], speed:9 },
+    "In the corner, Mads's pen stops. He doesn't look up.",   // draft (sheet 06 P1 beat 6, as narration)
+    { pose:"mads_hall", as:"work" },
+    "After a moment, it starts again.",   // draft
+    { cam:"wren", speed:9, nowait:true },
+    { move:"teo", path:[[4,2]], speed:3 }, { face:"teo", dir:"up" }, { pose:"teo", as:"work" }, { sfx:"chalk" }, { sets:"b1_bk1" },
+    "Teo chalks it up on the board. Calder v Tanner.",   // draft (beat 7)
+    { pose:"teo", as:"" },
     { face:"coll_draw", dir:"@jessa_draw" }, { face:"pell_draw", dir:"@jessa_draw" }, { face:"ada_draw", dir:"@jessa_draw" }, { face:"hope_draw1", dir:"@jessa_draw" }, { face:"hope_draw2", dir:"@jessa_draw" }, { face:"sim_draw", dir:"@jessa_draw" },
-    { face:"jessa_draw", dir:"down" }, { wait:1100 }, { face:"jessa_draw", dir:"@wren" }, { wait:500 },
+    { face:"jessa_draw", dir:"down" }, { wait:700 }, { face:"jessa_draw", dir:"@wren" }, { wait:300 },
     "Jessa: Don't you dare go easy.",
     { move:"wren", to:[7,6], speed:2.2 }, { face:"wren", dir:"up" },
-    { face:"hattie_draw", dir:"@coll_draw" }, { move:"coll_draw", to:[6,4], speed:2.4 }, { pose:"coll_draw", as:"hand" }, { wait:500 }, { pose:"coll_draw", as:"" }, { move:"coll_draw", to:[4,5], speed:2.4 }, { sfx:"chalk" }, { sets:"b1_bk2" },
-    { face:"hattie_draw", dir:"@pell_draw" }, { move:"pell_draw", to:[8,4], speed:2.4 }, { pose:"pell_draw", as:"hand" }, { wait:500 }, { pose:"pell_draw", as:"" }, { move:"pell_draw", to:[9,6], speed:2.4 }, { sfx:"chalk" }, { sets:"b1_bk3" },
-    { face:"hattie_draw", dir:"@ada_draw" }, { move:"ada_draw", to:[8,5], speed:1.6, limp:true }, { pose:"ada_draw", as:"hand" }, { wait:500 }, { pose:"ada_draw", as:"" }, { move:"ada_draw", to:[10,5], speed:1.6, limp:true }, { sfx:"chalk" }, { sets:"b1_bk4" },
-    { face:"teo", dir:"down" }, { move:"teo", to:[3,2], speed:2 }, { face:"teo", dir:"down" },
+    "The rest of the draw goes quickly.",   // draft (beat 10)
+    { face:"hattie_draw", dir:"@coll_draw" }, { move:"coll_draw", to:[6,4], speed:3.4 }, { pose:"coll_draw", as:"hand" }, { wait:300 }, { pose:"coll_draw", as:"" }, { sfx:"chalk" }, { sets:"b1_bk2" },
+    "Coll draws Sim Pruett.",   // draft
+    { move:"coll_draw", to:[4,5], speed:3.4, nowait:true },
+    { face:"hattie_draw", dir:"@pell_draw" }, { move:"pell_draw", to:[8,4], speed:3.4 }, { pose:"pell_draw", as:"hand" }, { wait:300 }, { pose:"pell_draw", as:"" }, { sfx:"chalk" }, { sets:"b1_bk3" },
+    "Pell draws Nell Ashby. He doesn't look at the scrap twice.",   // draft
+    { move:"pell_draw", to:[9,6], speed:3.4, nowait:true },
+    { face:"hattie_draw", dir:"@ada_draw" }, { move:"ada_draw", to:[8,5], speed:2.4, limp:true }, { pose:"ada_draw", as:"hand" }, { wait:300 }, { pose:"ada_draw", as:"" }, { sfx:"chalk" }, { sets:"b1_bk4" },
+    "Ada draws Robin Carse.",   // draft
+    { move:"ada_draw", to:[10,5], speed:2.4, limp:true, nowait:true },
+    { face:"teo", dir:"down" }, { move:"teo", to:[3,2], speed:3 }, { face:"teo", dir:"down" },
     { show:"bracket", rows:[["Calder", "Tanner"], ["Barrow", "Pruett"], ["Varrane", "Ashby"], ["Quill", "Carse"]], title:"The bracket, in Teo's chalk" },
     { pose:"hattie_draw", as:"" }, { face:"hattie_draw", dir:"down" },
     { face:"coll_draw", dir:"@hattie_draw" }, { face:"pell_draw", dir:"up" }, { face:"ada_draw", dir:"left" }, { face:"hope_draw1", dir:"up" }, { face:"hope_draw2", dir:"up" }, { face:"sim_draw", dir:"up" }, { face:"jessa_draw", dir:"up" },
@@ -1817,23 +1829,26 @@ Object.assign(RPG_TEXT, {
   b1_millwheel: ["(draft) The wheel. It turns whether anyone's watching or not."],
   b1_ch6_stairs_look: ["(draft) One candle, and the wheel turning slowly in the dark."],
   b1_ch6_stairs: [
-    { move:"wren", path:[[4,6],[2,6],[1.6,4]], speed:1.6 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" },
+    { move:"wren", path:[[4,6],[2,6],[1.6,4]], speed:2.8 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" },
     "You can't sleep.",
-    { tint:"#101830", a:0.3, ms:2200 }, { wait:1600 },
-    { sfx:"door-creak" }, { wait:700 },
-    { sets:"b1_dad_down" }, { move:"dad_night", path:[[2.3,2.4],[2.3,5.2]], speed:0.9 }, { face:"dad_night", dir:"down" }, { pose:"dad_night", as:"sit" }, { wait:900 },
+    { tint:"#101830", a:0.3, ms:1400 }, { wait:600 },
+    { sfx:"door-creak" }, { wait:400 },
+    { sets:"b1_dad_down" }, { move:"dad_night", path:[[2.3,2.4]], speed:2 },
+    "A creak on the stairs above you. Dad, in his nightshirt, with a candle.",   // draft (sheet 06 P4 beat 2)
+    { move:"dad_night", path:[[2.3,5.2]], speed:1.6 }, { face:"dad_night", dir:"down" }, { pose:"dad_night", as:"sit" }, { wait:500 },
     "Dad: Wheel's slow tonight. Hear it? I had the sluice down at ten.",
     "Dad: Your gran used to say you can tell what kind of day it'll be from the wheel at night. I've never once been able to.",
     "Dad: Hob Tanner taught me to play, you know. Before you were born. Sat right there. He was terrible at it.",
     "Dad: Lost every game, and laughed every time.",
     "Dad: Jessa plays like him. Don't let that fool you. She doesn't laugh when she loses.",
     { wait:900 },
-    { pose:"dad_night", as:"work" }, { wait:700 }, { pose:"dad_night", as:"" },
-    { move:"dad_night", to:[2.3,4.2], speed:0.8 }, { face:"dad_night", dir:"left" }, { pose:"dad_night", as:"hand" }, { wait:1300 },
+    { pose:"dad_night", as:"work" }, { wait:500 }, { pose:"dad_night", as:"" },
+    { move:"dad_night", to:[2.3,4.2], speed:1.4 }, { face:"dad_night", dir:"left" }, { pose:"dad_night", as:"hand" },
+    "He gets up slowly, hands on his knees, and puts a hand on your head on the way past.",   // draft (beat 4)
     "Dad: Bed.",
-    { pose:"dad_night", as:"" }, { move:"dad_night", to:[2.3,2.2], speed:0.9 }, { sets:"b1_dad_up" },
-    { wait:1400 },
-    { pose:"wren", as:"" }, { move:"wren", to:[1.6,2.4], speed:1.2 },
+    { pose:"dad_night", as:"" }, { move:"dad_night", to:[2.3,2.2], speed:1.8 }, { sets:"b1_dad_up" },
+    "He goes back up. You sit a moment longer.",   // draft (beat 6)
+    { pose:"wren", as:"" }, { move:"wren", to:[1.6,2.4], speed:2.4 },
     { tint:"none", ms:400, nowait:true },
     { fx:"fadeout", ms:1200 },
     { warp:{ map:"house", x:5, y:5, dir:"down" } },
@@ -2730,3 +2745,46 @@ Object.assign(RPG_TEXT, {
 for (const el of ["fire", "water", "earth", "wind", "lightning"]) RPG_TEXT["b1_int_take_" + el] = [ { choose:[
   { label:"Take this box", then:[ { element:el }, { text:"b1_int_took" } ] },
   { label:"Look at the others", then:[] } ] } ];
+
+/* ---- Chapter select for playtests (designer, 2026-12-28: "swap between chapters at will"). Header button "Chapters" and the
+   start screen open it (rpgChaptersHTML / rpgJumpChapter in rpg/explore.js). A jump starts a fresh save at that chapter's
+   opening: every flag the earlier chapters set, worked out at jump time so it keeps up with the story:
+     - `sets` in every text key whose name starts with an earlier chapter's prefix (b1_pro_, b1_int_, b1_ch1_ ...), choices left out;
+     - scene_<id> for every map scene whose text is such a key (and the hand-listed `scenes`);
+     - the chapter's `flags`: what NPC talks, signs, trainers (their `flag`) and choices set (keep these lists up to date:
+       smoke.js fails if a chapter key sets a flag no chapter covers);
+     - Ch 5's jar and wild for the picked element only (EL_WILD);
+     - cards from earlier `give` steps that pass their conditions.
+   `open` names the key holding the chapter card (`from`) and the card's chapter: the jump plays from that card on (warps skipped). */
+RPG_STORY.chapters = [
+  { id:"pro", title:"Prologue: The Fire", prefix:"b1_pro_", flags:["b1_gate_out"], scenes:["b1_gate"], fresh:true },
+  { id:"int", title:"The Years Between", prefix:"b1_int_", flags:[], at:["hall_ford", 6, 8, "up"], open:{ key:"b1_int_start" } },
+  { id:"ch1", title:"Chapter 1: Spring", prefix:"b1_ch1_", flags:["b1_tin", "b1_dad_talk1", "b1_grain", "b1_job_hopper", "b1_job_sacks", "b1_flour_up", "b1_ate", "b1_eat_ok"],
+    at:["house", 5, 6, "up"], open:{ from:"b1_int_seven_end", chapter:"Chapter 1" }, picked:true },
+  { id:"ch2", title:"Chapter 2: The Notice Board", prefix:"b1_ch2_", flags:["b1_hesk2", "b1_signed", "b1_read_notice", "b1_sowerby"],
+    at:["hearthvale", 110, 67, "left"], open:{ card:["Chapter 2", "The Notice Board"] } },
+  { id:"ch3", title:"Chapter 3: Practice", prefix:"b1_ch3_", flags:["b1_duel1"], at:["house", 5, 6, "up"], open:{ from:"b1_ch2_supper", chapter:"Chapter 3" } },
+  { id:"ch4", title:"Chapter 4: The Examiner", prefix:"b1_ch4_", flags:[], at:["hearthvale", 69, 59, "right"], open:{ from:"b1_ch3_trials", chapter:"Chapter 4" } },
+  { id:"ch5", title:"Chapter 5: Day One", prefix:"b1_ch5_", flags:["b1_ada_done", "b1_helped_ada"], at:["house", 5, 6, "up"], open:{ from:"b1_ch4_home", chapter:"Chapter 5" } },
+  { id:"ch6", title:"Chapter 6: The Draw", prefix:"b1_ch6_", flags:[], at:["hearthvale", 84, 82, "up"], open:{ from:"b1_ch5_back", chapter:"Chapter 6" } },
+  { id:"ch7", title:"Chapter 7: Jessa", prefix:"b1_ch7_", flags:["b1_jessa_beaten", "b1_jessa_follow"], at:["house", 5, 5, "down"], open:{ from:"b1_ch6_stairs", chapter:"Chapter 7" } },
+  { id:"ch8", title:"Chapter 8: The Final", prefix:"b1_ch8_", flags:["b1_coll_beaten", "b1_pell_beaten"], at:["house", 5, 6, "up"], open:{ from:"b1_ch7_home", chapter:"Chapter 8" } },
+  { id:"ch9", title:"Chapter 9: Four Tins", prefix:"b1_ch9_", flags:[], at:["hearthvale", 75, 62, "up"], open:{ from:"b1_ch8_won", chapter:"Chapter 9" } }
+];
+RPG_STORY.EL_WILD = { lightning:"beetle", wind:"mouse", water:"reed", fire:"smoulder", earth:"thornback" };
+// The save state at the start of chapter i (index into RPG_STORY.chapters) for element el: { flags, gives }.
+function rpgChapterState(i, el){
+  const C = RPG_STORY.chapters, flags = {}, gives = [], set = f => { flags[f] = true; };
+  const wilds = Object.values(RPG_STORY.EL_WILD), jarOrWild = f => /^b1_jar_/.test(f) || wilds.some(w => f === w + "_gone" || f === w + "_beaten");
+  const walk = (list, pre) => { for (const e of list || []){ if (!e || typeof e !== "object") continue;
+    for (const f of rpgList(e.sets)) if (!jarOrWild(f)) pre.push(f);
+    if (e.give) gives.push({ card:e.give, when:e.when, unless:e.unless });
+    if (Array.isArray(e.text)) walk(e.text.map(x => x && typeof x === "object" && !x.when && !x.unless && (e.when || e.unless) ? Object.assign({ when:e.when, unless:e.unless }, x) : x), pre); } };
+  for (let k = 0; k < i; k++){ const c = C[k], pre = [];
+    for (const [key, list] of Object.entries(RPG_TEXT)) if (key.startsWith(c.prefix) && Array.isArray(list)) walk(list, pre);
+    pre.forEach(set); (c.flags || []).forEach(set); (c.scenes || []).forEach(id => set("scene_" + id));
+    for (const m of Object.values(RPG_MAPS)) for (const sc of m.scenes || []) if (typeof sc.text === "string" && sc.text.startsWith(c.prefix)){ set("scene_" + sc.id); rpgList(sc.sets).forEach(set); }
+    if (c.id === "int") set("b1_el_" + el);
+    if (c.id === "ch5"){ const w = RPG_STORY.EL_WILD[el]; set("b1_jar_" + el); set(w + "_gone"); set(w + "_beaten"); } }
+  return { flags, gives };
+}

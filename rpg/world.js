@@ -512,11 +512,11 @@ function renderWorld(){
       <div class="row"><span class="muted">Pronouns:</span>${["she","he","they"].map(p => `<button class="btn" data-wren="pron:${p}" aria-pressed="${w.pron === p}">${p}</button>`).join("")}</div></div>`;
     const pick = RPG_STORY.pickInStory ? `<div class="row"><button class="btn primary" data-rpgstart="story">Begin</button></div>` : `<p>${prompt}</p><div class="tiles">${tiles}</div>`;
     return `<div class="setup rpg-start"><header><h1 style="font-size:30px">Adventure</h1></header>${wren}
-      ${pick}<div class="row"><button class="btn" data-btn="rpg-quit">Back to playtest menu</button><label class="btn rpg-file">Load a save file<input type="file" accept=".json,application/json" data-rpgimport hidden></label></div>${RPG.toast ? `<p class="muted">${esc(RPG.toast)}</p>` : ""}</div>`;
+      ${pick}${RPG.chapPick ? rpgChapterListHTML() : ""}<div class="row"><button class="btn" data-btn="rpg-chapters" aria-expanded="${!!RPG.chapPick}">Start at a chapter (playtest)</button><button class="btn" data-btn="rpg-quit">Back to playtest menu</button><label class="btn rpg-file">Load a save file<input type="file" accept=".json,application/json" data-rpgimport hidden></label></div>${RPG.toast ? `<p class="muted">${esc(RPG.toast)}</p>` : ""}</div>`;
   }
   const m = rpgMap(), dk = rpgDeckOf(s);
   return `<div class="rpg${RPG.menuOpen ? " menu-open" : ""}">
-    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><button class="btn rpg-menu" data-btn="rpg-menu" aria-expanded="${!!RPG.menuOpen}">${RPG.menuOpen ? "Close menu" : "Menu"}</button><div class="row rpg-tools"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><button class="btn" data-btn="rpg-3d" title="Switch the map art: pixel art, classic or 3D">${rpgView() === "3d" ? (RPG3D.ready ? "Art: 3D" : RPG3D.failed ? "Art: 3D (failed)" : "Art: loading 3D…") : rpgView() === "2d" ? "Art: classic" : RPGPX.ready ? "Art: pixel" : "Art: loading…"}</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${s.picked === false ? "none yet" : esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
+    <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><button class="btn rpg-menu" data-btn="rpg-menu" aria-expanded="${!!RPG.menuOpen}">${RPG.menuOpen ? "Close menu" : "Menu"}</button><div class="row rpg-tools"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><button class="btn" data-btn="rpg-chapters" title="Playtest: jump to the start of any chapter">Chapters</button><button class="btn" data-btn="rpg-3d" title="Switch the map art: pixel art, classic or 3D">${rpgView() === "3d" ? (RPG3D.ready ? "Art: 3D" : RPG3D.failed ? "Art: 3D (failed)" : "Art: loading 3D…") : rpgView() === "2d" ? "Art: classic" : RPGPX.ready ? "Art: pixel" : "Art: loading…"}</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${s.picked === false ? "none yet" : esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
       <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button><button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
       <button class="btn" data-btn="rpg-new">${RPG.eraseArm ? "Click again to erase" : "New adventure"}</button><button class="btn" data-btn="rpg-quit">Playtest menu</button></div></div>
     <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk (hold Shift to run), Enter or Space to talk."></canvas><div id="rpgui"></div></div>
@@ -547,6 +547,7 @@ function rpgUI(){
   if (RPG.panel === "map") h += rpgMapPanelHTML();
   if (RPG.panel === "decks") h += rpgDecksHTML();
   if (RPG.panel === "binder") h += rpgBinderHTML();
+  if (RPG.panel === "chapters") h += rpgChaptersHTML();
   h += rpgCardHTML() + rpgChapHTML();
   box.innerHTML = h;
   if (RPG.panel === "map") rpgDrawRegionMap();
@@ -572,6 +573,8 @@ function rpgClick(el){
   if (ds.choice!=null){ rpgChoose(+ds.choice); return true; }
   if (ds.wren){ const [k, v] = ds.wren.split(":"); RPG.newWren = Object.assign({ look:"a", pron:"they" }, RPG.newWren, { [k]: v }); render(); return true; }
   if (ds.rpgnext!=null){ rpgAction(); return true; }
+  if (ds.chapter != null){ rpgJumpChapter(+ds.chapter, RPG.chapEl || (RPG.save && RPG.save.picked !== false && RPG.save.starter) || "fire"); return true; }
+  if (ds.chapel){ RPG.chapEl = ds.chapel; if (RPG.save) rpgUI(); else render(); return true; }
   if (ds.track){ RPG.save.track = ds.track; rpgStore(); rpgUI(); return true; }
   switch (ds.btn){
     case "rpg": rpgOpen(); return true;
@@ -582,6 +585,7 @@ function rpgClick(el){
     case "rpg-3d": { const v = rpgView(), next = v === "px" ? "2d" : v === "2d" && rpg3dSupported() ? "3d" : "px"; rpgSetView(next); render(); return true; }
     case "rpg-journal": rpgPanel("journal"); return true;
     case "rpg-dlgtest": rpgPanel(null); rpgSay("gd_test"); return true;
+    case "rpg-chapters": if (!RPG.save){ RPG.chapPick = !RPG.chapPick; render(); } else rpgPanel("chapters"); return true;
     case "rpg-map": rpgPanel("map"); return true;
     case "rpg-close": rpgPanel(null); return true;
     case "rpg-skip": { const c = RPG.card; RPG.card = null; c && c.then && c.then(); return true; }
