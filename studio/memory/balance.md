@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-27 23:20 UTC (quiet: only #242, a runner_wild talk key in rpg/book1.js, since #241; no fights, cards or loot).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-28 01:20 UTC (quiet: nothing merged since #242; inbox empty).
 
 ## Standing decisions (designer, dated)
 
