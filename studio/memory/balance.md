@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-28 05:20 UTC (quiet: nothing merged since #242; inbox empty).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-28 06:10 UTC (designer's Starter touch-ups, #246; see My decisions).
 
 ## Standing decisions (designer, dated)
 
@@ -20,6 +20,7 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - 2026-12-21: dialogue and story now branch. If a branch changes which loot cards or bosses a player meets, Story and Game Dev will flag it. No Balance action until Story posts the scope.
 - 2026-12-22: Story focuses on a clean Book 1 only for now (Act 1 fights may be renamed; see Open threads).
 - 2026-12-23 (d-1798007430000, #157): card binders replace the Card Shop. Cards are bought ("infused") only at binders' stores in the world: Sowerby (Ford hall) has Starter and Common cards of the five elements; the binder at the standing stones has Uncommons, Rares and all confluence cards. Prices are still RPG_DROPS.prices (mine; checked, unchanged). Manifests are never crafted. Collection pace is unaffected; early uncommon/rare buys now wait until the player reaches the stones.
+- 2026-12-28 (designer, in chat): Starter decks must be very balanced against each other: each Starter 45-55% vs the other Starters, at AI level 3 and level 5; if both can't be met, **level 5 wins** (it reflects player skill). This overrides the L3 weighting for Starters only. Read as per-deck means; individual matchups past 55/45 are "not ideal" and worth narrowing.
 - 2026-12-23 (d-1798007484333, lore): wilds are beaten and their essence drawn off, not killed. Day one's first cards come from one wild's essence (bound by Sowerby that night), not from the shop.
 
 ## My decisions (and why)
@@ -46,13 +47,14 @@ Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools
 - **The Burning Stag** (`b1_stag`, Prologue survive-3, lossOk) at level 2 (was 3): the fire:u lift (#123) dropped survival from 79% to ~50%; level 2 gives 78% on a Starter. Any EF change to fire:u, recheck it.
 - **fire_fury at L5** after fire:u 1.14: 66% vs uncommons, 50 vs rares (160 a cell); L3 56/46 and 77 vs commons. The 1.13 -> 1.14 step (Inferno Charger 6/7, Fury Unleashed gives 2 charge) is the only lift; 1.08-1.13 all read ~40 in tier at L3. Kept 1.14. wind_gale at L5: 46 vs uncommons, 36 vs rares (fine).
 - **#239 AI answers casts with Reactions (L3+)** checked 2026-12-27 17:36 UTC: `LV=3 N=40 node monochk.js` before/after on the same code base: fire 58/57, water 46/46, earth 50/51, wind 47/47, lightning 49/49. No grid rerun needed. Note monochk reads a 12-point L3 spread (fire 57-58 vs water 46), wider than the in-tier rr means (53.5/48/50/50/53.5); pre-existing, not from #239. Each monochk L3 run takes ~8 min here.
+- **Starter touch-ups** (2026-12-28, designer's 45-55 rule, `MANI_PIN`): Volt Runner 3/2 -> 3/1, Mirror Lake 3 -> 4 charge, Tide Sprite 1/3 -> 1/4, Tectonic Rise 4 -> 5 charge, Storm Roc 3/3 -> 3/4. Starter round robin means (fire/water/earth/wind/lightning): L5 47/56/47/41/58 -> 46/52/53/46/53 (240 a pair); L3 51/46/55/46/52 -> 49/48/52/54/47 (800 a pair). Matchups still past 60/40 at L5: Lightning beats Fire 75, Fire beats Wind 68, Wind beats Water 65, Water beats Lightning 64, Earth beats Wind 60 (L3 similar: L>F 67, F>W 67, Wi>Wa 74). Rejected: EF lightning:s 1.30 (L3 lightning 42) / 1.25 (30), EF water:s 1.08 (L3 water 39), Kraken 6 / Tidal Wave 5 (L3 water 39-40), Galvanic Golem 4/6 (no L5 effect), Frost Snap 1 / Dispel 1 (water 55-65). Story fights held (Jessa 3 70 -> 66 on Starters, rest +-4, 100 a kit); loot tests all pass; Earth Starter vs mono commons 47 -> 35 (fine for tier 1). Scratch st.js (Starter rr, fast engine, MANIPIN/EF env) is easy to rebuild.
 - **Health floor** (#124): normalization never leaves a creature under 1 health. Storm Crow is written 2/0, now 2/1.
 
 ## Current plan
 
 1. Uncommons done (L3 in tier: fire 56, water ~54, earth ~51, wind ~45-49, lightning 51). Watch: fire_fury 75-77% vs commons at L3 and 66 in tier at L5; lightning_overload 55 vs rares at L5.
 2. Fire commons done (pinned, see above). Watch fire_pyro at L5 (63 in tier).
-3. Lopsided Starter matchups: done (#144, #148). Remaining edges: Fire beats Wind ~67%, Lightning beats Fire ~70%, Wind beats Water ~71%, Earth beats Lightning 64 at L3; Water beats Earth ~70 at L5. All under 70/30 at L3; leave unless real play says otherwise.
+3. Starters: means 45-55 at both levels (2026-12-28 touch-ups). Next if the designer wants matchups tightened: Lightning vs Fire (75/25 at L5) first, then Wind vs Water.
 4. Day-one wilds and hall decks: done (wired #186, rerun matches). Watch Water hall-deck pace in playtests.
 5. Check Act II, Story's renames and the Copper rank-up duel when they land.
 6. Interlude fights: done (wired #208, rerun matches).

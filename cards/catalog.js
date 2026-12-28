@@ -251,6 +251,15 @@ const MANI_PIN = Object.assign({
   // each: Fire vs Wind 83 -> 67, Lightning vs Fire 70 -> 64; Wind vs Water/Earth only 76/72 -> 71/70 (L3, 600 a pair).
   pyroclastic_surge:                 { cost:5 },
   sovereign_gales:                   { cost:6 },
+  // Starter touch-ups (designer, 2026-12-28: every Starter should win 45-55% against the other Starters at AI levels 3
+  // and 5, level 5 first). Level 5 before: Lightning 58, Water 56, Wind 41; level 3: Earth 55, Water 46, Wind 46.
+  // After, Starter round robin (L3 800 a pair, L5 240 a pair), fire/water/earth/wind/lightning:
+  // L3 49/48/52/54/47, L5 46/52/53/46/53.
+  volt_runner:                       { hp:1 },     // 3/2 -> 3/1 (Lightning L5 58 -> 51)
+  mirror_lake:                       { cost:4 },   // 3 -> 4 charge (Water L5 58 -> 50; Water vs Earth 66 -> 49)
+  tide_sprite:                       { hp:4 },     // 1/3 -> 1/4 (keeps Water at L3 above 45)
+  tectonic_rise:                     { cost:5 },   // 4 -> 5 charge (Earth L3 56 -> 53)
+  storm_roc:                         { hp:4 },     // 3/3 -> 3/4 (Wind L5 43 -> 46; Fire vs Wind 74 -> 68)
 }, globalThis.MANIPIN_OVR||{});
 for (const [id, p] of Object.entries(MANI_PIN)){ const d = LIB[id]; if (!d || !p) continue;
   if (p.cost != null){ if (d.manifest) d.mcost[d.el] = p.cost; else d.cost = p.cost; }   // charge for a Manifest, Energy for a basic
