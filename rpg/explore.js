@@ -191,6 +191,37 @@ function rpgJournalHTML(){
     <p><button class="btn" data-btn="rpg-dlgtest">Dialogue test (Game Dev)</button> <span class="muted">Tries choices, portraits, pronouns and barks.</span></p></div></div>`;
 }
 
+/* ---- Chapter select (playtest; designer 2026-12-28). RPG_STORY.chapters and rpgChapterState live in rpg/book1.js. ---- */
+function rpgChapterListHTML(){
+  const C = RPG_STORY.chapters || [], el = RPG.chapEl || (RPG.save && RPG.save.picked !== false && RPG.save.starter) || "fire";
+  return `<div class="chap-pick"><p class="muted">Starts a fresh save at the chapter's opening, with everything before it done. Your current progress is replaced: use "Save to file" first to keep it.</p>
+    <div class="row"><span class="muted">Element (from The Years Between on):</span>${BASE_ELS.map(e => `<button class="btn" data-chapel="${e}" aria-pressed="${e === el}">${esc(ELS[e])}</button>`).join("")}</div>
+    <ol class="chap-list">${C.map((c, i) => `<li><button class="btn" data-chapter="${i}">${esc(c.title)}</button></li>`).join("")}</ol></div>`;
+}
+function rpgChaptersHTML(){
+  return `<div class="rpg-panel" role="dialog" aria-label="Chapters"><div class="rp-head"><h2>Chapters (playtest)</h2><button class="btn" data-btn="rpg-close">Close</button></div>
+    <div class="rp-body">${rpgChapterListHTML()}</div></div>`;
+}
+function rpgJumpChapter(i, el){
+  const C = RPG_STORY.chapters || [], c = C[i]; if (!c) return;
+  RPG.newWren = Object.assign({ look:"a", pron:"they" }, (RPG.save && RPG.save.wren) || RPG.newWren || {});
+  RPG.panel = null; RPG.chapPick = false; RPG.dlg = null; RPG.card = null; RPG.reveal = null; RPG.battle = null; RPG.held = [];
+  for (const m of Object.values(RPG_MAPS)) rpgActorsReset(m);
+  if (c.fresh){ RPG.active = true; RPG.introShown = true; rpgBegin(null); return; }
+  const picked = C.findIndex(x => x.id === "int") < i, s = rpgNewSave(picked ? el : null), st = rpgChapterState(i, el);
+  s.flags = st.flags; const [map, x, y, dir] = c.at; Object.assign(s, { map, x, y, dir });
+  RPG.save = s;
+  for (const gv of st.gives) if (rpgOk(gv) && LIB[gv.card]) s.collection.push(gv.card);
+  RPG.active = true; RPG.introShown = true; RPG.pos = null; RPG.cam = null; RPG.mobs = []; RPG.mobsMap = null; RPG.grace = 3; rpgStore();
+  let lines = [];
+  if (c.open && c.open.key) lines = [{ text:c.open.key }];
+  else if (c.open && c.open.from){ const L = RPG_TEXT[c.open.from] || [], k = L.findIndex(e => e && e.chapter === c.open.chapter);
+    lines = [{ fx:"fadeout", ms:10 }, ...L.slice(Math.max(0, k)).filter(e => !(e && typeof e === "object" && (e.warp || e.move || e.cam)))]; }
+  else if (c.open && c.open.card) lines = [{ fx:"fadeout", ms:10 }, { chapter:c.open.card[0], title:c.open.card[1] }, { fx:"fadein", ms:1200 }];
+  render();
+  if (lines.length) rpgSay(lines); else rpgCheckScenes(true);
+}
+
 /* ---- The region map (M): the whole region with fog, landmarks, you, and your objective ---- */
 const RPG_MAP_COL = { "L":"#d04a1a", "B":"#3a2f2c", "N":"#e3e9f0", "G":"#8d8276", "Z":"#7fb6e8", "K":"#eef5fd", "k":"#9a8f7a", "C":"#e0725a", "c":"#4f94b2", "X":"#7a5634", "h":"#7a5a8a", "I":"#a0a096", "n":"#a33a2a", "U":"#7a7a72", ".":"#4c8a3f", ",":"#3a6f30", "f":"#5b9446", "=":"#c2a26a", "+":"#a9a49a", "b":"#8a6a45", "#":"#24502a", "P":"#1d4a35", "Q":"#3f7a2a", "T":"#3a2a20",
   "o":"#7a7a72", "^":"#6b6257", "|":"#6d5a3a", "~":"#2f6ea8", "w":"#4f8fbf", ":":"#d6c38a", "a":"#5b4a45", "A":"#6a3a2a", "F":"#9a8a3a",

@@ -1041,7 +1041,10 @@ function rpgPxProp(c, kind, px, py, now, n){
     c.fillStyle = "rgba(255,255,255,.06)"; c.fillRect(L + 3, Y + 3, W - 10, 4);
     const k = ["b1_bk1", "b1_bk2", "b1_bk3", "b1_bk4"].filter(f => rpgFlagOn(f) && !rpgFlagOn("b1_ch8_done")).length;
     c.fillStyle = "rgba(236,236,226,.85)";
-    for (let i = 0; i < k; i++){ const y = Y + 5 + i * 6; c.fillRect(L + 4, y, 9 + (i * 3) % 5, 1); c.fillRect(L + 16, y, 2, 1); c.fillRect(L + 21, y, 8 + (i * 5) % 4, 1); c.fillRect(L + 31, y - 2, 1, 4); }
+    for (let i = 0; i < k; i++){ const y = Y + 5 + i * 6; c.fillRect(L + 4, y, 9 + (i * 3) % 5, 1); c.fillRect(L + 16, y, 2, 1); c.fillRect(L + 21, y, 8 + (i * 5) % 4, 1); c.fillRect(L + 30, y, 3, 1); }
+    // the bracket's joins (designer, 2026-12-28): pairs 1-2 and 3-4 meet in the semis, then the final
+    for (let j = 0; j < 2; j++) if (k >= j * 2 + 2){ const y0 = Y + 5 + j * 12; c.fillRect(L + 33, y0, 1, 7); c.fillRect(L + 33, y0 + 3, 3, 1); }
+    if (k >= 4){ c.fillRect(L + 36, Y + 8, 1, 13); c.fillRect(L + 36, Y + 14, 2, 1); }
     c.fillStyle = "#4a3220"; c.fillRect(L - 2, Y + H + 2, W + 4, 3); c.fillStyle = "#e8e6dc"; c.fillRect(L + W - 12, Y + H, 5, 2);
     if (n && n.easel){ c.fillStyle = "#4a3220"; c.fillRect(L + 3, Y + H + 3, 3, T * 0.9); c.fillRect(L + W - 6, Y + H + 3, 3, T * 0.9); c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(L + 2, py + T - 3, W - 2, 3); } }
   else if (kind === "@stairs"){   // Calder Mill: a flight up the left wall, bottom step on this tile, going up out of the room at the top

@@ -404,10 +404,20 @@ function rpgShowHTML(r){
   if (r.show === "scrap"){   // Ch 6: a scrap of paper out of Hattie's hat, a name in Teo's neat hand (n)
     return `<div class="scrap" role="img" aria-label="A folded scrap of paper that reads: ${esc(r.n || "")}"><b>${esc(r.n || "")}</b></div>`;
   }
-  if (r.show === "bracket"){   // Ch 6: the bracket chalked on the hall's board; rows: [[a, b], ...] quarter-finals, then empty semis and the final
-    const qf = r.rows || [], pair = p => `<li><span>${esc(p[0])}</span><i>v</i><span>${esc(p[1])}</span></li>`;
-    return `<div class="bracket" role="img" aria-label="Chalk on a blackboard. ${qf.map(p => p[0] + " versus " + p[1]).join(". ")}. Then two semi-finals and the final, still blank.">`
-      + `<ol class="bk-qf">${qf.map(pair).join("")}</ol><ol class="bk-sf"><li>&nbsp;</li><li>&nbsp;</li></ol><ol class="bk-f"><li>&nbsp;</li></ol></div>`;
+  if (r.show === "bracket"){   // Ch 6: the bracket chalked on the hall's board; rows: [[a, b], ...] quarter-finals; their winners meet in pairs
+    // (QF1 v QF2, QF3 v QF4) in the semis, then the final. Drawn as a real bracket (designer, 2026-12-28: the old lines didn't join).
+    const qf = r.rows || [], W = 470, H = 316, x0 = 14, nameW = 104, gap = 6, sfX = x0 + nameW + 46, fX = sfX + 110, chX = fX + 96;
+    const slot = (i, k) => 36 + (i * 2 + k) * 34 + i * 4;   // name rows: two per quarter-final
+    const mid = i => (slot(i, 0) + slot(i, 1)) / 2, line = (a, b, c, d) => `<path d="M${a} ${b}H${c}V${d}"/>`;
+    let g = "";
+    qf.forEach((p, i) => { [0, 1].forEach(k => { const y = slot(i, k); g += `<text x="${x0}" y="${y + 5}">${esc(p[k] || "")}</text><path d="M${x0} ${y + 10}H${x0 + nameW}"/>`; });
+      g += `<path d="M${x0 + nameW} ${slot(i, 0) + 10}V${slot(i, 1) + 10}"/><path d="M${x0 + nameW} ${mid(i) + 10}H${sfX - gap}"/>`; });
+    const sf = [0, 1].map(j => (mid(j * 2) + mid(j * 2 + 1)) / 2 + 10);
+    [0, 1].forEach(j => { const a = mid(j * 2) + 10, b = mid(j * 2 + 1) + 10;
+      g += `<path d="M${sfX - gap} ${a}H${sfX + 70}V${b}H${sfX - gap}"/><path d="M${sfX + 70} ${sf[j]}H${fX - gap}"/>`; });
+    g += `<path d="M${fX - gap} ${sf[0]}H${fX + 60}V${sf[1]}H${fX - gap}"/><path d="M${fX + 60} ${(sf[0] + sf[1]) / 2}H${chX}"/>`;
+    g += `<text class="bk-h" x="${x0}" y="12">Quarter-finals</text><text class="bk-h" x="${sfX}" y="12">Semis</text><text class="bk-h" x="${fX}" y="12">Final</text>`;
+    return `<div class="bracket" role="img" aria-label="Chalk on a blackboard: the bracket. ${qf.map(p => p[0] + " versus " + p[1]).join(". ")}. The first two winners meet in one semi-final, the other two in the other; then the final. The semis and final are still blank."><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg></div>`;
   }
   return "";
 }
