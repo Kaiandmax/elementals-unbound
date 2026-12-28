@@ -98,6 +98,7 @@ Object.assign(RPG_TEXT, {
     { face:"ilse_fair", dir:"right" }, { fx:"flash", ms:500 }, { fx:"shake", ms:800 },
     { sets:"b1_ilse_down" }, { wait:700 },
     { pose:"mads_fair", as:"" }, { move:"mads_fair", path:[[71,61],[70,60],"#porch_west:1,0"], speed:1.6, nowait:true }, { move:"stag_sq", to:[74,61], speed:1, nowait:true },
+    "Mads takes a step back from it. Then another. Then he turns and runs.",
     { wait:1500 }, { face:"mads_fair", dir:"right" }, { wait:500 },
     { fx:"shake", ms:900 }, { fx:"puff", at:"#porch_west:1,0", ms:600, nowait:true }, { sfx:"crash" },
     { sets:"b1_mads_down" },
