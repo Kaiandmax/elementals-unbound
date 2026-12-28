@@ -888,26 +888,27 @@ Object.assign(RPG_TEXT, {
     { show:"scrap", n:"J. Tanner", title:"A scrap of paper" },
     "You draw Jessa.",
     { pose:"mads_hall", as:"" }, { cam:[11,5], speed:9 },
-    "In the corner, Mads's pen stops. He doesn't look up.",   // draft (sheet 06 P1 beat 6, as narration)
+    "In the corner, Mads's pen stops. He doesn't look up.",
     { pose:"mads_hall", as:"work" },
-    "After a moment, it starts again.",   // draft
+    "After a moment it goes on.",
     { cam:"wren", speed:9, nowait:true },
     { move:"teo", path:[[4,2]], speed:3 }, { face:"teo", dir:"up" }, { pose:"teo", as:"work" }, { sfx:"chalk" }, { sets:"b1_bk1" },
-    "Teo chalks it up on the board. Calder v Tanner.",   // draft (beat 7)
+    "Teo writes CALDER v TANNER at the top of the board. The chalk squeaks on the second T.",
     { pose:"teo", as:"" },
     { face:"coll_draw", dir:"@jessa_draw" }, { face:"pell_draw", dir:"@jessa_draw" }, { face:"ada_draw", dir:"@jessa_draw" }, { face:"hope_draw1", dir:"@jessa_draw" }, { face:"hope_draw2", dir:"@jessa_draw" }, { face:"sim_draw", dir:"@jessa_draw" },
     { face:"jessa_draw", dir:"down" }, { wait:700 }, { face:"jessa_draw", dir:"@wren" }, { wait:300 },
     "Jessa: Don't you dare go easy.",
     { move:"wren", to:[7,6], speed:2.2 }, { face:"wren", dir:"up" },
-    "The rest of the draw goes quickly.",   // draft (beat 10)
+    "After that it goes quickly.",
     { face:"hattie_draw", dir:"@coll_draw" }, { move:"coll_draw", to:[6,4], speed:3.4 }, { pose:"coll_draw", as:"hand" }, { wait:300 }, { pose:"coll_draw", as:"" }, { sfx:"chalk" }, { sets:"b1_bk2" },
-    "Coll draws Sim Pruett.",   // draft
+    "Coll draws Sim Pruett.",
+    "Coll: Oh. Sorry, Sim, I didn't mean that the way it sounded.",
     { move:"coll_draw", to:[4,5], speed:3.4, nowait:true },
     { face:"hattie_draw", dir:"@pell_draw" }, { move:"pell_draw", to:[8,4], speed:3.4 }, { pose:"pell_draw", as:"hand" }, { wait:300 }, { pose:"pell_draw", as:"" }, { sfx:"chalk" }, { sets:"b1_bk3" },
-    "Pell draws Nell Ashby. He doesn't look at the scrap twice.",   // draft
+    "Pell draws without looking into the hat, reads Nell Ashby, and folds the scrap up very small.",
     { move:"pell_draw", to:[9,6], speed:3.4, nowait:true },
     { face:"hattie_draw", dir:"@ada_draw" }, { move:"ada_draw", to:[8,5], speed:2.4, limp:true }, { pose:"ada_draw", as:"hand" }, { wait:300 }, { pose:"ada_draw", as:"" }, { sfx:"chalk" }, { sets:"b1_bk4" },
-    "Ada draws Robin Carse.",   // draft
+    "That leaves Ada Quill and Robin Carse. Robin laughs at that for longer than it deserves.",
     { move:"ada_draw", to:[10,5], speed:2.4, limp:true, nowait:true },
     { face:"teo", dir:"down" }, { move:"teo", to:[3,2], speed:3 }, { face:"teo", dir:"down" },
     { show:"bracket", rows:[["Calder", "Tanner"], ["Barrow", "Pruett"], ["Varrane", "Ashby"], ["Quill", "Carse"]], title:"The bracket, in Teo's chalk" },
@@ -961,7 +962,7 @@ Object.assign(RPG_TEXT, {
     { tint:"#101830", a:0.3, ms:1400 }, { wait:600 },
     { sfx:"door-creak" }, { wait:400 },
     { sets:"b1_dad_down" }, { move:"dad_night", path:[[2.3,2.4]], speed:2 },
-    "A creak on the stairs above you. Dad, in his nightshirt, with a candle.",   // draft (sheet 06 P4 beat 2)
+    "Above you, the fourth stair creaks. Dad comes down in his nightshirt, with his own candle.",
     { move:"dad_night", path:[[2.3,5.2]], speed:1.6 }, { face:"dad_night", dir:"down" }, { pose:"dad_night", as:"sit" }, { wait:500 },
     "Dad: Wheel's slow tonight. Hear it? I had the sluice down at ten.",
     "Dad: Your gran used to say you can tell what kind of day it'll be from the wheel at night. I've never once been able to.",
@@ -971,10 +972,10 @@ Object.assign(RPG_TEXT, {
     { wait:900 },
     { pose:"dad_night", as:"work" }, { wait:500 }, { pose:"dad_night", as:"" },
     { move:"dad_night", to:[2.3,4.2], speed:1.4 }, { face:"dad_night", dir:"left" }, { pose:"dad_night", as:"hand" },
-    "He gets up slowly, hands on his knees, and puts a hand on your head on the way past.",   // draft (beat 4)
+    "He gets up slowly, with his hands on his knees. On the way past, he rests a hand on top of your head for a moment.",
     "Dad: Bed.",
     { pose:"dad_night", as:"" }, { move:"dad_night", to:[2.3,2.2], speed:1.8 }, { sets:"b1_dad_up" },
-    "He goes back up. You sit a moment longer.",   // draft (beat 6)
+    "He goes back up. You sit a little longer, then pinch out the candle and follow him.",
     { pose:"wren", as:"" }, { move:"wren", to:[1.6,2.4], speed:2.4 },
     { tint:"none", ms:400, nowait:true },
     { fx:"fadeout", ms:1200 },
