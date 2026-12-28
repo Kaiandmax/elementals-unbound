@@ -135,6 +135,7 @@ function rpgActStart(d, e){
   if (e.freeze != null){ RPG.freeze = !!e.freeze; e.done = true; return; }
   if (e.element){ rpgPickElement(e.element); e.done = true; return; }
   if (e.cam != null){ const f = rpgCamFocus(); RPG.camAt = { x:f[0], y:f[1] };
+    if (RPG.bg) RPG.bg = RPG.bg.filter(b => b.cam == null);   // a new camera move replaces one still running in the background (else neither arrives)
     e.cn = typeof e.cam === "string" && e.cam !== "wren" ? rpgNpcById(m, e.cam) : null; e.cto = e.cam === "wren" ? null : rpgActPoint(m, e.cam); if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; } return; }
   if (e.tint != null){ const now = performance.now(), cur = rpgTintNow(now), to = e.tint === "none" ? [cur[0], cur[1], cur[2], 0] : [...rpgHex(e.tint), e.a != null ? e.a : 0.35];
     RPG.tint = { from:cur, to, t0:now, ms: e.ms != null ? e.ms : 1500, shimmer: !!e.shimmer }; e.until = RPG.tint.ms; if (e.nowait) e.done = true; return; }
@@ -150,6 +151,8 @@ function rpgActStart(d, e){
     const pts = near ? [rpgActNear(m, e.move, near)] : (e.path || [e.to]).map(p => { const q = rpgMark(m, p) || [0, 0]; return [q[0], q[1]]; });
     if (e.move === "wren"){ const p = rpgPos(); e.who = { wren:true, pts, i:0, x:p.x - 0.5, y:p.y - 0.62 }; }
     else { const n = rpgNpcById(m, e.move); if (!n){ e.done = true; return; } const [x, y] = rpgNpcXY(n); e.who = { n, pts, i:0, x, y }; n.scripted = true; }
+    // a new move for someone still walking in the background takes over from where they are (no two walks at once)
+    if (RPG.bg) RPG.bg = RPG.bg.filter(b => !(b.move && b.move === e.move && b !== e));
     if (e.nowait){ (RPG.bg = RPG.bg || []).push(e); e.done = true; }
   }
 }
