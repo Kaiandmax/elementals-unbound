@@ -1,9 +1,11 @@
 ---
 name: elementals-pixel-art
-description: Draw Elementals Unbound pixel art in code (villagers and cast sprites, monsters, props, 160x96 card pictures) so it sits beside the Retro Diffusion art. Use when Retro Diffusion credits are low or spent, for a small fix or a variant that isn't worth a generation, or when the designer asks for art "made by Claude" or "drawn in code".
+description: PARKED 2026-12-28 (designer wants Retro Diffusion only; do not use for game art unless the designer brings it back). Draw Elementals Unbound pixel art in code (villagers and cast sprites, monsters, props, 160x96 card pictures) so it sits beside the Retro Diffusion art. Use when Retro Diffusion credits are low or spent, for a small fix or a variant that isn't worth a generation, or when the designer asks for art "made by Claude" or "drawn in code".
 ---
 
 # Elementals pixel art, drawn in code
+
+> **PARKED (designer, 2026-12-28, board decision d-1798496000000):** the code-drawn art isn't up to Retro Diffusion's level, so all game art is Retro Diffusion only for now. Don't use this skill to make art for the game unless the designer brings it back. If Retro Diffusion credits run out, the art waits for the next plan month.
 
 Retro Diffusion (RD) is still the first choice for new art while the month's plan lasts (`artpx/STYLE.md`). This skill is the fallback: it draws art in Python that matches what RD gave us, at the same native size, so it can go straight into `artpx/` or `cardart/`. It was worked out on 2026-12-28 by redrawing RD pieces side by side (Dad, the Chapter 5 mouse, a hawk card) until the code versions held up next to the originals. Read `artpx/STYLE.md` first: the locked style rules still apply.
 
