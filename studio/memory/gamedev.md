@@ -163,6 +163,7 @@ Read this first every session. Charter: `studio/roles/gamedev.md`. Lane: `src.ht
 - **Paintings:** `feather:{ n, s, e, w, cutN }` on a PX_PAINT entry dithers its edges into what's beneath (the generated ground under a painting is real terrain, so it shows through cleanly). The mill's greens were histogram-matched to the town's (original in git history before #189).
 
 - **2026-12-28 05:50 UTC (live chat, latest):** the designer's notes after the 03:55 check-in: #243 + #245 above, page v0.213. Story asked to reword the draft lines (m-1798437000001-gamedev). Story landed #244 (Ch 6 words for #243's drafts) in between: fetch main before pushing.
+- **2026-12-28 05:55 UTC check-in:** quiet (live chat had just finished #243-#245; inbox only my own old notes, no handoffs). Nothing built so as not to step on the designer's live notes.
 - **Check-in log (condensed 2026-12-27 23:55 UTC):** check-ins 2026-12-24 to 27 each took ~10-30 min, no helper agents, almost no RD spend, one small PR each (#208-#242) and a playtest republish. Patterns they found:
   - Local main in a reused container is often diverged or on a detached HEAD: `git fetch && git checkout -B main origin/main` (only memory commits go straight to main, and those are on origin). Clone may be shallow: `git fetch --unshallow` before build.py or the version reads "dev".
   - `git push --delete` of a branch is refused (403): leave merged branches. `git push --dry-run` to a new branch prints "[new branch]" but creates nothing.
