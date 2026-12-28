@@ -17,7 +17,7 @@ const PX_T = 32, PX_CH = 16, PX_CHUNK_MAX = 48;
 const PX_PEOPLE_K = 54 / 42, PX_MON_K = 1.35;   // designer: 2026-12-23 people about 64 px; 2026-12-24 "a bit too large for the style": about 54 px, monsters to match
 // Sprites redone at native size (artpx/STYLE.md rule 5): drawn one art pixel per screen pixel at the default adult size (42),
 // so PX_PEOPLE_K doesn't scale them. Other sizes (KID, teen) still scale. Add each person here as their sprite is redone.
-const PX_NATIVE = new Set(["char_jessa", "char_pell"]);
+const PX_NATIVE = new Set(["char_jessa", "char_pell", "char_mads", "char_hattie", "char_seraphine", "char_teo", "char_coll", "char_ada", "char_sowerby", "char_pruett", "char_smith", "char_folk3", "char_folk4", "char_clerk", "char_bea", "char_tilly"]);   // RD redraws at native size: #222, then the cast pass of 2026-12-28
 function rpgPxSizeK(id){ return id && id.startsWith("mon_") ? PX_MON_K : id && (id.startsWith("char_") || id.startsWith("walk_")) ? PX_PEOPLE_K : 1; }
 // Ground texture per tile, with an optional tint (multiply) for variants that reuse a texture.
 const PX_GROUND = {
@@ -138,7 +138,7 @@ const PX_HERO_B = { down:"char_hero_b", up:"char_hero_b_up", left:"char_hero_b_s
 // Book 1's cast have their own sprites (v0.89); id prefixes count, so "jessa_square" is Jessa.
 const PX_NPC_PICK = { dad:"char_dad", mads:"char_mads", tilly:"char_tilly", bea:"char_bea", jessa:"char_jessa", pell:"char_pell", seraphine:"char_seraphine",
   hattie:"char_hattie", teo:"char_teo", coll:"char_coll", ada:"char_ada", sowerby:"char_sowerby", hob:"char_folk4", ilse:"char_folk5", hesk:"char_folk2",
-  keeper:"char_clerk", smith:"char_folk3", baker:"char_folk1", nan:"char_clerk", abel:"char_folk3", orla:"char_folk1" };
+  keeper:"char_clerk", smith:"char_smith", baker:"char_folk1", nan:"char_clerk", abel:"char_folk3", orla:"char_folk1" };
 // Art drawn facing left (monsters): mirrored when they face right instead.
 const PX_FACES_LEFT = { mon_stag:1, mon_hound:1, deco_goat:1 };
 function rpgPxNpc(n){
