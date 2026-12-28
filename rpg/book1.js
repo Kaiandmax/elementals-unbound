@@ -995,10 +995,10 @@ Object.assign(RPG_TEXT, {
     "Wren: Bea. We're going in.",
     "Bea: I'm not asleep.",
     { pose:["wren", "bea_small"], as:"" },
-    { move:"wren", path:[[77,39],[80,40],[80,44],[79,44]], speed:2 }, { face:"wren", dir:"left" },
-    { sets:"b1_hm1" }, { fx:"puff", at:[77,45], ms:500 }, { wait:700 },
-    { sets:"b1_hm2" }, { wait:600 },
-    { sets:"b1_hm3" }, { wait:600 },
+    { move:"wren", path:[[77,39],[80,40],[80,44],[79,44]], speed:3 }, { face:"wren", dir:"left" },
+    { sets:"b1_hm1" }, { fx:"puff", at:[77,45], ms:500 }, { wait:500 },
+    { sets:"b1_hm2" }, { wait:400 },
+    { sets:"b1_hm3" }, { wait:400 },
     { face:"hound_m1", dir:"right" }, { face:"hound_m2", dir:"right" }, { face:"hound_m3", dir:"right" }, { wait:500 },
     "You can feel it on the back of your neck before you turn round. Like the bread oven when Dad opens it and you're standing too close.",
     { sets:"b1_stag_gap" }, { music:"map", fade:0.8 }, { face:"wren", dir:"right" }, { wait:900 },
@@ -1021,7 +1021,8 @@ Object.assign(RPG_TEXT, {
     { music:"none", fade:0.05 },
     { tint:"#3aa86a", a:0.26, ms:1800, shimmer:true }, { tint:"#f0c860", a:0.3, ms:1800, shimmer:true },
     { music:"seraphine", fade:1.2 },
-    { sets:"b1_sera" }, { move:"seraphine", path:[[80,46],[80,45]], speed:1.3 }, { face:"seraphine", dir:"right" },
+    { sets:"b1_sera" }, { move:"seraphine", to:[69,46], speed:60, offcam:true }, { move:"seraphine", path:[[74,46]], speed:2.6 },
+    { move:"seraphine", path:[[80,46],[80,45]], speed:2.6 }, { face:"seraphine", dir:"right" },
     { fx:"flare", on:["seraphine"], ms:700 }, { wait:400 },
     { fx:"smoke", on:"stag_mill", ms:1500 }, { wait:500 },
     { fx:"smoke", on:"hound_m1", ms:800 }, { wait:450 }, { fx:"smoke", on:"hound_m2", ms:800 }, { wait:450 }, { fx:"smoke", on:"hound_m3", ms:800 }, { wait:700 },
@@ -1049,7 +1050,8 @@ Object.assign(RPG_TEXT, {
     { pose:"dad_dawn", as:"hug" }, { wait:1300 },
     "It hurts, and he smells of smoke, and you find that now you're crying.",
     { sets:"b1_carry" },
-    { move:"carrier_a", path:[[80,46],[80,45]], speed:1.4, nowait:true }, { move:"mads_door", to:[78,46], speed:1.3, nowait:true }, { move:"carrier_b", to:[77,47], speed:1.3 },
+    { move:"carrier_a", to:[70,47], speed:60, offcam:true }, { move:"mads_door", to:[71,47], speed:60, offcam:true }, { move:"carrier_b", to:[69,47], speed:60, offcam:true },
+    { move:"carrier_a", path:[[80,46],[80,45]], speed:2.4, nowait:true }, { move:"mads_door", to:[78,46], speed:2.4, nowait:true }, { move:"carrier_b", to:[77,47], speed:2.4, nowait:true }, { wait:1000 },
     "Mads: If you hit one more rut you can put the bloody door down and I'll walk.",
     { pose:"dad_dawn", as:"" }, { face:"wren", dir:"down" }, { wait:400 },
     { card:"burnt", title:"Mads's card" },
@@ -1099,7 +1101,7 @@ Object.assign(RPG_TEXT, {
     { face:"wren", dir:"@sluice" }, { pose:"wren", as:"lean" }, { fx:"shake", ms:350 }, { wait:600 },
     { sets:"b1_job_sluice" }, { pose:"wren", as:"" }, { fx:"puff", at:[81,38] },
     "The gate sticks, then gives. The wheel picks up.",                                                              // sheet (b1_work_sluice)
-    { sets:"b1_dad_out" }, { move:"dad_out", path:[[77,44],[80,44],[80,39]], speed:1.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
+    { sets:"b1_dad_out" }, { move:"dad_out", path:[[77,44],[80,44],[80,39]], speed:2.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
   ],
   b1_sluice_done: ["The race is running fast and clear under the gate."],
   b1_dad_oil: ["Dad's working oil into the gate's hinge, a drop at a time, the way he always does. He doesn't look up."],
@@ -1179,8 +1181,10 @@ Object.assign(RPG_TEXT, {
   b1_ch2_hattie: [
     { cam:"hattie_steps", speed:7 }, { face:"hattie_steps", dir:"right" },
     "Hattie: WHO left the east gate open?",
-    { freeze:true }, { wait:1100 },
-    { sets:"b1_goat" }, { cam:"#square:5,-1", speed:6 }, { move:"goat_ch2", path:[[79,63],[77,61],[77,59]], speed:1.3 }, { wait:400 },
+    { freeze:true }, { wait:600 },
+    { sets:"b1_goat" }, { cam:"#square:5,-1", speed:8 }, { move:"goat_ch2", path:[[79,63],[77,61],[77,59]], speed:2.4, nowait:true },
+    "A goat trots across the square as if it owns the place.",   // draft (designer 2026-12-28: no long silent moves)
+    { wait:300 },
     { cam:"hattie_steps", speed:9 },
     "Hattie: Was it the goat? If it was the goat, I'll know.",
     { sfx:"door-bang" }, { wait:500 },
@@ -1345,7 +1349,7 @@ Object.assign(RPG_TEXT, {
     { face:"washer_tally", dir:"@wren" },
     "Washer: Good luck, love. We mean it.",
     { face:"hesk", dir:"up" },
-    { move:"washer_tally", path:[[65,63], [56,63], [56,62]], speed:2.2 }, { wait:1400 },
+    { move:"washer_tally", path:[[65,63], [56,63], [56,62]], speed:2.6, nowait:true, offcam:true }, { wait:900 },
     { cam:"wren", speed:9 }, { sets:"b1_ch2_heard" }
   ],
   // Ch 3 P0 (sheet 03): words quoted from Story's sheet; Dad's last line is b1_dad_ch3's, said here first.
@@ -1452,8 +1456,9 @@ Object.assign(RPG_TEXT, {
     { move:"hattie_land", path:[[90,59.4],[86,59.4],[86,61]], speed:2.2 }, { face:"hattie_land", dir:"right" }, { wait:400 },
     "Hattie: He's for picking four. Four who stay.",
     { face:"fisher", dir:"left" }, { face:"baker", dir:"left" }, { wait:500 },
-    { face:"hattie_land", dir:"up" }, { cam:[93,49], speed:6 }, { wait:1600 }, { cam:[87,60], speed:6 },
+    { face:"hattie_land", dir:"up" }, { cam:[93,49], speed:7 },
     "Hattie: Ten years I've had a wall and a bell, and nobody to send out past either of them.",
+    { cam:[87,60], speed:7 },
     { face:"hattie_land", dir:"right" }, { wait:400 },
     "Hattie: Off the edge, you two. You'll be in the river, and I'm not fishing you out.",
     { move:"fisher", to:[87.9,61.2], speed:1.5, nowait:true }, { move:"baker", to:[86.9,61.2], speed:1.5, nowait:true }, { wait:300 },
@@ -1464,26 +1469,38 @@ Object.assign(RPG_TEXT, {
     { freeze:true }, { move:"hattie_land", to:[90,64], speed:3, nowait:true, offcam:true }, { move:"wren", to:[90,61], speed:3, offcam:true }, { face:"wren", dir:"up" },
     { cam:[94,50], speed:6 }, { wait:700 },
     { cam:"barge_arrive", speed:3, nowait:true },
-    { move:"barge_arrive", path:[[95,48],[95,58],[95.2,62]], speed:2 },
+    { move:"barge_arrive", path:[[95,48],[95,58]], speed:4 },
     { move:"crowd_land0", to:[89.35,60], speed:1.2, nowait:true }, { move:"crowd_land1", to:[86.35,60], speed:1.2, nowait:true }, { move:"crowd_land2", to:[87.35,62], speed:1.2, nowait:true }, { move:"crowd_land3", to:[88.35,63], speed:1.2, nowait:true }, { move:"crowd_land4", to:[86.35,63], speed:1.2, nowait:true }, { move:"crowd_land5", to:[85.35,61], speed:1.2, nowait:true }, { move:"fisher", to:[88.35,61], speed:1.2, nowait:true }, { move:"baker", to:[87.35,61], speed:1.2, nowait:true }, { move:"tilly_land", to:[89.35,62], speed:1.2, nowait:true }, { move:"jessa_land", to:[87.35,64], speed:1.2, nowait:true },
-    { sets:"b1_barge_in" }, { fx:"shake", ms:300 }, { face:"wren", dir:"right" }, { wait:900 },
-    { cam:[89,61], speed:4 },
-    { move:"mads_step", path:[[91.6,61.8],[90.6,62.6]], speed:1.4, limp:true },
+    { cam:[90,59], speed:6, nowait:true },
+    "Everyone on the landing shuffles forward to the edge to see.",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"barge_arrive", path:[[95.2,62]], speed:3 },
+    { sets:"b1_barge_in" }, { fx:"shake", ms:300 }, { face:"wren", dir:"right" }, { wait:200 },
+    { cam:[89,61], speed:5 },
+    "A man stands up on the deck, leaning on a stick, and steps off onto the landing: two steps, the bad leg, the stick.",   // draft (designer 2026-12-28: no long silent moves) (sheet 04 P2 beat 3)
+    { move:"mads_step", path:[[91.6,61.8],[90.6,62.6]], speed:1.8, limp:true },
     "It's Mads. Ten years, and he's home.",
-    { move:"mads_step", path:[[89.6,65],[83,65],[82,63]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { face:"mads_step", dir:"left" }, { wait:800 },
-    { cam:[68,60], speed:3.5 }, { wait:3000 }, { cam:"mads_step", speed:6 },
-    { wait:1000 }, { face:"mads_step", dir:"down" }, { wait:600 },
-    { move:"pell_step", path:[[92,63],[90.4,64.6]], speed:2.4 }, { face:"mads_step", dir:"right" },
+    { move:"mads_step", path:[[89.6,65],[83,65],[82,63]], speed:2.2, limp:true, nowait:true }, { cam:"mads_step", speed:5, nowait:true },
+    "He limps up off the landing into the square, and stops.",   // draft (designer 2026-12-28: no long silent moves) (beat 5)
+    { wait:300 }, { face:"mads_step", dir:"left" },
+    { cam:[68,60], speed:7 },
+    "He's looking at the square: the hall built again, the well, the black footings where the houses stood.",   // draft (designer 2026-12-28: no long silent moves)
+    { cam:"mads_step", speed:7 }, { face:"mads_step", dir:"down" },
+    "Then at the cobbles in front of him, a moment longer. Then he looks away.",   // draft (designer 2026-12-28: no long silent moves) (beat 6)
+    { move:"pell_step", path:[[92,63],[90.4,64.6]], speed:2.8 }, { face:"mads_step", dir:"right" },
     "Pell: Which inn has hot water? There is an inn? Somebody nod.",
     "Tilly: Is that the Gold? Is HE the Gold?",
     "Hattie: That one's a hopeful, Tilly, same as the rest. Mads is your examiner.",
     { face:"mads_step", dir:"@wren" }, { face:"wren", dir:"@mads_step" }, { wait:1400 }, { face:"mads_step", dir:"left" },
     "Hattie: Home, all of you!",
     { move:"crowd_land0", path:[[90,65],[96,67],[104,66]], speed:2.2, nowait:true, offcam:true }, { move:"crowd_land1", path:[[84,60],[82,60],[82,58],[82,50]], speed:2.4, nowait:true, offcam:true }, { move:"crowd_land2", path:[[84,63],[80,70],[80,80]], speed:2.2, nowait:true, offcam:true }, { move:"crowd_land3", path:[[90,65],[97,67],[106,66]], speed:2.3, nowait:true, offcam:true }, { move:"crowd_land4", path:[[84,64],[80,71],[80,82]], speed:2, nowait:true, offcam:true }, { move:"crowd_land5", path:[[83,61],[82,61],[82,59],[82,50]], speed:2.2, nowait:true, offcam:true }, { move:"crowd_land6", path:[[81,70],[80,82]], speed:2.4, nowait:true, offcam:true }, { move:"fisher", path:[[89,64],[92,67],[100,66]], speed:2, nowait:true, offcam:true }, { move:"baker", path:[[88,65],[96,67],[108,66]], speed:2.1, nowait:true, offcam:true }, { move:"tilly_land", path:[[86,65],[81,70],[80,82]], speed:3, nowait:true, offcam:true }, { move:"jessa_land", path:[[84,66],[81,70],[80,82]], speed:2.6, nowait:true, offcam:true }, { move:"hattie_land", path:[[86,66],[81,70],[80,82]], speed:1.8, nowait:true, offcam:true }, { move:"pell_step", path:[[88,60.6],[87,60.2]], speed:2, nowait:true, offcam:true },
-    { move:"mads_step", path:[[74,62.6],[66,62.6],[63,60],[63,59]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { sets:"b1_crowd_home" },
-    { face:"mads_step", dir:"up" }, { cam:[62,53], speed:2.5 }, { wait:2400 }, { cam:"mads_step", speed:4 },
-    { face:"mads_step", dir:"right" }, { wait:700 },
-    { move:"mads_step", path:[[64,60],[70,60],[71,59],[71,58]], speed:1.5, limp:true, nowait:true }, { cam:"mads_step", speed:4 }, { sfx:"door-creak" }, { sets:"b1_mads_in" }, { wait:700 },
+    { move:"mads_step", path:[[78,62.6]], speed:2.2, limp:true, nowait:true }, { cam:"mads_step", speed:5 }, { sets:"b1_crowd_home" },
+    "As the crowd clears, Mads limps off across the square.",   // draft (designer 2026-12-28: no long silent moves) (sheet 04 P5 beat 1)
+    { fx:"fadeout", ms:500 }, { move:"mads_step", to:[63,59], speed:60 }, { cam:"mads_step", speed:99 }, { fx:"fadein", ms:500 },
+    { face:"mads_step", dir:"up" }, { cam:[62,53], speed:4 },
+    "At the corner he stops, and looks up the lane toward the north gate, and the mill beyond it.",   // draft (designer 2026-12-28: no long silent moves) (beat 2)
+    { cam:"mads_step", speed:6 }, { face:"mads_step", dir:"right" },
+    "Then he turns away, and goes on to the hall.",   // draft (designer 2026-12-28: no long silent moves) (beat 3)
+    { cam:"mads_step", speed:6, nowait:true }, { move:"mads_step", path:[[64,60],[70,60],[71,59],[71,58]], speed:3.4, limp:true }, { sfx:"door-creak" }, { sets:"b1_mads_in" }, { wait:400 },
     "He's sleeping at the hall. So nobody can say he favoured anyone.",
     { fx:"fadeout", ms:900 }, { sets:"b1_landed" }, { cam:"wren", speed:99 }, { fx:"fadein", ms:900 }
   ],
@@ -1512,10 +1529,13 @@ Object.assign(RPG_TEXT, {
     { face:"coll_inn", dir:"@wren" }, { face:"ada_inn", dir:"@wren" }, { wait:300 }, { pose:"coll_inn", as:"hand" }, { wait:900 }, { pose:"coll_inn", as:"sit" }
   ],
   b1_ch4_home: [
-    { move:"dad", path:[[7,2],[5,2]], speed:2 }, { face:"dad", dir:"up" }, { wait:700 },
-    { move:"dad", path:[[3,2],[3,4]], speed:1.8 }, { face:"dad", dir:"right" }, { sets:"b1_plate" }, { sfx:"cup-down" }, { wait:2200 },
-    { sets:"b1_plate_back" }, { move:"dad", path:[[3,2],[5,2]], speed:1.8 }, { face:"dad", dir:"up" }, { wait:600 },
-    { move:"dad", path:[[6,2],[6,3]], speed:2 }, { face:"dad", dir:"left" },
+    "Supper. Dad takes a third plate down from the shelf.",   // draft (designer 2026-12-28: no long silent moves) (Story's earlier line, back)
+    { move:"dad", path:[[7,2],[5,2]], speed:2.6 }, { face:"dad", dir:"up" }, { wait:400 },
+    { move:"dad", path:[[3,2],[3,4]], speed:2.6 }, { face:"dad", dir:"right" }, { sets:"b1_plate" }, { sfx:"cup-down" },
+    "He sets it at the end of the table, where nobody sits, and looks at it for a moment.",   // draft (designer 2026-12-28: no long silent moves)
+    { sets:"b1_plate_back" }, { move:"dad", path:[[3,2],[5,2]], speed:2.6 }, { face:"dad", dir:"up" }, { wait:400 },
+    "Then he puts it back on the shelf.",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"dad", path:[[6,2],[6,3]], speed:2.6 }, { face:"dad", dir:"left" },
     "Bea: He's at the hall. Hattie said.",
     "Dad: I know where he is.",
     { wait:900 },
@@ -1553,19 +1573,21 @@ Object.assign(RPG_TEXT, {
      marked "draft". Old keys b1_rules / b1_reed_win / b1_ada_hurt / b1_hattie_back are no longer played. ---- */
   b1_ch5_rules: [
     { move:"wren", to:[71,65], speed:3 }, { face:"wren", dir:"up" }, { move:"hesk", to:[66,61], speed:3, nowait:true },
-    { move:"teo_yard", path:[[72,61],[66,61]], speed:2.4 },
+    "Teo goes down the front line with an armful of hall decks, one for everybody,",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"teo_yard", path:[[72,61],[66,61]], speed:4 },
     { pose:["hope_0", "hope_1", "coll_rules", "hope_2", "hope_3", "hope_4"], as:"hand" },
-    { move:"teo_yard", path:[[76,61],[77,61],[77,65],[72,65]], speed:2.4 },
+    "then round the back line with a crate of empty glass jars.",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"teo_yard", path:[[76,61],[77,61],[77,65],[72,65]], speed:4.5 },
     { pose:["hope_0", "hope_1", "coll_rules", "hope_2", "hope_3", "hope_4"], as:"" }, { face:"wren", dir:"@teo_yard" },
-    { move:"teo_yard", path:[[66,65],[65,65],[65,60],[72,60],[72,59]], speed:2.6 }, { face:"teo_yard", dir:"down" }, { face:"wren", dir:"up" },
     "Twenty-three hopefuls in the hall yard, every one of them holding the same tired hall deck and an empty glass jar.",
+    { move:"teo_yard", path:[[66,65],[65,65],[65,60],[72,60],[72,59]], speed:3.6, nowait:true }, { face:"wren", dir:"up" },
     "The same tired hall decks as every year. You get the one with your element on the lid, because Teo bothered to sort them.",
     "Hattie: Right! Listen, because I'm only shouting this once more.",
     { pose:"hattie_rules", as:"hand" },
     "Hattie: Out past the wall. Find a raging wild, beat it, and draw its essence off into that jar.",
     { pose:"hattie_rules", as:"" },
     "Hattie: Back through the south gate before the dusk bell. Empty jar, no bracket. No exceptions. That means you too, Teo.",
-    { move:"teo_yard", to:[73,59], speed:1.2 }, { face:"teo_yard", dir:"down" },
+    { move:"teo_yard", to:[73,59], speed:2.4 }, { face:"teo_yard", dir:"down" },
     "Hattie: And nobody kills anything. You beat it, you draw it off, you let it go. If I hear different, you're done here. For good.",
     { wait:1400 },
     "Hattie: South gate's open. Well? Go!",
@@ -1693,8 +1715,10 @@ Object.assign(RPG_TEXT, {
     { face:"hattie_gate", dir:"@jessa_late" }, { pose:"hattie_gate", as:"hold" }, { wait:1100 }, { pose:"hattie_gate", as:"" },
     "Hattie: Eight! Eight out of twenty-three! Shut the gates!",
     { sfx:"door-bang" }, { fx:"shake", ms:250 },
-    { cam:[86,84], speed:4 }, { pose:"mads_field", as:"" }, { wait:700 },
-    { move:"mads_field", path:[[86,84],[78,84],[74,84]], speed:1.2, limp:true },
+    { cam:[86,84], speed:5 }, { pose:"mads_field", as:"" },
+    "On the wall above, Mads straightens up off his stick. For the first time all day, he moves.",   // draft (designer 2026-12-28: no long silent moves) (sheet 05 P7 beat 7)
+    { move:"mads_field", path:[[86,84],[78,84],[74,84]], speed:1.8, limp:true, nowait:true }, { cam:"mads_field", speed:3, nowait:true },
+    "He walks off along the wall walk toward the town, and doesn't look down at any of you.",   // draft (designer 2026-12-28: no long silent moves)
     { sets:"b1_ch5_done" },
     { fx:"fadeout", ms:1200 },
     { chapter:"Chapter 6", title:"The Draw" },
@@ -1964,8 +1988,8 @@ Object.assign(RPG_TEXT, {
   // P3: Wren and Jessa (into the battle)
   b1_ch7_duel: [
     { sets:"b1_squared" },
-    { move:"wren", to:"#duel_west", speed:1.8 }, { face:"wren", dir:"right" },
-    { pose:"jessa_bench", as:"" }, { move:"jessa_bench", path:["#duel_west:3,2", "#duel_east:-1,1", "#duel_east"], speed:1.8 }, { face:"jessa_bench", dir:"left" },
+    { move:"wren", to:"#duel_west", speed:2.6 }, { face:"wren", dir:"right" },
+    { pose:"jessa_bench", as:"" }, { move:"jessa_bench", path:["#duel_west:3,2", "#duel_east:-1,1", "#duel_east"], speed:2.6 }, { face:"jessa_bench", dir:"left" },
     { pose:"jessa_bench", as:"kneel" }, { wait:600 },
     { show:"box", open:true },
     { pose:"jessa_bench", as:"work" }, { sfx:"card-draw" }, { wait:900 }, { sfx:"card-draw" }, { wait:900 },
@@ -1973,9 +1997,11 @@ Object.assign(RPG_TEXT, {
     { show:"nine", title:"Mads's nine, out of the tin" },
     { pose:["wren", "jessa_bench"], as:"ready" }, { wait:600 },
     { text:"b1_jessa_duel" },
-    { cam:"dad_sq", speed:5 }, { pose:"dad_sq", as:"lift" }, { wait:1300 },
-    { cam:"mads_sq7", speed:5 }, { pose:"mads_sq7", as:"lean" }, { wait:1300 },
-    { cam:"#square:-2,0", speed:6 }, { wait:300 },
+    { cam:"dad_sq", speed:6 }, { pose:"dad_sq", as:"lift" },
+    "At the front of the crowd, Dad lifts a hand.",   // draft (designer 2026-12-28: no long silent moves)
+    { cam:"mads_sq7", speed:6 }, { pose:"mads_sq7", as:"lean" },
+    "On the hall porch, Mads leans on his stick. He doesn't take his eyes off the two of you.",   // draft (designer 2026-12-28: no long silent moves)
+    { cam:"#square:-2,0", speed:7 }, { wait:300 },
     { sets:["b1_jessa_mark", "scene_b1_ch7_duel"] },
     { battle:"jessa_duel" }
   ],
@@ -1987,22 +2013,25 @@ Object.assign(RPG_TEXT, {
     { pose:"hattie_sq", as:"lift" },
     "Hattie: Calder goes through!",
     { pose:"hattie_sq", as:"" }, { face:"teo_sq", dir:"right" }, { sfx:"chalk" }, { face:"teo_sq", dir:"down" },
-    { pose:"jessa_duel", as:"kneel" }, { wait:1200 },
-    ...[1, 2, 3, 4, 5].flatMap(i => [ { pose:"jessa_duel", as:"work" }, { wait:900 + (i % 2) * 300 }, { sets:"b1_jc" + i }, { sfx:"card-draw" }, { pose:"jessa_duel", as:"kneel" }, { wait:500 } ]),
-    { face:"jessa_duel", dir:"right" }, { wait:600 }, { sets:"b1_box7_shut" }, { pose:"jessa_duel", as:"work" }, { wait:1400 },
+    { pose:"jessa_duel", as:"kneel" },
+    "Jessa kneels and picks up her father's cards from the cobbles, one at a time.",   // draft (designer 2026-12-28: no long silent moves)
+    ...[1, 2, 3, 4, 5].flatMap(i => [ { pose:"jessa_duel", as:"work" }, { wait:300 + (i % 2) * 150 }, { sets:"b1_jc" + i }, { sfx:"card-draw" }, { pose:"jessa_duel", as:"kneel" }, { wait:200 } ]),
+    { face:"jessa_duel", dir:"right" }, { wait:400 }, { sets:"b1_box7_shut" }, { pose:"jessa_duel", as:"work" }, { wait:600 },
     { show:"box", title:"Hob's box, the string tied" },
     "Jessa is out. No licence this year.",
     { pose:"jessa_duel", as:"" }, { face:"jessa_duel", dir:"left" }, { wait:600 },
     // the crowd opens for her on the west side
-    { move:"jessa_duel", path:["#duel_west:2,0"], speed:1.6 },
-    { move:"crowd_sq5", to:"#duel_west:-3,-0.6", speed:2, nowait:true }, { move:"crowd_sq6", to:"#duel_west:-3.6,1.6", speed:2, nowait:true }, { move:"crowd_sq4", to:"#duel_west:-5,-0.6", speed:2 },
-    { move:"jessa_duel", path:["#duel_west:-2,1", "#duel_west:-6,1"], speed:1.6 },
-    { move:"jessa_duel", path:["#duel_west:-7,2", "#duel_west:-8,3", "#duel_west:-8,8"], speed:1.6, offcam:true, nowait:true },
-    { wait:1600 },
-    { move:"crowd_sq5", to:"#duel_west:-3,0", speed:2, nowait:true }, { move:"crowd_sq6", to:"#duel_west:-4,1", speed:2, nowait:true }, { move:"crowd_sq4", to:"#duel_west:-5,0", speed:2 },
+    { move:"jessa_duel", path:["#duel_west:2,0"], speed:2.4 },
+    { move:"crowd_sq5", to:"#duel_west:-3,-0.6", speed:2, nowait:true }, { move:"crowd_sq6", to:"#duel_west:-3.6,1.6", speed:2, nowait:true }, { move:"crowd_sq4", to:"#duel_west:-5,-0.6", speed:2.6 },
+    "The crowd opens to let her through. Nobody says anything.",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"jessa_duel", path:["#duel_west:-2,1", "#duel_west:-6,1"], speed:3, offcam:true },
+    { move:"jessa_duel", path:["#duel_west:-7,2", "#duel_west:-8,3", "#duel_west:-8,8"], speed:2.4, offcam:true, nowait:true },
+    { wait:500 },
+    { move:"crowd_sq5", to:"#duel_west:-3,0", speed:2.4, nowait:true }, { move:"crowd_sq6", to:"#duel_west:-4,1", speed:2.4, nowait:true }, { move:"crowd_sq4", to:"#duel_west:-5,0", speed:2.4, nowait:true }, { wait:300 },
     { sets:"b1_jessa_gone7" },
-    { face:"wren", dir:"@dad_sq" }, { cam:"dad_sq", speed:4 }, { wait:1600 },
-    { cam:"wren", speed:5 },
+    { face:"wren", dir:"@dad_sq" }, { cam:"dad_sq", speed:6 },
+    "Across the square, Dad is watching you.",   // draft (designer 2026-12-28: no long silent moves)
+    { cam:"wren", speed:6 },
     { choose:[
       { label:"Go after her.", sets:"b1_jessa_follow", then:[ "She's gone down the west lane, toward the Tanners' house." ] },
       { label:"Let her be.", sets:"b1_jessa_letbe", then:[ { text:"b1_ch7_letbe" } ] } ] }
@@ -2034,9 +2063,9 @@ Object.assign(RPG_TEXT, {
     { pose:"hattie_sq", as:"lift" }, "Hattie: Quill goes through!", { pose:"hattie_sq", as:"" },
     { sets:"b1_qf34" },
     { cam:"wren", speed:5 },
-    { move:"wren", path:["#duel_west:0,-3", "#porch_west:-5,1", "#north_gate:0,3"], speed:2.6 }, { face:"wren", dir:"up" },
-    { move:"jessa_gate", to:"#north_gate:0,-1", speed:2 }, { wait:700 },
-    { move:"wren", to:"#north_gate:0,2", speed:1.6 },
+    { move:"wren", path:["#duel_west:0,-3", "#porch_west:-5,1", "#north_gate:0,3"], speed:3.6 }, { face:"wren", dir:"up" },
+    { move:"jessa_gate", to:"#north_gate:0,-1", speed:2.6 }, { wait:400 },
+    { move:"wren", to:"#north_gate:0,2", speed:2.4 },
     "Jessa: You had his cards. I had my dad's.",
     { move:"wren", to:"#north_gate:-1,2", speed:2 }, { face:"wren", dir:"right" },
     { move:"jessa_gate", path:["#north_gate:0,3", "#north_gate:0,10"], speed:2.2, offcam:true, nowait:true }, { wait:900 }, { face:"wren", dir:"down" },
@@ -2069,10 +2098,10 @@ Object.assign(RPG_TEXT, {
     { pose:"hattie_sq", as:"lift" },
     "Hattie: Calder. Barrow. Squared up.",
     { pose:"hattie_sq", as:"" },
-    { move:"wren", path:["#duel_west:5,-1", "#duel_west"], speed:1.8 }, { face:"wren", dir:"right" },
+    { move:"wren", path:["#duel_west:5,-1", "#duel_west"], speed:2.6 }, { face:"wren", dir:"right" },
     // Coll loosening up like a wagon driver before a long haul: a step back, a look round, a step in (no frames for the shoulders)
-    { move:"coll_semi", to:"#duel_east:0.4,0", speed:1.4 }, { face:"coll_semi", dir:"up" }, { wait:350 }, { face:"coll_semi", dir:"down" }, { wait:350 },
-    { move:"coll_semi", to:"#duel_east", speed:1.4 }, { face:"coll_semi", dir:"left" }, { wait:300 },
+    { move:"coll_semi", to:"#duel_east:0.4,0", speed:2.2 }, { face:"coll_semi", dir:"up" }, { wait:350 }, { face:"coll_semi", dir:"down" }, { wait:350 },
+    { move:"coll_semi", to:"#duel_east", speed:2.2 }, { face:"coll_semi", dir:"left" }, { wait:300 },
     { text:"b1_coll_semi" },
     { pose:["wren", "coll_semi"], as:"ready" }, { wait:600 },
     { battle:"coll_semi" }
@@ -2096,18 +2125,19 @@ Object.assign(RPG_TEXT, {
     "Hattie: Varrane. Quill. Squared up.",
     { pose:"hattie_sq", as:"" },
     { move:"ada_sf", path:["#duel_east:0,2", "#duel_east"], speed:2, nowait:true },
-    { move:"pell_sf", path:["#duel_west:4,2", "#duel_west:1,1", "#duel_west"], speed:1.3 }, { face:"pell_sf", dir:"right" }, { face:"ada_sf", dir:"left" },
-    { pose:"ada_sf", as:"ready" }, { wait:900 },   // Ada squares up properly; Pell doesn't, he just stands there
+    { move:"pell_sf", path:["#duel_west:4,2", "#duel_west:1,1", "#duel_west"], speed:2.2 }, { face:"pell_sf", dir:"right" }, { face:"ada_sf", dir:"left" },
+    { pose:"ada_sf", as:"ready" }, { wait:500 },   // Ada squares up properly; Pell doesn't, he just stands there
     { sfx:"duel-start" }, { pose:["pell_sf", "ada_sf"], as:"hold" }, { sfx:"card-play" },
     { sets:"b1_m_pell_mon8" }, { fx:"rise", on:"pell_mon8" }, { wait:250 }, { sets:"b1_m_ada_mon8" }, { fx:"rise", on:"ada_mon8" }, { wait:400 },
     // four exchanges, counted: each of Pell's is a big fire flash, each of Ada's a small one; the fourth ends it
     ...[1, 2, 3, 4].flatMap(i => [
-      { fx:"flare", on:["pell_mon8"], ms:900 }, { sfx:"attack" }, { fx:"spark", from:"pell_mon8", to:"ada_mon8", ms:600 }, { fx:"flash", ms:260 },
-      { fx:"sparks", at:"ada_mon8", ms:1500, nowait:true }, { sfx:"hit" }, { fx:"shake", ms:i === 4 ? 360 : 200 }, { wait:450 },
-      ...(i < 4 ? [ { fx:"flare", on:["ada_mon8"], ms:450 }, { sfx:"attack" }, { fx:"spark", from:"ada_mon8", to:"pell_mon8", ms:800 }, { wait:350 } ]
+      ...[[], ["Pell plays first, and plays big."], ["Ada answers. It costs her."], ["She answers again, smaller."], ["Pell doesn't give her time for another."]][i],   // draft (designer 2026-12-28: no long silent moves)
+      { fx:"flare", on:["pell_mon8"], ms:700 }, { sfx:"attack" }, { fx:"spark", from:"pell_mon8", to:"ada_mon8", ms:500 }, { fx:"flash", ms:260 },
+      { fx:"sparks", at:"ada_mon8", ms:1500, nowait:true }, { sfx:"hit" }, { fx:"shake", ms:i === 4 ? 360 : 200 }, { wait:350 },
+      ...(i < 4 ? [ { fx:"flare", on:["ada_mon8"], ms:450 }, { sfx:"attack" }, { fx:"spark", from:"ada_mon8", to:"pell_mon8", ms:600 }, { wait:300 } ]
                 : [ { sfx:"destroy" }, { fx:"smoke", on:"ada_mon8" }, { sets:"b1_m_ada_mon8_x" } ]) ]),
     // he puts his cards away before Ada has lowered hers
-    { fx:"puff", on:["pell_mon8"] }, { sets:"b1_m_pell_mon8_x" }, { pose:"pell_sf", as:"" }, { sfx:"card-draw" }, { wait:1300 }, { pose:"ada_sf", as:"" }, { wait:500 },
+    { fx:"puff", on:["pell_mon8"] }, { sets:"b1_m_pell_mon8_x" }, { pose:"pell_sf", as:"" }, { sfx:"card-draw" }, { wait:800 }, { pose:"ada_sf", as:"" }, { wait:300 },
     { pose:"hattie_sq", as:"lift" },
     "Hattie: The final! Calder and Varrane!",
     { pose:"hattie_sq", as:"" }, { face:"teo_sq", dir:"right" }, { sfx:"chalk" }, { wait:700 }, { face:"teo_sq", dir:"down" },
@@ -2117,12 +2147,13 @@ Object.assign(RPG_TEXT, {
   // P4: stepping onto the west mark. The crowd goes quiet; one pass finds Jessa at the back; Pell walks the length of the square (into battle b1_pell)
   b1_ch8_final: [
     { sets:["b1_hush8", "scene_b1_ch8_final"] }, { music:"none" }, { freeze:true },
-    { move:"wren", to:"#duel_west", speed:1.6 }, { face:"wren", dir:"right" }, { wait:600 },
-    { sets:"b1_glimpse8" }, { cam:"#square_west:-4,2", speed:3 }, { wait:1100 },
-    { cam:"#square", speed:4 }, { sets:"b1_glimpse8_x" },
-    { move:"pell_wait", path:[[85,61], [75,61], [75,62], "#duel_east"], speed:1.5, nowait:true }, { cam:"pell_wait", speed:4 },
-    { face:"pell_wait", dir:"left" }, { wait:500 },
-    { pose:"pell_wait", as:"ready" }, { wait:1100 },   // this time he squares up properly
+    { move:"wren", to:"#duel_west", speed:2.4 }, { face:"wren", dir:"right" }, { wait:300 },
+    { sets:"b1_glimpse8" }, { cam:"#square_west:-4,2", speed:6 }, { wait:700 },
+    { cam:"#square", speed:7 }, { sets:"b1_glimpse8_x" },
+    { move:"pell_wait", path:[[85,61], [75,61], [75,62], "#duel_east"], speed:2.6, nowait:true }, { cam:"pell_wait", speed:5 },
+    "Pell walks out to his mark. This time he squares up properly.",   // draft (designer 2026-12-28: no long silent moves)
+    { face:"pell_wait", dir:"left" }, { wait:300 },
+    { pose:"pell_wait", as:"ready" }, { wait:600 },   // this time he squares up properly
     { sets:"b1_final_sq" }, { pose:"pell_final", as:"hold" }, { sfx:"card-draw" }, { wait:450 }, { sfx:"card-draw" }, { wait:450 },
     { show:"crest", n:5, title:"Pell's deck: every card new" },
     "Pell shuffles. Every card has Cindergate's academy crest on the back, and they're all new.",
@@ -2209,13 +2240,13 @@ Object.assign(RPG_TEXT, {
     { move:"wren", path:[[75,60], [75,61]], speed:1.5 }, { face:"wren", dir:"down" }, { cam:"wren", speed:3 },
     // the search: across the crowd, nothing, back; then right at the back
     "You look for Jessa in the crowd. She isn't there.",
-    { cam:"#square_east:1,2", speed:2.5 }, { sets:["b1_mads_gone9", "b1_pell_in9", "b1_jessa9"] }, { wait:900 },
-    { cam:"#square:-6,2", speed:2.5 }, { wait:500 },
-    { cam:"jessa_back", speed:1.6 }, { wait:1200 },
+    { cam:"#square_east:1,2", speed:8 }, { sets:["b1_mads_gone9", "b1_pell_in9", "b1_jessa9"] }, { wait:300 },
+    { cam:"#square:-6,2", speed:8 }, { wait:200 },
+    { cam:"jessa_back", speed:6 }, { wait:300 },
     "Then you see her, right at the back.",
-    { face:"jessa_back", dir:"right" }, { wait:1600 },
-    { cam:"wren", speed:4 },
-    { move:"hattie_pin", to:[70,60], speed:1.6 }, { face:"hattie_pin", dir:"down" },
+    { face:"jessa_back", dir:"right" }, { wait:900 },
+    { cam:"wren", speed:6 },
+    { move:"hattie_pin", to:[70,60], speed:2.6 }, { face:"hattie_pin", dir:"down" },
     { sets:"b1_badges" }, { music:"map" }
   ],
   b1_hattie_pin: ["Hattie: Your mother would have had something to say about this. She'd have said it loud."],
@@ -2270,8 +2301,8 @@ Object.assign(RPG_TEXT, {
   ],
   // P3: the mill (scene id b1_home9; Story's words from sheet 09, mostly without narration)
   b1_ch9_mill: [
-    { face:"dad9", dir:"down" }, { wait:900 }, { face:"dad9", dir:"left" }, { wait:700 }, { face:"dad9", dir:"down" }, { wait:500 }, { face:"dad9", dir:"right" },   // go on up
-    { move:"wren", path:[[4,6], [2,6], [1.6,4]], speed:1.4 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" }, { wait:900 },
+    { face:"dad9", dir:"down" }, { wait:500 }, { face:"dad9", dir:"left" }, { wait:400 }, { face:"dad9", dir:"down" }, { wait:300 }, { face:"dad9", dir:"right" },   // go on up
+    { move:"wren", path:[[4,6], [2,6], [1.6,4]], speed:2.6 }, { face:"wren", dir:"down" }, { pose:"wren", as:"sit" }, { wait:500 },
     "Mads: Barley's dear in Saltmere. Dearer than here.",
     "Dad: It'll come down. It always comes down after the thaw.",
     "Mads: Road from Hollin's Cross is worse than I remember.",
@@ -2280,21 +2311,24 @@ Object.assign(RPG_TEXT, {
     "Mads: Hattie's put a new roof on the barn.",
     "Dad: Last autumn. Took her a month. She did most of it herself.",
     // the silence: only the wheel; Dad looks at the leg under the table, and away
-    { wait:1500 }, { face:"dad9", dir:"down" }, { wait:1000 }, { face:"dad9", dir:"right" }, { wait:3000 },
+    { wait:1000 }, { face:"dad9", dir:"down" }, { wait:700 }, { face:"dad9", dir:"right" }, { wait:1800 },
     "They don't talk about the fire.",
     // the leg locks on the way to the door
-    { face:"mads9", dir:"down" }, { move:"mads9", to:[6,4], speed:0.8 }, { face:"mads9", dir:"left" }, { wait:1400 },
+    { face:"mads9", dir:"down" }, { move:"mads9", to:[6,4], speed:1.4 }, { face:"mads9", dir:"left" }, { wait:1400 },
     "Mads: Oh, for the love of... come on, you useless bloody thing.",
-    { move:"dad9", to:[3,4], speed:1.2 }, { face:"dad9", dir:"down" }, { wait:300 }, { sets:"b1_stick9" }, { pose:"dad9", as:"stick" },
-    { move:"dad9", path:[[3,5], [5,5]], speed:1.2 }, { face:"dad9", dir:"right" }, { wait:1100 },
-    { pose:"dad9", as:"" }, { pose:"mads9", as:"stick" }, { face:"dad9", dir:"down" }, { face:"mads9", dir:"down" }, { wait:900 },
-    { move:"mads9", path:[[6,6]], speed:0.8 }, { face:"mads9", dir:"up" }, { wait:2600 },   // a hold on the room on his way to the door: the table, the two cups, the shelf with the tin (row 7 sits under the dialogue box)
+    { move:"dad9", to:[3,4], speed:2 }, { face:"dad9", dir:"down" }, { wait:300 }, { sets:"b1_stick9" }, { pose:"dad9", as:"stick" },
+    { move:"dad9", path:[[3,5], [5,5]], speed:2 }, { face:"dad9", dir:"right" }, { wait:500 },
+    { pose:"dad9", as:"" }, { pose:"mads9", as:"stick" }, { face:"dad9", dir:"down" }, { face:"mads9", dir:"down" },
+    "Dad gets up, fetches the stick from by the hearth, and puts it in Mads's hand without a word.",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"mads9", path:[[6,6]], speed:1.4 }, { face:"mads9", dir:"up" }, { wait:1400 },   // a hold on the room on his way to the door: the table, the two cups, the shelf with the tin (row 7 sits under the dialogue box)
     "Mads: I might stay the season. If the hall will have me.",
     "Dad: The hall will have you.",
-    { face:"mads9", dir:"@wren" }, { wait:2000 },
-    { face:"mads9", dir:"down" }, { move:"mads9", path:[[5,7], [5,8]], speed:0.8 }, { sfx:"door-creak" }, { sets:"b1_mads_out9" }, { wait:500 },
-    { move:"dad9", to:[5,7], speed:1 }, { face:"dad9", dir:"down" }, { wait:1300 }, { sfx:"door-bang" }, { wait:900 },
-    { move:"dad9", to:[5,6], speed:1 }, { face:"dad9", dir:"right" }, { wait:500 },   // back up out from under the box; he doesn't look at the stairs
+    { face:"mads9", dir:"@wren" },
+    "On his way to the door, Mads looks up at you on the stairs, a long moment.",   // draft (designer 2026-12-28: no long silent moves)
+    { face:"mads9", dir:"down" }, { move:"mads9", path:[[5,7], [5,8]], speed:1.4 }, { sfx:"door-creak" }, { sets:"b1_mads_out9" }, { wait:400 },
+    { move:"dad9", to:[5,7], speed:1.8 }, { face:"dad9", dir:"down" }, { wait:700 }, { sfx:"door-bang" },
+    "Dad stands at the shut door a while.",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"dad9", to:[5,6], speed:1.8 }, { face:"dad9", dir:"right" }, { wait:300 },   // back up out from under the box; he doesn't look at the stairs
     "Dad: Bed.",
     { music:"brindle-alone", fade:2 }, { wait:2400 }, { pose:"wren", as:"" },
     { fx:"fadeout", ms:2400 }, { sets:"b1_done" }, { fx:"fadein", ms:800 }
@@ -2420,11 +2454,11 @@ Object.assign(RPG_TEXT, {
   b1_int_class_open: [
     { wait:500 },
     { face:"teo_i1", dir:"@wren" }, { face:"jessa_i1", dir:"@wren" }, { face:"sim_i1", dir:"@wren" }, { face:"kid_i1a", dir:"@wren" }, { face:"kid_i1b", dir:"@wren" },
-    { wait:900 },
+    "The whole class turns round to look at you.",   // draft (designer 2026-12-28: no long silent moves)
     { face:"teo_i1", dir:"up" }, { face:"jessa_i1", dir:"up" }, { face:"sim_i1", dir:"up" }, { face:"kid_i1a", dir:"up" }, { face:"kid_i1b", dir:"left" },
-    { wait:400 },
-    { move:"hattie_i1", path:[[9,5],[7,5]], speed:0.9, limp:true }, { face:"hattie_i1", dir:"up" }, { wait:1300 },
-    { move:"hattie_i1", path:[[9,5],[9,6]], speed:0.9, limp:true }, { face:"hattie_i1", dir:"left" }, { wait:500 },
+    { wait:300 },
+    { move:"hattie_i1", path:[[9,5],[7,5]], speed:2.2, limp:true }, { face:"hattie_i1", dir:"up" }, { wait:400 },
+    { move:"hattie_i1", path:[[9,5],[9,6]], speed:2.2, limp:true }, { face:"hattie_i1", dir:"left" }, { wait:200 },
     "Hattie: Shut the door behind you, Calder, you're letting the snow in. Sit wherever there's room.",
     { choose:[
       { label:"Sorry. I ran all the way here.", then:[ "Hattie: I can see that. You're dripping all over my floor. Stand by the stove for a minute, then sit.",
@@ -2528,7 +2562,7 @@ Object.assign(RPG_TEXT, {
     { text:"b1_int_class_close" }
   ],
   b1_int_class_close: [
-    { move:"hattie_i1", path:[[9,5],[6,5]], speed:0.9, limp:true }, { face:"hattie_i1", dir:"left" }, { sfx:"chalk" }, { wait:600 },
+    { move:"hattie_i1", path:[[9,5],[6,5]], speed:1.8, limp:true }, { face:"hattie_i1", dir:"left" }, { sfx:"chalk" }, { wait:600 },
     { show:"lid", title:"Your practice box" },
     "Hattie: The boxes live here in the hall, but each one has a name on it now, so it's yours to come back to.",
     "Hattie: Same time tomorrow, and every night after that until the thaw, for anyone who wants it.",
@@ -2586,8 +2620,9 @@ Object.assign(RPG_TEXT, {
   ],
   b1_int_bed3: [
     { pose:"wren", as:"" },
-    { move:"dad_i2", path:[[6,2],[4,2]], speed:1.4 }, { face:"dad_i2", dir:"up" }, { wait:700 }, { sets:"b1_int_sill" }, { wait:500 },
-    { move:"dad_i2", path:[[6,2],[6,4]], speed:1.4 }, { face:"dad_i2", dir:"left" }, { wait:500 }, { sets:"b1_int_dark" }, { wait:900 },
+    { move:"dad_i2", path:[[6,2],[4,2]], speed:2.2 }, { face:"dad_i2", dir:"up" }, { wait:400 }, { sets:"b1_int_sill" },
+    "Dad props your card up on the windowsill, where you'll see it first thing.",   // draft (designer 2026-12-28: no long silent moves)
+    { move:"dad_i2", path:[[6,2],[6,4]], speed:2.2 }, { face:"dad_i2", dir:"left" }, { wait:300 }, { sets:"b1_int_dark" }, { wait:500 },
     { face:"dad_i2", dir:"@wren" },
     "Wren: Will you tell me the dam story?",
     "Dad: Not tonight. It's a long one, and you've Hattie's class tomorrow. Another night, I promise.",
@@ -2649,7 +2684,7 @@ Object.assign(RPG_TEXT, {
     "Hattie: That's why I teach you lot every winter. Some of you will sit the trials one day, and I'm hoping some of you will stay.",
     { face:"hattie_i3", dir:"down" },
     "Hattie: Now go and look at the map properly, all of you. I'll be asking questions before anyone goes home.",
-    { move:"hattie_i3", to:"#map_aside", speed:0.9, limp:true }, { face:"hattie_i3", dir:"left" }
+    { move:"hattie_i3", to:"#map_aside", speed:1.8, limp:true, nowait:true }
   ],
   // The six regions (seven pokes: the Hearthvale is two tiles). Each nation counts once toward the two the door wants.
   ...(() => { const o = {}, nation = (k, line) => { o["b1_int_map_" + k] = [ line,
@@ -2668,7 +2703,7 @@ Object.assign(RPG_TEXT, {
   b1_int_sim_map: ["Sim's copying the map onto the back of his hand in charcoal. He's got as far as the river."],   // draft
   b1_int_map_door: ["Hattie: Not yet, Calder. Find the Hearthvale on that map, and two of the nations, then you can go."],   // draft
   b1_int_quiz: [
-    { move:"hattie_i3", path:[[11,6],[8,7]], speed:1.1, limp:true }, { face:"hattie_i3", dir:"@wren" }, { face:"wren", dir:"@hattie_i3" },
+    { move:"hattie_i3", path:[[11,6],[8,7]], speed:2.2, limp:true }, { face:"hattie_i3", dir:"@wren" }, { face:"wren", dir:"@hattie_i3" },
     "Hattie: Not so fast, Calder. Where's Cindergate, and who rules it?",
     { choose:[
       { label:"In the Pyrrhen Dominion. The Regent rules it, with his army.", sets:"b1_int_quiz_right", then:[ "Hattie: Correct. You can go home without a broom tonight. Mind the steps." ] },

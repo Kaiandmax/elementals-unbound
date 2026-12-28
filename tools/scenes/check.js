@@ -8,8 +8,8 @@
 require(require("path").join(__dirname, "../engine.js"));
 const S = globalThis.__sim, M = S.RPG_MAPS, T = S.RPG_TEXT, TILE = S.RPG_TILE;
 const STRICT = /^(b1_pro_(light|attack|dadgo|reeds|dawn|sera_in|home)|b1_ch7_(overheard|qf2|duel|out|tanner|letbe|home)|b1_int_[a-z0-9_]+|b1_ch8_(semi|semi_win|final|won|lost)|b1_ch9_(counter|pin|tally|hall|mill)|b1_ch2_overheard|b1_ch3_pruett|b1_ch4_(waiting|landing)|b1_ch5_(wall|hedge|back))$/;   // restaged with marks: must be clean
-const QUIET = 4;   // seconds of action with no line on screen before it's flagged
-const QUIET_STRICT = /^b1_ch6_/;   // keys whose silent stretches fail CI (widened as the pacing pass reaches each chapter)
+const QUIET = 5;   // seconds of action with no line on screen before it's flagged (designer, 2026-12-28)
+const QUIET_STRICT = /^b1_/;   // every Book 1 key that plays (the pacing pass, 2026-12-28)
 const VW = 21 / 2, VH = 13 / 2;   // the view in tiles (half sizes)
 const prefix = process.argv[2] || "";
 // Which map a key plays on: the map whose NPCs it moves most, else whose scenes/NPC talk name it.
@@ -30,7 +30,7 @@ const keyMap = {};
 const claim = (k, mid, seen = new Set()) => { if (typeof k !== "string" || seen.has(k)) return; seen.add(k); if (!(k in keyMap)) keyMap[k] = mid;
   let at = mid; for (const e of T[k] || []){ if (e && e.warp && M[e.warp.map]) at = e.warp.map; if (e && typeof e === "object" && typeof e.text === "string") claim(e.text, at, seen); } };
 for (const [mid, m] of Object.entries(M)){ for (const sc of m.scenes || []) claim(sc.text, mid);
-  for (const n of m.npcs || []) for (const k of S.rpgSpecKeys(n.talk)) claim(k, mid); for (const sg of m.signs || []) claim(sg.text, mid); }
+  for (const n of m.npcs || []){ for (const k of S.rpgSpecKeys(n.talk)) claim(k, mid); claim(n.win, mid); claim(n.lose, mid); } for (const sg of m.signs || []) claim(sg.text, mid); }
 let problems = 0, strictBad = 0;
 for (const [key, list] of Object.entries(T)){
   if (!key.startsWith(prefix) || !Array.isArray(list) || !list.some(e => e && typeof e === "object" && (e.move || e.cam != null))) continue;
@@ -43,7 +43,7 @@ for (const [key, list] of Object.entries(T)){
   let cam = null, wren = null, beat = new Set(), quiet = 0, quietFrom = -1, dark = false;
   // (4) silent stretches (designer, 2026-12-28): long walks, pans and waits with no line on screen leave the player unsure what's
   // happening. Blocking moves (distance / speed), cam pans and waits add up between lines; a fade resets (a cut). Over QUIET s is flagged.
-  const hush = (i, s) => { if (dark || s <= 0) return; if (quietFrom < 0) quietFrom = i; quiet += s; };
+  const hush = (i, s) => { if (dark || s <= 0 || !(key in keyMap)) return; if (quietFrom < 0) quietFrom = i; quiet += s; };   // keys nothing plays (retired drafts) aren't judged
   const speak = (i) => { if (quiet > QUIET) out.push(`beat ${quietFrom}-${i}: ${quiet.toFixed(1)} s with nothing to read (walks, pans, waits): add a line or cut under a fade`); quiet = 0; quietFrom = -1; };
   const where = (v) => { const k = mark(m, v); if (k === "bad"){ out.push(`unknown mark ${v}`); return null; } if (k) return k; if (v === "wren") return wren; return pos[v] || firstAt(v, wren) || null; };
   list.forEach((e, i) => {
