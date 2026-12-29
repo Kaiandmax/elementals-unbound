@@ -2,7 +2,8 @@
    A top-down tile map, walked freely (collision is per tile). Battles run on the existing engine through newGame().
    Everything that touches the page is inside functions that only run in the browser, so the
    headless sims (tools/engine.js) load this file without side effects. */
-const RPG_T = 16, RPG_VW = 21, RPG_VH = 13, RPG_SAVE_KEY = "eu.save.v1";
+const RPG_T = 16, RPG_SAVE_KEY = "eu.save.v1";
+let RPG_VW = 21, RPG_VH = 13;   // the view in tiles; RPG_VW widens to 23 or 25 on wide screens (rpgFitView, designer 2026-12-28), RPG_VH stays 13
 const RPG_TILE = { ".":1, ",":1, "=":1, "f":1, "D":1, "_":1, ">":1, "w":1, "v":1, "S":1, "+":1, "b":1, "a":1, "A":1, "F":1, ":":1, "h":1,
   "N":1, "k":1, "c":1,
   "s":0, "V":0, "#":0, "~":0, "R":0, "H":0, "W":0, "t":0, "P":0, "o":0, "Q":0, "T":0, "^":0, "|":0, "X":0, "I":0, "n":0, "U":0,
@@ -315,6 +316,7 @@ function rpgOnKey(e, down){
     const k = e.key.toLowerCase();
     if (k === "j" || k === "m"){ e.preventDefault(); rpgPanel(k === "j" ? "journal" : "map"); return; }
     if (k === "b"){ e.preventDefault(); rpgDecksOpen(); return; }
+    if (k === "f"){ e.preventDefault(); rpgFullscreen(); return; }
     if (k === "escape" && RPG.panel){ e.preventDefault(); rpgPanel(null); return; }
   }
   if (RPG.panel) return;
@@ -499,8 +501,34 @@ function rpgLoop(now){
   RPG.raf = requestAnimationFrame(rpgLoop);
 }
 
+/* ---- Screen size: variable resolution and full screen (designer, 2026-12-28) ----
+   The view stays 13 tiles tall; it widens from 21 to 23 or 25 tiles when the window is wide, so a 16:9 screen fills instead of
+   letterboxing (25 is the cap: scenes are framed for 21, and tools/scenes/check.js checks people stay in a 21-wide view).
+   The stage scales to the window with no 1200 px cap. Full screen (F, or the header button) hides the page chrome. */
+function rpgFullscreenOn(){ return !!document.fullscreenElement; }
+function rpgFullscreen(){
+  if (!document.fullscreenEnabled) return;
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  else document.documentElement.requestFullscreen({ navigationUI:"hide" }).catch(()=>{});
+}
+function rpgFitView(){
+  if (typeof window === "undefined" || !window.innerWidth) return false;
+  const fs = rpgFullscreenOn(), land = window.innerHeight <= 520 && window.innerWidth > window.innerHeight;
+  const chrome = fs ? 0 : land ? 52 : 150, ar = window.innerWidth / Math.max(160, window.innerHeight - chrome);
+  let vw = Math.round(RPG_VH * ar); vw = Math.max(21, Math.min(25, vw)); if (vw % 2 === 0) vw -= 1;
+  const r = document.documentElement.style; r.setProperty("--rpg-ar", `${vw} / ${RPG_VH}`); r.setProperty("--rpg-arn", (vw / RPG_VH).toFixed(4));
+  document.documentElement.classList.toggle("eu-fs", fs);
+  if (vw === RPG_VW) return false;
+  RPG_VW = vw; if (typeof RPGPX !== "undefined") RPGPX.fx = null; RPG.cam = null; return true;
+}
+if (typeof window !== "undefined" && window.addEventListener){
+  let t = 0; const refit = () => { clearTimeout(t); t = setTimeout(() => { if (rpgFitView() && RPG.active && !g) render(); }, 120); };
+  window.addEventListener("resize", refit); document.addEventListener("fullscreenchange", () => { rpgFitView(); render(); });
+}
+
 /* ---- Screen ---- */
 function renderWorld(){
+  rpgFitView();
   const s = RPG.save;
   if (!s && RPG.card) return `<div class="rpg"><div class="rpg-stage rpg-intro"><div id="rpgui"></div></div></div>`;
   if (!s){
@@ -517,11 +545,11 @@ function renderWorld(){
   const m = rpgMap(), dk = rpgDeckOf(s);
   return `<div class="rpg${RPG.menuOpen ? " menu-open" : ""}">
     <div class="top"><h1>${esc(rpgPlaceName())} ${versionHTML()}</h1><button class="btn rpg-menu" data-btn="rpg-menu" aria-expanded="${!!RPG.menuOpen}">${RPG.menuOpen ? "Close menu" : "Menu"}</button><div class="row rpg-tools"><button class="btn" data-btn="rpg-journal">Journal (J)</button><button class="btn" data-btn="rpg-map">Map (M)</button><button class="btn" data-btn="rpg-decks">Decks (B)</button><button class="btn" data-btn="rpg-chapters" title="Playtest: jump to the start of any chapter">Chapters</button><button class="btn" data-btn="rpg-3d" title="Switch the map art: pixel art, classic or 3D">${rpgView() === "3d" ? (RPG3D.ready ? "Art: 3D" : RPG3D.failed ? "Art: 3D (failed)" : "Art: loading 3D…") : rpgView() === "2d" ? "Art: classic" : RPGPX.ready ? "Art: pixel" : "Art: loading…"}</button><span class="muted">${rpgRank() ? `<b class="rpg-rank">${esc(rpgRank())}</b> · ` : ""}Deck: ${s.picked === false ? "none yet" : esc(dk ? dk.name : s.deck)} · ${s.collection.length} found · ${s.wins} wins${Object.entries(s.essence||{}).filter(([,n])=>n>0).map(([e,n])=>` · ${n} ${esc(ELS[e])} essence`).join("")}</span>
-      <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button><button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
+      <button class="btn" data-btn="rpg-sound" aria-pressed="${rpgSoundOn()}">${rpgSoundOn() ? "Sound on" : "Sound off"}</button>${document.fullscreenEnabled ? `<button class="btn" data-btn="rpg-fs" aria-pressed="${rpgFullscreenOn()}">${rpgFullscreenOn() ? "Exit full screen (F)" : "Full screen (F)"}</button>` : ""}<button class="btn" data-btn="rpg-export">Save to file</button><label class="btn rpg-file">Load file<input type="file" accept=".json,application/json" data-rpgimport hidden></label>
       <button class="btn" data-btn="rpg-new">${RPG.eraseArm ? "Click again to erase" : "New adventure"}</button><button class="btn" data-btn="rpg-quit">Playtest menu</button></div></div>
     <div class="rpg-stage"><canvas id="rpgc" width="${RPG_VW*RPG_T}" height="${RPG_VH*RPG_T}" aria-label="Overworld map. Arrow keys or WASD to walk (hold Shift to run), Enter or Space to talk."></canvas><div id="rpgui"></div></div>
     <div class="rpg-pad" aria-hidden="true"><div class="dpad"><button data-pad="up">▲</button><button data-pad="left">◀</button><button data-pad="right">▶</button><button data-pad="down">▼</button></div><div class="padx"><button data-pad="j">Journal</button><button data-pad="m">Map</button><button data-pad="b">Decks</button><button data-pad="run" class="${RPG.runToggle ? "on" : ""}" aria-pressed="${!!RPG.runToggle}">Run</button></div><button class="abtn" data-pad="a">A</button></div>
-    <p class="muted rpg-help">Arrow keys or WASD to walk (hold Shift to run), Enter, Space or Z to talk and read, J for the journal, M for the map, B for your decks and collection. Monsters roam the wilds and chase you when you get close. A gamepad works too. Progress saves in this browser as you play; "Save to file" makes a copy you can move to another device.${RPG.toast ? " · "+esc(RPG.toast) : ""}</p>
+    <p class="muted rpg-help">Arrow keys or WASD to walk (hold Shift to run), Enter, Space or Z to talk and read, J for the journal, M for the map, B for your decks and collection, F for full screen. Monsters roam the wilds and chase you when you get close. A gamepad works too. Progress saves in this browser as you play; "Save to file" makes a copy you can move to another device.${RPG.toast ? " · "+esc(RPG.toast) : ""}</p>
   </div>`;
 }
 function rpgUI(){
@@ -581,6 +609,7 @@ function rpgClick(el){
     case "rpg-quit": RPG.eraseArm = false; rpgQuit(); return true;
     case "rpg-export": rpgExport(); return true;
     case "rpg-sound": rpgToggleSound(); return true;
+    case "rpg-fs": rpgFullscreen(); return true;
     case "rpg-menu": RPG.menuOpen = !RPG.menuOpen; render(); return true;
     case "rpg-3d": { const v = rpgView(), next = v === "px" ? "2d" : v === "2d" && rpg3dSupported() ? "3d" : "px"; rpgSetView(next); render(); return true; }
     case "rpg-journal": rpgPanel("journal"); return true;

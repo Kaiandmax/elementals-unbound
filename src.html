@@ -18,6 +18,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-s
 *{box-sizing:border-box}
 button{font:inherit;color:inherit}
 #app{padding-inline:16px;padding-block:14px;max-width:1440px;margin:0 auto}
+#app:has(.rpg){max-width:none} /* the map scales to the window (variable resolution, 2026-12-28) */
+/* Full screen (F): the map fills the screen, the header and help line hide; the d-pad stays on touch screens */
+.eu-fs body{background:#000}.eu-fs #app:has(.rpg){padding:0}.eu-fs .rpg{gap:0}.eu-fs .rpg>.top,.eu-fs .rpg-help{display:none}
+.eu-fs .rpg-stage{max-width:calc(100vh * var(--rpg-arn, 1.6154));max-height:100vh;border:0;border-radius:0}
+.eu-fs .rpg{min-height:100vh;align-content:center}
 h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:.01em}
 .el-volcano{--el:var(--volcano)} .el-wildfire{--el:var(--wildfire)} .el-plasma{--el:var(--plasma)} .el-steam{--el:var(--steam)} .el-swamp{--el:var(--swamp)} .el-ice{--el:var(--ice)} .el-storm{--el:var(--storm)} .el-sand{--el:var(--sand)} .el-metal{--el:var(--metal)} .el-tempest{--el:var(--tempest)} .el-geyser{--el:var(--geyser)} .el-mirage{--el:var(--mirage)} .el-aurora{--el:var(--aurora)} .el-ash{--el:var(--ash)} .el-forge{--el:var(--forge)} .el-solar{--el:var(--solar)} .el-glacier{--el:var(--glacier)} .el-quicksilver{--el:var(--quicksilver)} .el-hurricane{--el:var(--hurricane)} .el-glass{--el:var(--glass)} .el-fire{--el:var(--fire)} .el-water{--el:var(--water)} .el-earth{--el:var(--earth)} .el-wind{--el:var(--wind)} .el-lightning{--el:var(--lightning)}
 .btn{background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer;font-weight:500}
@@ -277,7 +282,7 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 .modal .box h2{font-size:22px}
 /* Adventure: overworld */
 .rpg{display:grid;gap:10px}
-.rpg-stage{position:relative;width:100%;max-width:min(1200px, calc((100vh - 150px) * 21 / 13));margin:0 auto;aspect-ratio:21/13;background:#0b0d11;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rpg-stage{position:relative;width:100%;max-width:calc((100vh - 150px) * var(--rpg-arn, 1.6154));margin:0 auto;aspect-ratio:var(--rpg-ar, 21 / 13);background:#0b0d11;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .rpg-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #rpgc{position:relative;z-index:1}.rpg-stage canvas#rpg3d{position:absolute;inset:0;image-rendering:auto}.rpg-stage canvas#rpgpx{position:absolute;inset:0}
 .rpg-chap{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#07070b;color:#f3e2b0;font-family:Georgia,serif;animation:rpgchap 3.6s ease forwards;pointer-events:none}
@@ -435,7 +440,7 @@ details.rules ul{margin:.5em 0 0;padding-left:1.2em;max-width:80ch;display:grid;
 @media (orientation:landscape) and (max-height:520px){
 .rpg{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;grid-template-areas:"top top top" "l s x" "l s a";align-items:center;column-gap:10px}
 .rpg .top{grid-area:top}.rpg .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rpg>.rpg-stage{grid-area:s;align-self:start;max-width:min(1200px, calc((100vh - 52px) * 21 / 13), calc((100dvh - 52px) * 21 / 13))}
+.rpg>.rpg-stage{grid-area:s;align-self:start;max-width:min(calc((100vh - 52px) * var(--rpg-arn, 1.6154)), calc((100dvh - 52px) * var(--rpg-arn, 1.6154)))}
 .rpg-pad{display:contents}.rpg-pad .dpad{grid-area:l;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px)}
 .rpg-pad .padx{grid-area:x;align-self:end;grid-template-columns:1fr 1fr;gap:6px}.rpg-pad .padx button{padding:7px 8px}.rpg-pad .abtn{grid-area:a;justify-self:center;align-self:start}
 .rpg.menu-open .rpg-tools{grid-column:1/-1}}
