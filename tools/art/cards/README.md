@@ -8,10 +8,9 @@ The 725 mono-element cards get their pictures from Retro Diffusion. The designer
 - **Post-process:** `python3 tools/art/cards/post.py [ids]` reduces each file to at most 32 colours with no dithering and saves an optimised palette PNG of about 3.5 KB.
 - **Gotcha:** names with "Sprite" in them come back as a figure on white. `prompts.js` now says "fairy spirit" and "full detailed scene", but if a card still comes back white, put the scene first ("a stormy sea at night ... filling the whole frame, and a small glowing water spirit ..."). That is how `tide_sprite`, `gust_sprite` and `wind_feather_sprite` were redone. `water_frost_sprite` was cropped from its white margins instead. To find white backgrounds, look for files where more than 15% of the pixels are lighter than 235.
 
-## Done (2026-12-25)
+## Done
 
-All 75 Starter cards, the Fire and Water Commons, and 42 of the 44 Earth Commons (206 files). The plan reached 4%.
+- **2026-12-25:** all 75 Starter cards, the Fire and Water Commons, and 42 of the 44 Earth Commons (206 files). The plan reached 4%.
+- **2026-12-28:** the other 519, in TCG's order (m-1798168324412-tcg: the Wind and Lightning hall decks, Pell's final and the Prologue Stag, Book 1's Manifests, the loot Manifests, then Commons, Uncommons, Rares). Paid from the last of the plan plus the pay-as-you-go balance the designer added (about $27.50). Two agents ran in parallel; 55 cards came back over 15% white and were redone once scene-first. The three Sprites that still came back on white (`lightning_static_sprite`, `wind_tempest_sprite`, `lightning_plasma_sprite`) were redone with "wisp" instead of "fairy spirit", scene first. Some Wind cards stay 15-26% light because their clouds are bright, not because the background is blank.
 
-## Left for the next month
-
-The 2 remaining Earth Commons, the Wind and Lightning Commons, and every Uncommon and Rare (about 520 cards, roughly 40% of a month). To do them: `(node tools/art/cards/prompts.js all c; node tools/art/cards/prompts.js all u; node tools/art/cards/prompts.js all r)`, skip the ids already in `cardart/`, generate, then run `post.py`.
+**All 725 mono-element cards are painted.** Confluence and fused cards still use the SVG.
