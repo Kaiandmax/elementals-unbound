@@ -816,7 +816,6 @@ Object.assign(RPG_TEXT, {
   ],
   b1_pro_mads_after: ["Mads: Go on, the pair of you. Fair's not over yet."],
   b1_hound_growl: ["A cinder hound, lit from the inside like a coal. It bares its teeth at you. Not that way."],
-  b1_finch_look: ["The finch is puffed up to twice its size. You can see the Stag through it."],   // draft for Story
   b1_stag_look: ["You can't look at it for long. It's like looking into the oven door."],
   b1_fire_lane: ["The way is burning. You can feel it on your face from here."],
   b1_door_fire: ["The door's barred. Nobody's opening a door tonight."],
