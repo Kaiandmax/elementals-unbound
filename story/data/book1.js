@@ -182,11 +182,12 @@ Object.assign(RPG_TEXT, {
     { card:"curl" },
     { sfx:"spell-cast" }, { fx:"spark", from:"wren", to:[80,44], ms:700 }, { sets:"b1_finch" }, { fx:"flare", on:["finch"] }, { wait:400 },
     "Essence comes out of the card and forms into a binding. The edge of the card starts to curl, and the creature looks only half there.",
-    "A finch. Mads's bad-tempered finch, puffed up at a thing fifty times its size.",   // draft for Story (designer, 2026-12-29: the finch comes out of the card)
+    "It's a finch. Mads's bad-tempered finch, feathers puffed right up, glaring at a thing fifty times its size.",
     "The Stag lowers its head until all you can see is fire.",
     "You can't win this. But maybe you can give your sister a chance to get away, or hold on long enough for help to come.",
     { battle:"stag_mill" }
   ],
+  b1_finch_look: ["The finch has puffed itself up to twice its size. It's so faint you can see the Stag through it."],
   // P8: Seraphine (after the battle, win or lose)
   b1_pro_sera_in: [
     { pose:"wren", as:"hold" }, { face:"wren", dir:"right" }, { face:"stag_mill", dir:"left" }, { wait:300 },
@@ -194,7 +195,7 @@ Object.assign(RPG_TEXT, {
     { sfx:"destroy" }, { fx:"smoke", on:"finch", nowait:true }, { fx:"shake", ms:400 }, { tint:"#ff6a20", a:0.32, ms:250, nowait:true },
     { move:"wren", to:[78.8,44], speed:5 }, { face:"wren", dir:"right" }, { sets:"b1_finch_gone" }, { tint:"none", ms:900, nowait:true },
     "It breathes out, and a blast of fire overwhelms your binding.",
-    "The finch is gone. The heat goes past so close it singes your hair, but you're still standing between the Stag and your sister.",   // draft for Story (designer, 2026-12-29: nearly scorched, not scorched)
+    "The finch is gone. The heat rushes past you so close it singes your hair, but you're still standing between the Stag and Bea.",
     "It lowers its head, ready to charge.",
     { music:"none", fade:0.05 },
     { tint:"#3aa86a", a:0.26, ms:1800, shimmer:true }, { tint:"#f0c860", a:0.3, ms:1800, shimmer:true },
