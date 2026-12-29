@@ -124,6 +124,16 @@ let bad = 0;
     if (!set || new Set(set).size !== 4 || set.some(id => !S.LIB[id] || !S.LIB[id].manifest || S.LIB[id].el !== el || !S.rpgOwned(sv).has(id))) { console.error("unlock: bad set for", el, set); bad++; }
     if (S.rpgConfUnlock(sv, el) || sv.collection.length !== 4) { console.error("unlock: given twice", el); bad++; } }
   if (S.rpgConfUnlock(S.rpgNewSave("fire"), "water")) { console.error("unlock: a single element gave a set"); bad++; } }
+// Buttons: every data-* attribute a <button> carries is one the page's click handler (onClick in src.html) listens for,
+// or has its own closest("[data-x]") handler (the touch pad). The chapter select's buttons once did nothing for this reason.
+{ const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), src = fs.readFileSync(path.join(root, "src.html"), "utf8");
+  const m = src.match(/function onClick\(e\)\{\s*const el = e\.target\.closest\("([^"]+)"/);
+  if (!m) { console.error("buttons: onClick's selector not found in src.html"); bad++; }
+  else { const files = ["src.html", ...fs.readdirSync(path.join(root, "rpg")).filter(f => f.endsWith(".js")).map(f => "rpg/" + f)];
+    const texts = files.map(f => [f, fs.readFileSync(path.join(root, f), "utf8")]), all = texts.map(t => t[1]).join("\n");
+    const have = new Set([...m[1].matchAll(/\[data-([a-z0-9-]+)\]/g)].map(x => x[1]));
+    for (const [f, t] of texts) for (const b of t.matchAll(/<button\b[^>]*?\sdata-([a-z0-9-]+)=/g))
+      if (!have.has(b[1]) && !all.includes(`closest("[data-${b[1]}]")`)) { console.error(`buttons: data-${b[1]} (${f}) isn't in onClick's selector, so clicks on it do nothing`); bad++; have.add(b[1]); } } }
 // 3D overworld: every model id the renderer asks for exists in art3d/models.
 { const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "..", "art3d", "models");
   const want = ["hero", "anims_general", "anims_move", ...Object.values(S.RPG3D_MOBS).flat(), ...S.RPG3D_FOLK, ...S.RPG3D_GUILD, ...S.RPG3D_HOUSES, ...Object.values(S.RPG3D_TREES).flat(), "rock_a", "rock_b"];
