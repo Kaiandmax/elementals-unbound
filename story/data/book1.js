@@ -138,7 +138,7 @@ Object.assign(RPG_TEXT, {
   // P6: the reeds
   b1_pro_reeds: [
     { sets:"b1_reeds" },
-    { move:"wren", path:[[80,44],[80,40],[77,39],[75,38]], speed:2.4 }, { face:"wren", dir:"down" }, { wait:400 },
+    { move:"wren", path:[[74.6,43.7],[74.6,40],[75,38]], speed:2.4, through:true }, { face:"wren", dir:"down" }, { wait:400 },
     "The reeds are higher than your head. You crawl into the water and pull Bea in with you, until you can't see the lane.",
     { pose:["wren", "bea_small"], as:"sit" },
     "You sit on the root of the old willow and pull your coat round both of you.",
@@ -162,7 +162,7 @@ Object.assign(RPG_TEXT, {
     "Wren: Bea. We're going to try to get into the mill.",
     "Bea: Okay.",
     { pose:["wren", "bea_small"], as:"" },
-    { move:"wren", path:[[77,39],[80,40],[80,44],[79,44]], speed:3 }, { face:"wren", dir:"left" },
+    { move:"wren", path:[[74.6,40],[74.6,43.7],[78.6,43.7],[79,44]], speed:3, through:true }, { face:"wren", dir:"left" },
     { sets:"b1_hm1" }, { fx:"puff", at:[77,45], ms:500 }, { wait:500 },
     { sets:"b1_hm2" }, { wait:400 },
     { sets:"b1_hm3" }, { wait:400 },
@@ -180,15 +180,22 @@ Object.assign(RPG_TEXT, {
     "Wren: Go away.",
     { move:"stag_mill", path:[[82,46]], speed:0.7 },
     { card:"curl" },
+    { sfx:"spell-cast" }, { fx:"spark", from:"wren", to:[80,44], ms:700 }, { sets:"b1_finch" }, { fx:"flare", on:["finch"] }, { wait:400 },
     "Essence comes out of the card and forms into a binding. The edge of the card starts to curl, and the creature looks only half there.",
+    "A finch. Mads's bad-tempered finch, puffed up at a thing fifty times its size.",   // draft for Story (designer, 2026-12-29: the finch comes out of the card)
     "The Stag lowers its head until all you can see is fire.",
     "You can't win this. But maybe you can give your sister a chance to get away, or hold on long enough for help to come.",
     { battle:"stag_mill" }
   ],
   // P8: Seraphine (after the battle, win or lose)
   b1_pro_sera_in: [
-    { pose:"wren", as:"hold" }, { face:"wren", dir:"right" },
-    "It breathes out, and a blast of fire overwhelms your binding.", "Your face is scorched, but you're still standing between the Stag and your sister.", "It lowers its head, ready to charge.",
+    { pose:"wren", as:"hold" }, { face:"wren", dir:"right" }, { face:"stag_mill", dir:"left" }, { wait:300 },
+    { sfx:"attack" }, { fx:"blast", from:[81.2,44.4], to:"finch", ms:1100, nowait:true }, { wait:600 },
+    { sfx:"destroy" }, { fx:"smoke", on:"finch", nowait:true }, { fx:"shake", ms:400 }, { tint:"#ff6a20", a:0.32, ms:250, nowait:true },
+    { move:"wren", to:[78.8,44], speed:5 }, { face:"wren", dir:"right" }, { sets:"b1_finch_gone" }, { tint:"none", ms:900, nowait:true },
+    "It breathes out, and a blast of fire overwhelms your binding.",
+    "The finch is gone. The heat goes past so close it singes your hair, but you're still standing between the Stag and your sister.",   // draft for Story (designer, 2026-12-29: nearly scorched, not scorched)
+    "It lowers its head, ready to charge.",
     { music:"none", fade:0.05 },
     { tint:"#3aa86a", a:0.26, ms:1800, shimmer:true }, { tint:"#f0c860", a:0.3, ms:1800, shimmer:true },
     { music:"seraphine", fade:1.2 },
@@ -282,7 +289,7 @@ Object.assign(RPG_TEXT, {
     { face:"wren", dir:"@sluice" }, { pose:"wren", as:"lean" }, { fx:"shake", ms:350 }, { wait:600 },
     { sets:"b1_job_sluice" }, { pose:"wren", as:"" }, { fx:"puff", at:[81,38] },
     "The gate sticks, then gives all at once. The race runs white under it, and the wheel picks up.",
-    { sets:"b1_dad_out" }, { move:"dad_out", path:[[77,44],[80,44],[80,39]], speed:2.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
+    { sets:"b1_dad_out" }, { move:"dad_out", path:[[74.6,43.7],[74.6,39.4],[80,39]], through:true, speed:2.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
   ],
   b1_dad_oil: ["Dad's oiling the hinge a drop at a time, working each drop in with his thumb. He's always done it that way."],
   // P3: Tilly

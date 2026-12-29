@@ -118,7 +118,7 @@ const PX_PLACE = {
     // Calder Mill
     ["reeds", 75.5, 36.6], ["reeds2", 75.4, 38.3], ["reeds", 81.6, 36.0], ["reeds2", 82.4, 37.9], ["reeds", 76.2, 35.1], 
     ["crates", 149.4, 44.9], ["barrel", 149.3, 43.7],   // the binder's things at the standing stones
-    ["barrels", 80.3, 44.4], ["cart", 75.6, 45.6], ["reeds2", 85.0, 43.3], ["reeds", 86.0, 43.5], ["reeds2", 84.2, 43.6], ["reeds", 90.6, 42.6], ["reeds2", 91.2, 37.5]
+    ["barrels", 78.4, 39.2], ["cart", 75.6, 45.6], ["reeds2", 85.0, 43.3], ["reeds", 86.0, 43.5], ["reeds2", 84.2, 43.6], ["reeds", 90.6, 42.6], ["reeds2", 91.2, 37.5]
   ]
 };
 // Town streets: path tiles inside these rectangles are cobbled; "all" also cobbles open ground (a square).
@@ -200,7 +200,7 @@ function rpgPxMount(stage){
 
 /* ---- Map analysis, once per map: ground class per tile, houses, furniture, standing objects, shadows ---- */
 function rpgPxUnder(m, x, y){
-  for (const [dx, dy] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){ const c = rpgTile(m, x+dx, y+dy); if (RPG_TILE[c] && PX_GROUND[c] && !PX_OBJ[c] && c !== "t") return c; }
+  for (const [dx, dy] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){ const c = rpgTile(m, x+dx, y+dy); if (RPG_TILE[c] && PX_GROUND[c] && !PX_OBJ[c] && c !== "t" && !"RHDs".includes(c)) return c; }   // never take a house's own tiles (the door's wood showed as planks beside the mill)
   return ".";
 }
 function rpgPxGroups(m, set){
@@ -879,7 +879,7 @@ function rpgPxDraw(now){
   // o (scenes): { pose, alpha, rise:0..1 (coming up out of the ground), smoke:0..1 (going out) }
   const person = (x, y, id, dir, bob, size, grass, o) => { const im = rpgPxImg(id); if (!im) return; const sc = size === 42 && PX_NATIVE.has(id) ? 1 : (!size ? 1 : size < 4 ? size : size / im.height) * rpgPxSizeK(id), w = im.width*sc, h = im.height*sc;
     o = o || {}; const [px, py] = P(x, y), footX = px + T/2, footY = py + T - 1, lying = o.pose === "down" || o.pose === "carried";
-    c.save(); if (o.smoke) c.globalAlpha = Math.max(0, 1 - o.smoke);
+    c.save(); if (o.smoke) c.globalAlpha = Math.max(0, 1 - o.smoke); if (o.alpha != null) c.globalAlpha *= o.alpha;
     if (o.pose === "carried"){ c.fillStyle = "#5a3e24"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 14), Math.round(h*1.24), 9); c.fillStyle = "#3a2716"; c.fillRect(Math.round(footX - h*0.62), Math.round(footY - 6), Math.round(h*1.24), 2); }
     if (o.rise == null || o.rise > 0.3){ c.fillStyle = "rgba(0,0,0,.26)"; c.beginPath(); c.ellipse(footX, footY - 2, lying ? h*0.5 : Math.max(7, w*0.3), 3.5, 0, 0, Math.PI*2); c.fill(); }
     if (dir === "left"){ c.translate(footX, 0); c.scale(-1, 1); c.translate(-footX, 0); }
@@ -917,6 +917,7 @@ function rpgPxDraw(now){
       if (hunt || (here && n.sprite)) glow(px, py, here ? "#ffd84a" : "#ff7a3a");
       const o = { pose: n.hitch ? "limp" : n.posed !== undefined ? n.posed : rpgNpcPose(n) };
       if (n.rise) o.rise = Math.min(1, (now - n.rise.t0) / n.rise.ms); if (n.smoke) o.smoke = Math.min(1, (now - n.smoke.t0) / n.smoke.ms);
+      if (n.alpha != null){ o.alpha = n.alpha * (0.85 + 0.15 * Math.sin(now / 130 + nx)); c.save(); c.globalCompositeOperation = "lighter"; glow(px, py, "#bfe8a0"); c.restore(); }   // a half-there binding: see-through, flickering, a pale glow
       person(nx, ny - 0.28, id, fl ? (n.dir === "right" ? "left" : "down") : n.dir, bob, size, false, o); } });
     if (here || hunt) items.push({ y: 999, draw: () => { const [px, py] = P(nx, ny - 0.28); marker(px, py - (n.sprite ? 34 : 28), here ? "goal" : "hunt"); } });
   }
@@ -1214,6 +1215,13 @@ function rpgPxWorldFx(c, P, now){
       for (let i = 0; i < 9; i++){ const bx = x - 16 + i * 4, sw = Math.sin(now / 45 + i * 1.7) * amp, ht = 14 + (i % 3) * 5;
         c.strokeStyle = i % 2 ? "#4f7a2e" : "#7fae4a"; c.lineWidth = 2; c.beginPath(); c.moveTo(bx, y); c.quadraticCurveTo(bx + sw * 0.4, y - ht * 0.6, bx + sw, y - ht); c.stroke(); }
       for (let i = 0; i < 5; i++){ const t = (k * 1.4 + i * 0.2) % 1; c.globalAlpha = 1 - t; c.fillStyle = "#9cc45e"; c.fillRect(Math.round(x - 10 + rpgHash(i, 5, 9) * 20 + Math.sin(i + now / 120) * 3), Math.round(y - 18 - t * 16), 2, 2); } }
+    else if (f.kind === "blast" && f.from && f.to){   // a jet of fire from one point to another (the Stag's breath): flames stream along the line and burst at the end
+      const [x0, y0] = P(f.from[0], f.from[1]), [x1, y1] = P(f.to[0], f.to[1]), dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, reach = Math.min(1, k * 2.2), fade = k < 0.7 ? 1 : (1 - k) / 0.3;
+      c.globalCompositeOperation = "lighter";
+      for (let i = 0; i < 70; i++){ const t = ((rpgHash(i, 2, 17) + k * 2.6) % 1) * reach, wob = (rpgHash(i, 4, 17) - 0.5) * (6 + t * 26) + Math.sin(now / 60 + i) * 2;
+        const x = x0 + dx * t + nx * wob, y = y0 + dy * t + ny * wob, r = 3 + t * 6; c.globalAlpha = 0.7 * fade * (1 - t * 0.3);
+        c.fillStyle = i % 4 === 0 ? "#fff3b0" : i % 2 ? "#ff8a2a" : "#ffb347"; c.fillRect(Math.round(x - r / 2), Math.round(y - r / 2), Math.round(r), Math.round(r)); }
+      if (reach >= 1) glow(x1, y1, 50, "255,150,60", 0.6 * fade); glow(x0, y0, 26, "255,190,90", 0.5 * fade); }
     else if (f.kind === "smoke"){ for (const n of f.on){ if (n === "wren") continue; const [fx, fy] = feet(n), [x, y] = P(fx, fy);
       for (let i = 0; i < 10; i++){ const t = (k + i / 10) % 1, r = 6 + t * 16; c.globalAlpha = 0.45 * (1 - t) * (1 - k * 0.5); c.fillStyle = i % 2 ? "#3a3438" : "#5a5256";
         c.beginPath(); c.arc(x + (rpgHash(i, 1, 8) - 0.5) * 28 + Math.sin(now / 300 + i) * 4, y - 10 - t * 50, r, 0, Math.PI * 2); c.fill(); } } }

@@ -39,6 +39,7 @@ Renderer: `rpg/worldpx.js`. Collision in this view comes from the drawn silhouet
 | `map_mill` | Calder Mill country as one painting (832x512 = 26x16 tiles at 32 px, tiles 70-95 x 30-45, drawn at k = 1): the yard, millpond, race and wheel, the meadow, the Millrace Road and the river (2026-12-23) | The generated ground captured and downsampled to 278x171, repainted as one scene by RD `image_edit`, then the town's 3x pass (4 `image_edit` chunks, feathered, colour step), edges blended into the generated ground |
 | `mon_mouse` | The Harvest Mouse, Chapter 5's near-field wild (Wind) | `rd_lite__fantasy`, background removed, trimmed, 32 colours |
 | `mon_beetle` | The Spark Beetle, Chapter 5's east-field wild (Lightning) | `rd_lite__fantasy`, background removed, trimmed, 32 colours |
+| `mon_finch` | Mads's finch, the half-there binding from the spent practice card in the Prologue dawn (Wind) | `rd_lite__fantasy`, background removed, trimmed, 32 colours (2026-12-29) |
 | `mon_smoulder` | Smoulder, the old ember fox on Pruett's hayrick (Fire) | `rd_lite__fantasy`, background removed, trimmed, 32 colours |
 | `kit_*` | Brindle Ford, Calder Mill and Pruett's Farm buildings in the locked style (artpx/STYLE.md), one per footprint, native size; recipe in tools/art/kit/README.md | `rd_core__topdown` img2img from flat colour plans (strength 0.6-0.78), `char_dad` as style reference; `kit_ruin` by `image_edit` |
 | `tex_cobble` | The square's cobbles, redrawn 2026-12-24: seamless jittered stones, 3 tones, dark joints | drawn in code (no RD) |

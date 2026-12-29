@@ -6,8 +6,8 @@
    (text, choices, NPC states) and rpg/actors.js (routes, followers, scene steps, doors, time of day).
 
    Flags, in story order:
-     Prologue  b1_card (Mads gives the card) · b1_bell · b1_stag_in · b1_hob_down · b1_mads_down · b1_dad_gone · b1_gate_out (out of the north gate: the bell stops) · b1_hid (reeds;
-               dawn) · b1_sera · b1_stag_gone · b1_dad_back · b1_pro_done
+     Prologue  b1_card (Mads gives the card) · b1_bell · b1_stag_in · b1_hob_down · b1_mads_down · b1_dad_gone · b1_gate_out (out of the north gate) · b1_hid (reeds;
+               dawn) · b1_finch (the practice card's finch) · b1_finch_gone · b1_sera · b1_stag_gone · b1_dad_back · b1_pro_done
      Ch 1      b1_tin · b1_dad_talk1 · chores in any order: b1_grain (a sack on Wren's shoulders) → b1_job_hopper, b1_job_sacks,
                b1_job_sluice (b1_dad_out → b1_dad_oiling) · b1_dad_in · b1_tilly_in · b1_tilly_done · b1_flour_up · b1_ate (remembered) ·
                b1_eat_ok · b1_flour
@@ -107,7 +107,8 @@
   HV.wrenSize = M.house.wrenSize = [ { unless:"b1_pro_done", k:KID / 42 } ];   // Wren is seven
   HV.ambBy = [
     { unless:"b1_alarm", loops:["crowd"], vel:0.8 },
-    { when:"b1_alarm", unless:"b1_gate_out", loops:["bell-alarm"] },   // the bell stops as Wren steps out of the north gate (P5)
+    { when:"b1_alarm", unless:"b1_stag_in", loops:["bell-alarm"], vel:0.6 },   // the alarm bell: only while the attack opens, quieter; it stops
+                                                                               // when the Stag comes into the square (designer, 2026-12-29: constant bell annoying)
     { when:"b1_bell", unless:"b1_hid", loops:["fire-crackle"] },
     { when:"b1_reeds", unless:"b1_pro_done", loops:["mill-wheel"] },
     { when:"b1_pro_done", unless:"b1_job_sluice", loops:["mill-wheel"], vel:0.7, rect:[72,33,84,47] },   // Ch 1: the wheel, heard in the yard;
@@ -169,6 +170,8 @@
   // from the south (designer, 2026-12-24: not through the mill wheel).
   for (const [i, x, y] of [[1, 80, 43], [2, 76, 44], [3, 77, 44]])   // round the mill's east corner, by the door, on the step
     town({ id:"hound_m" + i, x, y, dir:"right", px:"mon_hound", size:0.6, when:"b1_hm" + i, unless:"b1_stag_gone", talk:"b1_hound_growl" });
+  // P7: the spent practice card's finch (Mads's), half there in front of Wren until the Stag's breath burns it away (designer, 2026-12-29)
+  town({ id:"finch", x:80, y:44, dir:"right", px:"mon_finch", size:0.55, alpha:0.78, when:"b1_finch", unless:"b1_finch_gone", talk:"b1_finch_look" });
   town({ id:"stag_mill", x:86, y:50, dir:"left", px:"mon_stag", size:0.95, when:"b1_stag_gap", unless:"b1_stag_gone",
         talk:"b1_stag_look", trainer:"b1_stag", flag:"b1_stag_held", win:"b1_pro_sera_in", lose:"b1_pro_sera_in" });
   for (const [i, x, y] of [[1, 86, 48], [2, 85, 46]]) town({ id:"scorch_" + i, x, y, px:"@scorch", when:"b1_hedge_burnt", unless:"b1_pro_done", talk:"b1_pro_scorch" });
@@ -180,7 +183,7 @@
   town({ id:"carrier_b", x:63, y:47, dir:"up", px:"char_folk3", when:"b1_carry", unless:"b1_pro_done", talk:"b1_pro_carriers" });
   HV.scenes.push(
     { id:"b1_open", unless:"b1_card", text:"b1_pro_open" },
-    { id:"b1_gate", area:[59,46,64,47], when:"b1_dad_gone", unless:"b1_hid", sets:"b1_gate_out" },   // out of the north gate: the bell stops
+    { id:"b1_gate", area:[59,46,64,47], when:"b1_dad_gone", unless:"b1_hid", sets:"b1_gate_out" },   // out of the north gate
     { id:"b1_out", area:[66,46,69,47], when:"b1_dad_gone", unless:"b1_hid", text:"b1_pro_meadow" },   // on the strip: the lost shoe
   );
 
@@ -813,6 +816,7 @@ Object.assign(RPG_TEXT, {
   ],
   b1_pro_mads_after: ["Mads: Go on, the pair of you. Fair's not over yet."],
   b1_hound_growl: ["A cinder hound, lit from the inside like a coal. It bares its teeth at you. Not that way."],
+  b1_finch_look: ["The finch is puffed up to twice its size. You can see the Stag through it."],   // draft for Story
   b1_stag_look: ["You can't look at it for long. It's like looking into the oven door."],
   b1_fire_lane: ["The way is burning. You can feel it on your face from here."],
   b1_door_fire: ["The door's barred. Nobody's opening a door tonight."],
@@ -972,7 +976,7 @@ Object.assign(RPG_TEXT, {
   // P6: the reeds
   b1_pro_reeds: [
     { sets:"b1_reeds" },
-    { move:"wren", path:[[80,44],[80,40],[77,39],[75,38]], speed:2.4 }, { face:"wren", dir:"down" }, { wait:400 },
+    { move:"wren", path:[[74.6,43.7],[74.6,40],[75,38]], speed:2.4, through:true }, { face:"wren", dir:"down" }, { wait:400 },
     { pose:["wren", "bea_small"], as:"sit" },
     "You put your coat round the both of you.",   // draft
     "The card is still in your hand. You've bent it.",
@@ -995,7 +999,7 @@ Object.assign(RPG_TEXT, {
     "Wren: Bea. We're going in.",
     "Bea: I'm not asleep.",
     { pose:["wren", "bea_small"], as:"" },
-    { move:"wren", path:[[77,39],[80,40],[80,44],[79,44]], speed:3 }, { face:"wren", dir:"left" },
+    { move:"wren", path:[[74.6,40],[74.6,43.7],[78.6,43.7],[79,44]], speed:3, through:true }, { face:"wren", dir:"left" },
     { sets:"b1_hm1" }, { fx:"puff", at:[77,45], ms:500 }, { wait:500 },
     { sets:"b1_hm2" }, { wait:400 },
     { sets:"b1_hm3" }, { wait:400 },
@@ -1101,7 +1105,7 @@ Object.assign(RPG_TEXT, {
     { face:"wren", dir:"@sluice" }, { pose:"wren", as:"lean" }, { fx:"shake", ms:350 }, { wait:600 },
     { sets:"b1_job_sluice" }, { pose:"wren", as:"" }, { fx:"puff", at:[81,38] },
     "The gate sticks, then gives. The wheel picks up.",                                                              // sheet (b1_work_sluice)
-    { sets:"b1_dad_out" }, { move:"dad_out", path:[[77,44],[80,44],[80,39]], speed:2.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
+    { sets:"b1_dad_out" }, { move:"dad_out", path:[[74.6,43.7],[74.6,39.4],[80,39]], through:true, speed:2.6 }, { face:"dad_out", dir:"right" }, { sets:"b1_dad_oiling" }
   ],
   b1_sluice_done: ["The race is running fast and clear under the gate."],
   b1_dad_oil: ["Dad's working oil into the gate's hinge, a drop at a time, the way he always does. He doesn't look up."],
