@@ -29,6 +29,7 @@
                                                                                         current one (the night passing; Seraphine's light)
      { fx:"spark", from:who, to:who, ms? }                                              a small light hopping from one person to another
      { fx:"flare", on:[ids] } · { fx:"sparks", at:[x,y] } · { fx:"puff", at:[x,y] }     light over their heads · a column of sparks · dust
+     { fx:"blast", from:who, to:who, ms? }                                              a jet of fire from one to the other (the Stag's breath)
      { fx:"rise", on:"npcId" } · { fx:"smoke", on:"npcId" | [ids] }                     a summoned creature rises from the ground · someone
                                                                                         goes out as smoke (then hide them with a flag)
      { card:"spent" | "curl" | "burnt", title? }                                        shows a card as an object (not added to the collection)
@@ -93,7 +94,7 @@
      wall). Interiors can have marks too (hall_ford, house). */
 
 const RPG_ACT_KEYS = ["move", "face", "wait", "fx", "chapter", "warp", "sets", "battle", "give", "pose", "cam", "tint", "card", "sfx", "music", "show", "freeze", "element"];
-const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300, toss:650, rustle:700 };   // world-space effects and their default length (ms)
+const RPG_WORLD_FX = { spark:1400, flare:700, sparks:2200, puff:600, rise:1100, smoke:1300, toss:650, rustle:700, blast:1100 };   // world-space effects and their default length (ms)
 function rpgIsAct(e){ return !!e && typeof e === "object" && !e.choose && e.text == null && RPG_ACT_KEYS.some(k => e[k] != null); }
 
 /* ---- Where an NPC stands, in tiles (top-left of its tile box, like n.x / n.y) ---- */
@@ -236,7 +237,7 @@ function rpgAmbience(now){
   const m = RPG.save && !RPG.battle ? rpgMap() : null, want = {};
   if (m && rpgSoundOn()) for (const e of m.ambBy || []) if (rpgOk(e) && (!e.rect || (RPG.save.x >= e.rect[0] && RPG.save.y >= e.rect[1] && RPG.save.x <= e.rect[2] && RPG.save.y <= e.rect[3]))) for (const id of e.loops) want[id] = e.vel != null ? e.vel : 1;
   const have = RPG.amb || (RPG.amb = {});
-  for (const id of Object.keys(have)) if (!(id in want)){ try { Music.stopSfx(id, { fade: id === "bell-alarm" ? 0 : 0.8 }); } catch(e){} delete have[id]; }
+  for (const id of Object.keys(have)) if (!(id in want)){ try { Music.stopSfx(id, { fade: id === "bell-alarm" ? 1.5 : 0.8 }); } catch(e){} delete have[id]; }
   for (const [id, v] of Object.entries(want)) if (have[id] !== v){ try { if (Music.loopSfx(id, { vel:v })) have[id] = v; } catch(e){} }
 }
 /* ---- Tint: a coloured wash that ramps between colours ---- */

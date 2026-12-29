@@ -151,7 +151,7 @@ let bad = 0;
         { if (v[0] === "#"){ if (!marks.has(v.slice(1).split(":")[0])) E(`${where}: scene step ${k} names an unknown mark: ${v}`); continue; }
           const w = k === "to" && v[0] === "@" ? v.slice(1) : v; if (w !== "wren" && !people[w]) E(`${where}: scene step ${k} names nobody: ${v}`); }
       for (const p of Array.isArray(e.path) ? e.path : []) if (typeof p === "string" && (p[0] !== "#" || !marks.has(p.slice(1).split(":")[0]))) E(`${where}: path names an unknown mark: ${p}`);
-      if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke", "toss", "rustle"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
+      if (e.fx && !["shake", "flash", "fadeout", "fadein", "spark", "flare", "sparks", "puff", "rise", "smoke", "toss", "rustle", "blast"].includes(e.fx)) E(`${where}: unknown fx ${e.fx}`);
       if (e.card && !["spent", "curl", "burnt"].includes(e.card)) E(`${where}: unknown card ${e.card}`);
       if (e.show && !["tally", "notice", "nine", "box", "crest", "scrap", "bracket", "lid", "first", "badge"].includes(e.show)) E(`${where}: unknown close-up ${e.show}`);
       if (e.give && !S.LIB[e.give]) E(`${where}: gives a missing card ${e.give}`);
