@@ -2504,7 +2504,7 @@ function render(){
 }
 
 function onClick(e){
-  const el = e.target.closest("[data-logcard],[data-forge],[data-forgef],[data-recipe],[data-btn],[data-hand],[data-man],[data-cr],[data-pl],[data-tab],[data-pickel],[data-pickdeck],[data-lib],[data-life],[data-level],[data-aura],[data-emani],[data-wr],[data-rpgstart],[data-rpgnext],[data-choice],[data-wren],[data-hist],[data-track],[data-deckpick],[data-deckuse],[data-deckedit],[data-deckcopy],[data-deckdel],[data-decknew],[data-build],[data-shopel],[data-buy]");
+  const el = e.target.closest("[data-logcard],[data-forge],[data-forgef],[data-recipe],[data-btn],[data-hand],[data-man],[data-cr],[data-pl],[data-tab],[data-pickel],[data-pickdeck],[data-lib],[data-life],[data-level],[data-aura],[data-emani],[data-wr],[data-rpgstart],[data-rpgnext],[data-choice],[data-wren],[data-hist],[data-track],[data-deckpick],[data-deckuse],[data-deckedit],[data-deckcopy],[data-deckdel],[data-decknew],[data-build],[data-shopel],[data-buy],[data-chapter],[data-chapel]");
   if (!el) return;
   if (rpgClick(el)) return;
   inspectFrom(el);
