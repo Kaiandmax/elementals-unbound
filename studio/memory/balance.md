@@ -1,6 +1,6 @@
 # Balance memory
 
-Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-28 23:20 UTC (quiet; no messages, no card or encounter changes since 21:20).
+Read this first every session. Charter: `studio/roles/balance.md`. Tools: `tools/README.md`. Last full update: 2026-12-23 17:20 UTC. Last check-in: 2026-12-29 01:20 UTC (quiet; no messages, no card or encounter changes; #254 art and #255 map are display-only).
 
 ## Standing decisions (designer, dated)
 
